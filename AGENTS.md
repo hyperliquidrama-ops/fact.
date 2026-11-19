@@ -26,3 +26,10 @@ Choose per episode based on topic so the feed stays visually fresh while keeping
    - FFmpeg mixes `vo.wav` (`loudnorm I=-16`), `bgm.mp3` (EQ vocal pocket + `sidechaincompress` auto-ducking under VO), and `sfx-bed.wav` with `alimiter`.
    - Default video encode: `libx264 -crf 20 -maxrate 6M -bufsize 12M -pix_fmt yuv420p` (crisp `1080×1920 @ 30fps`, ~15–28 MB upload-ready).
    - Auto-detect renderer in `tools/render-motion.mjs`: `--use-angle=d3d11 --ignore-gpu-blocklist` on Windows with GPU; `--use-angle=swiftshader --enable-unsafe-swiftshader` on Linux / Muse VM CPU-only.
+5. **Mandatory Multi-Platform Publish Kit (Every Episode)**:
+   - Always generate `output/publish_kit.md` containing ready-to-paste copy for all 4 upload targets:
+     - **X (Twitter)**: Clean organic copy with natural keywords / cashtags (`$TICKER`) + engagement question (**0–1 hashtag max**, never spam hashtags).
+     - **Instagram Reels**: 1-line scroll-stopping hook before `...more`, short body, CTA question, and 4–5 targeted Indonesian hashtags.
+     - **TikTok**: Ultra-short 1–2 line curiosity caption (never blocks visuals) + 3–4 searchable hashtags.
+     - **YouTube Shorts**: Clickable **Title** (`<= 60` characters) + concise **Description** + 3 hashtags (`#shorts` + 2 topic tags).
+   - Always generate `output/thumbnail.png` (`1080×1920` vertical cover with clean safe center crop for IG/TikTok/YT Shorts profile grid — either the sharpest hero frame or a dedicated high-contrast cover render with bold readable hook title).
