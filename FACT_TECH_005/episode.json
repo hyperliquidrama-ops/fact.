@@ -1,0 +1,12 @@
+{
+  "id": "FACT-TECH-005",
+  "title": "Kenapa Wi-Fi penuh tapi internet lemot?",
+  "duration": 34.0,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "output": "output/FACT_TECH_005_WiFi_final.mp4",
+  "visualOutput": "output/FACT_TECH_005_visual.mp4",
+  "qaSeek": [1.8, 18.8],
+  "qaTimes": [0.0, 0.7, 1.8, 2.5, 3.6, 5.4, 7.6, 9.6, 11.8, 14.3, 15.7, 17.5, 20.6, 24.5, 27.0, 31.8]
+}
