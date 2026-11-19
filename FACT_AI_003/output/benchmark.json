@@ -1,0 +1,19 @@
+{
+  "created": "2026-11-19T03:46:19.680Z",
+  "gpuRenderer": "ANGLE (Intel, Intel(R) HD Graphics 520 (0x00001916) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "format": "jpeg",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 43,
+  "frames": 1290,
+  "captureSeconds": 189.41,
+  "encodeSeconds": 288.34,
+  "totalSeconds": 504.79,
+  "deterministicSeek": true,
+  "byteExact": true,
+  "changedPixels": 0,
+  "seekHash": "d1e5cda700dcf707f8e456ef034182c46130b37821d502b48d8f425aefe7c1ba",
+  "output": "output/FACT_AI_003_Anthropic_IPO_final.mp4",
+  "visualOutput": "output/FACT_AI_003_visual.mp4"
+}

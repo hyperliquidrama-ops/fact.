@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FACT · Diskon bertingkat</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/inter-800.woff2);font-weight:800}
+@font-face{font-family:Inter;src:url(assets/fonts/inter-600.woff2);font-weight:600}
+@font-face{font-family:Book;src:url(assets/fonts/URWBookman-LightItalic.otf)}
+*{box-sizing:border-box}body{margin:0;background:#040407;color:#221b1a;font-family:Inter,Arial,sans-serif}
+main{position:relative;width:min(100vw,56.25vh);aspect-ratio:9/16;margin:auto;overflow:hidden;container-type:inline-size;background:#f6f1e7}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:absolute;z-index:4;top:4.2%;left:6%;right:6%;display:flex;align-items:center;justify-content:space-between}
+b{font-size:5cqw;letter-spacing:-.085em}b i{color:#ff632b;font-style:normal}
+header span{font:600 1.9cqw Inter;letter-spacing:.12em;border:1px solid currentColor;padding:.6cqw 1.8cqw;border-radius:4cqw}
+#type{position:absolute;top:16.5%;left:8%;right:7%;z-index:2;line-height:.97}
+#eyebrow{font:4.8cqw Book;margin-bottom:1.35cqw}
+h1{margin:0;font-size:12cqw;letter-spacing:-.075em;line-height:.98}
+#saving{position:absolute;bottom:12%;left:8%;right:8%;text-align:right;font:800 10.6cqw Inter;letter-spacing:-.07em;color:#ff8551}
+</style>
+<link rel="stylesheet" href="episode.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.min.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><main>
+<canvas id="grid" width="1080" height="1920"></canvas><canvas id="model"></canvas>
+<div id="type"><div id="eyebrow"></div><h1></h1></div><div id="saving">−Rp10.000</div>
+<div id="cash" aria-label="Uang belanja tiga puluh ribu rupiah">
+  <div class="note note-back"><span>UANG BELANJA</span><strong>20.000</strong><i>Rupiah</i></div>
+  <div class="note note-front"><span>UANG BELANJA</span><strong>10.000</strong><i>Rupiah</i></div>
+</div>
+<div id="receipt">
+  <div class="receipt-brand">FACT<span>·</span></div>
+  <i>Struk belanja</i>
+  <div class="rows">
+    <div><span>Kaos</span><strong>100.000</strong></div>
+    <div><span>Diskon 50%</span><strong>−50.000</strong></div>
+    <div><span>Diskon 20%</span><strong>−10.000</strong></div>
+  </div>
+  <div id="sum"><small>TOTAL</small><strong>Rp40.000</strong></div>
+</div>
+<canvas id="grain" width="1080" height="1920"></canvas>
+<header><b>FACT<i>·</i></b><span>FINANCE / 002</span></header>
+</main><script type="module" src="scene3d.mjs"></script></body></html>

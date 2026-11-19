@@ -1,0 +1,92 @@
+[
+  {
+    "file": "01.wav",
+    "start": 0.1,
+    "end": 2.3,
+    "text": "Jawaban AI kelihatan rapi."
+  },
+  {
+    "file": "02.wav",
+    "start": 2.3,
+    "end": 4.9,
+    "text": "Ada penjelasan, angka, sampai daftar sumber."
+  },
+  {
+    "file": "03.wav",
+    "start": 4.9,
+    "end": 6.6,
+    "text": "Tapi meyakinkan belum tentu benar."
+  },
+  {
+    "file": "04.wav",
+    "start": 6.6,
+    "end": 8.8,
+    "text": "AI bisa salah."
+  },
+  {
+    "file": "05.wav",
+    "start": 8.8,
+    "end": 11.8,
+    "text": "Bahkan bisa mencantumkan referensi yang nggak ada."
+  },
+  {
+    "file": "06.wav",
+    "start": 11.8,
+    "end": 14.7,
+    "text": "Sebelum dipakai, buka sumber aslinya."
+  },
+  {
+    "file": "07.wav",
+    "start": 14.7,
+    "end": 16.7,
+    "text": "Cocokkan judul,"
+  },
+  {
+    "file": "08.wav",
+    "start": 16.7,
+    "end": 18.65,
+    "text": "penulis,"
+  },
+  {
+    "file": "09.wav",
+    "start": 18.65,
+    "end": 20.1,
+    "text": "tanggal,"
+  },
+  {
+    "file": "10.wav",
+    "start": 20.1,
+    "end": 23.3,
+    "text": "dan apakah isinya mendukung klaim tadi."
+  },
+  {
+    "file": "11.wav",
+    "start": 23.3,
+    "end": 25.3,
+    "text": "Kalau sumbernya belum ketemu atau isinya beda,"
+  },
+  {
+    "file": "12.wav",
+    "start": 25.3,
+    "end": 27.4,
+    "text": "tahan dulu kesimpulannya."
+  },
+  {
+    "file": "13.wav",
+    "start": 27.4,
+    "end": 29.1,
+    "text": "Pakai AI buat membantu berpikir."
+  },
+  {
+    "file": "14.wav",
+    "start": 29.1,
+    "end": 30.8,
+    "text": "Verifikasi informasi yang penting."
+  },
+  {
+    "file": "15.wav",
+    "start": 30.8,
+    "end": 34,
+    "text": "Pernah ketemu AI yang yakin banget, tapi salah?"
+  }
+]

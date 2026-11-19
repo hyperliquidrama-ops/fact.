@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FACT · TECH 001 — Incognito: jejak apa yang sebenarnya hilang?</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+  <script src="./node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+<div id="composition" data-composition-id="fact-tech-001" data-width="1080" data-height="1920" data-duration="34">
+  <div id="frame">
+    <main id="stage">
+      <!-- Top persistent FACT header & badge -->
+      <header>
+        <b>FACT<span>·</span></b>
+        <div class="header-badges">
+          <span class="badge-topic">TECH / 001</span>
+          <span id="badge-chapter" class="badge-chapter">01 / ANONIM?</span>
+        </div>
+      </header>
+
+      <!-- SCENE 1: Hook (0.00s - 2.75s) -->
+      <section id="scene-hook" class="scene">
+        <div class="vertical-note">TECH 001 — INCOGNITO MODE</div>
+        <div id="hook-cam">
+          <div class="eyebrow hook-kicker">MODE SAMARAN CHROME</div>
+          <div id="hook-anonim" class="poster-word">ANONIM<span>?</span></div>
+          <div id="hook-rule"></div>
+
+          <!-- Minimalist Browser Window + Hat & Glasses SVG -->
+          <div id="hook-browser" class="paper">
+            <div class="win-bar">
+              <div class="win-dots"><i></i><i></i><i></i></div>
+              <div class="win-url">chrome://incognito</div>
+              <div class="win-close-mini">✕</div>
+            </div>
+            <div class="win-body">
+              <div id="incognito-badge">
+                <svg viewBox="0 0 220 140" width="220" height="140">
+                  <!-- Fedora Hat -->
+                  <path d="M58 58 L78 14 C82 7 92 6 110 11 C128 6 138 7 142 14 L162 58 Z" fill="#1b1424" stroke="#a579e3" stroke-width="3.5"/>
+                  <path d="M72 44 L148 44" stroke="#ff8551" stroke-width="4.5"/>
+                  <ellipse cx="110" cy="60" rx="78" ry="12" fill="#1b1424" stroke="#a579e3" stroke-width="3.5"/>
+                  <!-- Round Glasses -->
+                  <circle cx="76" cy="100" r="24" fill="#100d17" stroke="#a579e3" stroke-width="4.5"/>
+                  <circle cx="144" cy="100" r="24" fill="#100d17" stroke="#a579e3" stroke-width="4.5"/>
+                  <path d="M100 98 Q110 88 120 98" fill="none" stroke="#ff8551" stroke-width="4.5"/>
+                  <circle cx="68" cy="92" r="5" fill="#fff" opacity="0.28"/>
+                  <circle cx="136" cy="92" r="5" fill="#fff" opacity="0.28"/>
+                </svg>
+              </div>
+              <h3>Anda beralih ke Incognito</h3>
+              <p class="serif">Semua aktivitas tersembunyi... benarkah?</p>
+            </div>
+            <div class="tape hook-tape"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: Pivot (2.65s - 6.80s) -->
+      <section id="scene-pivot" class="scene">
+        <div id="pivot-eyebrow" class="eyebrow">SEBELUM PERCAYA</div>
+        <h2 id="pivot-title">Apa yang<br>sebenarnya<br><em class="serif">hilang?</em></h2>
+        <div id="pivot-card" class="paper">
+          <div class="sheet-meta"><span>CEK DOKUMENTASI RESMI</span><b>01</b></div>
+          <div class="pivot-rows">
+            <div class="pivot-row" id="pr-1">
+              <span class="dot-purple"></span>
+              <div><strong>Jejak di browser lokal</strong><small>Riwayat & cookies sesi saat ditutup</small></div>
+            </div>
+            <div class="print-rule"></div>
+            <div class="pivot-row" id="pr-2">
+              <span class="dot-orange"></span>
+              <div><strong>Yang tetap tinggal & terlihat</strong><small>Unduhan, bookmark, situs & jaringan</small></div>
+            </div>
+          </div>
+          <div class="sheet-bottom"><span>REFERENSI · GOOGLE CHROME HELP</span><b>✓</b></div>
+          <div class="tape pivot-tape"></div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: Chrome Window Closed (6.70s - 13.75s) -->
+      <section id="scene-close" class="scene">
+        <div id="close-heading">
+          <span class="eyebrow">02 / DI CHROME</span>
+          <h2>Semua jendela<br><em>ditutup.</em></h2>
+        </div>
+
+        <!-- Browser window that folds/closes -->
+        <div id="chrome-win" class="paper">
+          <div class="win-bar dark-bar">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <div class="win-title-pill">INCOGNITO · 2 JENDELA</div>
+            <div id="win-close-btn">✕<span id="close-pulse"></span></div>
+          </div>
+          <div class="win-content-placeholder">
+            <span>SESI PRIVAT AKTIF</span>
+            <small>Menjelajah tanpa menyimpan ke profil utama</small>
+          </div>
+          <!-- Animated pointer cursor -->
+          <svg id="win-cursor" viewBox="0 0 40 48" width="44" height="52">
+            <path d="M6 4 L6 36 L14 28 L21 43 L27 40 L20 25 L32 25 Z" fill="#ff8551" stroke="#100d17" stroke-width="2.5"/>
+          </svg>
+        </div>
+
+        <!-- History & Session Cookies cards that remain out and get crossed/erased -->
+        <div id="card-history" class="paper vanish-card">
+          <div class="vc-head">
+            <svg viewBox="0 0 48 48" width="42" height="42"><circle cx="24" cy="24" r="17" stroke="#6d439c" stroke-width="3"/><path d="M24 14v11l8 5" stroke="#6d439c" stroke-width="3"/></svg>
+            <div><small>DATA LOKAL</small><b>Riwayat Browsing</b></div>
+          </div>
+          <div class="vc-lines"><i></i><i class="short"></i></div>
+          <svg class="strike-svg" viewBox="0 0 700 180"><path id="strike-hist" d="M24 146 L676 34" stroke="#ff8551" stroke-width="9" stroke-linecap="round"/></svg>
+        </div>
+
+        <div id="card-cookies" class="paper vanish-card">
+          <div class="vc-head">
+            <svg viewBox="0 0 48 48" width="42" height="42"><circle cx="24" cy="24" r="17" stroke="#6d439c" stroke-width="3"/><circle cx="18" cy="20" r="2.5" fill="#6d439c"/><circle cx="29" cy="18" r="2" fill="#6d439c"/><circle cx="25" cy="30" r="3" fill="#6d439c"/></svg>
+            <div><small>SESI LOGIN</small><b>Cookies Sesi</b></div>
+          </div>
+          <div class="vc-lines"><i></i><i class="short"></i></div>
+          <svg class="strike-svg" viewBox="0 0 700 180"><path id="strike-cook" d="M24 146 L676 34" stroke="#ff8551" stroke-width="9" stroke-linecap="round"/></svg>
+        </div>
+
+        <div id="not-saved-stamp"><small>SETELAH DITUTUP</small><b>NGGAK DISIMPAN</b></div>
+      </section>
+
+      <!-- SCENE 4: Downloads & Bookmarks Remain (13.65s - 16.75s) -->
+      <section id="scene-keep" class="scene">
+        <div id="keep-heading">
+          <span class="eyebrow">03 / YANG TERSISA</span>
+          <h2>Tapi ini<br><em>tetap ada.</em></h2>
+        </div>
+
+        <div id="keep-sheet" class="paper">
+          <div class="sheet-meta"><span>PENYIMPANAN PERANGKAT</span><b>LOKAL</b></div>
+          <div class="paper-clip"></div>
+          <div class="keep-grid">
+            <div id="keep-dl" class="keep-item">
+              <div class="keep-icon orange-bg">
+                <svg viewBox="0 0 60 60" width="54" height="54"><path d="M30 12v26m0 0l-10-10m10 10l10-10M14 46h32" stroke="#100d17" stroke-width="3.5"/></svg>
+              </div>
+              <small>BERKAS LOKAL</small>
+              <h3>File<br>Download</h3>
+              <span class="file-pill">laporan_kerja.pdf</span>
+            </div>
+
+            <div id="keep-bm" class="keep-item">
+              <div class="keep-icon purple-bg">
+                <svg viewBox="0 0 60 60" width="54" height="54"><path d="M18 12h24v38l-12-9-12 9z" stroke="#100d17" stroke-width="3.5"/></svg>
+              </div>
+              <small>PENANDA</small>
+              <h3>Bookmark</h3>
+              <span class="file-pill">Tersimpan di Chrome</span>
+            </div>
+          </div>
+          <div class="sheet-bottom"><span>TIDAK IKUT TERHAPUS SAAT JENDELA DITUTUP</span><b>!</b></div>
+        </div>
+
+        <div id="keep-stamp"><small>DI PERANGKAT</small><b>TETAP ADA</b></div>
+      </section>
+
+      <!-- SCENE 5: Camera Pulls Back -> Website & Network Visibility (16.65s - 22.90s) -->
+      <section id="scene-network" class="scene">
+        <div id="net-heading">
+          <span class="eyebrow">04 / DI LUAR PERANGKAT</span>
+          <h2>Masih mungkin<br><em>diamati.</em></h2>
+        </div>
+
+        <div id="net-window">
+          <div id="net-cam">
+            <!-- SVG Signal Lines -->
+            <svg id="net-lines" viewBox="0 0 1080 940" width="1080" height="940">
+              <!-- Device -> Network -->
+              <path id="wire-1" d="M540 715 L540 570" stroke="#a579e3" stroke-width="4" stroke-dasharray="12 12"/>
+              <!-- Network -> Website -->
+              <path id="wire-2" d="M540 390 L540 245" stroke="#ff8551" stroke-width="4" stroke-dasharray="12 12"/>
+              <!-- Pulse rings -->
+              <circle id="pulse-net" cx="540" cy="480" r="115" stroke="#a579e3" stroke-width="2.5" opacity="0"/>
+              <circle id="pulse-site" cx="540" cy="155" r="115" stroke="#ff8551" stroke-width="2.5" opacity="0"/>
+            </svg>
+
+            <!-- Top Node: Situs yang Dikunjungi -->
+            <div id="node-site" class="net-node paper">
+              <div class="node-tag orange-tag">PENGAMAT 01</div>
+              <div class="node-row">
+                <svg viewBox="0 0 56 56" width="52" height="52"><circle cx="28" cy="28" r="20" stroke="#c84b1d" stroke-width="3"/><ellipse cx="28" cy="28" rx="9" ry="20" stroke="#c84b1d" stroke-width="2.5"/><path d="M9 28h38" stroke="#c84b1d" stroke-width="2.5"/></svg>
+                <div><h3>Situs yang Dikunjungi</h3><p>Mencatat trafik & aktivitas di halamannya</p></div>
+              </div>
+            </div>
+
+            <!-- Middle Node: Pengelola Jaringan -->
+            <div id="node-isp" class="net-node paper">
+              <div class="node-tag purple-tag">PENGAMAT 02</div>
+              <div class="node-row">
+                <svg viewBox="0 0 56 56" width="52" height="52"><path d="M10 24c10-10 26-10 36 0M17 32c6-6 16-6 22 0M24 40c2-2 6-2 8 0" stroke="#6c3ea0" stroke-width="3.2"/><circle cx="28" cy="44" r="2.5" fill="#6c3ea0"/></svg>
+                <div><h3>Pengelola Jaringan</h3><p>Wi-Fi kantor, sekolah, atau ISP</p></div>
+              </div>
+            </div>
+
+            <!-- Bottom Node: Perangkat Lu -->
+            <div id="node-device" class="net-node dark-node">
+              <div class="node-tag dark-tag">PERANGKAT LU</div>
+              <div class="node-row">
+                <svg viewBox="0 0 56 56" width="52" height="52"><rect x="10" y="13" width="36" height="24" rx="3" stroke="#eee9df" stroke-width="3"/><path d="M4 43h48" stroke="#ff8551" stroke-width="3.5"/></svg>
+                <div><h3>Browser Incognito</h3><p>Hanya menyembunyikan sesi lokal</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="net-note"><span class="orange-dot"></span> Sebagian aktivitas tetap mungkin teramati di luar perangkat.</div>
+      </section>
+
+      <!-- SCENE 6: Shared Device Purpose (22.80s - 28.65s) -->
+      <section id="scene-shared" class="scene">
+        <div id="shared-heading">
+          <span class="eyebrow">05 / FUNGSI SEBENARNYA</span>
+          <h2>Batas jejak<br><em>di perangkat bersama.</em></h2>
+        </div>
+
+        <div id="shared-card" class="paper">
+          <div class="sheet-meta"><span>PERANGKAT DIPAKAI BERSAMA</span><b>LOKAL</b></div>
+          <div class="shared-flow">
+            <div id="user-a" class="user-box">
+              <span class="user-pill purple">PENGGUNA A</span>
+              <strong>Pakai Incognito → Tutup Jendela</strong>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div id="user-b" class="user-box">
+              <span class="user-pill orange">PENGGUNA B</span>
+              <strong>Buka Browser di Perangkat Sama</strong>
+            </div>
+          </div>
+          <div id="shared-result">
+            <svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="15" stroke="#5a397e" stroke-width="3"/><path d="M13 20l5 5 10-10" stroke="#5a397e" stroke-width="3.2"/></svg>
+            <span>Riwayat & cookies sesi A <b>tidak muncul</b> di browser.</span>
+          </div>
+          <div class="tape shared-tape"></div>
+        </div>
+      </section>
+
+      <!-- SCENE 7: Closing Question (28.55s - 34.00s) -->
+      <section id="scene-outro" class="scene">
+        <div id="outro-question" class="serif">?</div>
+        <div id="outro-rule"></div>
+        <h2>
+          <span id="outro-line1">NYEMBUNYIIN</span>
+          <span id="outro-line2">APA?</span>
+        </h2>
+        <p id="outro-prompt" class="serif">Lu selama ini ngira gimana?</p>
+        <div id="outro-cta">Tulis di balasan <svg viewBox="0 0 32 32"><path d="M6 26 26 6M6 6h20v20"/></svg></div>
+        <div id="outro-source">Sumber: Google Chrome Help — Browse in Private</div>
+        <div id="outro-brand">FACT<span>·</span><small>Finance · AI · Crypto · Technology</small></div>
+      </section>
+
+      <!-- Bottom Subtitle & Persistent Progress Footer -->
+      <div id="caption"><span></span></div>
+      <footer>
+        <span id="chapter">01 / ANONIM?</span>
+        <span>FACT — TEKNOLOGI YANG KELIHATAN.</span>
+      </footer>
+      <div id="progress-track"><i id="progress"></i></div>
+    </main>
+  </div>
+</div>
+
+<nav id="controls">
+  <button id="play">Putar</button>
+  <button id="sound">Suara: mati</button>
+  <input id="scrub" type="range" min="0" max="34" step="0.0333333333" value="0" />
+  <output id="control-time">0.00s</output>
+</nav>
+<script type="module" src="bootstrap.mjs"></script>
+</body>
+</html>

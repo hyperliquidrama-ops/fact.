@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FACT · AI / 003 — Anthropic IPO (ANT vs ANTX)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./node_modules/three/build/three.module.min.js",
+      "three/addons/": "./node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="./node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+<div id="composition" data-composition-id="fact-ai-003" data-width="1080" data-height="1920" data-duration="43">
+  <div id="frame">
+    <main id="stage">
+      <!-- z-index 0: Background layer switching between Cream & Deep Black -->
+      <div id="bg-layer"></div>
+
+      <!-- z-index 1: Procedural 2D Canvas (drifting editorial grid & radial highlights) -->
+      <canvas id="fx-canvas" width="1080" height="1920"></canvas>
+
+      <!-- z-index 3: Three.js 3D WebGL Canvas (interleaved between .depth-back and .depth-front) -->
+      <canvas id="gl-canvas" width="1080" height="1920"></canvas>
+
+      <!-- z-index 20: Unified optical bloom + deterministic film grain overlay -->
+      <canvas id="fx-top-canvas" width="1080" height="1920"></canvas>
+
+      <!-- z-index 30: Minimal top header badge -->
+      <header id="top-header">
+        <b>FACT<span>·</span></b>
+        <span class="top-tag">AI · CRYPTO / 003</span>
+      </header>
+
+      <!-- ==================== SCENE 1: HOOK (0.00s - 7.35s, Cream) ==================== -->
+      <section id="s1" class="scene">
+        <!-- 1A: Anthropic, pembuat Claude, baru aja IPO hari ini (0.00s - 3.85s) -->
+        <div id="s1a">
+          <div id="s1a-back" class="depth-back">
+            <div class="s1-eyebrow"><span id="s1-w1" class="kword">Anthropic</span><span id="s1-w2" class="kword kw-italic-ink">pembuat Claude</span></div>
+            <div class="s1-sub"><span id="s1-w3" class="kword">baru aja</span></div>
+          </div>
+          <div id="s1a-front" class="depth-front">
+            <div class="s1-hero-row">
+              <span id="s1-w4" class="kword big-orange">IPO</span>
+              <span id="s1-w5" class="kword big-ink">HARI INI.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1B: Dan lu udah bisa beli sahamnya lewat aplikasi kripto (3.85s - 7.35s) -->
+        <div id="s1b">
+          <div id="s1b-back" class="depth-back">
+            <div class="s1b-top">
+              <span id="s1b-w1" class="kword kw-dark">Dan lu udah bisa</span>
+              <span id="s1b-w2" class="kword kw-dark-bold">beli sahamnya</span>
+            </div>
+          </div>
+          <div id="s1b-front" class="depth-front">
+            <div class="s1b-bot">
+              <span id="s1b-w3" class="kword kw-dark-sm">lewat</span>
+              <span id="s1b-w4" class="kword kw-purple-big">APLIKASI KRIPTO.</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="strobe-overlay"></div>
+      </section>
+
+      <!-- ==================== SCENE 2: PIVOT BLOOM (7.35s - 10.35s, Dark) ==================== -->
+      <section id="s2" class="scene">
+        <div id="s2-a" class="depth-front">
+          <span id="s2-w1" class="kw-white">Tapi</span>
+          <span id="s2-w2" class="kw-orange">tunggu.</span>
+        </div>
+        <div id="s2-b" class="depth-front">
+          <div class="s2-line1">
+            <span id="s2-w3" class="kw-white-dim">Itu</span>
+            <span id="s2-w4" class="kw-white">saham</span>
+          </div>
+          <div class="s2-line2">
+            <span id="s2-w5" class="kw-orange-huge">BENERAN</span>
+          </div>
+          <div class="s2-line3">
+            <span id="s2-w6" class="kw-italic-glow">bukan?</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 3: NASDAQ REAL STOCK ANT $83 (10.35s - 16.05s, Cream) ==================== -->
+      <section id="s3" class="scene">
+        <div id="s3-top" class="depth-back">
+          <div class="s3-kicker"><span id="s3-w1" class="kword">Di Nasdaq</span></div>
+          <div class="s3-title">
+            <span id="s3-w2" class="kword kw-dark">saham aslinya</span>
+            <span id="s3-w3" class="kword kw-orange-solid">ANT</span>
+          </div>
+        </div>
+        <div id="s3-bot" class="depth-front">
+          <div class="s3-open"><span id="s3-w4" class="kword kw-dark-sm">dibuka di</span></div>
+          <div class="s3-price"><span id="s3-w5" class="kword price-orange">$83</span><span id="s3-w6" class="kword price-unit">/saham</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 4: CRYPTO TOKENIZED ANTX (16.05s - 20.95s, Dark) ==================== -->
+      <section id="s4" class="scene">
+        <div id="s4-top" class="depth-back">
+          <div class="s4-kicker"><span id="s4-w1" class="kword">Di kripto, yang dijual</span></div>
+        </div>
+        <div id="s4-mid" class="depth-front">
+          <span id="s4-w2" class="kword antx-glow">ANTX</span>
+        </div>
+        <div id="s4-bot" class="depth-front">
+          <span id="s4-w3" class="kword kw-white-dim">namanya</span>
+          <span id="s4-w4" class="kword kw-orange-med">tokenized stock.</span>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 5: 3D VAULT -> BLOCKCHAIN PULL-BACK (20.95s - 28.80s, Dark) ==================== -->
+      <section id="s5" class="scene">
+        <div id="s5-lead" class="depth-front">
+          <span id="s5-w0" class="kword kw-italic-glow">Cara kerjanya...</span>
+        </div>
+        <div id="s5-vault-label" class="depth-front">
+          <span id="s5-w1" class="kword kw-white">Saham asli</span>
+          <span id="s5-w2" class="kword kw-orange-med">DIKUNCI</span>
+          <span id="s5-w3" class="kword kw-white-dim">di brankas kustodian</span>
+        </div>
+        <div id="s5-mid-label" class="depth-front">
+          <span id="s5-w4" class="kword kw-purple-badge">DICETAK 1 : 1</span>
+        </div>
+        <div id="s5-top-label" class="depth-front">
+          <span id="s5-w5" class="kword kw-white">jadi token di</span>
+          <span id="s5-w6" class="kword kw-purple-huge">BLOCKCHAIN</span>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 6: MIRROR PRICE & FRACTIONAL (28.80s - 33.15s, Cream) ==================== -->
+      <section id="s6" class="scene">
+        <div id="s6-top" class="depth-back">
+          <div class="s6-r1">
+            <span id="s6-w1" class="kword kw-dark">Harganya</span>
+            <span id="s6-w2" class="kword kw-orange-solid">NGIKUTIN</span>
+          </div>
+          <div class="s6-r2">
+            <span id="s6-w3" class="kword kw-dark-bold">saham asli</span>
+          </div>
+        </div>
+        <div id="s6-bot" class="depth-front">
+          <div class="s6-b1"><span id="s6-w4" class="kword kw-dark-sm">dan gampang dibeli</span></div>
+          <div class="s6-b2"><span id="s6-w5" class="kword kw-purple-big">MODAL KECIL.</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 7: TWIST — NO VOTING RIGHTS & ISSUER RISK (33.15s - 38.55s, Dark) ==================== -->
+      <section id="s7" class="scene">
+        <div id="s7a">
+          <div class="s7a-lead depth-front"><span id="s7-w0" class="kword kw-white-dim">Cuma...</span></div>
+          <div class="s7a-strike depth-front">
+            <div id="s7-row-vote" class="vanish-line">
+              <span>Hak suara perusahaan</span>
+              <svg viewBox="0 0 840 44"><path id="s7-slash1" d="M12 28 L828 14" stroke="#FF632B" stroke-width="11" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div id="s7-no-vote" class="depth-front">NGGAK PUNYA</div>
+        </div>
+
+        <div id="s7b">
+          <div id="s7b-top" class="s7b-top depth-back"><span id="s7b-w1" class="kword kw-white-dim">dan tetap ada</span></div>
+          <div id="s7b-bot" class="s7b-bot depth-front">
+            <span id="s7b-w2" class="kword kw-orange-huge">RISIKO</span>
+            <span id="s7b-w3" class="kword kw-white-big">pihak penerbit.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 8: OUTRO DEBATE HOOK (38.55s - 43.00s, Dark) ==================== -->
+      <section id="s8" class="scene">
+        <div id="s8-lead" class="depth-back">Jadi kalau lu...</div>
+        <div id="s8-w1-wrap" class="depth-back">
+          <span id="s8-w1">TIM SAHAM ASLI</span>
+        </div>
+        <div id="s8-w2-wrap" class="depth-front">
+          <span id="s8-w2">ATAU TIM</span>
+          <span id="s8-w3">TOKEN?</span>
+        </div>
+        <div id="s8-foot" class="depth-front">
+          <div id="s8-src">Sumber: Nasdaq · xStocks / Backed</div>
+          <div id="s8-brand">FACT<span>·</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav id="controls">
+  <button id="play">Putar</button>
+  <button id="sound">Suara: mati</button>
+  <input id="scrub" type="range" min="0" max="43" step="0.0333333333" value="0" />
+  <output id="control-time">0.00s</output>
+</nav>
+<script type="module" src="bootstrap.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "created": "2026-11-17T03:03:07.275Z",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 34,
+  "frames": 1020,
+  "captureSeconds": 295.94054850000003,
+  "encodeSeconds": 44.92274660000001,
+  "totalSeconds": 363.9045209,
+  "deterministicSeek": true,
+  "byteExact": false,
+  "changedPixels": 7,
+  "seekHash": "c36be3316b743401c9dd0a35315a6f221587e4890e4f31f71d6d32c880181ed1",
+  "output": "output/FACT_TECH_episode01_final.mp4",
+  "visualOutput": "output/FACT_TECH_episode01_visual.mp4"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "fact-episode01-editorial",
+  "version": "2.0.0",
+  "description": "FACT AI episode 001: editorial collage revision",
+  "scripts": {
+    "preview": "node tools/serve.mjs",
+    "render": "node tools/render-motion.mjs",
+    "inspect": "PREVIEW=1 node tools/render-motion.mjs",
+    "sound": "python3 tools/make-sound.py",
+    "mux": "node tools/mux-voice.mjs",
+    "assets": "node tools/build-assets.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@hyperframes/producer": "0.9.37",
+    "@sparticuz/chromium": "143.0.4",
+    "gsap": "3.14.2",
+    "playwright": "1.58.2",
+    "sharp": "0.34.5",
+    "three": "0.185.0"
+  }
+}

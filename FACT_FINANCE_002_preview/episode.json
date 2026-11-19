@@ -1,0 +1,31 @@
+{
+  "id": "FACT-FINANCE-002-PREVIEW",
+  "duration": 8.75,
+  "width": 540,
+  "height": 960,
+  "fps": 24,
+  "output": "output/FACT_diskon_preview.mp4",
+  "visualOutput": "output/visual.mp4",
+  "qaSeek": [
+    1.58,
+    5.25
+  ],
+  "qaTimes": [
+    0,
+    0.25,
+    0.58,
+    0.95,
+    1.25,
+    1.58,
+    2.18,
+    2.75,
+    3.32,
+    3.92,
+    4.45,
+    5.25,
+    5.9,
+    6.65,
+    7.55,
+    8.62
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "FACT-TECH-001",
+  "title": "Incognito: jejak apa yang sebenarnya hilang?",
+  "duration": 34.0,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "output": "output/FACT_TECH_episode01_final.mp4",
+  "visualOutput": "output/FACT_TECH_episode01_visual.mp4",
+  "qaSeek": [1.8, 18.5],
+  "qaTimes": [0.0, 0.7, 1.8, 3.2, 5.2, 7.6, 9.6, 11.8, 14.2, 15.8, 17.5, 20.5, 24.5, 27.0, 29.8, 32.5],
+  "captions": [
+    { "start": 0.25, "end": 2.25, "text": "Incognito bikin lu anonim?" },
+    { "start": 2.80, "end": 4.20, "text": "Sebelum percaya," },
+    { "start": 4.20, "end": 6.45, "text": "coba lihat apa yang sebenarnya hilang." },
+    { "start": 6.90, "end": 10.40, "text": "Di Chrome, setelah semua jendela\nincognito ditutup," },
+    { "start": 10.40, "end": 13.45, "text": "riwayat browsing dan cookies sesi\nitu nggak disimpan." },
+    { "start": 13.80, "end": 16.35, "text": "Tapi file download dan bookmark tetap ada." },
+    { "start": 16.80, "end": 19.60, "text": "Situs yang lu kunjungi dan pihak\npengelola jaringan" },
+    { "start": 19.60, "end": 22.50, "text": "masih mungkin mengamati\nsebagian aktivitas lu." },
+    { "start": 22.95, "end": 28.20, "text": "Incognito berguna buat membatasi jejak\nbrowser di perangkat yang dipakai bersama." },
+    { "start": 28.80, "end": 33.80, "text": "Lu selama ini ngira incognito\nnyembunyiin apa?" }
+  ],
+  "source": "Google Chrome Help — Browse in Private"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "fact-finance-002",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "inspect": "node tools/render-motion.mjs --preview",
+    "render": "node tools/render-motion.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.0",
+    "playwright": "1.58.2",
+    "sharp": "0.34.5"
+  }
+}

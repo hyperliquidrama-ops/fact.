@@ -1,0 +1,19 @@
+{
+  "name": "fact-tech-episode01-v2",
+  "version": "2.0.0",
+  "description": "FACT TECH 001 v2: High-impact 3D/Halftone Kinetic Reconstruction",
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/serve.mjs",
+    "sound": "python tools/make-sound.py",
+    "inspect": "PREVIEW=1 node tools/render-motion.mjs",
+    "render": "node tools/render-motion.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "gsap": "^3.14.2",
+    "playwright": "^1.58.2",
+    "sharp": "^0.34.5",
+    "three": "^0.185.0"
+  }
+}

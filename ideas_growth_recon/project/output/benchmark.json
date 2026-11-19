@@ -1,0 +1,16 @@
+{
+  "created": "2026-11-17T01:56:06.796Z",
+  "width": 720,
+  "height": 1280,
+  "fps": 25,
+  "duration": 5,
+  "frames": 125,
+  "captureSeconds": 13.449140100000001,
+  "encodeSeconds": 6.0841846,
+  "totalSeconds": 28.9193371,
+  "deterministicSeek": true,
+  "byteExact": true,
+  "changedPixels": 0,
+  "seekHash": "3437df3a6c663db63dd5821f902d17a4a74d56229b0c3d7881730c20739a3e36",
+  "output": "output/reconstruction_5s.mp4"
+}

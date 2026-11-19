@@ -1,0 +1,19 @@
+# Dependencies & OS / Editor junk
+node_modules/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Heavy render outputs & regenerable intermediates
+**/output/frames/
+**/output/selected/
+**/ref_frames/
+**/assets/sfx-bed.wav
+**/assets/pilot-sound.wav
+*.mp4
+*.zip
+
+# Loose raw reference / duplicate root files (episode audio lives in <episode>/assets/)
+From Klickpin.com-*
+codex terakhir.txt

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ideas/growth — 5s Reconstruction</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+  <div id="composition">
+    <div id="frame">
+      <!-- SCENE 1: Lightbulb + Ideas & Content (0.00s - 1.60s) -->
+      <section id="scene1" class="scene">
+        <div id="s1-cam">
+          <!-- Subtle 72px editorial dot-intersection grid -->
+          <svg id="s1-grid" viewBox="0 0 720 1280" width="720" height="1280" aria-hidden="true"></svg>
+
+          <!-- Top-right barcode -->
+          <div id="s1-barcode">
+            <svg id="barcode-svg" viewBox="0 0 160 70" width="160" height="70"></svg>
+          </div>
+
+          <!-- Large lightbulb cutout (from f_0000.png) + CSS drop shadow -->
+          <div id="s1-bulb-wrap">
+            <img id="s1-bulb" src="./assets/cutouts/bulb.png" alt="Lightbulb" />
+          </div>
+
+          <!-- Scene 1 Typography (word-by-word reveal) -->
+          <div id="s1-text">
+            <div class="s1-line1">
+              <span id="w-youve" class="w-fade">You’ve</span>
+              <span id="w-got" class="w-fade">got</span>
+              <span id="w-the" class="w-fade">the</span>
+            </div>
+            <div class="s1-line2">
+              <span id="w-ideas" class="w-fade red">ideas</span>
+              <span id="w-and" class="w-fade">and</span>
+            </div>
+            <div class="s1-line3">
+              <span id="w-content" class="w-fade red">content</span>
+            </div>
+          </div>
+
+          <!-- Animated Blue Butterfly -->
+          <div id="s1-butterfly-wrap">
+            <img id="s1-bf-glide" src="./assets/cutouts/butterfly_glide.png" alt="" />
+            <img id="s1-bf-open" src="./assets/cutouts/butterfly.png" alt="" />
+          </div>
+
+          <!-- Bottom Editorial Metadata Badge -->
+          <div id="s1-badge">
+            <svg viewBox="0 0 220 36" width="220" height="36">
+              <!-- Registration target -->
+              <g transform="translate(18, 18)">
+                <circle cx="0" cy="0" r="10.5" fill="none" stroke="#222" stroke-width="1.4" />
+                <path d="M0,0 L0,-10.5 A10.5,10.5 0 0,0 -10.5,0 Z" fill="#222" />
+                <path d="M0,0 L10.5,0 A10.5,10.5 0 0,1 0,10.5 Z" fill="#222" />
+              </g>
+              <!-- HD pill -->
+              <rect x="35" y="7" width="32" height="22" rx="3.5" fill="#222" />
+              <text x="51" y="23.5" text-anchor="middle" fill="#FAF5EE" font-family="InterLocal, sans-serif" font-weight="700" font-size="14.5" letter-spacing="-0.4">HD</text>
+              <!-- Micro-text box -->
+              <rect x="72" y="7" width="106" height="22" rx="3.5" fill="none" stroke="#555" stroke-width="0.9" />
+              <text x="125" y="16" text-anchor="middle" fill="#444" font-family="InterLocal, sans-serif" font-weight="600" font-size="5.6" letter-spacing="0.2">VIDEO INTERNATIONAL SEMBLED</text>
+              <text x="125" y="24.5" text-anchor="middle" fill="#444" font-family="InterLocal, sans-serif" font-weight="600" font-size="5.6" letter-spacing="0.2">PLEASE DO NOT THROW AWAY</text>
+              <!-- 4K circle -->
+              <circle cx="195" cy="18" r="10.5" fill="none" stroke="#444" stroke-width="1.1" />
+              <text x="195" y="21.5" text-anchor="middle" fill="#444" font-family="InterLocal, sans-serif" font-weight="600" font-size="9.5">4K</text>
+            </svg>
+          </div>
+        </div>
+        <!-- Strobe flicker overlay for Transition 1 (1.44s - 1.60s) -->
+        <div id="s1-strobe"></div>
+      </section>
+
+      <!-- SCENE 2: Suited Figure + White Circle Head (1.64s - 3.16s) -->
+      <section id="scene2" class="scene">
+        <div id="s2-cam">
+          <!-- Faint grid behind neck/shoulders -->
+          <svg id="s2-grid" viewBox="0 0 720 1280" width="720" height="1280" aria-hidden="true"></svg>
+
+          <!-- Halftone Suit Torso cutout (from f_0060.png) -->
+          <img id="s2-suit" src="./assets/cutouts/suit.png" alt="Suited figure" />
+
+          <!-- Glowing White Circle Head -->
+          <div id="s2-head-glow"></div>
+          <div id="s2-head">
+            <div id="s2-head-text">
+              <div class="s2-line1">
+                <span id="w-but">But</span>
+                <span id="w-your">your</span>
+              </div>
+              <div class="s2-line2" id="w-growth">
+                <span class="red">growth</span><span class="dark">?</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom "still stuck" text (fixed over lower suit) -->
+        <div id="s2-bottom-text">
+          <span id="w-still">still</span>
+          <span id="w-stuck">stuck</span>
+        </div>
+      </section>
+
+      <!-- SCENE 3: Black Typographic Impact (3.20s - 4.84s) -->
+      <section id="scene3" class="scene">
+        <!-- 3A: Because content (3.24s - 4.04s) -->
+        <div id="s3a">
+          <div id="s3a-glow-w"></div>
+          <div id="s3a-glow-r"></div>
+          <div id="s3a-row">
+            <span id="w-because">Because</span>
+            <span id="w-content3">content</span>
+          </div>
+        </div>
+
+        <!-- 3B: without an audience (4.12s - 4.84s) -->
+        <div id="s3b">
+          <div id="s3b-glow-w"></div>
+          <div id="s3b-glow-r"></div>
+          <div id="s3b-block">
+            <div id="s3b-line1">
+              <span id="w-without">without</span>
+              <span id="w-an">an</span>
+            </div>
+            <div id="s3b-line2">
+              <span id="w-audience">audience</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4 TAIL: Clown intro (4.88s - 5.00s) -->
+      <section id="scene4" class="scene">
+        <svg id="s4-arc" viewBox="0 0 720 1280" width="720" height="1280">
+          <path d="M 10 -40 A 430 430 0 0 0 215 180" fill="none" stroke="#DFDDD9" stroke-width="56" />
+        </svg>
+        <img id="s4-clown-tr" src="./assets/cutouts/clown.png" alt="" />
+        <img id="s4-clown-bl" src="./assets/cutouts/clown.png" alt="" />
+        <span id="w-is">is</span>
+        <img id="s4-clown-center" src="./assets/cutouts/clown.png" alt="Clown" />
+      </section>
+    </div>
+  </div>
+
+  <!-- Interactive preview controls (hidden in ?render=1) -->
+  <div id="controls">
+    <button id="play">Play</button>
+    <input id="scrub" type="range" min="0" max="5" step="0.04" value="0" />
+    <span id="control-time">0.00s</span>
+  </div>
+
+  <script type="module" src="./bootstrap.mjs"></script>
+</body>
+</html>

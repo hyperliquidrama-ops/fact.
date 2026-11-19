@@ -1,0 +1,127 @@
+{
+  "id": "FACT-AI-001",
+  "title": "Jawaban AI rapi. Pasti benar?",
+  "duration": 34,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "output": "output/FACT_AI_episode01_visual.mp4",
+  "qaTimes": [
+    0,
+    0.8,
+    2,
+    3.6,
+    4.5,
+    4.8,
+    5.0,
+    5.8,
+    7.3,
+    8.7,
+    9.6,
+    10.9,
+    11.9,
+    12.8,
+    14.3,
+    15.8,
+    17.7,
+    19.4,
+    21.7,
+    24.2,
+    24.7,
+    25.4,
+    26.1,
+    28.2,
+    29.5,
+    29.9,
+    30.9,
+    32.4,
+    33.6
+  ],
+  "qaSeek": [
+    21.7,
+    5.8
+  ],
+  "captions": [
+    {
+      "start": 0.1,
+      "end": 2.3,
+      "text": "Jawaban AI kelihatan rapi."
+    },
+    {
+      "start": 2.3,
+      "end": 4.9,
+      "text": "Ada penjelasan, angka,\nsampai daftar sumber."
+    },
+    {
+      "start": 4.9,
+      "end": 6.6,
+      "text": "Tapi meyakinkan\nbelum tentu benar."
+    },
+    {
+      "start": 6.6,
+      "end": 8.8,
+      "text": "AI bisa salah."
+    },
+    {
+      "start": 8.8,
+      "end": 11.8,
+      "text": "Bahkan bisa mencantumkan referensi\nyang nggak ada."
+    },
+    {
+      "start": 11.8,
+      "end": 14.7,
+      "text": "Sebelum dipakai,\nbuka sumber aslinya."
+    },
+    {
+      "start": 14.7,
+      "end": 16.7,
+      "text": "Cocokkan judul,"
+    },
+    {
+      "start": 16.7,
+      "end": 18.65,
+      "text": "penulis,"
+    },
+    {
+      "start": 18.65,
+      "end": 20.1,
+      "text": "tanggal,"
+    },
+    {
+      "start": 20.1,
+      "end": 23.3,
+      "text": "dan apakah isinya\nmendukung klaim tadi."
+    },
+    {
+      "start": 23.3,
+      "end": 25.3,
+      "text": "Kalau sumbernya belum ketemu\natau isinya beda,"
+    },
+    {
+      "start": 25.3,
+      "end": 27.4,
+      "text": "tahan dulu kesimpulannya."
+    },
+    {
+      "start": 27.4,
+      "end": 29.1,
+      "text": "Pakai AI buat membantu berpikir."
+    },
+    {
+      "start": 29.1,
+      "end": 30.8,
+      "text": "Verifikasi informasi yang penting."
+    },
+    {
+      "start": 30.8,
+      "end": 34,
+      "text": "Pernah ketemu AI yang yakin banget,\ntapi salah?"
+    }
+  ],
+  "narration": {
+    "status": "pending",
+    "provider": "Google AI TTS",
+    "reason": "AI Studio available model requests a paid API key; no paid API used."
+  },
+  "revision": "editorial-collage-v2"
+}

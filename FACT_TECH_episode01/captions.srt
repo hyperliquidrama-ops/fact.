@@ -1,0 +1,39 @@
+1
+00:00:00,250 --> 00:00:02,250
+Incognito bikin lu anonim?
+
+2
+00:00:02,800 --> 00:00:04,200
+Sebelum percaya,
+
+3
+00:00:04,200 --> 00:00:06,450
+coba lihat apa yang sebenarnya hilang.
+
+4
+00:00:06,900 --> 00:00:10,400
+Di Chrome, setelah semua jendela incognito ditutup,
+
+5
+00:00:10,400 --> 00:00:13,450
+riwayat browsing dan cookies sesi itu nggak disimpan.
+
+6
+00:00:13,800 --> 00:00:16,350
+Tapi file download dan bookmark tetap ada.
+
+7
+00:00:16,800 --> 00:00:19,600
+Situs yang lu kunjungi dan pihak pengelola jaringan
+
+8
+00:00:19,600 --> 00:00:22,500
+masih mungkin mengamati sebagian aktivitas lu.
+
+9
+00:00:22,950 --> 00:00:28,200
+Incognito berguna buat membatasi jejak browser di perangkat yang dipakai bersama.
+
+10
+00:00:28,800 --> 00:00:33,800
+Lu selama ini ngira incognito nyembunyiin apa?

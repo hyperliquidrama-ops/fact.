@@ -1,0 +1,19 @@
+{
+  "name": "fact-template-v3",
+  "version": "3.0.0",
+  "description": "FACT Template v3: RoomEnvironment PBR, Continuous Drift & Bokeh, Film Grain & Optical Bloom, 3D-Text Depth Layering, Procedural Foley SFX",
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/serve.mjs",
+    "sound": "python tools/make-sound.py",
+    "inspect": "node tools/render-motion.mjs --preview",
+    "render": "node tools/render-motion.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "gsap": "^3.14.2",
+    "playwright": "^1.58.2",
+    "sharp": "^0.34.5",
+    "three": "^0.185.0"
+  }
+}

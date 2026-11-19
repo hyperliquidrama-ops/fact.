@@ -1,0 +1,114 @@
+{
+  "created": "2026-11-16T15:19:48.518Z",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 34,
+  "frames": 1020,
+  "captureSeconds": 155.859533284,
+  "encodeSeconds": 17.50595373400001,
+  "totalSeconds": 193.62776691000002,
+  "averageFrameMs": 152.7903986715686,
+  "deterministicSeek": true,
+  "seekConsistency": {
+    "byteExact": false,
+    "changedPixels": 19,
+    "maxChannelDifference": 1,
+    "roundingTolerance": "max 1/255 on at most 0.05% of pixels; CSS compositing rounding"
+  },
+  "seekHash": "75d71050e68fdedab126ff00f88854cb42b7d3ed7a47bed638649086aa8de976",
+  "browser": "143.0.7499.0",
+  "backend": "HTML / SVG / CSS — code-built editorial collage",
+  "story": {
+    "title": "Jawaban AI rapi. Pasti benar?",
+    "duration": 34,
+    "revision": "editorial-collage-v2",
+    "scenes": 8,
+    "artDirection": "editorial collage; violet, orange, ivory paper",
+    "source": "OpenAI Help Center, reformatted illustration with editorial summary",
+    "randomAccess": true,
+    "narration": "pending; visuals and original sound only",
+    "cameraKeys": [
+      {
+        "at": 11.65,
+        "s": 0.76,
+        "x": 115,
+        "y": 130,
+        "r": -4
+      },
+      {
+        "at": 12.35,
+        "s": 0.76,
+        "x": 115,
+        "y": 0,
+        "r": -4
+      },
+      {
+        "at": 14.65,
+        "s": 0.76,
+        "x": 115,
+        "y": 0,
+        "r": -4
+      },
+      {
+        "at": 15.1,
+        "s": 1.13,
+        "x": -70,
+        "y": 29,
+        "r": -0.7
+      },
+      {
+        "at": 16.65,
+        "s": 1.13,
+        "x": -70,
+        "y": 29,
+        "r": -0.7
+      },
+      {
+        "at": 17.15,
+        "s": 1.2,
+        "x": -108,
+        "y": -270,
+        "r": 0
+      },
+      {
+        "at": 18.6,
+        "s": 1.2,
+        "x": -108,
+        "y": -270,
+        "r": 0
+      },
+      {
+        "at": 19.05,
+        "s": 1.2,
+        "x": -108,
+        "y": -410,
+        "r": 0
+      },
+      {
+        "at": 20.05,
+        "s": 1.2,
+        "x": -108,
+        "y": -410,
+        "r": 0
+      },
+      {
+        "at": 20.75,
+        "s": 1.02,
+        "x": -10,
+        "y": -440,
+        "r": -0.5
+      },
+      {
+        "at": 23.65,
+        "s": 1.02,
+        "x": -10,
+        "y": -440,
+        "r": -0.5
+      }
+    ]
+  },
+  "errors": [],
+  "voiceover": "none; complete editorial visual episode with original ambient sound, paper swishes and accents",
+  "output": "output/FACT_AI_episode01_visual.mp4"
+}

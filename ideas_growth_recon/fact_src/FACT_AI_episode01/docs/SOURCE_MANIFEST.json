@@ -1,0 +1,14 @@
+{
+  "revision": "editorial-collage-v2",
+  "duration": 34,
+  "scenes": 8,
+  "voiceover": "pending",
+  "requiredFonts": [
+    "NimbusRoman-Regular.otf",
+    "URWBookman-LightItalic.otf",
+    "plus-jakarta-sans-latin-700-normal.woff2",
+    "plus-jakarta-sans-latin-400-normal.woff2",
+    "plus-jakarta-sans-latin-600-normal.woff2",
+    "plus-jakarta-sans-latin-800-normal.woff2"
+  ]
+}

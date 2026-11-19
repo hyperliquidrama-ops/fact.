@@ -1,0 +1,32 @@
+{
+  "id": "FACT-AI-003",
+  "title": "Anthropic IPO: ANT vs ANTX (Tokenized Stock)",
+  "duration": 43,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "output": "output/FACT_AI_003_Anthropic_IPO_final.mp4",
+  "visualOutput": "output/FACT_AI_003_visual.mp4",
+  "qaSeek": [
+    14.5,
+    26.8
+  ],
+  "qaTimes": [
+    1.5,
+    3.1,
+    5.8,
+    7.85,
+    9.45,
+    12.5,
+    14.9,
+    18.2,
+    20.1,
+    23.8,
+    27.6,
+    30.2,
+    32.2,
+    35.3,
+    37.5,
+    41.5
+  ]
+}

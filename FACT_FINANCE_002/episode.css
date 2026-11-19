@@ -1,0 +1,22 @@
+#cash,#receipt{position:absolute;pointer-events:none}
+#cash{inset:0;perspective:105cqw}
+.note{position:absolute;left:14%;top:42%;width:70%;height:19%;border-radius:1.4cqw;
+  border:.32cqw solid #342a38;color:#282033;box-shadow:0 2cqw 3cqw #26171c24;
+  padding:3.4cqw 4.2cqw;overflow:hidden;display:flex;flex-flow:column;justify-content:space-between}
+.note::after{content:"";position:absolute;right:-3%;bottom:-28%;width:60%;aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(ellipse at 45% 46%,transparent 0 2%,#40284655 2.2% 2.65%,transparent 2.9% 3.3%);
+  transform:rotate(-24deg) scaleY(.86);pointer-events:none}
+.note span{font:600 2.2cqw Inter;letter-spacing:.16em}
+.note strong{font:800 11cqw Inter;letter-spacing:-.075em;z-index:1}
+.note i{font:3.2cqw Book;z-index:1}
+.note-back{background:#b99ae6}.note-front{background:#ff8a54}
+#receipt{left:16%;top:35%;width:68%;background:#faf4e7;color:#241c21;padding:6cqw 5.5cqw 7.5cqw;
+  text-align:center;transform-origin:50% 2%;
+  clip-path:polygon(0 0,100% 0,100% 100%,95% 98.5%,90% 100%,85% 98.5%,80% 100%,75% 98.5%,70% 100%,65% 98.5%,60% 100%,55% 98.5%,50% 100%,45% 98.5%,40% 100%,35% 98.5%,30% 100%,25% 98.5%,20% 100%,15% 98.5%,10% 100%,5% 98.5%,0 100%)}
+.receipt-brand{font:800 7.6cqw Inter;letter-spacing:-.09em}.receipt-brand span{color:#ff632b}
+#receipt i{font:3.9cqw Book}
+.rows{margin:3.5cqw 0;border-block:.24cqw dashed #938779;padding:2.6cqw 0}
+.rows div{display:flex;justify-content:space-between;font:600 3.4cqw Inter;line-height:1.6}
+#sum small{font:600 2.5cqw Inter;letter-spacing:.16em;display:block}
+#sum strong{font:800 8.5cqw Inter;letter-spacing:-.07em}
+#saving{white-space:nowrap;font-size:9.5cqw}

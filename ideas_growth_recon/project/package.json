@@ -1,0 +1,17 @@
+{
+  "name": "ideas-growth-reconstruction",
+  "version": "1.0.0",
+  "description": "5-second visual reconstruction of ideas/growth opening using FACT deterministic renderer",
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/serve.mjs",
+    "inspect": "PREVIEW=1 node tools/render-motion.mjs",
+    "render": "node tools/render-motion.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "gsap": "^3.14.2",
+    "playwright": "^1.58.2",
+    "sharp": "^0.34.5"
+  }
+}

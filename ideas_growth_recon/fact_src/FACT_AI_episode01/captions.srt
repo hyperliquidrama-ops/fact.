@@ -1,0 +1,66 @@
+1
+00:00:00,100 --> 00:00:02,300
+Jawaban AI kelihatan rapi.
+
+2
+00:00:02,300 --> 00:00:04,900
+Ada penjelasan, angka,
+sampai daftar sumber.
+
+3
+00:00:04,900 --> 00:00:06,600
+Tapi meyakinkan
+belum tentu benar.
+
+4
+00:00:06,600 --> 00:00:08,800
+AI bisa salah.
+
+5
+00:00:08,800 --> 00:00:11,800
+Bahkan bisa mencantumkan referensi
+yang nggak ada.
+
+6
+00:00:11,800 --> 00:00:14,700
+Sebelum dipakai,
+buka sumber aslinya.
+
+7
+00:00:14,700 --> 00:00:16,700
+Cocokkan judul,
+
+8
+00:00:16,700 --> 00:00:18,650
+penulis,
+
+9
+00:00:18,650 --> 00:00:20,100
+tanggal,
+
+10
+00:00:20,100 --> 00:00:23,300
+dan apakah isinya
+mendukung klaim tadi.
+
+11
+00:00:23,300 --> 00:00:25,300
+Kalau sumbernya belum ketemu
+atau isinya beda,
+
+12
+00:00:25,300 --> 00:00:27,400
+tahan dulu kesimpulannya.
+
+13
+00:00:27,400 --> 00:00:29,100
+Pakai AI buat membantu berpikir.
+
+14
+00:00:29,100 --> 00:00:30,800
+Verifikasi informasi yang penting.
+
+15
+00:00:30,800 --> 00:00:34,000
+Pernah ketemu AI yang yakin banget,
+tapi salah?

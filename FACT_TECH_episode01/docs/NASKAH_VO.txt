@@ -1,0 +1,13 @@
+Incognito bikin lu anonim?
+
+Sebelum percaya, coba lihat apa yang sebenarnya hilang.
+
+Di Chrome, setelah semua jendela incognito ditutup, riwayat browsing dan cookies sesi itu nggak disimpan.
+
+Tapi file download dan bookmark tetap ada.
+
+Situs yang lu kunjungi dan pihak pengelola jaringan masih mungkin mengamati sebagian aktivitas lu.
+
+Incognito berguna buat membatasi jejak browser di perangkat yang dipakai bersama.
+
+Lu selama ini ngira incognito nyembunyiin apa?

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FACT · TECH 001 — Incognito Kinetic 3D</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+  <script src="./node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+<div id="composition" data-composition-id="fact-tech-001-v2" data-width="1080" data-height="1920" data-duration="34">
+  <div id="frame">
+    <main id="stage">
+      <!-- Background layer switching smoothly between Cream & Deep Black -->
+      <div id="bg-layer"></div>
+
+      <!-- Procedural 2D Canvas: technical dot grid + Scene 6 halftone figure -->
+      <canvas id="fx-canvas" width="1080" height="1920"></canvas>
+
+      <!-- Three.js 3D WebGL Canvas -->
+      <canvas id="gl-canvas" width="1080" height="1920"></canvas>
+
+      <!-- Minimal top header badge (clean, auto-contrasts Cream vs Black) -->
+      <header id="top-header">
+        <b>FACT<span>·</span></b>
+        <span class="top-tag">TECH / 001</span>
+      </header>
+
+      <!-- ==================== SCENE 1: HOOK (0.00s - 2.70s) ==================== -->
+      <section id="s1" class="scene">
+        <div id="s1-cam">
+          <div id="s1-text">
+            <div class="s1-line1">
+              <span id="s1-w1" class="kword">Incognito</span>
+              <span id="s1-w2" class="kword">bikin lu</span>
+            </div>
+            <div class="s1-line2">
+              <span id="s1-w3" class="kword big-orange">ANONIM?</span>
+            </div>
+          </div>
+        </div>
+        <div id="s1-strobe"></div>
+      </section>
+
+      <!-- ==================== SCENE 2: PIVOT (2.70s - 6.75s) ==================== -->
+      <section id="s2" class="scene">
+        <div id="s2-bloom-a">
+          <span id="s2-w1" class="kw-white">Sebelum</span>
+          <span id="s2-w2" class="kw-orange">percaya,</span>
+        </div>
+        <div id="s2-bloom-b">
+          <div class="s2-b1">
+            <span id="s2-w3" class="kw-white">coba lihat</span>
+            <span id="s2-w4" class="kw-white-dim">apa yang</span>
+          </div>
+          <div class="s2-b2">
+            <span id="s2-w5" class="kw-white">sebenarnya</span>
+            <span id="s2-w6" class="kw-orange-big">hilang.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 3: BROWSER CLOSE & VANISH (6.75s - 13.70s) ==================== -->
+      <section id="s3" class="scene">
+        <!-- 3A: Cream background + 3D Glass Browser -->
+        <div id="s3a">
+          <div class="s3a-top">
+            <span id="s3-w1" class="kw-dark">Di Chrome,</span>
+            <span id="s3-w2" class="kw-dark-bold">semua jendela</span>
+          </div>
+          <div class="s3a-bottom">
+            <span id="s3-w3" class="kw-orange-solid">ditutup.</span>
+          </div>
+        </div>
+
+        <!-- 3B: Black background + Laser Strike + Halftone Erase -->
+        <div id="s3b">
+          <div class="s3b-items">
+            <div id="s3-row-hist" class="vanish-line">
+              <span>Riwayat browsing</span>
+              <svg viewBox="0 0 760 40"><path id="s3-slash1" d="M10 26 L750 14" stroke="#ff6b35" stroke-width="10" stroke-linecap="round"/></svg>
+            </div>
+            <div id="s3-row-cook" class="vanish-line">
+              <span>Cookies sesi</span>
+              <svg viewBox="0 0 600 40"><path id="s3-slash2" d="M10 26 L590 14" stroke="#a579e3" stroke-width="10" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div id="s3-not-saved">NGGAK DISIMPAN</div>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 4: REMAINS (13.70s - 16.70s) ==================== -->
+      <section id="s4" class="scene">
+        <div class="s4-top">
+          <span id="s4-w1" class="kw-dark">Tapi</span>
+          <span id="s4-w2" class="kw-orange-solid">file download</span>
+        </div>
+        <div class="s4-mid">
+          <span id="s4-w3" class="kw-dark">dan</span>
+          <span id="s4-w4" class="kw-purple-solid">bookmark</span>
+        </div>
+        <div class="s4-bottom">
+          <span id="s4-w5">TETAP ADA.</span>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 5: 3D NETWORK PULL-BACK (16.70s - 22.85s) ==================== -->
+      <section id="s5" class="scene">
+        <div id="s5-top-label">
+          <span id="s5-w1" class="kw-orange">Situs</span>
+          <span id="s5-w2" class="kw-white">yang lu kunjungi</span>
+        </div>
+        <div id="s5-mid-label">
+          <span id="s5-w3" class="kw-white-dim">dan</span>
+          <span id="s5-w4" class="kw-purple">pengelola jaringan</span>
+        </div>
+        <div id="s5-bot-label">
+          <span id="s5-w5" class="kw-white">masih mungkin</span>
+          <span id="s5-w6" class="kw-orange-big">mengamati.</span>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 6: SHARED DEVICE HALFTONE (22.85s - 28.60s) ==================== -->
+      <section id="s6" class="scene">
+        <div id="s6-circle-text">
+          <div class="s6-c1">
+            <span id="s6-w1">Incognito</span>
+            <span id="s6-w2" class="red-or">berguna</span>
+          </div>
+          <div class="s6-c2">
+            <span id="s6-w3">batasi jejak</span>
+          </div>
+        </div>
+        <div id="s6-bottom-text">
+          <span id="s6-w4">di perangkat</span>
+          <span id="s6-w5">bersama.</span>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 7: OUTRO (28.60s - 34.00s) ==================== -->
+      <section id="s7" class="scene">
+        <div id="s7-lead">Lu selama ini ngira incognito</div>
+        <div id="s7-big">
+          <span id="s7-w1">NYEMBUNYIIN</span>
+          <span id="s7-w2">APA?</span>
+        </div>
+        <div id="s7-foot">
+          <div id="s7-src">Sumber: Google Chrome Help</div>
+          <div id="s7-brand">FACT<span>·</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav id="controls">
+  <button id="play">Putar</button>
+  <button id="sound">Suara: mati</button>
+  <input id="scrub" type="range" min="0" max="34" step="0.0333333333" value="0" />
+  <output id="control-time">0.00s</output>
+</nav>
+<script type="module" src="bootstrap.mjs"></script>
+</body>
+</html>

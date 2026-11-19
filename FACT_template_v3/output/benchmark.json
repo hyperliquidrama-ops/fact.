@@ -1,0 +1,17 @@
+{
+  "created": "2026-11-18T02:20:58.736Z",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 34,
+  "frames": 1020,
+  "captureSeconds": 2489.3448006,
+  "encodeSeconds": 161.63904680000013,
+  "totalSeconds": 2727.7042688,
+  "deterministicSeek": true,
+  "byteExact": true,
+  "changedPixels": 0,
+  "seekHash": "a141b9187f137a6a2f2fee8fbd92f245fb4e9838052d7f65a464690dc4d63680",
+  "output": "output/FACT_template_v3_final.mp4",
+  "visualOutput": "output/FACT_template_v3_visual.mp4"
+}

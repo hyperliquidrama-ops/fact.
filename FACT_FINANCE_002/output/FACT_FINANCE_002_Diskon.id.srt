@@ -1,0 +1,40 @@
+1
+00:00:00,214 --> 00:00:02,046
+Lu bawa tiga puluh ribu.
+
+2
+00:00:02,512 --> 00:00:03,980
+Kaosnya seratus ribu.
+
+3
+00:00:04,160 --> 00:00:07,211
+Diskonnya lima puluh persen,
+terus dua puluh persen lagi.
+
+4
+00:00:07,560 --> 00:00:08,150
+Cukup nggak?
+
+5
+00:00:08,660 --> 00:00:11,455
+Abis diskon pertama,
+harganya lima puluh ribu.
+
+6
+00:00:11,460 --> 00:00:14,334
+Nah, diskon kedua dihitung
+dari lima puluh ribu.
+
+7
+00:00:14,675 --> 00:00:17,050
+Dua puluh persennya
+cuma sepuluh ribu.
+
+8
+00:00:17,220 --> 00:00:20,550
+Jadi pas di kasir,
+totalnya empat puluh ribu.
+
+9
+00:00:20,838 --> 00:00:22,400
+Yah, kurang sepuluh ribu.

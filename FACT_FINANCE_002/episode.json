@@ -1,0 +1,31 @@
+{
+  "id": "FACT-FINANCE-002",
+  "duration": 23,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "output": "output/FACT_FINANCE_002_Diskon.mp4",
+  "visualOutput": "output/visual.mp4",
+  "qaSeek": [
+    13.6,
+    21.9
+  ],
+  "qaTimes": [
+    0.1,
+    1.55,
+    2.9,
+    4.78,
+    6.12,
+    7.89,
+    9.2,
+    10.89,
+    12.32,
+    13.64,
+    15.62,
+    16.55,
+    18.46,
+    20.02,
+    21.7,
+    22.92
+  ]
+}
