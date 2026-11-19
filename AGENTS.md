@@ -1,18 +1,28 @@
-# FACT Video Production — Project Rules & Pipeline
+# FACT Video Production — Project Rules & Pipeline (v4 Hybrid)
 
-## Brand & Anti-Plagiarism Identity
+## 1. Brand & Anti-Plagiarism Identity
 - **Channel Pillars**: Finance · AI · Crypto · Technology (`FACT ·`).
 - **Palette**: Warm Cream (`#F6F1E7`) ↔ Deep Black (`#040407`) contrast, FACT Orange (`#FF632B` / `#FF8551`), FACT Violet (`#A579E3`).
 - **Typography**: `Inter` (`@fontsource/inter`, tight negative tracking `-0.05em`) + `URW Bookman Light Italic` (`BookItalic`) for editorial accents.
-- **Originality Rule**: Take only *motion grammar* from references (zoom-in hook, word-by-word kinetic beats, overshoot bounce, blur-to-sharp, strobe/1-frame dips, 3D camera pull-back). NEVER reuse reference cutouts, scripts, or competitor color palettes.
+- **Originality Rule**: Take only *motion grammar & art direction* from references (asymmetric macro crop, zoom-in hook, word-by-word kinetic beats, overshoot bounce, blur-to-sharp, strobe/1-frame dips, clean pure-black optical bloom). **NEVER** reuse reference cutouts, scripts, or competitor color palettes.
 
-## Visual Style Standard (v2+ Kinetic 3D)
-- **Clean Kinetic Layout**: ~75% negative space. Minimal top header badge (`FACT ·` + topic tag) only. **No bottom subtitle box, no footer progress clutter, no multi-paragraph UI cards.**
-- **3D & Procedural FX**: Use Three.js WebGL (`scene3d.mjs`) + HTML5 Canvas procedural halftone/grid (`halftone.mjs`), paired with optical CSS/Canvas bloom.
-- **Environment**: Muse VM / CPU-only (Playwright + Chromium SwiftShader `--use-angle=swiftshader`, zero GPU, zero paid APIs). Deterministic `renderSeek(t)` check must pass before full render.
+## 2. Visual Standard — v4 Hybrid (Anti-Day-2 & Anti-Cloning)
+Choose per episode based on topic so the feed stays visually fresh while keeping brand DNA:
+- **Primary Mode (Daily — Editorial Cutout + 2.5D GSAP)**: Photorealistic studio macro cutouts (original AI-generated images on clean background → `rembg` / alpha cutout PNG) + variable-dot halftone / Swiss micro-accents + asymmetric cropping + 2.5D parallax & camera zoom + pure-black typographic punch beats. Fast to render on CPU/Muse VM (~1–2 min) and closest to high-end editorial reels.
+- **Hero 3D Mode (Special Shots — Blender Cycles on Colab T4 or Three.js PBR)**: Use Blender Cycles (`bpy` headless with CC0 `.glb` or studio glass/metal shaders) for true refraction/motion-blur hero shots, or Three.js PBR (`RoomEnvironment` + `PMREMGenerator`). Composite cleanly with kinetic typography.
 
-## Mandatory Production Workflow (VO-First)
-1. **VO First**: User generates narration in Google AI Studio as a single `.wav` file (`assets/vo.wav`).
-2. **Timestamp Extraction**: Measure RMS/silence boundaries from `assets/vo.wav` so scene cuts and word reveals lock to the actual speech cadence.
-3. **Visual QA Before Full Render**: Run `npm run inspect` and inspect the 16-frame `qa_sheet` contact sheet before running the full `npm run render`.
-4. **Audio Mix**: `tools/make-sound.py` generates original SFX/bed (`assets/sfx-bed.wav`), mixed softly underneath `assets/vo.wav` via FFmpeg (`loudnorm` + `alimiter`).
+### Hard Guardrails (NEVER Violate)
+1. **No Code-Golf / No Day-2 Regression**: Always use modular architecture (`index.html`, `style.css`, `motion.mjs`, `halftone.mjs`, optional `scene3d.mjs`, GSAP). NEVER collapse an episode into a minimal 1-file script with static `<h1>` text swaps or flat CSS `<div>` UI cards.
+2. **No Static Slides**: Change visual composition or major beat every **1.5–3.5 seconds** (never hold one static object >5 seconds). Prefer asymmetric editorial framing and intimate tight typography over generic top-text / center-object / bottom-text symmetry.
+3. **No Cloning Day 1 / Day 3 Formula**: Keep the FACT palette & fonts, but **DO NOT** blindly repeat the exact Day 1/Day 3 sequence (*strobe cut → 3-tier vertical pull-back → SVG laser slash → dual torus ring outro*). Introduce at least 2 fresh layout/transition patterns per episode (e.g., macro edge crop, split-screen, horizontal pan, whip-pan, zoom-through match cut, full-screen kinetic ticker, custom outro).
+4. **Clean Negative Space**: ~70–75% negative space. Minimal top header badge (`FACT ·` + topic tag) only. **No bottom subtitle box, no footer progress bars, no multi-paragraph cards.**
+
+## 3. Mandatory Production Workflow (VO-First)
+1. **VO (+ Optional BGM) First**: User supplies `assets/vo.wav` (Google AI Studio) and optional `assets/bgm.mp3` (instrumental, e.g., Gemini/Lyria).
+2. **Auto-Trim Pacing & Timestamp Extraction**: Measure RMS/silence boundaries from `assets/vo.wav`. If pauses exceed `0.45s`, offer/apply tight silence trimming so pacing feels crisp and rapid-fire (target ~22–32s). Lock every scene cut and word reveal to actual speech timestamps.
+3. **Visual QA Gate Before Full Render**: Run `npm run inspect` (must pass deterministic `renderSeek(t)` check with `0` errors) and **visually inspect & critique `output/qa_sheet.png`** (check text contrast, collisions, framing, and variety). Fix issues and get user confirmation before full `npm run render`.
+4. **3-Layer Audio Mix & Social-Ready Encode**:
+   - `tools/make-sound.py` generates original tactile SFX (`assets/sfx-bed.wav` — whooshes, thuds, foley, micro-clicks; skip drone if `bgm.mp3` is present).
+   - FFmpeg mixes `vo.wav` (`loudnorm I=-16`), `bgm.mp3` (EQ vocal pocket + `sidechaincompress` auto-ducking under VO), and `sfx-bed.wav` with `alimiter`.
+   - Default video encode: `libx264 -crf 20 -maxrate 6M -bufsize 12M -pix_fmt yuv420p` (crisp `1080×1920 @ 30fps`, ~15–28 MB upload-ready).
+   - Auto-detect renderer in `tools/render-motion.mjs`: `--use-angle=d3d11 --ignore-gpu-blocklist` on Windows with GPU; `--use-angle=swiftshader --enable-unsafe-swiftshader` on Linux / Muse VM CPU-only.
