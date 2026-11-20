@@ -17,6 +17,15 @@ Choose per episode based on topic so the feed stays visually fresh while keeping
 3. **No Cloning Day 1 / Day 3 Formula**: Keep the FACT palette & fonts, but **DO NOT** blindly repeat the exact Day 1/Day 3 sequence (*strobe cut → 3-tier vertical pull-back → SVG laser slash → dual torus ring outro*). Introduce at least 2 fresh layout/transition patterns per episode (e.g., macro edge crop, split-screen, horizontal pan, whip-pan, zoom-through match cut, full-screen kinetic ticker, custom outro).
 4. **Clean Negative Space**: ~70–75% negative space. Minimal top header badge (`FACT ·` + topic tag) only. **No bottom subtitle box, no footer progress bars, no multi-paragraph cards.**
 
+## Review naskah sebelum VO (semua pilar, termasuk berita)
+
+Muse bertindak sebagai editor untuk setiap episode. Ikuti [brief riset FACT](docs/riset_narasi_dan_distribusi.md). Di catatan naskah episode yang sama, rangkum pertanyaan penonton, jawaban satu kalimat, bukti (tautan sumber asli atau hasil pengamatan), dan batas kesimpulannya.
+
+- Mulai dari situasi yang gampang dibayangkan. Kalau hook bertanya “kenapa X terjadi?”, cek dulu apakah bukti menunjukkan X memang terjadi. Kalau buktinya belum cukup, persempit pertanyaan atau pilih sudut lain.
+- Cocokkan hook, ending, dan saat dibuat nanti, teks layar, cover, judul, dan caption dengan bukti yang sama. Sebutkan apa yang dihitung dan periodenya untuk angka. Bedakan pengamatan, dugaan penyebab, dan hasil tes. Tandai hasil simulasi sebagai ilustrasi bila bisa terbaca sebagai pengukuran nyata.
+- Contoh Tech B: bar lebih rendah di kamar menunjukkan HP menerima sinyal lebih lemah di titik itu. Ajak penonton mencoba posisi router lain lalu mengetes ulang video. Tes bar saja belum menjawab apakah jalur internet juga bermasalah.
+- Muse langsung memperbaiki klaim yang terlalu luas lalu menyerahkan satu naskah final siap VO. Simpan catatan review di luar teks VO. Bahas dengan pemilik hanya jika penyelesaiannya mengubah topik yang sudah dipesan atau membutuhkan informasi yang hanya dia punya.
+
 ## 3. Mandatory Production Workflow (VO-First)
 1. **VO (+ Optional BGM) First**: User supplies `assets/vo.wav` (Google AI Studio) and optional `assets/bgm.mp3` (instrumental, e.g., Gemini/Lyria).
 2. **Auto-Trim Pacing & Timestamp Extraction**: Measure RMS/silence boundaries from `assets/vo.wav`. If pauses exceed `0.45s`, offer/apply tight silence trimming so pacing feels crisp and rapid-fire (target ~22–32s). Lock every scene cut and word reveal to actual speech timestamps.
