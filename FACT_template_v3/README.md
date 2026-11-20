@@ -16,3 +16,5 @@ npm run inspect   # Verifikasi deterministik + 16 checkpoint PNG + output/qa_she
 npm run sound     # Generate assets/sfx-bed.wav secara terpisah
 npm run render    # Render 1.020 frame + SFX + mux VO -> output/FACT_template_v3_final.mp4
 ```
+
+Isi `coverTitle` di `episode.json` dengan judul pendek yang utuh, misalnya “Wi-Fi lemot cuma di kamar?”. Jika kolom ini kosong (`null`) atau belum ada, template memakai `title`. Saat `npm run inspect`, Muse membuka `output/thumbnail-preview.png` (crop tengah 240 × 240) untuk mengecek keterbacaan. File untuk publikasi adalah `output/thumbnail.png` (1080 × 1920). Jika judul perlu diringkas, ubah teksnya lalu jalankan inspect lagi.

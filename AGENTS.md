@@ -41,4 +41,5 @@ Muse bertindak sebagai editor untuk setiap episode. Ikuti [brief riset FACT](doc
      - **Instagram Reels**: 1-line scroll-stopping hook before `...more`, short body, CTA question, and 4–5 targeted Indonesian hashtags.
      - **TikTok**: Ultra-short 1–2 line curiosity caption (never blocks visuals) + 3–4 searchable hashtags.
      - **YouTube Shorts**: Clickable **Title** (`<= 60` characters) + concise **Description** + 3 hashtags (`#shorts` + 2 topic tags).
+   - With `FACT_template_v3`, set `coverTitle` in `episode.json` to a short, complete headline. Run `npm run inspect` and view `output/thumbnail-preview.png` at grid size before using the full cover. Shorten the title and inspect again if it is hard to read.
    - Always generate `output/thumbnail.png` (`1080×1920` vertical cover with clean safe center crop for IG/TikTok/YT Shorts profile grid — either the sharpest hero frame or a dedicated high-contrast cover render with bold readable hook title).

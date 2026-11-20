@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
 import sharp from 'sharp';
+import { buildCover } from './build-cover.mjs';
 import { startServer } from './serve.mjs';
 import fs from 'node:fs/promises';
 import fsSync from 'node:fs';
@@ -60,6 +61,8 @@ const preview = process.env.PREVIEW === '1' || process.argv.includes('--preview'
 await fs.mkdir('output', { recursive: true });
 await fs.mkdir('output/frames', { recursive: true });
 await fs.mkdir('output/selected', { recursive: true });
+
+if (preview) await buildCover(cfg.coverTitle ?? cfg.title);
 
 const port = Number(process.env.PORT || 8129);
 const server = await startServer(port);
@@ -140,7 +143,7 @@ try {
   await buildQaSheet(selectedPaths, 'output/qa_sheet.png');
 
   if (preview) {
-    console.log(JSON.stringify({ event: 'preview-ready', width, height, fps, deterministic, byteExact, changedPixels, qaSheet: 'output/qa_sheet.png', errors }));
+    console.log(JSON.stringify({ event: 'preview-ready', width, height, fps, deterministic, byteExact, changedPixels, qaSheet: 'output/qa_sheet.png', thumbnail: 'output/thumbnail.png', thumbnailPreview: 'output/thumbnail-preview.png', errors }));
     if (errors.length) throw Error(errors.join('\n'));
   } else {
     const cdp = await page.context().newCDPSession(page);
