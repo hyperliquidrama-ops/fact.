@@ -181,8 +181,36 @@ try {
       visualOut
     ], { stdio: 'inherit' });
 
-    // 2) Mux VO cleanly over sfx-bed without re-encoding video
-    if (fsSync.existsSync('assets/vo.wav')) {
+    // 2) 3-Layer Studio Mix: VO (normalized front) + BGM (auto-ducked via sidechaincompress) + SFX
+    const hasVo = fsSync.existsSync('assets/vo.wav');
+    const hasBgm = fsSync.existsSync('assets/bgm.mp3');
+
+    if (hasVo && hasBgm) {
+      const fadeOutStart = Math.max(0, cfg.duration - 2.2).toFixed(2);
+      const filterGraph = [
+        // SFX layer
+        `[0:a]volume=0.45[sfx]`,
+        // VO layer: clean 48k stereo + broadcast loudnorm, split into mix + sidechain key
+        `[1:a]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-1.5:LRA=8,apad=whole_dur=${cfg.duration},asplit=2[vo][vo_sc]`,
+        // BGM layer: trim, smooth fades, gentle vocal-pocket EQ, auto-duck under VO
+        `[2:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${cfg.duration},afade=t=in:st=0:d=0.5,afade=t=out:st=${fadeOutStart}:d=2.2,highpass=f=85,equalizer=f=2200:t=q:w=1.4:g=-2.8,volume=0.22[bgm_raw]`,
+        `[bgm_raw][vo_sc]sidechaincompress=threshold=0.025:ratio=4.5:attack=18:release=260:makeup=1[bgm_duck]`,
+        // Combine all 3 cleanly with limiter
+        `[vo][bgm_duck][sfx]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95:level=false[a]`
+      ].join(';');
+
+      execFileSync('ffmpeg', [
+        '-hide_banner', '-loglevel', 'error', '-y',
+        '-i', visualOut,
+        '-i', 'assets/vo.wav',
+        '-i', 'assets/bgm.mp3',
+        '-filter_complex', filterGraph,
+        '-map', '0:v', '-map', '[a]',
+        '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+        '-t', String(cfg.duration), '-movflags', '+faststart',
+        finalOut
+      ], { stdio: 'inherit' });
+    } else if (hasVo) {
       execFileSync('ffmpeg', [
         '-hide_banner', '-loglevel', 'error', '-y',
         '-i', visualOut,
