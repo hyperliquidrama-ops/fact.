@@ -1,17 +1,17 @@
 {
-  "created": "2026-11-20T03:01:06.697Z",
+  "created": "2026-11-20T06:00:13.427Z",
   "width": 1080,
   "height": 1920,
   "fps": 30,
   "duration": 29,
   "frames": 870,
-  "captureSeconds": 988.6943193769999,
-  "encodeSeconds": 248.67710284800012,
-  "totalSeconds": 1295.200443291,
+  "captureSeconds": 1010.9299487650001,
+  "encodeSeconds": 249.30739059500002,
+  "totalSeconds": 1316.605559173,
   "deterministicSeek": true,
   "byteExact": false,
-  "changedPixels": 42,
-  "seekHash": "b325ae396e8b7eea77c4fc27551fc5737936594e94080dc1014c3be3bf4f853e",
+  "changedPixels": 89,
+  "seekHash": "c8e8f090263e1104f569d8bc7db0d4dee3a8f884a15e7da51ae3c1066970f85f",
   "output": "output/FACT_TECH_005_WiFi_final.mp4",
   "visualOutput": "output/FACT_TECH_005_visual.mp4"
 }

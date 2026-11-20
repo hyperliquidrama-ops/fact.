@@ -1,6 +1,6 @@
 # Publish Kit — FACT · TECH / 005 (Kenapa Wi-Fi penuh tapi internet lemot?)
 
-- **Video Ready-to-Upload**: `output/FACT_TECH_005_WiFi_final.mp4` (`28.1 MB`, `1080×1920 @ 30fps`, 29.0s, with BGM `assets/bgm.mp3`)
+- **Video Ready-to-Upload**: `output/FACT_TECH_005_WiFi_final.mp4` (`28.6 MB`, `1080×1920 @ 30fps`, 29.0s, with BGM `assets/bgm.mp3`, re-timed motion to VO)
 - **Thumbnail / Cover**: `output/thumbnail.png` (`1080×1920`)
 
 ---
