@@ -3,31 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>FACT · Template v3 — Kinetic 3D Studio</title>
+  <title>FACT · 004 — Kenapa orang balik ke uang tunai?</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="style.css" />
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "./node_modules/three/build/three.module.min.js",
-      "three/addons/": "./node_modules/three/examples/jsm/"
-    }
-  }
-  </script>
   <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 </head>
 <body>
-<div id="composition" data-composition-id="fact-template-v3" data-width="1080" data-height="1920" data-duration="34">
+<div id="composition" data-composition-id="fact-finance-004" data-width="1080" data-height="1920" data-duration="35">
   <div id="frame">
     <main id="stage">
       <!-- z-index 0: Background layer switching between Cream & Deep Black -->
       <div id="bg-layer"></div>
 
-      <!-- z-index 1: Procedural 2D Canvas (drifting dot grid + Scene 6 halftone figure) -->
+      <!-- z-index 1: Procedural 2D Canvas (drifting dot grid) -->
       <canvas id="fx-canvas" width="1080" height="1920"></canvas>
-
-      <!-- z-index 3: Three.js 3D WebGL Canvas (sits between .depth-back and .depth-front) -->
-      <canvas id="gl-canvas" width="1080" height="1920"></canvas>
 
       <!-- z-index 20: Unified optical bloom + deterministic film grain overlay -->
       <canvas id="fx-top-canvas" width="1080" height="1920"></canvas>
@@ -35,133 +24,150 @@
       <!-- z-index 30: Minimal top header badge -->
       <header id="top-header">
         <b>FACT<span>·</span></b>
-        <span class="top-tag">TECH / 001</span>
+        <span class="top-tag">FINANCE / 004</span>
       </header>
 
-      <!-- ==================== SCENE 1: HOOK (0.00s - 2.70s) ==================== -->
+      <!-- ==================== SCENE 1: HOOK (0.00s - 2.47s) ==================== -->
       <section id="s1" class="scene">
-        <div id="s1-back" class="depth-back">
+        <div id="s1-cash" class="depth-back">
+          <img src="./assets/cash-stack.png" alt="Tumpukan uang rupiah" />
+        </div>
+        <div id="s1-text" class="depth-front">
           <div class="s1-line1">
-            <span id="s1-w1" class="kword">Incognito</span>
-            <span id="s1-w2" class="kword">bikin lu</span>
+            <span id="s1-w1" class="kword">Orang Indonesia</span>
+            <span id="s1-w2" class="kword">udah gak mau</span>
           </div>
-        </div>
-        <div id="s1-front" class="depth-front">
           <div class="s1-line2">
-            <span id="s1-w3" class="kword big-orange">ANONIM?</span>
+            <span id="s1-w3" class="kword big-orange">TRANSFER</span>
+            <span id="s1-w4" class="kword big-orange">LAGI?</span>
+          </div>
+          <div class="s1-line3">
+            <span id="s1-w5" class="kword book">Belum sampai segitunya.</span>
           </div>
         </div>
-        <div id="s1-strobe"></div>
       </section>
 
-      <!-- ==================== SCENE 2: PIVOT (2.70s - 6.75s) ==================== -->
+      <!-- ==================== SCENE 2: TRENDING TICKER (2.47s - 5.44s) ==================== -->
       <section id="s2" class="scene">
-        <div id="s2-bloom-a" class="depth-front">
-          <span id="s2-w1" class="kw-white">Sebelum</span>
-          <span id="s2-w2" class="kw-orange">percaya,</span>
+        <div id="s2-pre" class="depth-front">
+          <span id="s2-w1" class="kw-white">Tapi minggu ini</span>
         </div>
-        <div id="s2-bloom-b" class="depth-front">
-          <div class="s2-b1">
-            <span id="s2-w3" class="kw-white">coba lihat</span>
-            <span id="s2-w4" class="kw-white-dim">apa yang</span>
-          </div>
-          <div class="s2-b2">
-            <span id="s2-w5" class="kw-white">sebenarnya</span>
-            <span id="s2-w6" class="kw-orange-big">hilang.</span>
+        <div id="s2-ticker" class="depth-front">
+          <div id="s2-track">
+            <span>UANG TUNAI</span><span class="tick-arrow">↗</span>
+            <span>UANG TUNAI</span><span class="tick-arrow">↗</span>
+            <span>UANG TUNAI</span><span class="tick-arrow">↗</span>
           </div>
         </div>
+        <div id="s2-post" class="depth-front">
+          <span id="s2-w2" class="kw-white">tiba-tiba jadi</span>
+          <span id="s2-w3" class="kw-orange-big">pencarian teratas.</span>
+        </div>
+        <div id="s2-tag" class="depth-front">Google Trends · Indonesia · 16 Nov 2026</div>
       </section>
 
-      <!-- ==================== SCENE 3: BROWSER CLOSE & VANISH (6.75s - 13.70s) ==================== -->
+      <!-- ==================== SCENE 3: PEMICU DUA (5.44s - 7.22s) ==================== -->
       <section id="s3" class="scene">
-        <!-- 3A: Cream background + 3D Glass Browser interleaved between back & front text -->
-        <div id="s3a">
-          <div class="s3a-top depth-back">
-            <span id="s3-w1" class="kw-dark">Di Chrome,</span>
-            <span id="s3-w2" class="kw-dark-bold">semua jendela</span>
-          </div>
-          <div class="s3a-bottom depth-front">
-            <span id="s3-w3" class="kw-orange-solid">ditutup.</span>
-          </div>
+        <div id="s3-big" class="depth-front">
+          <span id="s3-w1" class="kword">PEMICU</span>
+          <span id="s3-w2" class="kword big-orange">DUA.</span>
         </div>
-
-        <!-- 3B: Black background + Laser Strike -->
-        <div id="s3b">
-          <div class="s3b-items depth-front">
-            <div id="s3-row-hist" class="vanish-line">
-              <span>Riwayat browsing</span>
-              <svg viewBox="0 0 760 40"><path id="s3-slash1" d="M10 26 L750 14" stroke="#ff6b35" stroke-width="10" stroke-linecap="round"/></svg>
-            </div>
-            <div id="s3-row-cook" class="vanish-line">
-              <span>Cookies sesi</span>
-              <svg viewBox="0 0 600 40"><path id="s3-slash2" d="M10 26 L590 14" stroke="#a579e3" stroke-width="10" stroke-linecap="round"/></svg>
-            </div>
-          </div>
-          <div id="s3-not-saved" class="depth-front">NGGAK DISIMPAN</div>
+        <div id="s3-chips" class="depth-front">
+          <div id="s3-chip1" class="chip"><b>1</b><span>HOAKS PAJAK</span></div>
+          <div id="s3-chip2" class="chip chip-purple"><b>2</b><span>PENIPUAN</span></div>
         </div>
       </section>
 
-      <!-- ==================== SCENE 4: REMAINS (13.70s - 16.70s) ==================== -->
+      <!-- ==================== SCENE 4: HOAX SPLIT-SCREEN (7.22s - 13.00s) ==================== -->
       <section id="s4" class="scene">
-        <div class="s4-top depth-back">
-          <span id="s4-w1" class="kw-dark">Tapi</span>
-          <span id="s4-w2" class="kw-orange-solid">file download</span>
+        <div id="s4-left" class="depth-back">
+          <div id="s4-phone"><img src="./assets/phone-transfer.png" alt="HP, layar transfer" /></div>
+          <div class="s4-claim">
+            <span id="s4-w1" class="kword">TRANSFER</span>
+            <span id="s4-w2" class="kword">KENA</span>
+            <span id="s4-w3" class="kword">PAJAK?</span>
+          </div>
         </div>
-        <div class="s4-mid depth-back">
-          <span id="s4-w3" class="kw-dark">dan</span>
-          <span id="s4-w4" class="kw-purple-solid">bookmark</span>
+        <div id="s4-right" class="depth-front">
+          <div id="s4-check">
+            <div class="s4-q">?</div>
+            <div class="s4-check-label">CEK FAKTA</div>
+          </div>
+          <div id="s4-stamp">HOAKS</div>
+          <div class="s4-deny"><span id="s4-w4" class="kword">Menkeu udah bantah.</span></div>
+          <div id="s4-date" class="depth-front">3 Nov 2026 · PMK 49/2026</div>
         </div>
-        <div class="s4-bottom depth-front">
-          <span id="s4-w5">TETAP ADA.</span>
-        </div>
+        <div id="s4-div"></div>
       </section>
 
-      <!-- ==================== SCENE 5: 3D NETWORK PULL-BACK (16.70s - 22.85s) ==================== -->
+      <!-- ==================== SCENE 5: SCAM REVEAL (13.00s - 18.01s) ==================== -->
       <section id="s5" class="scene">
-        <div id="s5-top-label" class="depth-front">
-          <span id="s5-w1" class="kw-orange">Situs</span>
-          <span id="s5-w2" class="kw-white">yang lu kunjungi</span>
+        <div id="s5-hand" class="depth-back">
+          <img src="./assets/hand-cash.png" alt="Tangan memegang uang tunai" />
         </div>
-        <div id="s5-mid-label" class="depth-front">
-          <span id="s5-w3" class="kw-white-dim">dan</span>
-          <span id="s5-w4" class="kw-purple">pengelola jaringan</span>
+        <div id="s5-pre" class="depth-front">
+          <span id="s5-w1" class="kw-white">Kedua, yang ini beneran:</span>
         </div>
-        <div id="s5-bot-label" class="depth-front">
-          <span id="s5-w5" class="kw-white">masih mungkin</span>
-          <span id="s5-w6" class="kw-orange-big">mengamati.</span>
+        <div id="s5-big" class="depth-front">
+          <span id="s5-w2" class="kw-white">PENIPUAN</span>
+          <span id="s5-w3" class="kw-orange-big">DIGITAL.</span>
         </div>
+        <div id="s5-tag" class="depth-front">IASC OJK · laporan penipuan digital</div>
       </section>
 
-      <!-- ==================== SCENE 6: SHARED DEVICE HALFTONE (22.85s - 28.60s) ==================== -->
+      <!-- ==================== SCENE 6: NUMBER PUNCH (18.01s - 19.49s) ==================== -->
       <section id="s6" class="scene">
-        <div id="s6-circle-text" class="depth-front">
-          <div class="s6-c1">
-            <span id="s6-w1">Incognito</span>
-            <span id="s6-w2" class="red-or">berguna</span>
-          </div>
-          <div class="s6-c2">
-            <span id="s6-w3">batasi jejak</span>
-          </div>
+        <div id="s6-num" class="depth-front">
+          <span id="s6-w1">737 RIBU</span>
         </div>
-        <div id="s6-bottom-text" class="depth-front">
-          <span id="s6-w4">di perangkat</span>
-          <span id="s6-w5">bersama.</span>
+        <div id="s6-sub" class="depth-front">
+          <span id="s6-w2" class="kw-white">laporan masuk ke OJK.</span>
+        </div>
+        <div id="s6-fine" class="depth-front">737.686 laporan · Rp967,5 M diblokir · s.d. 28 Okt 2026</div>
+      </section>
+
+      <!-- ==================== SCENE 7: BI QUOTE / CASHBACK DISSOLVE (19.49s - 20.85s) ==================== -->
+      <section id="s7" class="scene">
+        <div id="s7-quote" class="depth-front">
+          <span id="s7-w1" class="book">Kata BI, begitu kepercayaan hilang,</span>
+        </div>
+        <div id="s7-cashback" class="depth-front">
+          <span id="s7-w2">CASHBACK</span>
+        </div>
+        <div id="s7-post" class="depth-front">
+          <span id="s7-w3" class="kword">nggak ada artinya.</span>
         </div>
       </section>
 
-      <!-- ==================== SCENE 7: OUTRO (28.60s - 34.00s) ==================== -->
-      <section id="s7" class="scene">
-        <div id="s7-lead" class="depth-back">Lu selama ini ngira incognito</div>
-        <div id="s7-w1-wrap" class="depth-back">
-          <span id="s7-w1">NYEMBUNYIIN</span>
+      <!-- ==================== SCENE 8: THE TURN (20.85s - 24.83s) ==================== -->
+      <section id="s8" class="scene">
+        <div id="s8-cash" class="depth-back">
+          <img src="./assets/cash-stack.png" alt="Tumpukan uang rupiah" />
         </div>
-        <div id="s7-w2-wrap" class="depth-front">
-          <span id="s7-w2">APA?</span>
+        <div id="s8-text" class="depth-front">
+          <div class="s8-line1"><span id="s8-w1" class="kword">Orang balik ke tunai</span></div>
+          <div class="s8-line2"><span id="s8-w2" class="kword">bukan karena</span></div>
+          <div class="s8-line3"><span id="s8-w3" class="kword">TEKNOLOGINYA JELEK.</span></div>
         </div>
-        <div id="s7-foot" class="depth-front">
-          <div id="s7-src">Sumber: Google Chrome Help</div>
-          <div id="s7-brand">FACT<span>·</span></div>
+      </section>
+
+      <!-- ==================== SCENE 9: CLOSE — KARENA TAKUT (24.83s - 33.33s) ==================== -->
+      <section id="s9" class="scene">
+        <div id="s9-cash" class="depth-back">
+          <img src="./assets/cash-stack.png" alt="Tumpukan uang rupiah" />
         </div>
+        <div id="s9-text" class="depth-front">
+          <div class="s9-line1"><span id="s9-w1" class="kword">KARENA</span></div>
+          <div class="s9-line2"><span id="s9-w2" class="kword">TAKUT.</span></div>
+          <div class="s9-note"><span id="s9-w3" class="book">Kepercayaan yang hilang.</span></div>
+        </div>
+      </section>
+
+      <!-- ==================== SCENE 10: OUTRO (33.33s - 35.00s) ==================== -->
+      <section id="s10" class="scene">
+        <div id="s10-brand" class="depth-front">FACT<span>·</span></div>
+        <div id="s10-src" class="depth-front">Sumber: IASC OJK · BI, 16 Nov 2026</div>
+        <div id="s10-tag" class="depth-front">FINANCE / 004</div>
       </section>
     </main>
   </div>
@@ -170,7 +176,7 @@
 <nav id="controls">
   <button id="play">Putar</button>
   <button id="sound">Suara: mati</button>
-  <input id="scrub" type="range" min="0" max="34" step="0.0333333333" value="0" />
+  <input id="scrub" type="range" min="0" max="35" step="0.0333333333" value="0" />
   <output id="control-time">0.00s</output>
 </nav>
 <script type="module" src="bootstrap.mjs"></script>

@@ -23,9 +23,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Int
 #bg-layer.cream{background:radial-gradient(circle at 60% 45%,#FBF8F1 0%,#F4EDE0 72%,#ECE3D3 100%)}
 #bg-layer.dark{background:radial-gradient(ellipse at 50% 48%,#140D1E 0%,#060509 55%,#030305 100%)}
 
-#fx-canvas,#gl-canvas,#fx-top-canvas{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}
+#fx-canvas,#fx-top-canvas{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}
 #fx-canvas{z-index:1}
-#gl-canvas{z-index:3}
 #fx-top-canvas{z-index:20}
 
 /* Minimal top header badge */
@@ -37,86 +36,111 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:Int
 #top-header.on-cream .top-tag{background:#15121B14;color:#2E263B}
 #top-header.on-dark{color:#F5F0E8}
 #top-header.on-dark .top-tag{background:#FFFFFF14;color:#D6C4EA}
+/* Split scene: FACT wordmark sits on the cream panel, tag on the dark panel */
+#top-header.split{color:#15121B}
+#top-header.split .top-tag{background:#FFFFFF14;color:#D6C4EA}
 
-/* IMPORTANT: .scene has NO z-index/transform/opacity so .depth-back (z:2) & .depth-front (z:5) interleave cleanly with #gl-canvas (z:3) */
+/* IMPORTANT: .scene has NO z-index/transform/opacity so .depth-back (z:2) & .depth-front (z:5) interleave cleanly */
 .scene{position:absolute;inset:0;display:none;pointer-events:none}
 .depth-back{z-index:2}
 .depth-front{z-index:5}
 .kword{display:inline-block}
+.book{font-family:BookItalic,serif}
 
-/* ==================== SCENE 1: HOOK ==================== */
-#s1-back{position:absolute;left:335px;top:385px;width:680px;transform-origin:180px 575px}
-#s1-front{position:absolute;left:285px;top:470px;width:740px;transform-origin:230px 490px}
-.s1-line1{font-size:66px;font-weight:600;letter-spacing:-0.05em;color:var(--ink);line-height:1.05}
-.s1-line1 span{margin-right:10px}
-.s1-line2{line-height:.95}
-.big-orange{font-size:150px;font-weight:800;letter-spacing:-0.06em;color:var(--orange);text-shadow:0 14px 30px rgba(255,99,43,.24),0 4px 12px rgba(20,18,25,.14)}
-#s1-strobe{position:fixed;inset:0;background:#000;opacity:0;z-index:45;pointer-events:none}
-
-/* ==================== SCENE 2: PIVOT BLOOM ==================== */
-#s2-bloom-a,#s2-bloom-b{position:absolute;left:70px;right:70px;top:850px;text-align:center}
-#s2-bloom-a{font-size:84px;letter-spacing:-0.05em;line-height:1.1}
+/* Shared kinetic word styles (dark scenes) */
 .kw-white{display:inline-block;font-weight:600;color:#FFFFFF;text-shadow:0 0 28px rgba(255,255,255,.72),0 0 64px rgba(255,255,255,.32);margin:0 10px}
 .kw-white-dim{display:inline-block;font-weight:400;color:#DDD4EA;text-shadow:0 0 20px rgba(255,255,255,.45);margin:0 8px}
 .kw-orange{display:inline-block;font-weight:800;color:var(--orange);text-shadow:0 0 32px rgba(255,99,43,.78),0 0 70px rgba(255,99,43,.35);margin:0 10px}
 .kw-purple{display:inline-block;font-weight:800;color:#B88FF2;text-shadow:0 0 30px rgba(165,121,227,.75),0 0 68px rgba(165,121,227,.35);margin:0 10px}
-.kw-orange-big{display:inline-block;font-weight:800;font-size:134px;color:var(--orange);letter-spacing:-0.06em;text-shadow:0 0 38px rgba(255,99,43,.80),0 0 90px rgba(255,99,43,.40)}
-#s2-bloom-b{top:740px;text-align:center}
-.s2-b1{font-size:64px;letter-spacing:-0.045em;margin-bottom:10px}
-.s2-b2{font-size:74px;letter-spacing:-0.05em;line-height:1.02}
-.s2-b2 .kw-orange-big{display:block;font-size:138px;margin-top:4px}
+.kw-orange-big{display:inline-block;font-weight:800;color:var(--orange);text-shadow:0 0 38px rgba(255,99,43,.80),0 0 90px rgba(255,99,43,.40)}
 
-/* ==================== SCENE 3: BROWSER CLOSE ==================== */
-#s3a,#s3b{position:absolute;inset:0;display:none}
-.s3a-top{position:absolute;left:70px;right:70px;top:405px;text-align:center;font-size:64px;letter-spacing:-0.05em}
-.kw-dark{display:inline-block;font-weight:500;color:var(--ink);margin:0 8px}
-.kw-dark-bold{display:inline-block;font-weight:800;color:var(--ink);margin:0 8px}
-.s3a-bottom{position:absolute;left:70px;right:70px;top:1285px;text-align:center}
-.kw-orange-solid{display:inline-block;font-size:112px;font-weight:800;letter-spacing:-0.055em;color:var(--orange);text-shadow:0 10px 24px rgba(255,99,43,.18)}
-.kw-purple-solid{display:inline-block;font-size:112px;font-weight:800;letter-spacing:-0.055em;color:#7B4BB8}
+/* ==================== SCENE 1: HOOK ==================== */
+#s1-cash{position:absolute;right:-150px;bottom:120px;width:1020px;transform-origin:540px 620px}
+#s1-cash img{width:100%;display:block;filter:drop-shadow(0 24px 40px rgba(20,18,25,.18))}
+#s1-text{position:absolute;left:70px;right:70px;top:330px}
+.s1-line1{font-size:62px;font-weight:600;letter-spacing:-0.05em;color:var(--ink);line-height:1.08}
+.s1-line1 span{margin-right:12px}
+.s1-line2{line-height:.98;margin-top:18px}
+.s1-line2 .big-orange{display:block;font-size:138px;font-weight:800;letter-spacing:-0.06em;color:var(--orange);text-shadow:0 14px 30px rgba(255,99,43,.24),0 4px 12px rgba(20,18,25,.14)}
+.s1-line3{margin-top:44px;font-size:46px;color:#4A3F55}
+.s1-line3 .book{font-size:48px}
 
-.s3b-items{position:absolute;left:90px;right:90px;top:690px;display:flex;flex-direction:column;gap:48px;align-items:center}
-.vanish-line{position:relative;font-size:82px;font-weight:700;letter-spacing:-0.05em;color:#FFFFFF;text-shadow:0 0 26px rgba(255,255,255,.55)}
-.vanish-line svg{position:absolute;left:-20px;right:-20px;top:30px;width:calc(100% + 40px);height:40px}
-#s3-not-saved{position:absolute;left:70px;right:70px;top:1080px;text-align:center;font-size:108px;font-weight:800;letter-spacing:-0.055em;color:var(--orange);text-shadow:0 0 34px rgba(255,99,43,.80),0 0 80px rgba(255,99,43,.38)}
+/* ==================== SCENE 2: TRENDING TICKER ==================== */
+#s2-pre{position:absolute;left:70px;right:70px;top:300px;text-align:center;font-size:64px;letter-spacing:-0.045em}
+#s2-ticker{position:absolute;left:0;right:0;top:660px;height:240px;overflow:hidden}
+#s2-track{display:flex;align-items:center;gap:48px;white-space:nowrap;font-size:118px;font-weight:800;letter-spacing:-0.055em;color:var(--orange);text-shadow:0 0 38px rgba(255,99,43,.80),0 0 90px rgba(255,99,43,.40);will-change:transform}
+#s2-track .tick-arrow{font-size:84px;color:#B88FF2;text-shadow:0 0 30px rgba(165,121,227,.75)}
+#s2-post{position:absolute;left:70px;right:70px;top:1000px;text-align:center;font-size:64px;letter-spacing:-0.045em;line-height:1.15}
+#s2-post .kw-orange-big{display:block;font-size:96px;margin-top:6px}
+#s2-tag{position:absolute;left:70px;right:70px;top:1380px;text-align:center;font-size:26px;letter-spacing:1.5px;color:#B9A8CC}
 
-/* ==================== SCENE 4: REMAINS ==================== */
-.s4-top{position:absolute;left:70px;right:70px;top:375px;text-align:center;font-size:72px;letter-spacing:-0.05em}
-.s4-top span{margin:0 14px}
-.s4-top .kw-orange-solid{font-size:94px}
-.s4-mid{position:absolute;left:70px;right:70px;top:485px;text-align:center;font-size:72px;letter-spacing:-0.05em}
-.s4-mid span{margin:0 14px}
-.s4-mid .kw-purple-solid{font-size:94px}
-.s4-bottom{position:absolute;left:70px;right:70px;top:1335px;text-align:center}
-#s4-w5{display:inline-block;font-size:122px;font-weight:800;letter-spacing:-0.06em;color:var(--ink);text-shadow:0 10px 24px rgba(20,18,25,.12)}
+/* ==================== SCENE 3: PEMICU DUA ==================== */
+#s3-big{position:absolute;left:70px;right:70px;top:620px;text-align:center;line-height:1.0}
+#s3-big #s3-w1{display:block;font-size:96px;font-weight:700;letter-spacing:-0.05em;color:var(--ink)}
+#s3-big #s3-w2{display:block;font-size:190px;font-weight:800;letter-spacing:-0.06em;color:var(--orange);text-shadow:0 14px 30px rgba(255,99,43,.22)}
+#s3-chips{position:absolute;left:110px;right:110px;top:1180px;display:flex;flex-direction:column;gap:30px}
+.chip{display:flex;align-items:center;gap:22px;background:#141219;border-radius:20px;padding:26px 34px;color:#F5F0E8;font-size:52px;font-weight:700;letter-spacing:-0.03em;box-shadow:0 18px 36px rgba(20,18,25,.22)}
+.chip>b{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--orange);color:#fff;font-size:38px;font-weight:800;flex:none}
+.chip-purple>b{background:var(--purple)}
 
-/* ==================== SCENE 5: 3D NETWORK PULL-BACK ==================== */
-#s5-top-label{position:absolute;left:80px;right:80px;top:245px;text-align:center;font-size:54px;letter-spacing:-0.045em}
-#s5-top-label .kw-orange{font-size:80px}
-#s5-mid-label{position:absolute;left:80px;right:80px;top:835px;text-align:center;font-size:50px;letter-spacing:-0.045em}
-#s5-mid-label .kw-purple{font-size:72px}
-#s5-bot-label{position:absolute;left:70px;right:70px;top:1485px;text-align:center;font-size:56px;letter-spacing:-0.05em}
-#s5-bot-label .kw-orange-big{display:block;font-size:110px;margin-top:4px}
+/* ==================== SCENE 4: HOAX SPLIT-SCREEN ==================== */
+#s4-left{position:absolute;left:0;top:0;bottom:0;width:540px;background:radial-gradient(circle at 50% 40%,#FBF8F1 0%,#F1E9DA 75%,#E9DFCC 100%)}
+#s4-right{position:absolute;right:0;top:0;bottom:0;width:540px}
+#s4-div{position:absolute;left:538px;top:0;bottom:0;width:4px;background:var(--orange);z-index:6;transform-origin:50% 0}
+#s4-phone{position:absolute;left:-70px;top:430px;width:640px;transform-origin:320px 400px}
+#s4-phone img{width:100%;display:block;filter:drop-shadow(0 20px 34px rgba(20,18,25,.20))}
+.s4-claim{position:absolute;left:56px;top:1210px;width:440px;font-size:66px;font-weight:800;letter-spacing:-0.05em;line-height:1.05;color:var(--ink)}
+.s4-claim span{display:block}
+#s4-check{position:absolute;left:60px;right:60px;top:620px;text-align:center}
+.s4-q{font-size:210px;font-weight:800;line-height:1;color:#3A3345;text-shadow:0 0 40px rgba(165,121,227,.25)}
+.s4-check-label{font-size:28px;font-weight:700;letter-spacing:5px;color:#8A7A9E;margin-top:26px}
+#s4-stamp{position:absolute;left:80px;right:80px;top:680px;text-align:center;font-size:104px;font-weight:800;letter-spacing:-0.05em;color:var(--orange);text-shadow:0 0 34px rgba(255,99,43,.80),0 0 80px rgba(255,99,43,.38);border:7px solid var(--orange);border-radius:22px;padding:12px 0 16px;transform-origin:190px 80px}
+.s4-deny{position:absolute;left:60px;right:60px;top:1060px;text-align:center;font-size:56px;font-weight:600;letter-spacing:-0.045em;color:#FFFFFF;text-shadow:0 0 26px rgba(255,255,255,.55)}
+#s4-date{position:absolute;left:60px;right:60px;top:1200px;text-align:center;font-size:26px;letter-spacing:1.5px;color:#B88FF2}
 
-/* ==================== SCENE 6: HALFTONE CIRCLE ==================== */
-#s6-circle-text{position:absolute;left:320px;right:320px;top:510px;text-align:center;color:#221D28}
-.s6-c1{font-size:66px;font-weight:600;letter-spacing:-0.055em;line-height:1.05}
-.s6-c1 .red-or{color:var(--orange);font-weight:800;display:block;font-size:82px}
-.s6-c2{font-size:56px;font-weight:700;letter-spacing:-0.05em;margin-top:6px;color:#1A1622}
-#s6-bottom-text{position:absolute;left:70px;right:70px;top:1455px;text-align:center;font-size:92px;font-weight:800;letter-spacing:-0.055em;color:#FFFFFF;text-shadow:0 0 32px rgba(255,255,255,.72),0 0 70px rgba(165,121,227,.35)}
-#s6-bottom-text span{display:inline-block;margin:0 12px}
-#s6-w5{color:var(--orange);text-shadow:0 0 32px rgba(255,99,43,.80)}
+/* ==================== SCENE 5: SCAM REVEAL ==================== */
+#s5-hand{position:absolute;left:50%;bottom:40px;width:1180px;margin-left:-590px;transform-origin:590px 530px}
+#s5-hand img{width:100%;display:block}
+#s5-pre{position:absolute;left:70px;right:70px;top:300px;text-align:center;font-size:56px;letter-spacing:-0.045em}
+#s5-big{position:absolute;left:70px;right:70px;top:560px;text-align:center;line-height:1.02}
+#s5-big #s5-w2{display:block;font-size:104px;font-weight:800;letter-spacing:-0.055em;color:#FFFFFF;text-shadow:0 0 30px rgba(255,255,255,.65)}
+#s5-big #s5-w3{display:block;font-size:140px;margin-top:8px}
+#s5-tag{position:absolute;left:70px;right:70px;top:1080px;text-align:center;font-size:26px;letter-spacing:1.5px;color:#B9A8CC}
 
-/* ==================== SCENE 7: OUTRO ==================== */
-#s7-lead{position:absolute;left:70px;right:70px;top:660px;text-align:center;font-family:BookItalic,serif;font-size:44px;color:#D8C6EC;text-shadow:0 0 24px rgba(165,121,227,.45)}
-#s7-w1-wrap{position:absolute;left:60px;right:60px;top:738px;text-align:center;line-height:.98}
-#s7-w1{display:block;font-size:122px;font-weight:800;letter-spacing:-0.06em;color:#FFFFFF;text-shadow:0 0 32px rgba(255,255,255,.65)}
-#s7-w2-wrap{position:absolute;left:60px;right:60px;top:862px;text-align:center;line-height:.98}
-#s7-w2{display:block;font-size:185px;font-weight:800;letter-spacing:-0.06em;color:var(--orange);text-shadow:0 0 42px rgba(255,99,43,.82),0 0 90px rgba(255,99,43,.38)}
-#s7-foot{position:absolute;left:70px;right:70px;top:1675px;text-align:center}
-#s7-src{font-size:22px;letter-spacing:1.2px;color:#9F8CB4;margin-bottom:14px}
-#s7-brand{font-size:48px;font-weight:800;letter-spacing:-2px;color:#F5F0E8}
-#s7-brand>span{color:var(--orange)}
+/* ==================== SCENE 6: NUMBER PUNCH ==================== */
+#s6-num{position:absolute;left:60px;right:60px;top:640px;text-align:center}
+#s6-num #s6-w1{display:inline-block;font-size:196px;font-weight:800;letter-spacing:-0.06em;color:var(--orange);text-shadow:0 0 42px rgba(255,99,43,.85),0 0 100px rgba(255,99,43,.42)}
+#s6-sub{position:absolute;left:70px;right:70px;top:1000px;text-align:center;font-size:66px;letter-spacing:-0.045em}
+#s6-fine{position:absolute;left:70px;right:70px;top:1500px;text-align:center;font-size:27px;letter-spacing:1px;color:#B9A8CC}
+
+/* ==================== SCENE 7: BI QUOTE / CASHBACK DISSOLVE ==================== */
+#s7-quote{position:absolute;left:70px;right:70px;top:600px;text-align:center;font-size:46px;color:#4A3F55;line-height:1.25}
+#s7-quote .book{font-size:48px}
+#s7-cashback{position:absolute;left:60px;right:60px;top:880px;text-align:center}
+#s7-cashback #s7-w2{display:inline-block;font-size:168px;font-weight:800;letter-spacing:-0.06em;color:var(--orange);text-shadow:0 14px 30px rgba(255,99,43,.22)}
+#s7-post{position:absolute;left:70px;right:70px;top:1260px;text-align:center;font-size:58px;font-weight:600;letter-spacing:-0.045em;color:var(--ink)}
+
+/* ==================== SCENE 8: THE TURN ==================== */
+#s8-cash{position:absolute;right:-120px;top:980px;width:920px;transform-origin:460px 420px}
+#s8-cash img{width:100%;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+#s8-text{position:absolute;left:70px;right:70px;top:400px}
+.s8-line1{font-size:64px;font-weight:600;letter-spacing:-0.05em;color:#FFFFFF;text-shadow:0 0 28px rgba(255,255,255,.6)}
+.s8-line2{font-size:64px;font-weight:400;letter-spacing:-0.05em;color:#DDD4EA;margin-top:14px}
+.s8-line3{margin-top:26px;font-size:118px;font-weight:800;letter-spacing:-0.055em;line-height:1.0;color:var(--orange);text-shadow:0 0 38px rgba(255,99,43,.80),0 0 90px rgba(255,99,43,.40)}
+
+/* ==================== SCENE 9: CLOSE — KARENA TAKUT ==================== */
+#s9-cash{position:absolute;left:-90px;bottom:-60px;width:1260px;opacity:.92;transform-origin:630px 640px}
+#s9-cash img{width:100%;display:block}
+#s9-text{position:absolute;left:70px;right:70px;top:440px}
+.s9-line1{font-size:104px;font-weight:700;letter-spacing:-0.055em;color:#FFFFFF;text-shadow:0 0 32px rgba(255,255,255,.65)}
+.s9-line2{font-size:230px;font-weight:800;letter-spacing:-0.06em;line-height:.98;color:var(--orange);text-shadow:0 0 46px rgba(255,99,43,.85),0 0 110px rgba(255,99,43,.42)}
+.s9-note{margin-top:60px;font-size:50px;color:#D8C6EC;text-shadow:0 0 24px rgba(165,121,227,.45)}
+
+/* ==================== SCENE 10: OUTRO ==================== */
+#s10-brand{position:absolute;left:70px;right:70px;top:680px;text-align:center;font-size:150px;font-weight:800;letter-spacing:-4px;color:#F5F0E8}
+#s10-brand>span{color:var(--orange)}
+#s10-src{position:absolute;left:70px;right:70px;top:1020px;text-align:center;font-size:26px;letter-spacing:1.2px;color:#9F8CB4}
+#s10-tag{position:absolute;left:70px;right:70px;top:1120px;text-align:center;font-size:30px;font-weight:700;letter-spacing:4px;color:#D6C4EA}
 
 /* Preview controls */
 #controls{position:fixed;bottom:12px;left:15%;width:70%;display:flex;gap:12px;align-items:center;z-index:100;background:#19141fed;padding:14px;border-radius:12px;font:14px InterLocal}

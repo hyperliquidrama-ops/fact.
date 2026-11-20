@@ -165,7 +165,7 @@ try {
     server.close();
 
     const encStart = performance.now();
-    execFileSync('python', ['tools/make-sound.py'], { stdio: 'inherit' });
+    execFileSync('python3', ['tools/make-sound.py'], { stdio: 'inherit' });
 
     // 1) Encode visual + sfx-bed
     execFileSync('ffmpeg', [

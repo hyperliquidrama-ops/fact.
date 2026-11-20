@@ -1,4 +1,3 @@
-import { create3DStage } from './scene3d.mjs';
 import { create2DFX } from './halftone.mjs';
 
 const cfg = window.factEpisode;
@@ -15,13 +14,18 @@ await Promise.all([
 ]);
 await document.fonts.ready;
 
-const stage3D = create3DStage(id('gl-canvas'));
+// Pre-decode cutout images so the first renderSeek frame is complete.
+await Promise.all(
+  [...document.querySelectorAll('#stage img')].map(im => im.decode().catch(() => {}))
+);
+
 const stage2D = create2DFX(id('fx-canvas'), id('fx-top-canvas'));
 
 const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 const mix = (a, b, u) => a + (b - a) * u;
 const easeOut = gsap.parseEase('power3.out');
 const easeInOut = gsap.parseEase('power2.inOut');
+const easeBack = gsap.parseEase('back.out(1.8)');
 const p = (t, a, b, e = easeOut) => e(clamp((t - a) / (b - a)));
 
 const css = (node, props) => Object.assign((typeof node === 'string' ? id(node) : node).style, props);
@@ -58,35 +62,30 @@ function wordBounce(elId, t, start, peak, settle, scalePop = 0.08) {
   });
 }
 
-const slash1 = id('s3-slash1');
-const slash2 = id('s3-slash2');
-const s1Len = slash1.getTotalLength();
-const s2Len = slash2.getTotalLength();
-slash1.style.strokeDasharray = String(s1Len);
-slash2.style.strokeDasharray = String(s2Len);
-
 function draw(time) {
   const t = clamp(time, 0, D);
   css('composition', { width: innerWidth + 'px', height: innerHeight + 'px' });
   css('frame', { transform: `translate(-50%,-50%) scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})` });
 
   // Background & header auto-contrast (Cream vs Black)
-  const isCream = t < 2.70 || (t >= 6.75 && t < 10.35) || (t >= 13.70 && t < 16.70);
+  // Cream: hook 0–2.47, pemicu 5.44–7.22, BI quote 19.49–20.85. Dark: everything else.
+  const isCream = t < 2.47 || (t >= 5.44 && t < 7.22) || (t >= 19.49 && t < 20.85);
   id('bg-layer').className = isCream ? 'cream' : 'dark';
-  id('top-header').className = isCream ? 'on-cream' : 'on-dark';
 
-  // Render procedural 2D FX (bg + unified top grain/bloom) & Three.js 3D stage
+  // Render procedural 2D FX (bg grid + unified top grain/bloom)
   stage2D.renderAt(t);
-  stage3D.renderAt(t);
 
   // Active scenes
-  const inS1 = t < 2.70;
-  const inS2 = t >= 2.70 && t < 6.75;
-  const inS3 = t >= 6.75 && t < 13.70;
-  const inS4 = t >= 13.70 && t < 16.70;
-  const inS5 = t >= 16.70 && t < 22.85;
-  const inS6 = t >= 22.85 && t < 28.60;
-  const inS7 = t >= 28.60;
+  const inS1 = t < 2.47;
+  const inS2 = t >= 2.47 && t < 5.44;
+  const inS3 = t >= 5.44 && t < 7.22;
+  const inS4 = t >= 7.22 && t < 13.00;
+  const inS5 = t >= 13.00 && t < 18.01;
+  const inS6 = t >= 18.01 && t < 19.49;
+  const inS7 = t >= 19.49 && t < 20.85;
+  const inS8 = t >= 20.85 && t < 24.83;
+  const inS9 = t >= 24.83 && t < 33.33;
+  const inS10 = t >= 33.33;
 
   css('s1', { display: inS1 ? 'block' : 'none' });
   css('s2', { display: inS2 ? 'block' : 'none' });
@@ -95,120 +94,150 @@ function draw(time) {
   css('s5', { display: inS5 ? 'block' : 'none' });
   css('s6', { display: inS6 ? 'block' : 'none' });
   css('s7', { display: inS7 ? 'block' : 'none' });
+  css('s8', { display: inS8 ? 'block' : 'none' });
+  css('s9', { display: inS9 ? 'block' : 'none' });
+  css('s10', { display: inS10 ? 'block' : 'none' });
+
+  // Header contrast: split scene keeps a dark wordmark on the cream panel.
+  id('top-header').className = inS4 ? 'split' : (isCream ? 'on-cream' : 'on-dark');
 
   // Continuous subtle breathing motion for text layers
   const driftX = Math.sin(t * 0.9) * 3.5;
   const driftY = Math.cos(t * 0.7) * 3.5;
 
-  // ==================== 1. HOOK (0.00s - 2.70s) ====================
+  // ==================== 1. HOOK (0.00s - 2.47s) ====================
+  // Macro edge-crop cash zoom: scale 1.30 -> 1.02, slide in from the right.
   if (inS1) {
-    const camS = mix(0.84, 1.05, p(t, 0.0, 2.35, easeOut));
-    const camTf = `translate3d(${driftX}px,${driftY}px,0) scale(${camS})`;
-    css('s1-back', { transform: camTf });
-    css('s1-front', { transform: camTf });
-
-    wordBlur('s1-w1', t, 0.25, 0.58, 16);
-    wordBlur('s1-w2', t, 0.85, 1.15, 16);
-    wordBounce('s1-w3', t, 1.18, 1.42, 1.72, 0.12);
-
-    // 4-frame strobe flicker cut into Scene 2 (2.46s - 2.68s)
-    let strobe = 0;
-    if (t >= 2.46 && t < 2.50) strobe = 0.55;
-    else if (t >= 2.50 && t < 2.55) strobe = 1.0;
-    else if (t >= 2.55 && t < 2.60) strobe = 0.0;
-    else if (t >= 2.60 && t < 2.65) strobe = 0.65;
-    else if (t >= 2.65) strobe = 1.0;
-    css('s1-strobe', { opacity: String(strobe) });
-    css('top-header', { opacity: String(strobe >= 0.99 ? 0 : 1) });
-  } else {
-    css('top-header', { opacity: '1' });
+    const u = p(t, 0.0, 2.30, easeOut);
+    css('s1-cash', {
+      transform: `translate3d(${mix(140, 0, u)}px,${mix(40, 0, u)}px,0) rotate(${mix(-5, 0, u)}deg) scale(${mix(1.30, 1.02, u)})`
+    });
+    css('s1-text', { transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    wordBlur('s1-w1', t, 0.08, 0.38, 16);
+    wordBlur('s1-w2', t, 0.42, 0.72, 16);
+    wordBounce('s1-w3', t, 0.78, 1.05, 1.35, 0.12);
+    wordBounce('s1-w4', t, 1.10, 1.38, 1.68, 0.14);
+    wordBlur('s1-w5', t, 1.55, 2.10, 14);
   }
 
-  // ==================== 2. PIVOT BLOOM (2.70s - 6.75s) ====================
+  // ==================== 2. TRENDING TICKER (2.47s - 5.44s) ====================
   if (inS2) {
-    const showA = t >= 2.78 && t < 4.10;
-    const showB = t >= 4.18 && t < 6.72;
-    css('s2-bloom-a', { display: showA ? 'block' : 'none', transform: `translate3d(${driftX}px,${driftY}px,0)` });
-    css('s2-bloom-b', { display: showB ? 'block' : 'none', transform: `translate3d(${driftX}px,${driftY}px,0)` });
-
-    if (showA) {
-      wordBounce('s2-w1', t, 2.82, 3.05, 3.30, 0.06);
-      wordBounce('s2-w2', t, 3.30, 3.55, 3.85, 0.10);
-    }
-    if (showB) {
-      wordBounce('s2-w3', t, 4.18, 4.42, 4.70, 0.06);
-      wordBounce('s2-w4', t, 4.65, 4.88, 5.15, 0.04);
-      wordBounce('s2-w5', t, 5.05, 5.28, 5.55, 0.06);
-      wordBounce('s2-w6', t, 5.42, 5.68, 6.00, 0.14);
-    }
+    wordBlur('s2-w1', t, 2.47, 2.85, 16);
+    // Kinetic ticker scrolls left at 200px/s from 2.47s (no wrap inside the window).
+    const tx = -Math.max(0, (t - 2.47)) * 200;
+    css('s2-track', { transform: `translate3d(${tx}px,0,0)` });
+    css('s2-ticker', { opacity: String(p(t, 2.47, 2.67)) });
+    wordBlur('s2-w2', t, 3.60, 4.05, 16);
+    wordBounce('s2-w3', t, 4.05, 4.32, 4.65, 0.10);
+    css('s2-tag', { opacity: String(p(t, 4.30, 4.70)) });
   }
 
-  // ==================== 3. BROWSER CLOSE & VANISH (6.75s - 13.70s) ====================
+  // ==================== 3. PEMICU DUA (5.44s - 7.22s) ====================
   if (inS3) {
-    const in3A = t < 10.35;
-    const in3B = t >= 10.42;
-    css('s3a', { display: in3A ? 'block' : 'none' });
-    css('s3b', { display: in3B ? 'block' : 'none' });
-
-    if (in3A) {
-      wordBlur('s3-w1', t, 6.90, 7.35, 16);
-      wordBlur('s3-w2', t, 7.75, 8.30, 16);
-      wordBounce('s3-w3', t, 8.95, 9.22, 9.55, 0.12);
-    }
-
-    if (in3B) {
-      const dim = p(t, 11.75, 12.25, easeInOut);
-      wordBounce('s3-row-hist', t, 10.45, 10.72, 11.00, 0.06);
-      wordBounce('s3-row-cook', t, 11.15, 11.42, 11.70, 0.06);
-      css('s3-row-hist', { opacity: String(p(t, 10.45, 10.62) * (1 - 0.62 * dim)), filter: dim > 0 ? `blur(${dim * 2.5}px)` : 'none' });
-      css('s3-row-cook', { opacity: String(p(t, 11.15, 11.32) * (1 - 0.62 * dim)), filter: dim > 0 ? `blur(${dim * 2.5}px)` : 'none' });
-
-      css(slash1, { strokeDashoffset: String(s1Len * (1 - p(t, 11.45, 11.95, easeOut))) });
-      css(slash2, { strokeDashoffset: String(s2Len * (1 - p(t, 11.70, 12.20, easeOut))) });
-      wordBounce('s3-not-saved', t, 12.20, 12.46, 12.80, 0.14);
-    }
+    wordBounce('s3-w1', t, 5.52, 5.78, 6.05, 0.06);
+    wordBounce('s3-w2', t, 5.85, 6.12, 6.45, 0.14);
+    // Chips slide in from opposite sides.
+    const c1 = p(t, 6.15, 6.50, easeOut);
+    css('s3-chip1', { opacity: String(c1), transform: `translate3d(${(1 - c1) * -420}px,0,0)` });
+    const c2 = p(t, 6.50, 6.85, easeOut);
+    css('s3-chip2', { opacity: String(c2), transform: `translate3d(${(1 - c2) * 420}px,0,0)` });
   }
 
-  // ==================== 4. REMAINS (13.70s - 16.70s) ====================
+  // ==================== 4. HOAX SPLIT-SCREEN (7.22s - 13.00s) ====================
   if (inS4) {
-    wordBlur('s4-w1', t, 13.80, 14.08, 14);
-    wordBounce('s4-w2', t, 14.02, 14.28, 14.58, 0.10);
-    wordBlur('s4-w3', t, 14.95, 15.20, 14);
-    wordBounce('s4-w4', t, 15.15, 15.40, 15.68, 0.10);
-    wordBounce('s4-w5', t, 15.55, 15.80, 16.10, 0.14);
+    // Orange divider sweeps down.
+    css('s4-div', { transform: `scaleY(${p(t, 7.22, 7.50, easeOut)})` });
+    // Phone slides in from the left, settling at -8deg.
+    const ph = p(t, 7.30, 7.95, easeOut);
+    css('s4-phone', {
+      opacity: String(ph),
+      transform: `translate3d(${(1 - ph) * -260}px,0,0) rotate(${mix(-14, -8, ph)}deg)`
+    });
+    wordBlur('s4-w1', t, 7.40, 7.80, 16);
+    wordBlur('s4-w2', t, 7.75, 8.15, 16);
+    wordBounce('s4-w3', t, 8.10, 8.38, 8.70, 0.12);
+    // "CEK FAKTA ?" placeholder fills the right panel until the stamp slams.
+    css('s4-check', { opacity: String(p(t, 7.30, 7.70) * (1 - p(t, 10.40, 10.62))) });
+    // HOAKS stamp slams in with rotation + scale pop.
+    const st = t < 10.60 ? 0 : easeOut(clamp((t - 10.60) / 0.45));
+    css('s4-stamp', {
+      opacity: String(t < 10.60 ? 0 : clamp((t - 10.60) / 0.12)),
+      transform: `rotate(${mix(-22, -12, st)}deg) scale(${mix(2.6, 1, st)})`
+    });
+    wordBlur('s4-w4', t, 11.20, 11.80, 16);
+    css('s4-date', { opacity: String(p(t, 11.90, 12.40)) });
   }
 
-  // ==================== 5. 3D NETWORK PULL-BACK (16.70s - 22.85s) ====================
+  // ==================== 5. SCAM REVEAL (13.00s - 18.01s) ====================
   if (inS5) {
-    wordBounce('s5-w1', t, 16.82, 17.10, 17.40, 0.10);
-    wordBlur('s5-w2', t, 17.25, 17.75, 16);
-    wordBlur('s5-w3', t, 18.60, 18.90, 12);
-    wordBounce('s5-w4', t, 18.85, 19.15, 19.50, 0.10);
-    wordBlur('s5-w5', t, 20.15, 20.60, 14);
-    wordBounce('s5-w6', t, 20.75, 21.05, 21.40, 0.12);
+    const hd = p(t, 13.10, 14.60, easeOut);
+    css('s5-hand', {
+      opacity: String(hd),
+      transform: `translate3d(${Math.sin(t * 0.6) * 8}px,${(1 - hd) * 340 + Math.cos(t * 0.5) * 6}px,0)`
+    });
+    wordBlur('s5-w1', t, 13.10, 13.70, 16);
+    wordBounce('s5-w2', t, 14.00, 14.30, 14.62, 0.10);
+    wordBounce('s5-w3', t, 14.45, 14.75, 15.10, 0.14);
+    css('s5-tag', { opacity: String(p(t, 15.60, 16.10)) });
   }
 
-  // ==================== 6. SHARED DEVICE HALFTONE (22.85s - 28.60s) ====================
+  // ==================== 6. NUMBER PUNCH (18.01s - 19.49s) ====================
   if (inS6) {
-    const breath = Math.sin((t - 22.80) * 1.4) * 0.008;
-    const zoom = 0.72 + 0.30 * (1 - Math.pow(1 - Math.min(1, ((t - 22.80) / 5.75) * 2.2), 3)) + breath;
-    css('s6-circle-text', { transform: `translate3d(${Math.sin(t * 0.8) * 6}px,${Math.cos(t * 0.65) * 6}px,0) scale(${zoom})` });
-
-    css('s6-w1', { opacity: String(p(t, 22.98, 23.35, easeOut)) });
-    css('s6-w2', { opacity: String(p(t, 23.40, 23.85, easeOut)) });
-    css('s6-w3', { opacity: String(p(t, 24.45, 25.05, easeOut)) });
-
-    wordBounce('s6-w4', t, 25.60, 25.92, 26.25, 0.08);
-    wordBounce('s6-w5', t, 26.40, 26.72, 27.10, 0.12);
+    const u = t < 18.05 ? 0 : easeBack(clamp((t - 18.05) / 0.45));
+    css('s6-w1', {
+      opacity: String(t < 18.05 ? 0 : clamp((t - 18.05) / 0.12)),
+      transform: `scale(${mix(1.7, 1, u)})`
+    });
+    wordBlur('s6-w2', t, 18.50, 18.90, 16);
+    css('s6-fine', { opacity: String(p(t, 18.90, 19.35)) });
   }
 
-  // ==================== 7. OUTRO (28.60s - 34.00s) ====================
+  // ==================== 7. BI QUOTE / CASHBACK DISSOLVE (19.49s - 20.85s) ====================
   if (inS7) {
-    wordBlur('s7-lead', t, 28.80, 29.40, 18);
-    wordBounce('s7-w1', t, 29.80, 30.12, 30.50, 0.08);
-    wordBounce('s7-w2', t, 30.40, 30.72, 31.15, 0.14);
-    const fU = p(t, 31.40, 32.15, easeOut);
-    css('s7-foot', { opacity: String(fU), transform: `translate3d(${driftX * 0.5}px,${(1 - fU) * 18}px,0)` });
+    wordBlur('s7-w1', t, 19.55, 20.00, 14);
+    const pop = t < 20.00 ? 0 : easeBack(clamp((t - 20.00) / 0.30));
+    const dis = p(t, 20.30, 20.72, easeInOut);
+    css('s7-w2', {
+      opacity: String((t < 20.00 ? 0 : clamp((t - 20.00) / 0.10)) * (1 - 0.88 * dis)),
+      transform: `scale(${mix(1.5, 1, pop)}) translate3d(0,${dis * 14}px,0)`,
+      filter: dis > 0.02 ? `blur(${dis * 7}px)` : 'none'
+    });
+    wordBlur('s7-w3', t, 20.35, 20.70, 14);
+  }
+
+  // ==================== 8. THE TURN (20.85s - 24.83s) ====================
+  if (inS8) {
+    const cs = p(t, 21.20, 22.20, easeOut);
+    css('s8-cash', {
+      opacity: String(cs),
+      transform: `translate3d(${(1 - cs) * 560}px,${mix(30, 0, cs)}px,0) rotate(${mix(8, 0, cs)}deg)`
+    });
+    wordBlur('s8-w1', t, 20.95, 21.45, 16);
+    wordBlur('s8-w2', t, 21.55, 21.95, 16);
+    wordBounce('s8-w3', t, 22.05, 22.40, 22.80, 0.12);
+  }
+
+  // ==================== 9. CLOSE — KARENA TAKUT (24.83s - 33.33s) ====================
+  // Slow zoom 1.00 -> 1.16 across the whole close, holding through the ~29.5s energy dip.
+  if (inS9) {
+    const zoom = mix(1.0, 1.16, p(t, 24.83, 33.33, easeInOut));
+    css('s9-cash', {
+      transform: `translate3d(${Math.sin(t * 0.5) * 10}px,${Math.cos(t * 0.4) * 8}px,0) scale(${zoom})`
+    });
+    css('s9-text', { transform: `translate3d(${driftX}px,${driftY}px,0) scale(${zoom})` });
+    wordBounce('s9-w1', t, 24.90, 25.18, 25.50, 0.08);
+    wordBounce('s9-w2', t, 25.30, 25.65, 26.05, 0.14);
+    css('s9-w3', { opacity: String(p(t, 28.60, 29.20)) });
+  }
+
+  // ==================== 10. OUTRO (33.33s - 35.00s) ====================
+  if (inS10) {
+    css('s10-brand', {
+      opacity: String(p(t, 33.40, 33.75)),
+      transform: `translate3d(0,${(1 - p(t, 33.40, 33.75)) * 24}px,0)`
+    });
+    css('s10-src', { opacity: String(p(t, 33.80, 34.20)) });
+    css('s10-tag', { opacity: String(p(t, 34.20, 34.50)) });
   }
 
   $('#scrub').value = t;

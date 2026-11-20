@@ -1,0 +1,17 @@
+{
+  "created": "2026-11-20T03:01:06.697Z",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 29,
+  "frames": 870,
+  "captureSeconds": 988.6943193769999,
+  "encodeSeconds": 248.67710284800012,
+  "totalSeconds": 1295.200443291,
+  "deterministicSeek": true,
+  "byteExact": false,
+  "changedPixels": 42,
+  "seekHash": "b325ae396e8b7eea77c4fc27551fc5737936594e94080dc1014c3be3bf4f853e",
+  "output": "output/FACT_TECH_005_WiFi_final.mp4",
+  "visualOutput": "output/FACT_TECH_005_visual.mp4"
+}
