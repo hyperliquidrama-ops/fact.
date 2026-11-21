@@ -1,17 +1,17 @@
 {
-  "created": "2026-11-18T02:20:58.736Z",
+  "created": "2026-11-21T01:52:15.137Z",
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "duration": 34,
-  "frames": 1020,
-  "captureSeconds": 2489.3448006,
-  "encodeSeconds": 161.63904680000013,
-  "totalSeconds": 2727.7042688,
+  "duration": 36,
+  "frames": 1080,
+  "captureSeconds": 991.607598015,
+  "encodeSeconds": 258.47966114900004,
+  "totalSeconds": 1296.265934452,
   "deterministicSeek": true,
-  "byteExact": true,
-  "changedPixels": 0,
-  "seekHash": "a141b9187f137a6a2f2fee8fbd92f245fb4e9838052d7f65a464690dc4d63680",
-  "output": "output/FACT_template_v3_final.mp4",
-  "visualOutput": "output/FACT_template_v3_visual.mp4"
+  "byteExact": false,
+  "changedPixels": 47,
+  "seekHash": "8e44c52c09cc094a63ba860c71e0172ce45cc92aff60679f9e4d4d3b1a735714",
+  "output": "output/FACT_TECH_006_WiFi_Kamar_final.mp4",
+  "visualOutput": "output/FACT_TECH_006_visual.mp4"
 }

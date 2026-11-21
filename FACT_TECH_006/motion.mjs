@@ -1,4 +1,3 @@
-import { create3DStage } from './scene3d.mjs';
 import { create2DFX } from './halftone.mjs';
 
 const cfg = window.factEpisode;
@@ -15,13 +14,18 @@ await Promise.all([
 ]);
 await document.fonts.ready;
 
-const stage3D = create3DStage(id('gl-canvas'));
+// Pre-decode cutout images so the first renderSeek frame is complete.
+await Promise.all(
+  [...document.querySelectorAll('#stage img')].map(im => im.decode().catch(() => {}))
+);
+
 const stage2D = create2DFX(id('fx-canvas'), id('fx-top-canvas'));
 
 const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 const mix = (a, b, u) => a + (b - a) * u;
 const easeOut = gsap.parseEase('power3.out');
 const easeInOut = gsap.parseEase('power2.inOut');
+const easeBack = gsap.parseEase('back.out(1.8)');
 const p = (t, a, b, e = easeOut) => e(clamp((t - a) / (b - a)));
 
 const css = (node, props) => Object.assign((typeof node === 'string' ? id(node) : node).style, props);
@@ -58,12 +62,10 @@ function wordBounce(elId, t, start, peak, settle, scalePop = 0.08) {
   });
 }
 
-const slash1 = id('s3-slash1');
-const slash2 = id('s3-slash2');
-const s1Len = slash1.getTotalLength();
-const s2Len = slash2.getTotalLength();
-slash1.style.strokeDasharray = String(s1Len);
-slash2.style.strokeDasharray = String(s2Len);
+// S2 floor-plan bar widgets (4 bars each).
+const b1bars = [...id('s2-bars1').children];
+const b2bars = [...id('s2-bars2').children];
+const LINE_LEN = 273;
 
 function draw(time) {
   const t = clamp(time, 0, D);
@@ -71,144 +73,211 @@ function draw(time) {
   css('frame', { transform: `translate(-50%,-50%) scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})` });
 
   // Background & header auto-contrast (Cream vs Black)
-  const isCream = t < 2.70 || (t >= 6.75 && t < 10.35) || (t >= 13.70 && t < 16.70);
+  // Cream: hook 0-7.10, result 20.58-28.16. Dark: floor-plan test + action/closing.
+  const isCream = t < 7.10 || (t >= 20.58 && t < 28.16);
   id('bg-layer').className = isCream ? 'cream' : 'dark';
   id('top-header').className = isCream ? 'on-cream' : 'on-dark';
 
-  // Render procedural 2D FX (bg + unified top grain/bloom) & Three.js 3D stage
+  // Render procedural 2D FX (bg grid + unified top grain/bloom)
   stage2D.renderAt(t);
-  stage3D.renderAt(t);
 
   // Active scenes
-  const inS1 = t < 2.70;
-  const inS2 = t >= 2.70 && t < 6.75;
-  const inS3 = t >= 6.75 && t < 13.70;
-  const inS4 = t >= 13.70 && t < 16.70;
-  const inS5 = t >= 16.70 && t < 22.85;
-  const inS6 = t >= 22.85 && t < 28.60;
-  const inS7 = t >= 28.60;
+  const inS1 = t < 7.10;
+  const inS2 = t >= 7.10 && t < 20.58;
+  const inS3 = t >= 20.58 && t < 28.16;
+  const inS4 = t >= 28.16;
 
   css('s1', { display: inS1 ? 'block' : 'none' });
   css('s2', { display: inS2 ? 'block' : 'none' });
   css('s3', { display: inS3 ? 'block' : 'none' });
   css('s4', { display: inS4 ? 'block' : 'none' });
-  css('s5', { display: inS5 ? 'block' : 'none' });
-  css('s6', { display: inS6 ? 'block' : 'none' });
-  css('s7', { display: inS7 ? 'block' : 'none' });
 
   // Continuous subtle breathing motion for text layers
   const driftX = Math.sin(t * 0.9) * 3.5;
   const driftY = Math.cos(t * 0.7) * 3.5;
 
-  // ==================== 1. HOOK (0.00s - 2.70s) ====================
+  // ==================== 1. HOOK (0.00s - 7.10s) ====================
+  // Phone in the bedroom wobbles like a stuck buffer while the hook lands.
   if (inS1) {
-    const camS = mix(0.84, 1.05, p(t, 0.0, 2.35, easeOut));
-    const camTf = `translate3d(${driftX}px,${driftY}px,0) scale(${camS})`;
-    css('s1-back', { transform: camTf });
-    css('s1-front', { transform: camTf });
-
-    wordBlur('s1-w1', t, 0.25, 0.58, 16);
-    wordBlur('s1-w2', t, 0.85, 1.15, 16);
-    wordBounce('s1-w3', t, 1.18, 1.42, 1.72, 0.12);
-
-    // 4-frame strobe flicker cut into Scene 2 (2.46s - 2.68s)
-    let strobe = 0;
-    if (t >= 2.46 && t < 2.50) strobe = 0.55;
-    else if (t >= 2.50 && t < 2.55) strobe = 1.0;
-    else if (t >= 2.55 && t < 2.60) strobe = 0.0;
-    else if (t >= 2.60 && t < 2.65) strobe = 0.65;
-    else if (t >= 2.65) strobe = 1.0;
-    css('s1-strobe', { opacity: String(strobe) });
-    css('top-header', { opacity: String(strobe >= 0.99 ? 0 : 1) });
-  } else {
-    css('top-header', { opacity: '1' });
+    const u = p(t, 0.0, 0.9, easeOut);
+    let rot, tx, ty, sc;
+    if (t < 0.9) {
+      rot = mix(-14, -6, u);
+      tx = mix(280, 0, u);
+      ty = mix(40, 0, u);
+      sc = mix(1.12, 1, u);
+    } else {
+      rot = -6 + Math.sin(t * 7) * 0.7;
+      tx = Math.sin(t * 5) * 4;
+      ty = Math.cos(t * 4.2) * 4;
+      sc = 1 + 0.008 * Math.sin(t * 6);
+    }
+    css('s1-phone', { transform: `translate3d(${tx}px,${ty}px,0) rotate(${rot}deg) scale(${sc})` });
+    css('s1-room', { opacity: String(p(t, 0.3, 0.6)) });
+    css('s1-text', { transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    wordBlur('s1-w1', t, 0.00, 0.30, 16);
+    wordBlur('s1-w2', t, 1.20, 1.50, 16);
+    wordBlur('s1-w3', t, 2.72, 3.02, 16);
+    wordBlur('s1-w4', t, 4.42, 4.72, 16);
   }
 
-  // ==================== 2. PIVOT BLOOM (2.70s - 6.75s) ====================
+  // ==================== 2. FLOOR-PLAN TEST (7.10s - 20.58s) ====================
+  // Plan holds through the whole comparison; router, phones, lines, wall and
+  // bars animate in step with the spoken test. Same phone used at both points.
   if (inS2) {
-    const showA = t >= 2.78 && t < 4.10;
-    const showB = t >= 4.18 && t < 6.72;
-    css('s2-bloom-a', { display: showA ? 'block' : 'none', transform: `translate3d(${driftX}px,${driftY}px,0)` });
-    css('s2-bloom-b', { display: showB ? 'block' : 'none', transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    // Plan + nodes build in.
+    css('s2-plan', { opacity: String(p(t, 7.10, 7.60)) });
+    const rU = p(t, 7.30, 7.80, easeBack);
+    css('s2-router-node', {
+      opacity: String(p(t, 7.30, 7.60)),
+      transform: `scale(${mix(0.4, 1, rU)})`
+    });
+    css('s2-ph1', {
+      opacity: String(p(t, 7.50, 7.80)),
+      transform: `scale(${mix(0.6, 1, p(t, 7.50, 7.90, easeBack))})`
+    });
+    css('s2-ph2', {
+      opacity: String(p(t, 7.70, 8.00)),
+      transform: `scale(${mix(0.6, 1, p(t, 7.70, 8.10, easeBack))})`
+    });
 
-    if (showA) {
-      wordBounce('s2-w1', t, 2.82, 3.05, 3.30, 0.06);
-      wordBounce('s2-w2', t, 3.30, 3.55, 3.85, 0.10);
-    }
-    if (showB) {
-      wordBounce('s2-w3', t, 4.18, 4.42, 4.70, 0.06);
-      wordBounce('s2-w4', t, 4.65, 4.88, 5.15, 0.04);
-      wordBounce('s2-w5', t, 5.05, 5.28, 5.55, 0.06);
-      wordBounce('s2-w6', t, 5.42, 5.68, 6.00, 0.14);
-    }
+    // Two equal-length lines draw from the router: clear path first, then the
+    // path that crosses the wall.
+    const l1u = p(t, 10.08, 10.50);
+    const l2u = p(t, 13.72, 14.10);
+    id('s2-line1').style.strokeDashoffset = String(LINE_LEN * (1 - l1u));
+    id('s2-line2').style.strokeDashoffset = String(LINE_LEN * (1 - l2u));
+    const wallHot = t >= 15.14;
+    id('s2-line2').style.stroke = wallHot ? '#FF632B' : '#A579E3';
+
+    // Phone 1 glows while its clear line of sight is described;
+    // phone 2 glows once the walled-off point is described.
+    css('s2-ph1', {
+      boxShadow: (t >= 11.20 && t < 13.32) ? '0 0 26px rgba(165,121,227,.9)' : '0 0 0 rgba(0,0,0,0)'
+    });
+    css('s2-ph2', {
+      boxShadow: t >= 13.72
+        ? (wallHot ? '0 0 26px rgba(255,99,43,.9)' : '0 0 26px rgba(165,121,227,.9)')
+        : '0 0 0 rgba(0,0,0,0)'
+    });
+
+    // The wall lights up orange exactly when "tembok" is spoken (15.14).
+    css('s2-wall', {
+      background: wallHot ? '#FF632B' : '#6B5A78',
+      boxShadow: wallHot ? '0 0 24px rgba(255,99,43,.9)' : 'none',
+      transform: wallHot ? `scaleX(${1 + 0.08 * Math.sin(t * 6)})` : 'scaleX(1)'
+    });
+    css('s2-wall-tag', { opacity: String(p(t, 15.14, 15.44)) });
+    css('s2-cap', { opacity: String(p(t, 10.50, 10.90)) });
+
+    // Bars comparison (labelled "contoh"): point 1 lights all four bars as
+    // "Wi-Fi" is spoken; point 2 keeps a single bar.
+    const barsOp = p(t, 17.14, 17.44);
+    css('s2-bars1', { opacity: String(barsOp) });
+    css('s2-bars2', { opacity: String(barsOp) });
+    css('s2-contoh', { opacity: String(barsOp) });
+    b1bars.forEach((bar, i) => {
+      const lit = t >= 18.16 + i * 0.15;
+      css(bar, {
+        background: lit ? '#B88FF2' : 'rgba(216,198,236,.25)',
+        boxShadow: lit ? '0 0 12px rgba(165,121,227,.8)' : 'none'
+      });
+    });
+    b2bars.forEach((bar, i) => {
+      const lit = i === 0;
+      css(bar, {
+        background: lit ? '#FF632B' : 'rgba(216,198,236,.25)',
+        boxShadow: lit ? '0 0 12px rgba(255,99,43,.8)' : 'none'
+      });
+    });
+
+    // Text: setup group, then comparison group at the 13.32s pause.
+    css('s2-ta', { display: t < 13.32 ? 'block' : 'none' });
+    css('s2-tb', { display: t >= 13.32 ? 'block' : 'none' });
+    css('s2-text', { transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    wordBlur('s2-w1', t, 7.10, 7.40, 16);
+    wordBlur('s2-w2', t, 8.18, 8.48, 16);
+    wordBlur('s2-w3', t, 11.20, 11.50, 16);
+    wordBlur('s2-w4', t, 13.72, 14.02, 16);
+    wordBlur('s2-w5', t, 17.14, 17.44, 16);
   }
 
-  // ==================== 3. BROWSER CLOSE & VANISH (6.75s - 13.70s) ====================
+  // ==================== 3. RESULT (20.58s - 28.16s) ====================
+  // Bars drop when "turun" is spoken; concrete wall as one possible cause.
   if (inS3) {
-    const in3A = t < 10.35;
-    const in3B = t >= 10.42;
-    css('s3a', { display: in3A ? 'block' : 'none' });
-    css('s3b', { display: in3B ? 'block' : 'none' });
+    css('s3-ta', { display: t < 25.14 ? 'block' : 'none' });
+    css('s3-tb', { display: t >= 25.14 ? 'block' : 'none' });
+    css('s3-text', { transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    wordBlur('s3-w1', t, 20.58, 20.88, 16);
+    wordBlur('s3-w2', t, 21.82, 22.12, 16);
+    wordBlur('s3-w3', t, 23.06, 23.36, 16);
+    wordBounce('s3-w4', t, 25.14, 25.38, 25.68, 0.12);
+    wordBlur('s3-w5', t, 25.98, 26.28, 16);
 
-    if (in3A) {
-      wordBlur('s3-w1', t, 6.90, 7.35, 16);
-      wordBlur('s3-w2', t, 7.75, 8.30, 16);
-      wordBounce('s3-w3', t, 8.95, 9.22, 9.55, 0.12);
+    // Bars 1-3 collapse from 21.26s ("turun"); bar 0 stays, turns orange.
+    for (let i = 0; i < 4; i++) {
+      const bar = id('s3-bar' + i);
+      if (i === 0) {
+        const pulse = 1 + 0.02 * Math.sin(t * 2);
+        css(bar, {
+          background: t >= 21.26 ? '#FF632B' : '#B88FF2',
+          boxShadow: t >= 21.26 ? '0 0 26px rgba(255,99,43,.7)' : '0 0 26px rgba(165,121,227,.55)',
+          transform: `scale(${pulse})`
+        });
+      } else {
+        const u = p(t, 21.26 + i * 0.07, 21.26 + i * 0.07 + 0.22);
+        css(bar, {
+          opacity: String(1 - 0.4 * u),
+          transform: `scaleY(${1 - 0.82 * u})`
+        });
+      }
     }
-
-    if (in3B) {
-      const dim = p(t, 11.75, 12.25, easeInOut);
-      wordBounce('s3-row-hist', t, 10.45, 10.72, 11.00, 0.06);
-      wordBounce('s3-row-cook', t, 11.15, 11.42, 11.70, 0.06);
-      css('s3-row-hist', { opacity: String(p(t, 10.45, 10.62) * (1 - 0.62 * dim)), filter: dim > 0 ? `blur(${dim * 2.5}px)` : 'none' });
-      css('s3-row-cook', { opacity: String(p(t, 11.15, 11.32) * (1 - 0.62 * dim)), filter: dim > 0 ? `blur(${dim * 2.5}px)` : 'none' });
-
-      css(slash1, { strokeDashoffset: String(s1Len * (1 - p(t, 11.45, 11.95, easeOut))) });
-      css(slash2, { strokeDashoffset: String(s2Len * (1 - p(t, 11.70, 12.20, easeOut))) });
-      wordBounce('s3-not-saved', t, 12.20, 12.46, 12.80, 0.14);
-    }
+    const pu = p(t, 20.58, 21.10, easeOut);
+    css('s3-phone', {
+      opacity: String(pu),
+      transform: `translate3d(0,${mix(120, 0, pu)}px,0) rotate(${-4 + Math.sin(t * 7) * 0.6}deg)`
+    });
+    const wu = p(t, 25.14, 25.50, easeOut);
+    css('s3-wall', {
+      opacity: String(wu),
+      transform: `translate3d(0,${mix(60, 0, wu)}px,0)`
+    });
   }
 
-  // ==================== 4. REMAINS (13.70s - 16.70s) ====================
+  // ==================== 4. ACTION + CLOSING (28.16s - 36.00s) ====================
+  // Router slides to a more open spot, back in the bedroom the same video
+  // plays, closing question + brand outro.
   if (inS4) {
-    wordBlur('s4-w1', t, 13.80, 14.08, 14);
-    wordBounce('s4-w2', t, 14.02, 14.28, 14.58, 0.10);
-    wordBlur('s4-w3', t, 14.95, 15.20, 14);
-    wordBounce('s4-w4', t, 15.15, 15.40, 15.68, 0.10);
-    wordBounce('s4-w5', t, 15.55, 15.80, 16.10, 0.14);
-  }
+    css('s4-ta', { display: t < 31.56 ? 'block' : 'none' });
+    css('s4-tb', { display: t >= 31.56 && t < 34.06 ? 'block' : 'none' });
+    css('s4-tc', { display: t >= 34.06 ? 'block' : 'none' });
+    css('s4-text', { transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    wordBlur('s4-w1', t, 28.16, 28.46, 16);
+    wordBlur('s4-w2', t, 29.52, 29.82, 16);
+    wordBlur('s4-w3', t, 31.56, 31.86, 16);
+    wordBounce('s4-w4', t, 34.06, 34.30, 34.60, 0.12);
 
-  // ==================== 5. 3D NETWORK PULL-BACK (16.70s - 22.85s) ====================
-  if (inS5) {
-    wordBounce('s5-w1', t, 16.82, 17.10, 17.40, 0.10);
-    wordBlur('s5-w2', t, 17.25, 17.75, 16);
-    wordBlur('s5-w3', t, 18.60, 18.90, 12);
-    wordBounce('s5-w4', t, 18.85, 19.15, 19.50, 0.10);
-    wordBlur('s5-w5', t, 20.15, 20.60, 14);
-    wordBounce('s5-w6', t, 20.75, 21.05, 21.40, 0.12);
-  }
+    // Router slides in from the left, settles, then fades as the phone returns.
+    const su = p(t, 28.16, 29.00, easeOut);
+    const slideX = t < 29.00 ? mix(-340, 0, su) : Math.sin(t * 0.8) * 4;
+    css('s4-router', {
+      opacity: String(1 - p(t, 31.30, 31.56)),
+      transform: `translate3d(${slideX}px,${Math.cos(t * 0.7) * 4}px,0) rotate(${2 + Math.sin(t * 0.8) * 0.5}deg)`
+    });
+    css('s4-open-tag', { opacity: String(p(t, 29.84, 30.14) * (1 - p(t, 31.30, 31.56))) });
 
-  // ==================== 6. SHARED DEVICE HALFTONE (22.85s - 28.60s) ====================
-  if (inS6) {
-    const breath = Math.sin((t - 22.80) * 1.4) * 0.008;
-    const zoom = 0.72 + 0.30 * (1 - Math.pow(1 - Math.min(1, ((t - 22.80) / 5.75) * 2.2), 3)) + breath;
-    css('s6-circle-text', { transform: `translate3d(${Math.sin(t * 0.8) * 6}px,${Math.cos(t * 0.65) * 6}px,0) scale(${zoom})` });
+    // Same phone, now playing: progress fills while "putar video yang tadi".
+    const phOp = p(t, 31.56, 31.90) * (1 - p(t, 34.74, 35.00));
+    css('s4-phone', { opacity: String(phOp) });
+    css('s4-room', { opacity: String(phOp) });
+    css('s4-play', { opacity: String(phOp) });
+    const prog = clamp((t - 31.56) / (33.58 - 31.56), 0, 1);
+    id('s4-progress').firstElementChild.style.width = (prog * 100).toFixed(1) + '%';
 
-    css('s6-w1', { opacity: String(p(t, 22.98, 23.35, easeOut)) });
-    css('s6-w2', { opacity: String(p(t, 23.40, 23.85, easeOut)) });
-    css('s6-w3', { opacity: String(p(t, 24.45, 25.05, easeOut)) });
-
-    wordBounce('s6-w4', t, 25.60, 25.92, 26.25, 0.08);
-    wordBounce('s6-w5', t, 26.40, 26.72, 27.10, 0.12);
-  }
-
-  // ==================== 7. OUTRO (28.60s - 34.00s) ====================
-  if (inS7) {
-    wordBlur('s7-lead', t, 28.80, 29.40, 18);
-    wordBounce('s7-w1', t, 29.80, 30.12, 30.50, 0.08);
-    wordBounce('s7-w2', t, 30.40, 30.72, 31.15, 0.14);
-    const fU = p(t, 31.40, 32.15, easeOut);
-    css('s7-foot', { opacity: String(fU), transform: `translate3d(${driftX * 0.5}px,${(1 - fU) * 18}px,0)` });
+    // Outro: brand + source under the closing question.
+    css('s4-outro', { display: t >= 34.06 ? 'block' : 'none' });
+    css('s4-brand', { opacity: String(p(t, 34.30, 34.60)) });
+    css('s4-src', { opacity: String(p(t, 34.60, 34.90)) });
   }
 
   $('#scrub').value = t;

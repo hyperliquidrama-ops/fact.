@@ -3,31 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>FACT · Template v3 — Kinetic 3D Studio</title>
+  <title>FACT · 006 — Wi-Fi lemot cuma di kamar?</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="style.css" />
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "./node_modules/three/build/three.module.min.js",
-      "three/addons/": "./node_modules/three/examples/jsm/"
-    }
-  }
-  </script>
   <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 </head>
 <body>
-<div id="composition" data-composition-id="fact-template-v3" data-width="1080" data-height="1920" data-duration="34">
+<div id="composition" data-composition-id="fact-tech-006" data-width="1080" data-height="1920" data-duration="36">
   <div id="frame">
     <main id="stage">
       <!-- z-index 0: Background layer switching between Cream & Deep Black -->
       <div id="bg-layer"></div>
 
-      <!-- z-index 1: Procedural 2D Canvas (drifting dot grid + Scene 6 halftone figure) -->
+      <!-- z-index 1: Procedural 2D Canvas (drifting dot grid) -->
       <canvas id="fx-canvas" width="1080" height="1920"></canvas>
-
-      <!-- z-index 3: Three.js 3D WebGL Canvas (sits between .depth-back and .depth-front) -->
-      <canvas id="gl-canvas" width="1080" height="1920"></canvas>
 
       <!-- z-index 20: Unified optical bloom + deterministic film grain overlay -->
       <canvas id="fx-top-canvas" width="1080" height="1920"></canvas>
@@ -35,132 +24,142 @@
       <!-- z-index 30: Minimal top header badge -->
       <header id="top-header">
         <b>FACT<span>·</span></b>
-        <span class="top-tag">TECH / 001</span>
+        <span class="top-tag">TECH / 006</span>
       </header>
 
-      <!-- ==================== SCENE 1: HOOK (0.00s - 2.70s) ==================== -->
+      <!-- ==================== SCENE 1: HOOK (0.00s - 7.10s, cream) ==================== -->
+      <!-- Opening: video buffering on a phone in the bedroom. -->
       <section id="s1" class="scene">
-        <div id="s1-back" class="depth-back">
+        <div id="s1-phone" class="depth-back">
+          <img src="./assets/phone-buffering.png" alt="HP di kamar, video buffering" />
+        </div>
+        <div id="s1-room" class="depth-front"><span>DI KAMAR</span></div>
+        <div id="s1-text" class="depth-front">
           <div class="s1-line1">
-            <span id="s1-w1" class="kword">Incognito</span>
-            <span id="s1-w2" class="kword">bikin lu</span>
+            <span id="s1-w1" class="kword">Wi-Fi lemot</span>
+            <span id="s1-w2" class="kword big-orange">cuma di kamar?</span>
           </div>
-        </div>
-        <div id="s1-front" class="depth-front">
           <div class="s1-line2">
-            <span id="s1-w3" class="kword big-orange">ANONIM?</span>
+            <span id="s1-w3" class="kword">Sebelum beli router baru,</span>
+            <span id="s1-w4" class="kword">coba tes dua titik pake <b>HP lu.</b></span>
           </div>
         </div>
-        <div id="s1-strobe"></div>
       </section>
 
-      <!-- ==================== SCENE 2: PIVOT (2.70s - 6.75s) ==================== -->
+      <!-- ==================== SCENE 2: FLOOR-PLAN TEST (7.10s - 20.58s, dark) ==================== -->
+      <!-- Small floor plan: one router, two phone positions, two equal-length lines.
+           The wall cuts only the path to the bedroom phone. Bars are labelled "contoh". -->
       <section id="s2" class="scene">
-        <div id="s2-bloom-a" class="depth-front">
-          <span id="s2-w1" class="kw-white">Sebelum</span>
-          <span id="s2-w2" class="kw-orange">percaya,</span>
-        </div>
-        <div id="s2-bloom-b" class="depth-front">
-          <div class="s2-b1">
-            <span id="s2-w3" class="kw-white">coba lihat</span>
-            <span id="s2-w4" class="kw-white-dim">apa yang</span>
+        <div id="s2-text" class="depth-front">
+          <div id="s2-ta">
+            <div class="s2-line1">
+              <span id="s2-w1" class="kword">Pilih dua tempat</span>
+              <span id="s2-w2" class="kword">yang kira-kira sama jauhnya dari <b>router,</b></span>
+            </div>
+            <div class="s2-line2">
+              <span id="s2-w3" class="kword">dari tempat pertama, routernya <b>kelihatan.</b></span>
+            </div>
           </div>
-          <div class="s2-b2">
-            <span id="s2-w5" class="kw-white">sebenarnya</span>
-            <span id="s2-w6" class="kw-orange-big">hilang.</span>
+          <div id="s2-tb">
+            <div class="s2-line1">
+              <span id="s2-w4" class="kword">Di tempat kedua, ada <b class="hl-orange">tembok</b> di antaranya.</span>
+            </div>
+            <div class="s2-line2">
+              <span id="s2-w5" class="kword">Bandingin <b class="hl-orange">bar Wi-Fi</b> di HP yang sama.</span>
+            </div>
           </div>
         </div>
+        <div id="s2-plan" class="depth-front">
+          <div id="s2-outer"></div>
+          <div id="s2-bedroom"><span>KAMAR</span></div>
+          <div id="s2-wall"></div>
+          <div id="s2-wall-tag">TEMBOK</div>
+          <svg id="s2-lines" viewBox="0 0 940 600" aria-hidden="true">
+            <line id="s2-line1" x1="200" y1="150" x2="465" y2="85" />
+            <line id="s2-line2" x1="200" y1="150" x2="465" y2="215" />
+          </svg>
+          <div id="s2-router-node">
+            <svg viewBox="0 0 90 90" aria-hidden="true">
+              <circle cx="45" cy="68" r="8" />
+              <path d="M 31 52 A 20 20 0 0 1 59 52" />
+              <path d="M 21 40 A 36 36 0 0 1 69 40" />
+              <path d="M 11 28 A 52 52 0 0 1 79 28" />
+            </svg>
+            <span>ROUTER</span>
+          </div>
+          <div id="s2-ph1" class="s2-phone"><span>TITIK 1</span></div>
+          <div id="s2-ph2" class="s2-phone"><span>TITIK 2</span></div>
+          <div id="s2-bars1" class="s2-bars">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div id="s2-bars2" class="s2-bars">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div id="s2-contoh">CONTOH</div>
+        </div>
+        <div id="s2-cap" class="depth-front">Dua garis = jarak yang sebanding</div>
       </section>
 
-      <!-- ==================== SCENE 3: BROWSER CLOSE & VANISH (6.75s - 13.70s) ==================== -->
+      <!-- ==================== SCENE 3: RESULT (20.58s - 28.16s, cream) ==================== -->
+      <!-- The bars drop behind the wall; concrete wall as one possible cause (hedged). -->
       <section id="s3" class="scene">
-        <!-- 3A: Cream background + 3D Glass Browser interleaved between back & front text -->
-        <div id="s3a">
-          <div class="s3a-top depth-back">
-            <span id="s3-w1" class="kw-dark">Di Chrome,</span>
-            <span id="s3-w2" class="kw-dark-bold">semua jendela</span>
+        <div id="s3-text" class="depth-front">
+          <div id="s3-ta">
+            <span id="s3-w1" class="kword">Kalau barnya turun</span>
+            <span id="s3-w2" class="kword">di balik tembok,</span>
+            <span id="s3-w3" class="kword">sinyal di situ <b class="hl-orange">lebih lemah.</b></span>
           </div>
-          <div class="s3a-bottom depth-front">
-            <span id="s3-w3" class="kw-orange-solid">ditutup.</span>
+          <div id="s3-tb">
+            <span id="s3-w4" class="kword big-orange">Tembok beton</span>
+            <span id="s3-w5" class="kword book">bisa jadi salah satu penyebabnya.</span>
           </div>
         </div>
-
-        <!-- 3B: Black background + Laser Strike -->
-        <div id="s3b">
-          <div class="s3b-items depth-front">
-            <div id="s3-row-hist" class="vanish-line">
-              <span>Riwayat browsing</span>
-              <svg viewBox="0 0 760 40"><path id="s3-slash1" d="M10 26 L750 14" stroke="#ff6b35" stroke-width="10" stroke-linecap="round"/></svg>
-            </div>
-            <div id="s3-row-cook" class="vanish-line">
-              <span>Cookies sesi</span>
-              <svg viewBox="0 0 600 40"><path id="s3-slash2" d="M10 26 L590 14" stroke="#a579e3" stroke-width="10" stroke-linecap="round"/></svg>
-            </div>
-          </div>
-          <div id="s3-not-saved" class="depth-front">NGGAK DISIMPAN</div>
+        <div id="s3-bars" class="depth-front">
+          <div id="s3-bar0" class="s3-bar"></div>
+          <div id="s3-bar1" class="s3-bar"></div>
+          <div id="s3-bar2" class="s3-bar"></div>
+          <div id="s3-bar3" class="s3-bar"></div>
+        </div>
+        <div id="s3-phone" class="depth-back">
+          <img src="./assets/phone-buffering.png" alt="HP dengan bar sinyal turun" />
+        </div>
+        <div id="s3-wall" class="depth-front">
+          <span>TEMBOK BETON</span>
         </div>
       </section>
 
-      <!-- ==================== SCENE 4: REMAINS (13.70s - 16.70s) ==================== -->
+      <!-- ==================== SCENE 4: ACTION + CLOSING (28.16s - 36.00s, dark) ==================== -->
+      <!-- Router slides to a more open spot, back in the bedroom the same video plays,
+           closing question invites the viewer to check their own test result. -->
       <section id="s4" class="scene">
-        <div class="s4-top depth-back">
-          <span id="s4-w1" class="kw-dark">Tapi</span>
-          <span id="s4-w2" class="kw-orange-solid">file download</span>
-        </div>
-        <div class="s4-mid depth-back">
-          <span id="s4-w3" class="kw-dark">dan</span>
-          <span id="s4-w4" class="kw-purple-solid">bookmark</span>
-        </div>
-        <div class="s4-bottom depth-front">
-          <span id="s4-w5">TETAP ADA.</span>
-        </div>
-      </section>
-
-      <!-- ==================== SCENE 5: 3D NETWORK PULL-BACK (16.70s - 22.85s) ==================== -->
-      <section id="s5" class="scene">
-        <div id="s5-top-label" class="depth-front">
-          <span id="s5-w1" class="kw-orange">Situs</span>
-          <span id="s5-w2" class="kw-white">yang lu kunjungi</span>
-        </div>
-        <div id="s5-mid-label" class="depth-front">
-          <span id="s5-w3" class="kw-white-dim">dan</span>
-          <span id="s5-w4" class="kw-purple">pengelola jaringan</span>
-        </div>
-        <div id="s5-bot-label" class="depth-front">
-          <span id="s5-w5" class="kw-white">masih mungkin</span>
-          <span id="s5-w6" class="kw-orange-big">mengamati.</span>
-        </div>
-      </section>
-
-      <!-- ==================== SCENE 6: SHARED DEVICE HALFTONE (22.85s - 28.60s) ==================== -->
-      <section id="s6" class="scene">
-        <div id="s6-circle-text" class="depth-front">
-          <div class="s6-c1">
-            <span id="s6-w1">Incognito</span>
-            <span id="s6-w2" class="red-or">berguna</span>
+        <div id="s4-text" class="depth-front">
+          <div id="s4-ta">
+            <span id="s4-w1" class="kword">Coba geser router</span>
+            <span id="s4-w2" class="kword">ke tempat yang <b class="hl-orange">lebih terbuka.</b></span>
           </div>
-          <div class="s6-c2">
-            <span id="s6-w3">batasi jejak</span>
+          <div id="s4-tb">
+            <span id="s4-w3" class="kword">Balik ke kamar, putar video yang tadi.</span>
+          </div>
+          <div id="s4-tc">
+            <span id="s4-w4" class="kword big-orange">Masih muter-muter?</span>
           </div>
         </div>
-        <div id="s6-bottom-text" class="depth-front">
-          <span id="s6-w4">di perangkat</span>
-          <span id="s6-w5">bersama.</span>
+        <div id="s4-router" class="depth-back">
+          <img src="./assets/router.png" alt="Router digeser" />
         </div>
-      </section>
-
-      <!-- ==================== SCENE 7: OUTRO (28.60s - 34.00s) ==================== -->
-      <section id="s7" class="scene">
-        <div id="s7-lead" class="depth-back">Lu selama ini ngira incognito</div>
-        <div id="s7-w1-wrap" class="depth-back">
-          <span id="s7-w1">NYEMBUNYIIN</span>
+        <div id="s4-open-tag" class="depth-front"><span>TEMPAT TERBUKA</span></div>
+        <div id="s4-phone" class="depth-back">
+          <img src="./assets/phone-buffering.png" alt="HP di kamar, video jalan lagi" />
+          <div id="s4-play">
+            <span class="s4-play-tri">&#9654;</span>
+            <span class="s4-play-label">VIDEO JALAN</span>
+            <div id="s4-progress"><i></i></div>
+          </div>
         </div>
-        <div id="s7-w2-wrap" class="depth-front">
-          <span id="s7-w2">APA?</span>
-        </div>
-        <div id="s7-foot" class="depth-front">
-          <div id="s7-src">Sumber: Google Chrome Help</div>
-          <div id="s7-brand">FACT<span>·</span></div>
+        <div id="s4-room" class="depth-front"><span>DI KAMAR</span></div>
+        <div id="s4-outro" class="depth-front">
+          <div id="s4-brand">FACT<span>·</span></div>
+          <div id="s4-src">Sumber: Google Home Help</div>
         </div>
       </section>
     </main>
@@ -170,7 +169,7 @@
 <nav id="controls">
   <button id="play">Putar</button>
   <button id="sound">Suara: mati</button>
-  <input id="scrub" type="range" min="0" max="34" step="0.0333333333" value="0" />
+  <input id="scrub" type="range" min="0" max="36" step="0.0333333333" value="0" />
   <output id="control-time">0.00s</output>
 </nav>
 <script type="module" src="bootstrap.mjs"></script>
