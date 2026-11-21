@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FACT · 007 — Satu kode QRIS buat semua aplikasi?</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+  <script src="./node_modules/gsap/dist/gsap.min.js"></script>
+</head>
+<body>
+<div id="composition" data-composition-id="fact-finance-007" data-width="1080" data-height="1920" data-duration="40">
+  <div id="frame">
+    <main id="stage">
+      <!-- z-index 0: Background layer switching between Cream & Deep Black -->
+      <div id="bg-layer"></div>
+
+      <!-- z-index 1: Procedural 2D Canvas (drifting dot grid) -->
+      <canvas id="fx-canvas" width="1080" height="1920"></canvas>
+
+      <!-- z-index 20: Unified optical bloom + deterministic film grain overlay -->
+      <canvas id="fx-top-canvas" width="1080" height="1920"></canvas>
+
+      <!-- z-index 30: Minimal top header badge -->
+      <header id="top-header">
+        <b>FACT<span>·</span></b>
+        <span class="top-tag">FINANCE / 007</span>
+      </header>
+
+      <!-- ==================== SCENE 1: HOOK (0.00s - 8.50s, cream) ==================== -->
+      <!-- Opening: a warung counter full of separate QR codes (one per wallet/bank)
+           collapsing into one single QRIS sticker. -->
+      <section id="s1" class="scene">
+        <div id="s1-text" class="depth-front">
+          <div class="s1-line1">
+            <span id="s1-w1" class="kword">Satu kode QRIS,</span>
+            <span id="s1-w2" class="kword">dibayar pake aplikasi <b>apa aja,</b></span>
+          </div>
+          <div class="s1-line2">
+            <span id="s1-w3" class="kword big-orange">kok bisa.</span>
+            <span id="s1-w4" class="kword">Padahal dulu, tiap dompet punya kode sendiri.</span>
+          </div>
+        </div>
+        <div id="s1-codes" class="depth-front">
+          <div class="s1-tile" id="s1-tile0"><svg class="qr-code" viewBox="0 0 25 25" aria-hidden="true"></svg><span>GOPAY</span></div>
+          <div class="s1-tile" id="s1-tile1"><svg class="qr-code" viewBox="0 0 25 25" aria-hidden="true"></svg><span>OVO</span></div>
+          <div class="s1-tile" id="s1-tile2"><svg class="qr-code" viewBox="0 0 25 25" aria-hidden="true"></svg><span>DANA</span></div>
+          <div class="s1-tile" id="s1-tile3"><svg class="qr-code" viewBox="0 0 25 25" aria-hidden="true"></svg><span>M-BANKING</span></div>
+          <div class="s1-tile" id="s1-tile4"><svg class="qr-code" viewBox="0 0 25 25" aria-hidden="true"></svg><span>SHOPEEPAY</span></div>
+        </div>
+        <div id="s1-sticker" class="depth-front">
+          <div class="sticker-head"><span>QRIS</span></div>
+          <svg class="qr-code qr-big" viewBox="0 0 25 25" aria-hidden="true"></svg>
+          <div class="sticker-foot"><span>WARUNG KOPI JAYA</span><span class="sticker-nmid">NMID</span></div>
+        </div>
+        <div id="s1-counter" class="depth-front"><span>MEJA WARUNG</span></div>
+      </section>
+
+      <!-- ==================== SCENE 2: TEST (8.50s - 18.32s, dark) ==================== -->
+      <!-- The SAME sticker scanned by two phones alternately — GoPay, then
+           m-banking — both succeed. Compared: the paying app. Kept the same:
+           the QRIS code being scanned. -->
+      <section id="s2" class="scene">
+        <div id="s2-text" class="depth-front">
+          <div id="s2-ta">
+            <div class="s2-line1">
+              <span id="s2-w1" class="kword">Coba perhatiin stiker QRIS di warung.</span>
+            </div>
+            <div class="s2-line2">
+              <span id="s2-w2" class="kword">Satu kode, <b class="hl-orange">buat semua.</b></span>
+            </div>
+          </div>
+          <div id="s2-tb">
+            <div class="s2-line1">
+              <span id="s2-w3" class="kword">Scan pake <b class="hl-orange">GoPay,</b> masuk.</span>
+            </div>
+            <div class="s2-line2">
+              <span id="s2-w4" class="kword">Scan pake <b class="hl-orange">m-banking,</b> masuk juga.</span>
+            </div>
+          </div>
+        </div>
+        <div id="s2-sticker" class="depth-front">
+          <div class="sticker-head"><span>QRIS</span></div>
+          <svg class="qr-code qr-big" viewBox="0 0 25 25" aria-hidden="true"></svg>
+          <div class="sticker-foot"><span>WARUNG KOPI JAYA</span><span class="sticker-nmid">NMID</span></div>
+        </div>
+        <div id="s2-warung" class="depth-front"><span>DI WARUNG</span></div>
+        <div id="s2-ph1" class="s2-phone depth-front">
+          <div class="s2-app s2-app-gopay">GOPAY</div>
+          <div class="s2-screen"><div class="s2-scanline"></div></div>
+        </div>
+        <div id="s2-ok1" class="s2-ok depth-front"><span>MASUK &#10003;</span></div>
+        <div id="s2-ph2" class="s2-phone depth-front">
+          <div class="s2-app s2-app-mbank">M-BANKING</div>
+          <div class="s2-screen"><div class="s2-scanline"></div></div>
+        </div>
+        <div id="s2-ok2" class="s2-ok depth-front"><span>MASUK &#10003;</span></div>
+        <div id="s2-cap" class="depth-front">Kode yang dipindai tetap sama</div>
+      </section>
+
+      <!-- ==================== SCENE 3: ANSWER (18.32s - 28.82s, cream) ==================== -->
+      <!-- Zoom into the code: it carries the merchant identity (shop name / NMID).
+           Punch: "QRIS itu standar Bank Indonesia". -->
+      <section id="s3" class="scene">
+        <div id="s3-text" class="depth-front">
+          <div id="s3-ta">
+            <span id="s3-w1" class="kword">Soalnya, kode itu punya si penjual,</span>
+            <span id="s3-w2" class="kword">bukan punya <b class="hl-orange">aplikasi lu.</b></span>
+          </div>
+          <div id="s3-tb">
+            <span id="s3-w3" class="kword big-orange">QRIS itu standar Bank Indonesia.</span>
+            <span id="s3-w4" class="kword">Jadi, satu kode bisa dibaca aplikasi mana pun yang dukung QRIS.</span>
+          </div>
+        </div>
+        <div id="s3-sticker" class="depth-front">
+          <div class="sticker-head"><span>QRIS</span></div>
+          <svg class="qr-code qr-big" viewBox="0 0 25 25" aria-hidden="true"></svg>
+          <div class="sticker-foot"><span>WARUNG KOPI JAYA</span><span class="sticker-nmid">NMID</span></div>
+        </div>
+        <div id="s3-merchant" class="depth-front">
+          <div class="s3-merchant-tag">PUNYA SI PENJUAL</div>
+          <div class="s3-merchant-name">WARUNG KOPI JAYA</div>
+          <div class="s3-merchant-sub">NMID &middot; identitas merchant</div>
+        </div>
+        <div id="s3-std" class="depth-front"><span>STANDAR NASIONAL</span></div>
+      </section>
+
+      <!-- ==================== SCENE 4: CLOSING (28.82s - 40.00s, dark) ==================== -->
+      <!-- Two apps side by side; the only difference is the funding source.
+           Pay with the app that has balance. Closing question + brand outro. -->
+      <section id="s4" class="scene">
+        <div id="s4-text" class="depth-front">
+          <div id="s4-ta">
+            <span id="s4-w1" class="kword">Yang beda cuma <b class="hl-orange">sumber dananya.</b></span>
+            <span id="s4-w2" class="kword">Jadi, lain kali, bayar pake aplikasi yang saldonya ada.</span>
+          </div>
+          <div id="s4-tc">
+            <span id="s4-w3" class="kword big-orange">Masih nyimpen banyak aplikasi buat bayar?</span>
+          </div>
+        </div>
+        <div id="s4-apps" class="depth-front">
+          <div id="s4-card1" class="s4-card">
+            <div class="s4-card-app s4-app-gopay">GOPAY</div>
+            <div class="s4-card-bal"><span>SALDO</span><div class="s4-bar"><i></i></div></div>
+          </div>
+          <div id="s4-card2" class="s4-card">
+            <div class="s4-card-app s4-app-mbank">M-BANKING</div>
+            <div class="s4-card-bal"><span>SALDO</span><div class="s4-bar"><i></i></div></div>
+          </div>
+        </div>
+        <div id="s4-src-tag" class="depth-front"><span>SUMBER DANA</span></div>
+        <div id="s4-outro" class="depth-front">
+          <div id="s4-brand">FACT<span>·</span></div>
+          <div id="s4-src">Sumber: SNKI &middot; Bank Indonesia</div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav id="controls">
+  <button id="play">Putar</button>
+  <button id="sound">Suara: mati</button>
+  <input id="scrub" type="range" min="0" max="40" step="0.0333333333" value="0" />
+  <output id="control-time">0.00s</output>
+</nav>
+<script type="module" src="bootstrap.mjs"></script>
+</body>
+</html>

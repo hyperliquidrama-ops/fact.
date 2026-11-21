@@ -1,0 +1,152 @@
+@font-face{font-family:InterLocal;src:url('./assets/fonts/inter-400.woff2') format('woff2');font-weight:400}
+@font-face{font-family:InterLocal;src:url('./assets/fonts/inter-500.woff2') format('woff2');font-weight:500}
+@font-face{font-family:InterLocal;src:url('./assets/fonts/inter-600.woff2') format('woff2');font-weight:600}
+@font-face{font-family:InterLocal;src:url('./assets/fonts/inter-700.woff2') format('woff2');font-weight:700}
+@font-face{font-family:InterLocal;src:url('./assets/fonts/inter-800.woff2') format('woff2');font-weight:800}
+@font-face{font-family:BookItalic;src:url('./assets/fonts/URWBookman-LightItalic.otf')}
+
+:root{
+  --cream:#F6F1E7;
+  --black:#040407;
+  --ink:#141219;
+  --orange:#FF632B;
+  --purple:#A579E3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:InterLocal,sans-serif;-webkit-font-smoothing:antialiased}
+
+#composition{position:relative;width:100vw;height:100vh;overflow:hidden;background:#000}
+#frame{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform:translate(-50%,-50%)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--black)}
+
+#bg-layer{position:absolute;inset:0;z-index:0}
+#bg-layer.cream{background:radial-gradient(circle at 60% 45%,#FBF8F1 0%,#F4EDE0 72%,#ECE3D3 100%)}
+#bg-layer.dark{background:radial-gradient(ellipse at 50% 48%,#140D1E 0%,#060509 55%,#030305 100%)}
+
+#fx-canvas,#fx-top-canvas{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}
+#fx-canvas{z-index:1}
+#fx-top-canvas{z-index:20}
+
+/* Minimal top header badge */
+#top-header{position:absolute;top:92px;left:76px;right:76px;display:flex;align-items:center;justify-content:space-between;z-index:30}
+#top-header>b{font-size:40px;font-weight:800;letter-spacing:-2px}
+#top-header>b>span{color:var(--orange)}
+.top-tag{font-size:18px;font-weight:700;letter-spacing:2.5px;padding:7px 16px;border-radius:999px}
+#top-header.on-cream{color:#15121B}
+#top-header.on-cream .top-tag{background:#15121B14;color:#2E263B}
+#top-header.on-dark{color:#F5F0E8}
+#top-header.on-dark .top-tag{background:#FFFFFF14;color:#D6C4EA}
+
+/* IMPORTANT: .scene has NO z-index/transform/opacity so .depth-back (z:2) & .depth-front (z:5) interleave cleanly */
+.scene{position:absolute;inset:0;display:none;pointer-events:none}
+.depth-back{z-index:2}
+.depth-front{z-index:5}
+.kword{display:inline-block}
+.book{font-family:BookItalic,serif}
+.hl-orange{color:var(--orange)}
+
+/* Shared kinetic word styles.
+   NOTE: text colors are set on the text CONTAINERS, never on `#sX-text span`,
+   so .big-orange / .hl-orange always win (006 gotcha: span rules overrode them). */
+.big-orange{font-weight:800;letter-spacing:-0.06em;color:var(--orange);text-shadow:0 14px 30px rgba(255,99,43,.24),0 4px 12px rgba(20,18,25,.14)}
+
+/* QR code pattern (generated deterministically in motion.mjs, same seed everywhere:
+   it is the SAME sticker in every scene). */
+svg.qr-code{fill:#141219;display:block}
+.qr-big{width:340px;height:340px;margin:18px auto 8px}
+
+/* Shared QRIS sticker: white card, orange QRIS head strip, merchant foot. */
+.sticker-head{background:var(--orange);border-radius:18px 18px 0 0;text-align:center;padding:14px 0}
+.sticker-head span{font-size:34px;font-weight:800;letter-spacing:4px;color:#FFFFFF}
+.sticker-foot{display:flex;align-items:center;justify-content:space-between;padding:0 22px 16px}
+.sticker-foot>span:first-child{font-size:21px;font-weight:800;letter-spacing:1px;color:#2E263B}
+.sticker-nmid{font-size:17px;font-weight:800;letter-spacing:2px;color:var(--orange);border:2px solid var(--orange);border-radius:999px;padding:4px 12px}
+
+/* ==================== SCENE 1: HOOK ==================== */
+#s1-text{position:absolute;left:70px;right:70px;top:300px;color:var(--ink)}
+.s1-line1{line-height:1.02}
+#s1-w1{display:block;font-size:96px;font-weight:800;letter-spacing:-0.05em}
+.s1-line2{margin-top:36px;line-height:1.16}
+#s1-w2{display:block;font-size:60px;font-weight:600;letter-spacing:-0.045em}
+#s1-w2 b{color:var(--orange)}
+#s1-w3{display:block;font-size:118px;margin-top:14px;line-height:1.0}
+#s1-w4{display:block;font-size:52px;font-weight:600;letter-spacing:-0.045em;color:#4A3F55;margin-top:30px;line-height:1.22}
+
+#s1-codes{position:absolute;left:117px;top:900px;width:846px;display:flex;gap:24px}
+.s1-tile{width:150px;background:#FFFFFF;border-radius:16px;box-shadow:0 18px 36px rgba(20,18,25,.20);padding:16px 12px 12px;text-align:center}
+.s1-tile svg.qr-code{width:110px;height:110px;margin:0 auto 10px}
+.s1-tile span{display:block;font-size:16px;font-weight:800;letter-spacing:1.5px;color:#2E263B}
+
+#s1-sticker{position:absolute;left:310px;top:830px;width:460px;background:#FFFFFF;border-radius:18px;box-shadow:0 24px 48px rgba(20,18,25,.24);transform-origin:230px 260px}
+#s1-counter{position:absolute;left:70px;right:70px;top:1420px;text-align:center}
+#s1-counter span{display:inline-block;font-size:22px;font-weight:800;letter-spacing:3px;color:#F5F0E8;background:var(--purple);padding:10px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(165,121,227,.45)}
+
+/* ==================== SCENE 2: TEST ==================== */
+#s2-text{position:absolute;left:70px;right:70px;top:250px;color:#FFFFFF;text-shadow:0 0 28px rgba(255,255,255,.6)}
+#s2-text .s2-line1,#s2-text .s2-line2{line-height:1.16}
+#s2-text .s2-line2{margin-top:26px}
+#s2-text .kword{display:block;font-size:56px;font-weight:600;letter-spacing:-0.045em}
+#s2-text .hl-orange{text-shadow:0 0 32px rgba(255,99,43,.8)}
+
+#s2-sticker{position:absolute;left:330px;top:780px;width:420px;background:#FFFFFF;border-radius:18px;box-shadow:0 0 0 0 rgba(255,99,43,0),0 24px 48px rgba(0,0,0,.5)}
+#s2-sticker .qr-big{width:300px;height:300px}
+#s2-warung{position:absolute;left:70px;right:70px;top:706px;text-align:center}
+#s2-warung span{display:inline-block;font-size:22px;font-weight:800;letter-spacing:3px;color:#15121B;background:#F5F0E8;padding:10px 18px;border-radius:999px}
+
+.s2-phone{position:absolute;width:200px;height:400px;border:5px solid #F5F0E8;border-radius:26px;background:#191423;box-shadow:0 24px 48px rgba(0,0,0,.55)}
+.s2-app{position:absolute;left:50%;transform:translateX(-50%);top:-26px;font-size:20px;font-weight:800;letter-spacing:2px;color:#FFFFFF;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.s2-app-gopay{background:var(--purple);box-shadow:0 0 24px rgba(165,121,227,.7)}
+.s2-app-mbank{background:var(--orange);box-shadow:0 0 24px rgba(255,99,43,.7)}
+.s2-screen{position:absolute;inset:18px;background:#0B0812;border-radius:14px;overflow:hidden}
+.s2-scanline{position:absolute;left:10%;right:10%;top:10%;height:4px;background:var(--orange);box-shadow:0 0 18px rgba(255,99,43,.95);border-radius:2px;opacity:0}
+#s2-ph1{left:80px;top:800px;transform:rotate(-6deg)}
+#s2-ph2{right:80px;top:800px;transform:rotate(6deg)}
+.s2-ok{position:absolute;top:1260px}
+.s2-ok span{display:inline-block;font-size:24px;font-weight:800;letter-spacing:2px;color:#FFFFFF;background:var(--orange);padding:12px 22px;border-radius:999px;box-shadow:0 0 32px rgba(255,99,43,.85)}
+#s2-ok1{left:60px}
+#s2-ok2{right:60px}
+#s2-cap{position:absolute;left:70px;right:70px;top:1500px;text-align:center;font-size:26px;font-weight:600;letter-spacing:.5px;color:#B9A8CC}
+
+/* ==================== SCENE 3: ANSWER ==================== */
+#s3-text{position:absolute;left:70px;right:70px;top:290px;color:var(--ink)}
+#s3-text .kword{display:block;font-size:64px;font-weight:600;letter-spacing:-0.045em;line-height:1.14}
+#s3-tb #s3-w3{display:block;font-size:108px;line-height:1.02}
+#s3-tb #s3-w4{display:block;font-size:52px;font-weight:600;color:#4A3F55;margin-top:26px;line-height:1.22}
+
+#s3-sticker{position:absolute;left:310px;top:760px;width:460px;background:#FFFFFF;border-radius:18px;box-shadow:0 24px 48px rgba(20,18,25,.24);transform-origin:230px 260px}
+#s3-merchant{position:absolute;left:90px;right:90px;top:1420px;background:#FFFFFF;border-radius:18px;box-shadow:0 18px 36px rgba(20,18,25,.20);padding:26px 36px;text-align:center}
+.s3-merchant-tag{display:inline-block;font-size:20px;font-weight:800;letter-spacing:2.5px;color:#FFFFFF;background:var(--orange);padding:8px 16px;border-radius:999px;margin-bottom:16px}
+.s3-merchant-name{font-size:56px;font-weight:800;letter-spacing:-0.03em;color:var(--ink)}
+.s3-merchant-sub{margin-top:10px;font-size:26px;font-weight:600;letter-spacing:.5px;color:#4A3F55}
+#s3-std{position:absolute;left:70px;right:70px;top:1330px;text-align:center}
+#s3-std span{display:inline-block;font-size:22px;font-weight:800;letter-spacing:3px;color:#FFFFFF;background:var(--purple);padding:10px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(165,121,227,.45)}
+
+/* ==================== SCENE 4: CLOSING ==================== */
+#s4-text{position:absolute;left:70px;right:70px;top:300px;color:#FFFFFF;text-shadow:0 0 28px rgba(255,255,255,.6)}
+#s4-text .kword{display:block;font-size:64px;font-weight:600;letter-spacing:-0.045em;line-height:1.16}
+#s4-text .hl-orange{text-shadow:0 0 32px rgba(255,99,43,.8)}
+#s4-tc #s4-w3{display:block;font-size:96px;line-height:1.04}
+
+#s4-apps{position:absolute;left:70px;top:820px;width:940px;display:flex;gap:40px}
+.s4-card{width:450px;background:#191423;border:3px solid rgba(245,240,232,.22);border-radius:20px;padding:30px 28px}
+.s4-card-app{display:inline-block;font-size:24px;font-weight:800;letter-spacing:2px;color:#FFFFFF;padding:10px 20px;border-radius:999px}
+.s4-app-gopay{background:var(--purple);box-shadow:0 0 24px rgba(165,121,227,.7)}
+.s4-app-mbank{background:var(--orange);box-shadow:0 0 24px rgba(255,99,43,.7)}
+.s4-card-bal{margin-top:34px}
+.s4-card-bal>span{display:block;font-size:22px;font-weight:800;letter-spacing:3px;color:#D8C6EC;margin-bottom:14px}
+.s4-bar{height:16px;border-radius:8px;background:rgba(245,240,232,.15);overflow:hidden}
+.s4-bar i{display:block;height:100%;width:0%;border-radius:8px}
+#s4-card1 .s4-bar i{background:var(--purple);box-shadow:0 0 18px rgba(165,121,227,.8)}
+#s4-card2 .s4-bar i{background:var(--orange);box-shadow:0 0 18px rgba(255,99,43,.8)}
+#s4-src-tag{position:absolute;left:70px;right:70px;top:1380px;text-align:center}
+#s4-src-tag span{display:inline-block;font-size:22px;font-weight:800;letter-spacing:3px;color:#FFFFFF;background:var(--orange);padding:10px 18px;border-radius:999px;box-shadow:0 0 32px rgba(255,99,43,.7)}
+#s4-outro{position:absolute;left:70px;right:70px;top:640px;text-align:center}
+#s4-brand{font-size:150px;font-weight:800;letter-spacing:-4px;color:#F5F0E8}
+#s4-brand span{color:var(--orange)}
+#s4-src{margin-top:26px;font-size:24px;letter-spacing:1.2px;color:#9F8CB4}
+
+/* Preview controls */
+#controls{position:fixed;bottom:12px;left:15%;width:70%;display:flex;gap:12px;align-items:center;z-index:100;background:#19141fed;padding:14px;border-radius:12px;font:14px InterLocal}
+#controls button{background:#3a284c;border:0;border-radius:6px;padding:10px;color:white;cursor:pointer}
+#scrub{flex:1}
+.render #controls{display:none}

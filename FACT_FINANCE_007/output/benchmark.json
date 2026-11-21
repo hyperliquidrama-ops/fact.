@@ -1,0 +1,17 @@
+{
+  "created": "2026-11-21T02:45:30.907Z",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 40,
+  "frames": 1200,
+  "captureSeconds": 1311.245341155,
+  "encodeSeconds": 324.114923099,
+  "totalSeconds": 1690.959190442,
+  "deterministicSeek": true,
+  "byteExact": true,
+  "changedPixels": 0,
+  "seekHash": "bd077cd712f0250aaa1884e1a21731973b252308e71eb2224ffd98d26fddc3a1",
+  "output": "output/FACT_FINANCE_007_QRIS_final.mp4",
+  "visualOutput": "output/FACT_FINANCE_007_visual.mp4"
+}
