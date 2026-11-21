@@ -1,1 +1,7 @@
-Wi-Fi lu lemot di kamar, tapi ngebut di ruang tamu? Coba tes ini sebelum beli router baru. Berdiri di dua titik yang jaraknya sama dari router. Satu di balik tembok, satu tanpa penghalang. Lihat bar sinyalnya. Kalau yang di balik tembok lebih lemah, berarti temboknya yang melemahkan sinyal di titik itu. Tembok beton, bata, dan besi itu melemahkan sinyal Wi-Fi. Kayu dan kaca hampir nggak ngaruh. Jadi pindahin router ke tempat terbuka di tengah rumah, atau geser sedikit menjauh dari tembok, terus tes lagi videonya. Sinyal ngikutin bangunan, bukan denah.
+Wi-Fi lemot cuma di kamar? Sebelum beli router baru, coba tes dua titik pakai HP lu.
+
+Pilih dua tempat yang kira-kira sama jauhnya dari router. Dari tempat pertama, routernya kelihatan. Di tempat kedua, ada tembok di antaranya. Bandingin bar Wi-Fi di HP yang sama.
+
+Kalau barnya turun di balik tembok, sinyal di situ lebih lemah. Tembok beton bisa jadi salah satu penyebabnya.
+
+Coba geser router ke tempat yang lebih terbuka. Balik ke kamar, putar video yang tadi. Masih muter-muter?
