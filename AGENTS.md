@@ -29,7 +29,7 @@ Muse bertindak sebagai editor untuk setiap episode. Ikuti [brief riset FACT](doc
 - Muse langsung memperbaiki klaim yang terlalu luas lalu menyerahkan satu naskah final siap VO. Simpan catatan review di luar teks VO. Bahas dengan pemilik hanya jika penyelesaiannya mengubah topik yang sudah dipesan atau membutuhkan informasi yang hanya dia punya.
 
 ## 3. Mandatory Production Workflow (VO-First)
-Setelah review naskah, Muse menyerahkan `vo-studio.md` bersama `script.md` untuk setiap episode. Isi [template Text dan Style](FACT_template_v3/vo-studio.md) dari naskah final, lalu cocokkan teks semua blok secara berurutan dengan `script.md` setiap kali naskah direvisi. [Contoh Day 5](FACT_TECH_006/vo-studio.md).
+Untuk episode baru yang masuk tahap VO, Muse menyerahkan `vo-studio.md` bersama `script.md` setelah review naskah. Isi [template Text dan Style](FACT_template_v3/vo-studio.md) dari naskah final, lalu cocokkan teks semua blok secara berurutan dengan `script.md` setiap kali naskah direvisi sebelum rekaman.
 
 1. **VO (+ Optional BGM) First**: User supplies `assets/vo.wav` (Google AI Studio) and optional `assets/bgm.mp3` (instrumental, e.g., Gemini/Lyria).
 2. **Auto-Trim Pacing & Timestamp Extraction**: Measure RMS/silence boundaries from `assets/vo.wav`. If pauses exceed `0.45s`, offer/apply tight silence trimming so pacing feels crisp and rapid-fire (target ~22–32s). Lock every scene cut and word reveal to actual speech timestamps.
