@@ -3,31 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>FACT · Template v3 — Kinetic 3D Studio</title>
+  <title>FACT · 008 — 83% nurut saran AI soal duit?</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="style.css" />
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "./node_modules/three/build/three.module.min.js",
-      "three/addons/": "./node_modules/three/examples/jsm/"
-    }
-  }
-  </script>
   <script src="./node_modules/gsap/dist/gsap.min.js"></script>
 </head>
 <body>
-<div id="composition" data-composition-id="fact-template-v3" data-width="1080" data-height="1920" data-duration="34">
+<div id="composition" data-composition-id="fact-ai-008" data-width="1080" data-height="1920" data-duration="36">
   <div id="frame">
     <main id="stage">
       <!-- z-index 0: Background layer switching between Cream & Deep Black -->
       <div id="bg-layer"></div>
 
-      <!-- z-index 1: Procedural 2D Canvas (drifting dot grid + Scene 6 halftone figure) -->
+      <!-- z-index 1: Procedural 2D Canvas (drifting dot grid) -->
       <canvas id="fx-canvas" width="1080" height="1920"></canvas>
-
-      <!-- z-index 3: Three.js 3D WebGL Canvas (sits between .depth-back and .depth-front) -->
-      <canvas id="gl-canvas" width="1080" height="1920"></canvas>
 
       <!-- z-index 20: Unified optical bloom + deterministic film grain overlay -->
       <canvas id="fx-top-canvas" width="1080" height="1920"></canvas>
@@ -35,132 +24,116 @@
       <!-- z-index 30: Minimal top header badge -->
       <header id="top-header">
         <b>FACT<span>·</span></b>
-        <span class="top-tag">TECH / 001</span>
+        <span class="top-tag">AI / 008</span>
       </header>
 
-      <!-- ==================== SCENE 1: HOOK (0.00s - 2.70s) ==================== -->
+      <!-- ==================== SCENE 1: HOOK (0.00s - 9.60s, cream) ==================== -->
+      <!-- Opening: the situation the hook describes — someone asks an AI about
+           money, then follows its advice. -->
       <section id="s1" class="scene">
-        <div id="s1-back" class="depth-back">
+        <div id="s1-text" class="depth-front">
           <div class="s1-line1">
-            <span id="s1-w1" class="kword">Incognito</span>
-            <span id="s1-w2" class="kword">bikin lu</span>
+            <span id="s1-w1" class="kword">83% orang Indonesia</span>
+            <span id="s1-w2" class="kword">pernah nurut saran AI soal duit.</span>
           </div>
-        </div>
-        <div id="s1-front" class="depth-front">
           <div class="s1-line2">
-            <span id="s1-w3" class="kword big-orange">ANONIM?</span>
+            <span id="s1-w3" class="kword">Tapi cuma <b class="hl-orange">21%</b> yang percaya penuh sama AI.</span>
+            <span id="s1-w4" class="kword big-orange">Kok bisa?</span>
           </div>
         </div>
-        <div id="s1-strobe"></div>
+        <div id="s1-phone" class="depth-front">
+          <div class="s1-phone-head"><span>AI CHAT</span></div>
+          <div id="s1-bubble-user" class="s1-bubble s1-bubble-user">Gaji 5 juta, investasi apa ya?</div>
+          <div id="s1-bubble-ai" class="s1-bubble s1-bubble-ai">Coba reksa dana pasar uang&hellip;</div>
+          <div id="s1-follow" class="depth-front"><span>DIIKUTIN &#10003;</span></div>
+        </div>
       </section>
 
-      <!-- ==================== SCENE 2: PIVOT (2.70s - 6.75s) ==================== -->
+      <!-- ==================== SCENE 2: SETUP (9.60s - 18.12s, dark) ==================== -->
+      <!-- The survey behind the numbers: UOB ACSS 2026, n=1.000, Juni 2026.
+           Three uses, each revealed as it is spoken. -->
       <section id="s2" class="scene">
-        <div id="s2-bloom-a" class="depth-front">
-          <span id="s2-w1" class="kw-white">Sebelum</span>
-          <span id="s2-w2" class="kw-orange">percaya,</span>
-        </div>
-        <div id="s2-bloom-b" class="depth-front">
-          <div class="s2-b1">
-            <span id="s2-w3" class="kw-white">coba lihat</span>
-            <span id="s2-w4" class="kw-white-dim">apa yang</span>
+        <div id="s2-text" class="depth-front">
+          <div id="s2-ta">
+            <span id="s2-w1" class="kword">Ini survei UOB ke seribu orang di Indonesia.</span>
+            <span id="s2-w2" class="kword">AI paling sering dipakai buat:</span>
           </div>
-          <div class="s2-b2">
-            <span id="s2-w5" class="kw-white">sebenarnya</span>
-            <span id="s2-w6" class="kw-orange-big">hilang.</span>
+        </div>
+        <div id="s2-survey" class="depth-front"><span>UOB ACSS 2026 &middot; n=1.000 &middot; Juni 2026</span></div>
+        <div id="s2-uses" class="depth-front">
+          <div id="s2-use1" class="s2-use">
+            <div class="s2-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#F5F0E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="18" width="30" height="38" rx="6"/><rect x="26" y="8" width="30" height="38" rx="6" fill="#191423"/><path d="M34 24h14M44 19l5 5-5 5"/></svg></div>
+            <div class="s2-use-label">Bandingin produk bank</div>
+          </div>
+          <div id="s2-use2" class="s2-use">
+            <div class="s2-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#F5F0E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h22l12 12v40H16z"/><path d="M38 6v12h12"/><line x1="24" y1="30" x2="42" y2="30"/><line x1="24" y1="39" x2="42" y2="39"/><line x1="24" y1="48" x2="36" y2="48"/></svg></div>
+            <div class="s2-use-label">Baca dokumen keuangan</div>
+          </div>
+          <div id="s2-use3" class="s2-use">
+            <div class="s2-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#F5F0E8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="25"/><path d="M32 32V7a25 25 0 0 1 25 25z" fill="#A579E3" stroke="none"/><circle cx="32" cy="32" r="4" fill="#F5F0E8" stroke="none"/></svg></div>
+            <div class="s2-use-label">Ngatur anggaran</div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== SCENE 3: BROWSER CLOSE & VANISH (6.75s - 13.70s) ==================== -->
+      <!-- ==================== SCENE 3: DATA (18.12s - 26.94s, cream) ==================== -->
+      <!-- Key scene: two labeled bars — 83% "pernah pakai saran AI" vs 21%
+           "percaya penuh" — with survey label, sample, and period readable.
+           The 77% is always scoped: "dari yang pernah pakai". -->
       <section id="s3" class="scene">
-        <!-- 3A: Cream background + 3D Glass Browser interleaved between back & front text -->
-        <div id="s3a">
-          <div class="s3a-top depth-back">
-            <span id="s3-w1" class="kw-dark">Di Chrome,</span>
-            <span id="s3-w2" class="kw-dark-bold">semua jendela</span>
-          </div>
-          <div class="s3a-bottom depth-front">
-            <span id="s3-w3" class="kw-orange-solid">ditutup.</span>
+        <div id="s3-text" class="depth-front">
+          <div id="s3-ta">
+            <span id="s3-w1" class="kword">Padahal, dari yang pernah pakai,</span>
+            <span id="s3-w2" class="kword"><b class="big-orange">77%</b> bilang hasilnya bagus.</span>
+            <span id="s3-w3" class="kword">tapi percaya penuh cuma <b class="hl-orange">21%.</b></span>
           </div>
         </div>
-
-        <!-- 3B: Black background + Laser Strike -->
-        <div id="s3b">
-          <div class="s3b-items depth-front">
-            <div id="s3-row-hist" class="vanish-line">
-              <span>Riwayat browsing</span>
-              <svg viewBox="0 0 760 40"><path id="s3-slash1" d="M10 26 L750 14" stroke="#ff6b35" stroke-width="10" stroke-linecap="round"/></svg>
-            </div>
-            <div id="s3-row-cook" class="vanish-line">
-              <span>Cookies sesi</span>
-              <svg viewBox="0 0 600 40"><path id="s3-slash2" d="M10 26 L590 14" stroke="#a579e3" stroke-width="10" stroke-linecap="round"/></svg>
-            </div>
+        <div id="s3-scope" class="depth-front"><span>DARI YANG PERNAH PAKAI</span></div>
+        <div id="s3-bars" class="depth-front">
+          <div class="s3-bar-group">
+            <div id="s3-num1" class="s3-num">83%</div>
+            <div class="s3-track"><div id="s3-bar1" class="s3-bar s3-bar-violet"></div></div>
+            <div class="s3-cat">pernah pakai<br />saran AI</div>
           </div>
-          <div id="s3-not-saved" class="depth-front">NGGAK DISIMPAN</div>
+          <div class="s3-bar-group">
+            <div id="s3-num2" class="s3-num">21%</div>
+            <div class="s3-track"><div id="s3-bar2" class="s3-bar s3-bar-orange"></div></div>
+            <div class="s3-cat">percaya<br />penuh</div>
+          </div>
         </div>
+        <div id="s3-compare" class="depth-front">Bank utama 49% &middot; Penasihat keuangan 27% &mdash; percaya penuh</div>
+        <div id="s3-survey" class="depth-front">UOB ACSS 2026 &middot; n=1.000 &middot; Juni 2026</div>
       </section>
 
-      <!-- ==================== SCENE 4: REMAINS (13.70s - 16.70s) ==================== -->
+      <!-- ==================== SCENE 4: CLOSING (26.94s - 36.00s, dark) ==================== -->
+      <!-- AI as assistant, human decides. Closing question + brand outro over
+           the music-only tail. -->
       <section id="s4" class="scene">
-        <div class="s4-top depth-back">
-          <span id="s4-w1" class="kw-dark">Tapi</span>
-          <span id="s4-w2" class="kw-orange-solid">file download</span>
-        </div>
-        <div class="s4-mid depth-back">
-          <span id="s4-w3" class="kw-dark">dan</span>
-          <span id="s4-w4" class="kw-purple-solid">bookmark</span>
-        </div>
-        <div class="s4-bottom depth-front">
-          <span id="s4-w5">TETAP ADA.</span>
-        </div>
-      </section>
-
-      <!-- ==================== SCENE 5: 3D NETWORK PULL-BACK (16.70s - 22.85s) ==================== -->
-      <section id="s5" class="scene">
-        <div id="s5-top-label" class="depth-front">
-          <span id="s5-w1" class="kw-orange">Situs</span>
-          <span id="s5-w2" class="kw-white">yang lu kunjungi</span>
-        </div>
-        <div id="s5-mid-label" class="depth-front">
-          <span id="s5-w3" class="kw-white-dim">dan</span>
-          <span id="s5-w4" class="kw-purple">pengelola jaringan</span>
-        </div>
-        <div id="s5-bot-label" class="depth-front">
-          <span id="s5-w5" class="kw-white">masih mungkin</span>
-          <span id="s5-w6" class="kw-orange-big">mengamati.</span>
-        </div>
-      </section>
-
-      <!-- ==================== SCENE 6: SHARED DEVICE HALFTONE (22.85s - 28.60s) ==================== -->
-      <section id="s6" class="scene">
-        <div id="s6-circle-text" class="depth-front">
-          <div class="s6-c1">
-            <span id="s6-w1">Incognito</span>
-            <span id="s6-w2" class="red-or">berguna</span>
+        <div id="s4-text" class="depth-front">
+          <div id="s4-ta">
+            <span id="s4-w1" class="kword">Jadi AI dipakai buat bantu cari info,</span>
+            <span id="s4-w2" class="kword">keputusan tetap <b class="hl-orange">di tangan lu.</b></span>
           </div>
-          <div class="s6-c2">
-            <span id="s6-w3">batasi jejak</span>
+          <div id="s4-tc">
+            <span id="s4-w3" class="kword big-orange">Lu sendiri pernah nurut saran AI soal duit?</span>
           </div>
         </div>
-        <div id="s6-bottom-text" class="depth-front">
-          <span id="s6-w4">di perangkat</span>
-          <span id="s6-w5">bersama.</span>
+        <div id="s4-cards" class="depth-front">
+          <div id="s4-ai" class="s4-card">
+            <div class="s4-card-top">AI</div>
+            <div class="s4-card-tag">ASISTEN</div>
+            <div class="s4-card-sub">kasih saran</div>
+          </div>
+          <div id="s4-arrow" class="s4-arrow">&rarr;</div>
+          <div id="s4-dec" class="s4-card s4-card-dec">
+            <div class="s4-card-top">&#10003;</div>
+            <div class="s4-card-tag">KEPUTUSAN</div>
+            <div class="s4-card-sub">di tangan lu</div>
+          </div>
         </div>
-      </section>
-
-      <!-- ==================== SCENE 7: OUTRO (28.60s - 34.00s) ==================== -->
-      <section id="s7" class="scene">
-        <div id="s7-lead" class="depth-back">Lu selama ini ngira incognito</div>
-        <div id="s7-w1-wrap" class="depth-back">
-          <span id="s7-w1">NYEMBUNYIIN</span>
-        </div>
-        <div id="s7-w2-wrap" class="depth-front">
-          <span id="s7-w2">APA?</span>
-        </div>
-        <div id="s7-foot" class="depth-front">
-          <div id="s7-src">Sumber: Google Chrome Help</div>
-          <div id="s7-brand">FACT<span>·</span></div>
+        <div id="s4-outro" class="depth-front">
+          <div id="s4-brand">FACT<span>·</span></div>
+          <div id="s4-src">Sumber: UOB ACSS 2026</div>
         </div>
       </section>
     </main>
@@ -170,7 +143,7 @@
 <nav id="controls">
   <button id="play">Putar</button>
   <button id="sound">Suara: mati</button>
-  <input id="scrub" type="range" min="0" max="34" step="0.0333333333" value="0" />
+  <input id="scrub" type="range" min="0" max="36" step="0.0333333333" value="0" />
   <output id="control-time">0.00s</output>
 </nav>
 <script type="module" src="bootstrap.mjs"></script>

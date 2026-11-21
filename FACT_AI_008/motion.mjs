@@ -1,4 +1,3 @@
-import { create3DStage } from './scene3d.mjs';
 import { create2DFX } from './halftone.mjs';
 
 const cfg = window.factEpisode;
@@ -15,13 +14,13 @@ await Promise.all([
 ]);
 await document.fonts.ready;
 
-const stage3D = create3DStage(id('gl-canvas'));
 const stage2D = create2DFX(id('fx-canvas'), id('fx-top-canvas'));
 
 const clamp = (x, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x));
 const mix = (a, b, u) => a + (b - a) * u;
 const easeOut = gsap.parseEase('power3.out');
 const easeInOut = gsap.parseEase('power2.inOut');
+const easeBack = gsap.parseEase('back.out(1.8)');
 const p = (t, a, b, e = easeOut) => e(clamp((t - a) / (b - a)));
 
 const css = (node, props) => Object.assign((typeof node === 'string' ? id(node) : node).style, props);
@@ -58,12 +57,18 @@ function wordBounce(elId, t, start, peak, settle, scalePop = 0.08) {
   });
 }
 
-const slash1 = id('s3-slash1');
-const slash2 = id('s3-slash2');
-const s1Len = slash1.getTotalLength();
-const s2Len = slash2.getTotalLength();
-slash1.style.strokeDasharray = String(s1Len);
-slash2.style.strokeDasharray = String(s2Len);
+// Whisper beat spans (vo_words_008.json, 90 words, lang id prob 1.0):
+//   B1 hook   0.00-9.06  ("83%" 0.00-1.38; "nurut" 2.74; "21%" 5.48-6.44; "Kok bisa?" 8.28-9.06)
+//   B2 setup  9.60-17.80 ("Ini survei UOB" 9.60-10.74; "bandingin produk bank" 13.82-15.22;
+//                         "baca dokumen keuangan" 15.42-16.52; "ngatur anggaran" 16.52-17.80)
+//   B3 data   18.12-26.94 ("Padahal dari yang pernah pakai" 18.12-19.52;
+//                         "tujuh puluh tujuh persen" 19.74-20.56;
+//                         "tapi percaya penuh cuma 21%" 22.10-24.60;
+//                         "di bawah bank utama dan penasihat keuangan" 24.60-26.94)
+//   B4 close  26.94-34.88 ("Jadi AI dipakai buat bantu cari info" 26.94-30.16;
+//                         "keputusan tetap di tangan lu" 30.16-32.28;
+//                         "Lu sendiri pernah nurut saran AI soal duit?" 32.78-34.88)
+//   Outro music-only 34.88-36.0.
 
 function draw(time) {
   const t = clamp(time, 0, D);
@@ -71,144 +76,133 @@ function draw(time) {
   css('frame', { transform: `translate(-50%,-50%) scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})` });
 
   // Background & header auto-contrast (Cream vs Black)
-  const isCream = t < 2.70 || (t >= 6.75 && t < 10.35) || (t >= 13.70 && t < 16.70);
+  // Cream: hook 0-9.60, data 18.12-26.94. Dark: setup + closing.
+  const isCream = t < 9.60 || (t >= 18.12 && t < 26.94);
   id('bg-layer').className = isCream ? 'cream' : 'dark';
   id('top-header').className = isCream ? 'on-cream' : 'on-dark';
 
-  // Render procedural 2D FX (bg + unified top grain/bloom) & Three.js 3D stage
+  // Render procedural 2D FX (bg grid + unified top grain/bloom)
   stage2D.renderAt(t);
-  stage3D.renderAt(t);
 
   // Active scenes
-  const inS1 = t < 2.70;
-  const inS2 = t >= 2.70 && t < 6.75;
-  const inS3 = t >= 6.75 && t < 13.70;
-  const inS4 = t >= 13.70 && t < 16.70;
-  const inS5 = t >= 16.70 && t < 22.85;
-  const inS6 = t >= 22.85 && t < 28.60;
-  const inS7 = t >= 28.60;
+  const inS1 = t < 9.60;
+  const inS2 = t >= 9.60 && t < 18.12;
+  const inS3 = t >= 18.12 && t < 26.94;
+  const inS4 = t >= 26.94;
 
   css('s1', { display: inS1 ? 'block' : 'none' });
   css('s2', { display: inS2 ? 'block' : 'none' });
   css('s3', { display: inS3 ? 'block' : 'none' });
   css('s4', { display: inS4 ? 'block' : 'none' });
-  css('s5', { display: inS5 ? 'block' : 'none' });
-  css('s6', { display: inS6 ? 'block' : 'none' });
-  css('s7', { display: inS7 ? 'block' : 'none' });
 
   // Continuous subtle breathing motion for text layers
   const driftX = Math.sin(t * 0.9) * 3.5;
   const driftY = Math.cos(t * 0.7) * 3.5;
 
-  // ==================== 1. HOOK (0.00s - 2.70s) ====================
+  // ==================== 1. HOOK (0.00s - 9.60s) ====================
+  // Someone asks an AI about money, then follows its advice.
   if (inS1) {
-    const camS = mix(0.84, 1.05, p(t, 0.0, 2.35, easeOut));
-    const camTf = `translate3d(${driftX}px,${driftY}px,0) scale(${camS})`;
-    css('s1-back', { transform: camTf });
-    css('s1-front', { transform: camTf });
+    css('s1-text', { transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    wordBlur('s1-w1', t, 0.00, 0.30, 16);
+    wordBlur('s1-w2', t, 2.12, 2.42, 16);
+    wordBlur('s1-w3', t, 4.92, 5.22, 16);
+    wordBounce('s1-w4', t, 8.28, 8.52, 8.82, 0.12);
 
-    wordBlur('s1-w1', t, 0.25, 0.58, 16);
-    wordBlur('s1-w2', t, 0.85, 1.15, 16);
-    wordBounce('s1-w3', t, 1.18, 1.42, 1.72, 0.12);
-
-    // 4-frame strobe flicker cut into Scene 2 (2.46s - 2.68s)
-    let strobe = 0;
-    if (t >= 2.46 && t < 2.50) strobe = 0.55;
-    else if (t >= 2.50 && t < 2.55) strobe = 1.0;
-    else if (t >= 2.55 && t < 2.60) strobe = 0.0;
-    else if (t >= 2.60 && t < 2.65) strobe = 0.65;
-    else if (t >= 2.65) strobe = 1.0;
-    css('s1-strobe', { opacity: String(strobe) });
-    css('top-header', { opacity: String(strobe >= 0.99 ? 0 : 1) });
-  } else {
-    css('top-header', { opacity: '1' });
+    // Phone slides in; chat bubbles appear as the words are spoken.
+    const phU = p(t, 0.50, 0.90, easeOut);
+    css('s1-phone', {
+      opacity: String(p(t, 0.50, 0.80)),
+      transform: `translate3d(0,${mix(40, 0, phU)}px,0) scale(${mix(0.94, 1, phU)})`
+    });
+    css('s1-bubble-user', { opacity: String(p(t, 1.38, 1.68)) });
+    css('s1-bubble-ai', { opacity: String(p(t, 2.74, 3.04)) });
+    const folU = p(t, 3.36, 3.60, easeBack);
+    css('s1-follow', {
+      opacity: String(p(t, 3.36, 3.56)),
+      transform: `scale(${mix(0.6, 1, folU)})`
+    });
   }
 
-  // ==================== 2. PIVOT BLOOM (2.70s - 6.75s) ====================
+  // ==================== 2. SETUP (9.60s - 18.12s) ====================
+  // The survey behind the numbers + three uses, each revealed as spoken.
   if (inS2) {
-    const showA = t >= 2.78 && t < 4.10;
-    const showB = t >= 4.18 && t < 6.72;
-    css('s2-bloom-a', { display: showA ? 'block' : 'none', transform: `translate3d(${driftX}px,${driftY}px,0)` });
-    css('s2-bloom-b', { display: showB ? 'block' : 'none', transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    css('s2-text', { transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    wordBlur('s2-w1', t, 9.60, 9.90, 16);
+    wordBlur('s2-w2', t, 12.60, 12.90, 16);
+    css('s2-survey', { opacity: String(p(t, 10.74, 11.04)) });
 
-    if (showA) {
-      wordBounce('s2-w1', t, 2.82, 3.05, 3.30, 0.06);
-      wordBounce('s2-w2', t, 3.30, 3.55, 3.85, 0.10);
-    }
-    if (showB) {
-      wordBounce('s2-w3', t, 4.18, 4.42, 4.70, 0.06);
-      wordBounce('s2-w4', t, 4.65, 4.88, 5.15, 0.04);
-      wordBounce('s2-w5', t, 5.05, 5.28, 5.55, 0.06);
-      wordBounce('s2-w6', t, 5.42, 5.68, 6.00, 0.14);
+    // One row per use, sliding in from the left at its spoken moment.
+    const uses = [
+      ['s2-use1', 13.82, 14.20],
+      ['s2-use2', 15.42, 15.80],
+      ['s2-use3', 16.52, 16.90]
+    ];
+    for (const [elId, a, b] of uses) {
+      const u = p(t, a, b, easeOut);
+      css(elId, {
+        opacity: String(u),
+        transform: `translate3d(${mix(-48, 0, u)}px,0,0)`
+      });
     }
   }
 
-  // ==================== 3. BROWSER CLOSE & VANISH (6.75s - 13.70s) ====================
+  // ==================== 3. DATA (18.12s - 26.94s) ====================
+  // Key scene: two labeled bars — 83% "pernah pakai saran AI" (violet, tall)
+  // vs 21% "percaya penuh" (orange, short). The 77% is always scoped
+  // "dari yang pernah pakai". Survey label/sample/period readable throughout.
   if (inS3) {
-    const in3A = t < 10.35;
-    const in3B = t >= 10.42;
-    css('s3a', { display: in3A ? 'block' : 'none' });
-    css('s3b', { display: in3B ? 'block' : 'none' });
+    css('s3-text', { transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    wordBlur('s3-w1', t, 18.12, 18.42, 16);
+    wordBlur('s3-w2', t, 19.74, 20.04, 16);
+    wordBlur('s3-w3', t, 22.10, 22.40, 16);
+    css('s3-scope', { opacity: String(p(t, 19.74, 20.04)) });
 
-    if (in3A) {
-      wordBlur('s3-w1', t, 6.90, 7.35, 16);
-      wordBlur('s3-w2', t, 7.75, 8.30, 16);
-      wordBounce('s3-w3', t, 8.95, 9.22, 9.55, 0.12);
-    }
+    // 83% bar grows as the beat opens; 21% bar grows when "tapi percaya
+    // penuh cuma 21%" is spoken (22.10s). Numbers fade in with the bars.
+    const b1U = p(t, 18.12, 19.30, easeOut);
+    css('s3-bar1', { transform: `scaleY(${Math.max(b1U, 0.001)})` });
+    css('s3-num1', { opacity: String(p(t, 18.60, 18.90)) });
+    const b2U = p(t, 22.10, 22.90, easeOut);
+    css('s3-bar2', { transform: `scaleY(${Math.max(b2U, 0.001)})` });
+    css('s3-num2', { opacity: String(p(t, 22.50, 22.80)) });
 
-    if (in3B) {
-      const dim = p(t, 11.75, 12.25, easeInOut);
-      wordBounce('s3-row-hist', t, 10.45, 10.72, 11.00, 0.06);
-      wordBounce('s3-row-cook', t, 11.15, 11.42, 11.70, 0.06);
-      css('s3-row-hist', { opacity: String(p(t, 10.45, 10.62) * (1 - 0.62 * dim)), filter: dim > 0 ? `blur(${dim * 2.5}px)` : 'none' });
-      css('s3-row-cook', { opacity: String(p(t, 11.15, 11.32) * (1 - 0.62 * dim)), filter: dim > 0 ? `blur(${dim * 2.5}px)` : 'none' });
-
-      css(slash1, { strokeDashoffset: String(s1Len * (1 - p(t, 11.45, 11.95, easeOut))) });
-      css(slash2, { strokeDashoffset: String(s2Len * (1 - p(t, 11.70, 12.20, easeOut))) });
-      wordBounce('s3-not-saved', t, 12.20, 12.46, 12.80, 0.14);
-    }
+    // Sourced comparison (Bareksa, full-trust): bank utama 49%,
+    // penasihat keuangan 27% — appears with "di bawah bank utama..." (24.60).
+    css('s3-compare', { opacity: String(p(t, 24.60, 24.90)) });
+    css('s3-survey', { opacity: String(p(t, 18.12, 18.50)) });
   }
 
-  // ==================== 4. REMAINS (13.70s - 16.70s) ====================
+  // ==================== 4. CLOSING (26.94s - 36.00s) ====================
+  // AI as assistant, human decides. Closing question + brand outro over the
+  // music-only tail (34.88-36.0).
   if (inS4) {
-    wordBlur('s4-w1', t, 13.80, 14.08, 14);
-    wordBounce('s4-w2', t, 14.02, 14.28, 14.58, 0.10);
-    wordBlur('s4-w3', t, 14.95, 15.20, 14);
-    wordBounce('s4-w4', t, 15.15, 15.40, 15.68, 0.10);
-    wordBounce('s4-w5', t, 15.55, 15.80, 16.10, 0.14);
-  }
+    css('s4-ta', { display: t < 32.78 ? 'block' : 'none' });
+    css('s4-tc', { display: t >= 32.78 ? 'block' : 'none' });
+    css('s4-text', { transform: `translate3d(${driftX}px,${driftY}px,0)` });
+    wordBlur('s4-w1', t, 26.94, 27.24, 16);
+    wordBlur('s4-w2', t, 30.16, 30.46, 16);
+    wordBounce('s4-w3', t, 32.78, 33.02, 33.32, 0.12);
 
-  // ==================== 5. 3D NETWORK PULL-BACK (16.70s - 22.85s) ====================
-  if (inS5) {
-    wordBounce('s5-w1', t, 16.82, 17.10, 17.40, 0.10);
-    wordBlur('s5-w2', t, 17.25, 17.75, 16);
-    wordBlur('s5-w3', t, 18.60, 18.90, 12);
-    wordBounce('s5-w4', t, 18.85, 19.15, 19.50, 0.10);
-    wordBlur('s5-w5', t, 20.15, 20.60, 14);
-    wordBounce('s5-w6', t, 20.75, 21.05, 21.40, 0.12);
-  }
+    // AI card slides in; decision card pops when "keputusan tetap di tangan
+    // lu" is spoken (30.16s). Both fade out for the closing question.
+    const cardsFade = 1 - p(t, 32.78, 33.20);
+    const aiU = p(t, 26.94, 27.40, easeOut);
+    css('s4-ai', {
+      opacity: String(p(t, 26.94, 27.24) * cardsFade),
+      transform: `translate3d(${mix(-320, 0, aiU)}px,0,0)`
+    });
+    css('s4-arrow', { opacity: String(p(t, 28.50, 28.80) * cardsFade) });
+    const decU = p(t, 30.16, 30.60, easeBack);
+    css('s4-dec', {
+      opacity: String(p(t, 30.16, 30.46) * cardsFade),
+      transform: `scale(${mix(0.7, 1, decU)})`,
+      boxShadow: t >= 30.16 ? '0 0 44px rgba(255,99,43,.55)' : 'none'
+    });
 
-  // ==================== 6. SHARED DEVICE HALFTONE (22.85s - 28.60s) ====================
-  if (inS6) {
-    const breath = Math.sin((t - 22.80) * 1.4) * 0.008;
-    const zoom = 0.72 + 0.30 * (1 - Math.pow(1 - Math.min(1, ((t - 22.80) / 5.75) * 2.2), 3)) + breath;
-    css('s6-circle-text', { transform: `translate3d(${Math.sin(t * 0.8) * 6}px,${Math.cos(t * 0.65) * 6}px,0) scale(${zoom})` });
-
-    css('s6-w1', { opacity: String(p(t, 22.98, 23.35, easeOut)) });
-    css('s6-w2', { opacity: String(p(t, 23.40, 23.85, easeOut)) });
-    css('s6-w3', { opacity: String(p(t, 24.45, 25.05, easeOut)) });
-
-    wordBounce('s6-w4', t, 25.60, 25.92, 26.25, 0.08);
-    wordBounce('s6-w5', t, 26.40, 26.72, 27.10, 0.12);
-  }
-
-  // ==================== 7. OUTRO (28.60s - 34.00s) ====================
-  if (inS7) {
-    wordBlur('s7-lead', t, 28.80, 29.40, 18);
-    wordBounce('s7-w1', t, 29.80, 30.12, 30.50, 0.08);
-    wordBounce('s7-w2', t, 30.40, 30.72, 31.15, 0.14);
-    const fU = p(t, 31.40, 32.15, easeOut);
-    css('s7-foot', { opacity: String(fU), transform: `translate3d(${driftX * 0.5}px,${(1 - fU) * 18}px,0)` });
+    // Outro: brand + source under the closing question.
+    css('s4-outro', { display: t >= 32.78 ? 'block' : 'none' });
+    css('s4-brand', { opacity: String(p(t, 33.50, 33.80)) });
+    css('s4-src', { opacity: String(p(t, 33.80, 34.10)) });
   }
 
   $('#scrub').value = t;

@@ -1,0 +1,17 @@
+{
+  "created": "2026-11-21T03:33:19.540Z",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 36,
+  "frames": 1080,
+  "captureSeconds": 1113.158571406,
+  "encodeSeconds": 302.71249708100015,
+  "totalSeconds": 1469.156564981,
+  "deterministicSeek": true,
+  "byteExact": true,
+  "changedPixels": 0,
+  "seekHash": "c8736662bede32ba46471b02c82fdedaa556e9b40a2a7a08d6621a31fe79d1fe",
+  "output": "output/FACT_AI_008_UOB_AI_final.mp4",
+  "visualOutput": "output/FACT_AI_008_visual.mp4"
+}

@@ -83,74 +83,6 @@ export function create2DFX(bgCanvas, topCanvas) {
     ctx.restore();
   }
 
-  // Stylized halftone dual-user silhouette for Scene 6 (Shared Device)
-  function drawHalftoneShared(t) {
-    const prog = Math.max(0, Math.min(1, (t - 22.80) / 5.75));
-    const breath = Math.sin((t - 22.80) * 1.4) * 0.008;
-    const zoom = 0.72 + 0.30 * (1 - Math.pow(1 - Math.min(1, prog * 2.2), 3)) + breath;
-    ctx.save();
-    ctx.translate(540 + Math.sin(t * 0.8) * 6, 940 + Math.cos(t * 0.65) * 6);
-    ctx.scale(zoom, zoom);
-
-    const glow = ctx.createRadialGradient(0, -300, 140, 0, -300, 460);
-    glow.addColorStop(0, 'rgba(255,255,255,0.36)');
-    glow.addColorStop(0.5, 'rgba(165,121,227,0.18)');
-    glow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(0, -300, 460, 0, Math.PI * 2);
-    ctx.fill();
-
-    const spacing = 16;
-    for (let gx = -340; gx <= 340; gx += spacing) {
-      for (let gy = -80; gy <= 380; gy += spacing) {
-        const shoulderTop = -60 + 0.0014 * gx * gx;
-        if (gy < shoulderTop) continue;
-        const edgeX = 1 - Math.max(0, (Math.abs(gx) - 210) / 130);
-        const edgeY = 1 - Math.max(0, (gy - 210) / 170);
-        const density = Math.max(0, Math.min(1, edgeX * edgeY));
-        if (density <= 0.05) continue;
-
-        const inCollar = Math.abs(gx) < (110 - (gy + 60) * 0.45) && gy < 170;
-        const inTie = Math.abs(gx) < 22 && gy >= -40 && gy < 230;
-        let r = 2.6 * density;
-        let col = 'rgba(235, 228, 245, 0.82)';
-        if (inCollar && !inTie) {
-          r = 4.8 * density;
-          col = 'rgba(255, 255, 255, 0.95)';
-        } else if (inTie) {
-          r = 4.2 * density;
-          col = 'rgba(255, 133, 81, 0.95)';
-        }
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        ctx.arc(gx, gy, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.shadowColor = 'rgba(255,255,255,0.68)';
-    ctx.shadowBlur = 44;
-    ctx.beginPath();
-    ctx.arc(0, -300, 228, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    const ghostU = Math.max(0, Math.min(1, (t - 24.8) / 0.8));
-    if (ghostU > 0.01) {
-      ctx.globalAlpha = 0.28 * ghostU;
-      ctx.strokeStyle = '#a579e3';
-      ctx.lineWidth = 4;
-      ctx.setLineDash([10, 10]);
-      ctx.beginPath();
-      ctx.arc(230, -230, 118, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    ctx.restore();
-  }
-
   function renderTopOverlay(t, isCream) {
     if (!topCtx) return;
     topCtx.clearRect(0, 0, W, H);
@@ -196,12 +128,9 @@ export function create2DFX(bgCanvas, topCanvas) {
   return {
     renderAt(t) {
       ctx.clearRect(0, 0, W, H);
-      const isCream = t < 2.70 || (t >= 6.75 && t < 10.35) || (t >= 13.70 && t < 16.70);
+      const isCream = t < 9.60 || (t >= 18.12 && t < 26.94);
       if (isCream) {
         drawGrid(t, 1.0, false);
-      } else if (t >= 22.80 && t < 28.58) {
-        drawGrid(t, 0.45, true);
-        drawHalftoneShared(t);
       } else {
         drawGrid(t, 0.35, true);
       }
