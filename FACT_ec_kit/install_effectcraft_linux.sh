@@ -23,7 +23,7 @@ URL="https://github.com/storytold/effectcraft/releases/download/v${VER}/${ASSET}
 TMP="/tmp/${ASSET}"
 echo "Downloading ${URL}..."
 curl -fSL "$URL" -o "$TMP"
-tar -xzf "$TMP" -C "$DEST" --strip-components=1
+tar --no-same-owner -xzf "$TMP" -C "$DEST" --strip-components=1
 rm -f "$TMP"
 
 ln -sf "${DEST}/bin/effectcraft" "${BIN_DIR}/effectcraft"
