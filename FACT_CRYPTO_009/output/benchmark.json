@@ -1,1 +1,15 @@
-{"date":"2026-11-21","duration_s":32.0,"engine":"effectcraft-cli 0.24.1 (pure CPU)","episode":"FACT_CRYPTO_009","fps":30,"frames":960,"master_mb":35.6,"qa_seconds":15.2,"render_seconds":1256.07,"render_wall_seconds":1412.8,"resolution":"1080x1920","social_mb":24.0}
+{
+  "date": "2026-11-21",
+  "duration_s": 32.0,
+  "engine": "effectcraft-cli 0.24.1 (pure CPU)",
+  "episode": "FACT_CRYPTO_009",
+  "fps": 30,
+  "frames": 960,
+  "master_mb": 35.6,
+  "qa_seconds": 15.2,
+  "render_seconds": 1143.62,
+  "render_wall_seconds": 1298.7,
+  "resolution": "1080x1920",
+  "social_mb": 24.0,
+  "version": "v2 re-time"
+}

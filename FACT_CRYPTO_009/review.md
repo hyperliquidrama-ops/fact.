@@ -28,3 +28,7 @@ Hook tanya kenapa transaksi bisa dilihat → penutup menjawab: bukan anonim, cum
 ## Adegan kunci
 
 Tempel satu alamat ke block explorer → saldo + daftar transaksi muncul di layar; bandingkan dengan nomor rekening bank yang saldonya cuma bisa dilihat bank. Adegan ini yang bikin jawaban gampang dipahami.
+
+## Re-time v2 (2026-11-21 ~23:00 WIB)
+
+v1 render tayang di chat, user bilang visual nggak match sama VO. Diagnosis dari 4 frame mp4 v1: potongan scene di interval bulat (9,90/17,90/22,10) bukan di batas kalimat, teks ditempel ke awal scene bukan ke timestamp kata — visual meleset 0,5–1,5 dtk (mis. "BUKU KAS" masih di layar pas VO udah "Alamatnya bukan nama lu"). Pelajaran: QA stills 12 frame menyembunyikan error sinkron — frame-check QA sheet lawan timestamp kata Whisper wajib sebelum render. v2: semua potongan + snap digeser ke awal kata Whisper, SFX 38 cue, QA v2 + verify pre-render PASS, 12 frame dicek satu-satu dan nempel; render ulang 19 mnt 4 dtk (960 frame), verify final PASS, spot-check mp4 di 10,0/16,5/18,5/22,5 dtk cocok sama kata yang diucapin. Jadwal Buffer 22 Nov 11:00 diganti ke video v2.
