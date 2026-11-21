@@ -8,11 +8,19 @@ __pycache__/
 # Heavy render outputs & regenerable intermediates
 **/output/frames/
 **/output/selected/
+**/output/qa/
+**/output_v3/qa/
+**/.hyperframes/
 **/ref_frames/
 **/assets/sfx-bed.wav
+**/assets/sfx-stopmotion.wav
+**/assets/master-audio.wav
 **/assets/pilot-sound.wav
 *.mp4
 *.zip
+*.ecproj
+.episode_bundled.jsx
+FACT_AI_008_benchmark/
 
 # Loose raw reference / duplicate root files (episode audio lives in <episode>/assets/)
 From Klickpin.com-*
