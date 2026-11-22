@@ -1,7 +1,7 @@
-Belanja delapan puluh ribu. Lu pilih cashback lima puluh persen, maksimal sepuluh ribu, atau diskon langsung lima belas ribu?
+Cashback lima puluh persen atau potongan lima belas ribu?
 
-Anggap dua-duanya bisa dipakai dan lu cuma boleh pilih satu. Separuh dari delapan puluh ribu itu empat puluh ribu.
+Di belanjaan ini, diskon langsung menang lima ribu.
 
-Tapi coba lihat tulisan kecilnya. Cashback yang masuk mentok sepuluh ribu. Kalau pilih diskon, potongannya lima belas ribu.
+Nih, lihat struknya. Totalnya delapan puluh ribu. Separuhnya memang empat puluh ribu, tapi cashback-nya maksimal sepuluh ribu.
 
-Di struk ini, diskon langsung menang lima ribu. Lain kali lihat batas cashback-nya dulu sebelum kepincut persennya.
+Kalau ambil diskon, lima belas ribu langsung dipotong di kasir. Kalau ambil cashback, yang balik cuma sepuluh ribu.

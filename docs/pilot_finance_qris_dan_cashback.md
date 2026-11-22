@@ -15,8 +15,10 @@ Mulai dari 012 (masalah di kasir), lalu 013 (tebak promo). Keduanya siap masuk t
 [Naskah siap baca](../FACT_FINANCE_013/script.md) · [Blok VO dan arahan baca](../FACT_FINANCE_013/vo-studio.md)
 
 - **Pertanyaan dan jawaban.** Pada belanja Rp80.000, pilih satu promo. Asumsikan keduanya berlaku, cashback bernilai penuh, dan syarat lain setara. Separuh dari Rp80.000 adalah Rp40.000, tetapi batas promo membuat cashback bernilai Rp10.000. Potongan langsung Rp15.000 memberi manfaat Rp5.000 lebih besar.
-- **Adegan.** Buka dengan struk dan kedua voucher. Tampilkan “maks. Rp10.000” cukup besar sejak frame pertama. Beri jeda untuk memilih. Baru perlihatkan perhitungan, lalu sorot selisih Rp5.000. Bedakan potongan di kasir dan cashback yang diterima kemudian. Tandai sebagai contoh hitungan.
-- **Hipotesis.** Kesempatan menebak mendorong penonton bertahan sampai nominal akhir muncul. Bandingkan dengan video diskon bertingkat, termasuk posisi penurunan retensi jika grafik tersedia.
+- **Pembuka (target 0–3 detik).** Perlihatkan struk Rp80.000 dan dua voucher. Tulisan “maks. Rp10.000” terbaca sejak frame pertama. VO menanyakan pilihan.
+- **Pilihan (3–5 detik).** Pertahankan dua voucher untuk satu ketukan agar penonton sempat memilih.
+- **Jawaban (5–9 detik).** Saat VO menyebut pemenang, sorot voucher diskon dan selisih Rp5.000. Setelah itu perlihatkan cara menghitung cashback dan sorot batasnya. Tandai sebagai contoh hitungan. Sesuaikan cut dengan rekaman VO.
+- **Hipotesis.** Membuka jawaban lebih awal memberi lebih banyak penonton kesempatan melihat hasil dan alasannya. Bandingkan retensi pada detik jawaban muncul dengan episode diskon bertingkat pada platform dan umur posting yang sama jika grafik tersedia. Pada episode itu, [total struk muncul di detik 19,60](../FACT_FINANCE_002/scene3d.mjs).
 
 ## Pengukuran setelah tayang
 
