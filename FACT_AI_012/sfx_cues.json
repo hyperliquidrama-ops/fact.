@@ -1,0 +1,68 @@
+{
+  "episode": "FACT_AI_012",
+  "duration": 33.5,
+  "cues": [
+    {"type": "paper_slap",     "at": 0.26,  "vol": 0.24, "pan": 0.14,  "note": "S1A thermal receipt printer lands on desk"},
+    {"type": "marker_scratch", "at": 0.98,  "vol": 0.18, "length": 0.34, "pan": -0.10, "note": "S1A orange oval draw around STRUK PALSU"},
+    {"type": "shutter_snap",   "at": 1.28,  "vol": 0.22, "pan": -0.16, "note": "S1A BUATAN AI tag pill snaps on struk"},
+
+    {"type": "paper_whip",     "at": 2.44,  "vol": 0.22, "length": 0.30, "pan": 0.16,  "note": "S1A->S1B 3D Page Curl"},
+    {"type": "paper_slap",     "at": 2.74,  "vol": 0.24, "pan": 0.0,   "note": "S1B POS terminal lands on darkroom desk"},
+    {"type": "shutter_snap",   "at": 2.76,  "vol": 0.21, "pan": -0.12, "note": "S1B HITUNGAN snap"},
+    {"type": "stamp_thud",     "at": 3.12,  "vol": 0.24, "pan": 0.06,  "note": "S1B DETIK heavy snap"},
+    {"type": "flip_tick",      "at": 4.10,  "vol": 0.16, "freq": 1980, "pan": -0.10, "note": "S1B Kelihatan italic snap"},
+    {"type": "marker_scratch", "at": 4.56,  "vol": 0.18, "length": 0.34, "pan": 0.05,  "note": "S1B ASLI BANGET underline"},
+
+    {"type": "paper_whip",     "at": 5.84,  "vol": 0.20, "length": 0.24, "pan": -0.12, "note": "S1B->S2 analog film burn"},
+    {"type": "paper_slap",     "at": 6.36,  "vol": 0.24, "pan": 0.12,  "note": "S2 calculator lands on cream desk"},
+    {"type": "marker_scratch", "at": 7.16,  "vol": 0.19, "length": 0.34, "pan": -0.08, "note": "S2 NEBAK ANGKA highlighter"},
+    {"type": "shutter_snap",   "at": 7.54,  "vol": 0.20, "pan": 0.06,  "note": "S2 angka emphasis snap"},
+    {"type": "paper_slap",     "at": 9.02,  "vol": 0.22, "pan": -0.14, "note": "S2 BUKAN BACA BENERAN dark card slap"},
+    {"type": "marker_scratch", "at": 9.36,  "vol": 0.18, "length": 0.30, "pan": 0.04,  "note": "S2 BENERAN strike underline"},
+
+    {"type": "paper_whip",     "at": 10.20, "vol": 0.21, "length": 0.18, "pan": 0.0,   "note": "S2->S3A radial zoom punch"},
+    {"type": "paper_slap",     "at": 10.70, "vol": 0.23, "pan": 0.10,  "note": "S3A receipt roll lands"},
+    {"type": "shutter_snap",   "at": 11.48, "vol": 0.22, "pan": -0.10, "note": "S3A RAPI snap"},
+    {"type": "flip_tick",      "at": 12.30, "vol": 0.18, "freq": 1820, "pan": -0.22, "note": "S3A NAMA TOKO pill tick"},
+    {"type": "flip_tick",      "at": 13.14, "vol": 0.18, "freq": 2120, "pan": 0.0,   "note": "S3A TANGGAL pill tick"},
+    {"type": "flip_tick",      "at": 13.80, "vol": 0.19, "freq": 2420, "pan": 0.22,  "note": "S3A PAJAK pill tick"},
+
+    {"type": "paper_whip",     "at": 14.54, "vol": 0.24, "length": 0.28, "pan": 0.0,   "note": "S3A->S3B horizontal serrated paper tear"},
+    {"type": "paper_slap",     "at": 14.90, "vol": 0.23, "pan": -0.10, "note": "S3B POS terminal macro lands"},
+    {"type": "stamp_thud",     "at": 15.62, "vol": 0.25, "pan": 0.0,   "note": "S3B ADA TRANSAKSINYA heavy thud"},
+    {"type": "marker_scratch", "at": 15.66, "vol": 0.19, "length": 0.34, "pan": 0.08,  "note": "S3B strike slash draw"},
+
+    {"type": "paper_whip",     "at": 16.82, "vol": 0.22, "length": 0.18, "pan": 0.18,  "note": "S3B->S4A horizontal whip out"},
+    {"type": "paper_slap",     "at": 17.30, "vol": 0.23, "pan": 0.12,  "note": "S4A receipt printer macro lands on AppZen"},
+    {"type": "shutter_snap",   "at": 18.32, "vol": 0.20, "pan": -0.10, "note": "S4A STRUK PALSU snap"},
+    {"type": "shutter_snap",   "at": 19.78, "vol": 0.23, "pan": 0.0,   "note": "S4A 2025 snap"},
+    {"type": "marker_scratch", "at": 19.80, "vol": 0.18, "length": 0.32, "pan": 0.06,  "note": "S4A SEPTEMBER 2025 underline"},
+
+    {"type": "paper_whip",     "at": 20.74, "vol": 0.22, "length": 0.30, "pan": -0.18, "note": "S4A->S4B reverse 3D Page Curl"},
+    {"type": "stamp_thud",     "at": 20.98, "vol": 0.26, "pan": 0.0,   "note": "S4B 14% impact thud"},
+    {"type": "marker_scratch", "at": 21.04, "vol": 0.19, "length": 0.34, "pan": -0.06, "note": "S4B orange oval around 14%"},
+    {"type": "paper_slap",     "at": 21.12, "vol": 0.24, "pan": 0.14,  "note": "S4B percent-14 card lands"},
+    {"type": "shutter_snap",   "at": 21.96, "vol": 0.21, "pan": -0.10, "note": "S4B BUATAN AI snap"},
+
+    {"type": "paper_whip",     "at": 22.86, "vol": 0.21, "length": 0.18, "pan": 0.0,   "note": "S4B->S5 vertical whip out"},
+    {"type": "paper_slap",     "at": 23.32, "vol": 0.22, "pan": -0.10, "note": "S5 percent-14 comparison card lands"},
+    {"type": "shutter_snap",   "at": 23.60, "vol": 0.23, "pan": 0.0,   "note": "S5 0% snap"},
+    {"type": "marker_scratch", "at": 23.82, "vol": 0.17, "length": 0.30, "pan": 0.08,  "note": "S5 0% underline and compare arrows"},
+
+    {"type": "paper_whip",     "at": 24.72, "vol": 0.21, "length": 0.26, "pan": 0.14,  "note": "S5->S6 diagonal linear paper wipe"},
+    {"type": "paper_slap",     "at": 25.08, "vol": 0.23, "pan": 0.12,  "note": "S6 calculator lands"},
+    {"type": "marker_scratch", "at": 27.26, "vol": 0.19, "length": 0.32, "pan": -0.10, "note": "S6 CEK ANGKA highlighter"},
+    {"type": "shutter_snap",   "at": 27.56, "vol": 0.21, "pan": 0.08,  "note": "S6 KECILNYA snap"},
+
+    {"type": "paper_whip",     "at": 27.94, "vol": 0.24, "length": 0.26, "pan": 0.0,   "note": "S6->S7 vertical serrated paper tear"},
+    {"type": "paper_slap",     "at": 28.30, "vol": 0.23, "pan": -0.12, "note": "S7 receipt roll lands"},
+    {"type": "flip_tick",      "at": 28.94, "vol": 0.20, "freq": 1950, "pan": -0.08, "note": "S7 + PAJAK snap"},
+    {"type": "stamp_thud",     "at": 30.44, "vol": 0.25, "pan": 0.0,   "note": "S7 = TOTAL impact"},
+    {"type": "marker_scratch", "at": 30.48, "vol": 0.19, "length": 0.34, "pan": 0.08,  "note": "S7 orange oval circles = TOTAL"},
+
+    {"type": "paper_whip",     "at": 31.02, "vol": 0.22, "length": 0.18, "pan": -0.16, "note": "S7->S8 diagonal whip zoom out"},
+    {"type": "paper_slap",     "at": 31.52, "vol": 0.24, "pan": 0.10,  "note": "S8 leather wallet lands on desk"},
+    {"type": "marker_scratch", "at": 32.22, "vol": 0.19, "length": 0.32, "pan": -0.08, "note": "S8 JANGAN highlighter"},
+    {"type": "stamp_thud",     "at": 32.56, "vol": 0.24, "pan": 0.0,   "note": "S8 DIPAKAI finale stamp"}
+  ]
+}
