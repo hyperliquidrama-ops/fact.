@@ -1,5 +1,7 @@
 # FACT Video Production — Project Rules & Pipeline (v5 EffectCraft Stop-Motion)
 
+Brief Muse untuk pilot Finance 012–013 (22 November 2026): [QRIS di kasir dan tebak cashback](docs/pilot_finance_qris_dan_cashback.md). Naskah, blok VO, dan rencana pengukuran tersedia di sana.
+
 ## 1. Brand & Anti-Plagiarism Identity
 - **Channel Pillars**: Finance · AI · Crypto · Technology (`FACT ·`).
 - **Palette**: Warm Cream textured paper (`#F6F1E7`) ↔ Deep Darkroom Black (`#040407`) contrast, FACT Orange (`#FF632B` / `#FF8551`), FACT Violet (`#A579E3`).
