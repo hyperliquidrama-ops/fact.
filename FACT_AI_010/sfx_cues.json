@@ -1,0 +1,80 @@
+{
+  "duration": 38.0,
+  "cues": [
+    {"at": 0.02, "type": "stamp_thud", "vol": 0.24},
+    {"at": 0.30, "type": "paper_slap", "vol": 0.22, "pan": 0.16},
+    {"at": 0.32, "type": "marker_scratch", "length": 0.38, "vol": 0.14, "pan": -0.10},
+    {"at": 1.16, "type": "flip_tick", "freq": 2100, "vol": 0.08, "pan": -0.08},
+    {"at": 2.10, "type": "flip_tick", "freq": 2350, "vol": 0.08, "pan": 0.08},
+
+    {"at": 3.46, "type": "paper_whip", "length": 0.26, "vol": 0.22, "pan": -0.14},
+    {"at": 3.86, "type": "paper_slap", "vol": 0.24, "pan": 0.0},
+    {"at": 4.56, "type": "flip_tick", "freq": 2050, "vol": 0.09, "pan": -0.10},
+    {"at": 4.94, "type": "stamp_thud", "vol": 0.22, "pan": 0.05},
+    {"at": 5.02, "type": "marker_scratch", "length": 0.34, "vol": 0.13, "pan": -0.12},
+
+    {"at": 6.18, "type": "paper_whip", "length": 0.26, "vol": 0.20, "pan": 0.14},
+    {"at": 6.58, "type": "paper_slap", "vol": 0.22, "pan": 0.14},
+    {"at": 7.52, "type": "flip_tick", "freq": 2150, "vol": 0.09, "pan": -0.08},
+    {"at": 7.72, "type": "flip_tick", "freq": 2400, "vol": 0.09, "pan": 0.08},
+    {"at": 8.44, "type": "marker_scratch", "length": 0.38, "vol": 0.14, "pan": -0.10},
+
+    {"at": 9.42, "type": "shutter_snap", "vol": 0.24, "pan": 0.0},
+    {"at": 9.78, "type": "paper_slap", "vol": 0.25, "pan": 0.0},
+    {"at": 10.02, "type": "flip_tick", "freq": 2250, "vol": 0.09, "pan": -0.08},
+    {"at": 10.10, "type": "marker_scratch", "length": 0.36, "vol": 0.14, "pan": 0.10},
+
+    {"at": 11.48, "type": "paper_whip", "length": 0.28, "vol": 0.23, "pan": -0.15},
+    {"at": 11.88, "type": "paper_slap", "vol": 0.22, "pan": -0.10},
+    {"at": 13.00, "type": "flip_tick", "freq": 2050, "vol": 0.08, "pan": -0.08},
+    {"at": 13.46, "type": "marker_scratch", "length": 0.36, "vol": 0.14, "pan": 0.08},
+    {"at": 14.22, "type": "flip_tick", "freq": 1950, "vol": 0.08, "pan": -0.10},
+    {"at": 14.80, "type": "stamp_thud", "vol": 0.28, "pan": 0.0},
+    {"at": 14.86, "type": "marker_scratch", "length": 0.36, "vol": 0.14, "pan": 0.10},
+
+    {"at": 16.06, "type": "paper_whip", "length": 0.24, "vol": 0.22, "pan": 0.15},
+    {"at": 16.46, "type": "paper_slap", "vol": 0.22, "pan": 0.14},
+    {"at": 16.50, "type": "flip_tick", "freq": 2150, "vol": 0.08, "pan": -0.10},
+    {"at": 17.64, "type": "flip_tick", "freq": 2350, "vol": 0.09, "pan": 0.08},
+    {"at": 17.70, "type": "marker_scratch", "length": 0.34, "vol": 0.13, "pan": -0.10},
+
+    {"at": 18.58, "type": "shutter_snap", "vol": 0.26, "pan": 0.0},
+    {"at": 19.10, "type": "stamp_thud", "vol": 0.28, "pan": 0.0},
+    {"at": 19.74, "type": "flip_tick", "freq": 2200, "vol": 0.09, "pan": -0.08},
+    {"at": 20.20, "type": "stamp_thud", "vol": 0.24, "pan": 0.06},
+
+    {"at": 21.48, "type": "paper_whip", "length": 0.28, "vol": 0.22, "pan": -0.15},
+    {"at": 21.92, "type": "paper_slap", "vol": 0.22, "pan": 0.14},
+    {"at": 21.98, "type": "shutter_snap", "vol": 0.18, "pan": -0.10},
+    {"at": 23.38, "type": "flip_tick", "freq": 1900, "vol": 0.09, "pan": -0.06},
+    {"at": 23.68, "type": "flip_tick", "freq": 2100, "vol": 0.09, "pan": 0.0},
+    {"at": 23.98, "type": "flip_tick", "freq": 2300, "vol": 0.09, "pan": 0.06},
+    {"at": 24.28, "type": "flip_tick", "freq": 2500, "vol": 0.09, "pan": 0.10},
+    {"at": 24.58, "type": "stamp_thud", "vol": 0.24, "pan": 0.0},
+    {"at": 24.73, "type": "marker_scratch", "length": 0.36, "vol": 0.14, "pan": -0.10},
+    {"at": 25.12, "type": "flip_tick", "freq": 2400, "vol": 0.09, "pan": 0.08},
+
+    {"at": 26.20, "type": "paper_whip", "length": 0.26, "vol": 0.22, "pan": 0.14},
+    {"at": 26.60, "type": "paper_slap", "vol": 0.22, "pan": 0.12},
+    {"at": 26.70, "type": "stamp_thud", "vol": 0.25, "pan": -0.06},
+    {"at": 27.56, "type": "flip_tick", "freq": 2250, "vol": 0.09, "pan": -0.08},
+    {"at": 28.30, "type": "stamp_thud", "vol": 0.26, "pan": 0.0},
+    {"at": 28.36, "type": "marker_scratch", "length": 0.34, "vol": 0.13, "pan": 0.10},
+
+    {"at": 29.50, "type": "paper_whip", "length": 0.24, "vol": 0.22, "pan": -0.14},
+    {"at": 29.92, "type": "paper_slap", "vol": 0.22, "pan": -0.08},
+    {"at": 30.22, "type": "marker_scratch", "length": 0.40, "vol": 0.14, "pan": 0.0},
+    {"at": 30.90, "type": "shutter_snap", "vol": 0.24, "pan": 0.10},
+
+    {"at": 32.34, "type": "paper_whip", "length": 0.28, "vol": 0.23, "pan": 0.15},
+    {"at": 32.74, "type": "paper_slap", "vol": 0.24, "pan": 0.0},
+    {"at": 33.76, "type": "flip_tick", "freq": 2200, "vol": 0.09, "pan": -0.08},
+    {"at": 34.48, "type": "flip_tick", "freq": 2400, "vol": 0.09, "pan": 0.06},
+    {"at": 34.88, "type": "marker_scratch", "length": 0.36, "vol": 0.14, "pan": -0.08},
+
+    {"at": 35.70, "type": "paper_whip", "length": 0.28, "vol": 0.22, "pan": -0.15},
+    {"at": 36.08, "type": "stamp_thud", "vol": 0.28, "pan": 0.0},
+    {"at": 36.86, "type": "flip_tick", "freq": 2200, "vol": 0.09, "pan": -0.08},
+    {"at": 36.98, "type": "stamp_thud", "vol": 0.26, "pan": 0.0}
+  ]
+}
