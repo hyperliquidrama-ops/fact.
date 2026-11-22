@@ -1,0 +1,68 @@
+{
+  "episode": "FACT_TECH_011",
+  "duration": 34.0,
+  "cues": [
+    {"type": "paper_slap",     "at": 0.24,  "vol": 0.24, "pan": 0.14,  "note": "S1A clipboard lands on desk"},
+    {"type": "shutter_snap",   "at": 0.90,  "vol": 0.22, "pan": -0.18, "note": "S1A 19.372 count badge snaps"},
+    {"type": "marker_scratch", "at": 0.92,  "vol": 0.18, "length": 0.34, "pan": -0.10, "note": "S1A orange oval draw"},
+    {"type": "flip_tick",      "at": 2.12,  "vol": 0.16, "freq": 2050, "pan": -0.12, "note": "S1A YouTube Indonesia snap"},
+
+    {"type": "paper_whip",     "at": 3.12,  "vol": 0.22, "length": 0.30, "pan": 0.15, "note": "S1A->S1B 3D Page Curl"},
+    {"type": "paper_slap",     "at": 3.44,  "vol": 0.24, "pan": 0.0,   "note": "S1B paper shredder lands"},
+    {"type": "marker_scratch", "at": 3.46,  "vol": 0.20, "length": 0.30, "pan": 0.04, "note": "S1B shredder paper feed"},
+    {"type": "flip_tick",      "at": 3.64,  "vol": 0.17, "freq": 1820, "pan": -0.22, "note": "S1B Jul 6.888 tick"},
+    {"type": "flip_tick",      "at": 3.86,  "vol": 0.19, "freq": 2150, "pan": 0.0,   "note": "S1B Agu 10.134 tick"},
+    {"type": "flip_tick",      "at": 4.04,  "vol": 0.17, "freq": 2400, "pan": 0.22,  "note": "S1B Sep 2.350 tick"},
+    {"type": "shutter_snap",   "at": 4.66,  "vol": 0.20, "pan": 0.0,   "note": "S1B Kok bisa snap"},
+    {"type": "marker_scratch", "at": 4.88,  "vol": 0.17, "length": 0.30, "pan": 0.05, "note": "S1B Kok bisa underline"},
+
+    {"type": "paper_whip",     "at": 5.66,  "vol": 0.20, "length": 0.24, "pan": -0.10, "note": "S1B->S2 film burn transition"},
+    {"type": "paper_slap",     "at": 6.12,  "vol": 0.23, "pan": 0.12,  "note": "S2 corkboard lands"},
+    {"type": "marker_scratch", "at": 7.50,  "vol": 0.18, "length": 0.32, "pan": -0.10, "note": "S2 BERGERAK highlighter"},
+    {"type": "shutter_snap",   "at": 7.84,  "vol": 0.21, "pan": 0.0,   "note": "S2 BARENG snap"},
+
+    {"type": "paper_whip",     "at": 8.32,  "vol": 0.21, "length": 0.18, "pan": 0.0,   "note": "S2->S3 radial zoom punch"},
+    {"type": "paper_slap",     "at": 8.74,  "vol": 0.21, "pan": -0.12, "note": "S3 corkboard macro settle"},
+    {"type": "shutter_snap",   "at": 9.84,  "vol": 0.22, "pan": 0.10,  "note": "S3 NYERANG snap"},
+    {"type": "flip_tick",      "at": 10.40, "vol": 0.17, "freq": 1950, "pan": 0.12,  "note": "S3 PENGKRITIK snap"},
+
+    {"type": "paper_whip",     "at": 11.82, "vol": 0.24, "length": 0.28, "pan": 0.0,   "note": "S3->S4 serrated paper tear"},
+    {"type": "paper_slap",     "at": 12.32, "vol": 0.25, "pan": 0.05,  "note": "S4 paper shredder drop"},
+    {"type": "marker_scratch", "at": 12.34, "vol": 0.22, "length": 0.36, "pan": 0.05,  "note": "S4 shredder blades rip"},
+    {"type": "marker_scratch", "at": 12.70, "vol": 0.19, "length": 0.32, "pan": -0.12, "note": "S4 strike through BUKAN PENDAPATNYA"},
+    {"type": "shutter_snap",   "at": 13.76, "vol": 0.21, "pan": -0.08, "note": "S4 GERAKANNYA snap"},
+    {"type": "marker_scratch", "at": 14.46, "vol": 0.24, "length": 0.42, "pan": 0.0,   "note": "S4 TERKOORDINASI shredder burst"},
+    {"type": "flip_tick",      "at": 14.50, "vol": 0.18, "freq": 1750, "pan": -0.10, "note": "S4 shredder tooth 1"},
+    {"type": "flip_tick",      "at": 14.57, "vol": 0.18, "freq": 2120, "pan": 0.10,  "note": "S4 shredder tooth 2"},
+
+    {"type": "paper_whip",     "at": 15.40, "vol": 0.22, "length": 0.20, "pan": 0.18,  "note": "S4->S5 directional whip"},
+    {"type": "paper_slap",     "at": 15.88, "vol": 0.24, "pan": 0.10,  "note": "S5 komdigi letter lands"},
+    {"type": "shutter_snap",   "at": 17.06, "vol": 0.22, "pan": -0.10, "note": "S5 19 NOVEMBER snap"},
+    {"type": "marker_scratch", "at": 17.32, "vol": 0.18, "length": 0.30, "pan": 0.0,   "note": "S5 date underline"},
+
+    {"type": "paper_whip",     "at": 18.18, "vol": 0.22, "length": 0.30, "pan": -0.16, "note": "S5->S6A 3D Page Curl"},
+    {"type": "paper_slap",     "at": 18.56, "vol": 0.22, "pan": -0.10, "note": "S6A corkboard lands"},
+    {"type": "shutter_snap",   "at": 19.76, "vol": 0.20, "pan": 0.0,   "note": "S6A GIMANA CARA snap"},
+    {"type": "marker_scratch", "at": 20.38, "vol": 0.19, "length": 0.32, "pan": 0.06,  "note": "S6A DETEKSINYA oval draw"},
+
+    {"type": "paper_whip",     "at": 21.10, "vol": 0.21, "length": 0.18, "pan": 0.0,   "note": "S6A->S6B vertical whip"},
+    {"type": "paper_slap",     "at": 21.64, "vol": 0.23, "pan": 0.12,  "note": "S6B komdigi letter lands"},
+    {"type": "shutter_snap",   "at": 22.50, "vol": 0.20, "pan": -0.16, "note": "S6B MESIN snap"},
+    {"type": "shutter_snap",   "at": 23.02, "vol": 0.20, "pan": 0.16,  "note": "S6B MANUSIA snap"},
+
+    {"type": "paper_whip",     "at": 24.42, "vol": 0.20, "length": 0.22, "pan": -0.08, "note": "S6B->S7 film burn transition"},
+    {"type": "paper_slap",     "at": 24.82, "vol": 0.23, "pan": 0.14,  "note": "S7 clipboard lands"},
+    {"type": "shutter_snap",   "at": 25.72, "vol": 0.22, "pan": -0.08, "note": "S7 OPERATORNYA snap"},
+    {"type": "paper_slap",     "at": 26.68, "vol": 0.22, "pan": -0.14, "note": "S7 BELUM JAWAB dossier card slap"},
+
+    {"type": "paper_whip",     "at": 28.00, "vol": 0.21, "length": 0.18, "pan": 0.0,   "note": "S7->S8A radial zoom punch"},
+    {"type": "paper_slap",     "at": 28.54, "vol": 0.23, "pan": -0.12, "note": "S8A envelope lands"},
+    {"type": "shutter_snap",   "at": 30.30, "vol": 0.23, "pan": 0.0,   "note": "S8A CEK EMAIL snap"},
+    {"type": "marker_scratch", "at": 30.42, "vol": 0.18, "length": 0.30, "pan": 0.08,  "note": "S8A CEK EMAIL underline"},
+
+    {"type": "paper_whip",     "at": 31.38, "vol": 0.22, "length": 0.32, "pan": 0.16,  "note": "S8A->S8B bookend Page Curl"},
+    {"type": "paper_slap",     "at": 31.76, "vol": 0.24, "pan": 0.0,   "note": "S8B YouTube Studio phone lands"},
+    {"type": "marker_scratch", "at": 32.00, "vol": 0.18, "length": 0.32, "pan": -0.10, "note": "S8B BANDING highlighter"},
+    {"type": "shutter_snap",   "at": 32.76, "vol": 0.20, "pan": 0.08,  "note": "S8B Studio finale snap"}
+  ]
+}
