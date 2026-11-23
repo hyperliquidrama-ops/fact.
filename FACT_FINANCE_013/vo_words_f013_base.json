@@ -1,0 +1,278 @@
+[
+ {
+  "word": "Cashback",
+  "start": 0.0,
+  "end": 0.52,
+  "prob": 0.813
+ },
+ {
+  "word": "50",
+  "start": 0.52,
+  "end": 0.86,
+  "prob": 0.918
+ },
+ {
+  "word": "%",
+  "start": 0.86,
+  "end": 1.32,
+  "prob": 0.821
+ },
+ {
+  "word": "atau",
+  "start": 1.32,
+  "end": 1.92,
+  "prob": 0.954
+ },
+ {
+  "word": "potongan",
+  "start": 1.92,
+  "end": 2.32,
+  "prob": 0.935
+ },
+ {
+  "word": "15",
+  "start": 2.32,
+  "end": 2.64,
+  "prob": 0.976
+ },
+ {
+  "word": "ribu.",
+  "start": 2.64,
+  "end": 3.0,
+  "prob": 0.741
+ },
+ {
+  "word": "Di",
+  "start": 3.68,
+  "end": 4.06,
+  "prob": 0.955
+ },
+ {
+  "word": "belanjian",
+  "start": 4.06,
+  "end": 4.46,
+  "prob": 0.531
+ },
+ {
+  "word": "ini,",
+  "start": 4.46,
+  "end": 4.82,
+  "prob": 0.992
+ },
+ {
+  "word": "Discon",
+  "start": 5.18,
+  "end": 5.46,
+  "prob": 0.658
+ },
+ {
+  "word": "langsung",
+  "start": 5.46,
+  "end": 5.76,
+  "prob": 0.981
+ },
+ {
+  "word": "menang",
+  "start": 5.76,
+  "end": 6.0,
+  "prob": 0.853
+ },
+ {
+  "word": "5",
+  "start": 6.0,
+  "end": 6.18,
+  "prob": 0.551
+ },
+ {
+  "word": "ribu.",
+  "start": 6.18,
+  "end": 6.48,
+  "prob": 0.997
+ },
+ {
+  "word": "Nih,",
+  "start": 7.24,
+  "end": 7.44,
+  "prob": 0.587
+ },
+ {
+  "word": "lihat",
+  "start": 7.6,
+  "end": 7.76,
+  "prob": 0.721
+ },
+ {
+  "word": "struktnya.",
+  "start": 7.76,
+  "end": 8.2,
+  "prob": 0.687
+ },
+ {
+  "word": "Totalnya",
+  "start": 8.62,
+  "end": 8.98,
+  "prob": 0.521
+ },
+ {
+  "word": "80",
+  "start": 8.98,
+  "end": 9.18,
+  "prob": 0.264
+ },
+ {
+  "word": "ribu.",
+  "start": 9.18,
+  "end": 9.7,
+  "prob": 0.994
+ },
+ {
+  "word": "Separunya",
+  "start": 9.96,
+  "end": 10.36,
+  "prob": 0.882
+ },
+ {
+  "word": "memang",
+  "start": 10.36,
+  "end": 10.52,
+  "prob": 0.934
+ },
+ {
+  "word": "40",
+  "start": 10.52,
+  "end": 10.98,
+  "prob": 0.916
+ },
+ {
+  "word": "ribu,",
+  "start": 10.98,
+  "end": 11.54,
+  "prob": 0.999
+ },
+ {
+  "word": "tapi",
+  "start": 11.94,
+  "end": 12.1,
+  "prob": 0.96
+ },
+ {
+  "word": "Cashbacknya",
+  "start": 12.1,
+  "end": 12.66,
+  "prob": 0.744
+ },
+ {
+  "word": "maksimal",
+  "start": 12.66,
+  "end": 13.32,
+  "prob": 0.854
+ },
+ {
+  "word": "10",
+  "start": 13.32,
+  "end": 13.72,
+  "prob": 0.755
+ },
+ {
+  "word": "ribu.",
+  "start": 13.72,
+  "end": 14.28,
+  "prob": 0.999
+ },
+ {
+  "word": "Kalau",
+  "start": 14.88,
+  "end": 15.18,
+  "prob": 0.828
+ },
+ {
+  "word": "ambil",
+  "start": 15.18,
+  "end": 15.46,
+  "prob": 0.983
+ },
+ {
+  "word": "Discon,",
+  "start": 15.46,
+  "end": 15.8,
+  "prob": 0.983
+ },
+ {
+  "word": "15",
+  "start": 16.16,
+  "end": 16.54,
+  "prob": 0.975
+ },
+ {
+  "word": "ribu",
+  "start": 16.54,
+  "end": 16.9,
+  "prob": 0.998
+ },
+ {
+  "word": "langsung",
+  "start": 16.9,
+  "end": 17.26,
+  "prob": 0.998
+ },
+ {
+  "word": "dipotong",
+  "start": 17.26,
+  "end": 17.62,
+  "prob": 0.864
+ },
+ {
+  "word": "dikasir.",
+  "start": 17.62,
+  "end": 18.12,
+  "prob": 0.868
+ },
+ {
+  "word": "Kalau",
+  "start": 18.48,
+  "end": 18.7,
+  "prob": 0.986
+ },
+ {
+  "word": "ambil",
+  "start": 18.7,
+  "end": 18.92,
+  "prob": 0.995
+ },
+ {
+  "word": "Cashback,",
+  "start": 18.92,
+  "end": 19.34,
+  "prob": 0.987
+ },
+ {
+  "word": "yang",
+  "start": 19.6,
+  "end": 19.72,
+  "prob": 0.988
+ },
+ {
+  "word": "balik",
+  "start": 19.72,
+  "end": 20.02,
+  "prob": 0.959
+ },
+ {
+  "word": "cuma",
+  "start": 20.02,
+  "end": 20.24,
+  "prob": 0.86
+ },
+ {
+  "word": "10",
+  "start": 20.24,
+  "end": 20.54,
+  "prob": 0.93
+ },
+ {
+  "word": "ribu.",
+  "start": 20.54,
+  "end": 20.94,
+  "prob": 0.999
+ }
+]
