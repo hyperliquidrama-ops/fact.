@@ -1,0 +1,386 @@
+[
+ {
+  "word": "HP",
+  "start": 0.0,
+  "end": 0.44,
+  "prob": 0.732
+ },
+ {
+  "word": "-lu",
+  "start": 0.44,
+  "end": 0.68,
+  "prob": 0.602
+ },
+ {
+  "word": "bilang",
+  "start": 0.68,
+  "end": 1.04,
+  "prob": 0.879
+ },
+ {
+  "word": "pembayaran",
+  "start": 1.04,
+  "end": 1.62,
+  "prob": 0.767
+ },
+ {
+  "word": "berhasil,",
+  "start": 1.62,
+  "end": 2.24,
+  "prob": 0.961
+ },
+ {
+  "word": "kasirnya",
+  "start": 2.54,
+  "end": 2.94,
+  "prob": 0.787
+ },
+ {
+  "word": "bilang",
+  "start": 2.94,
+  "end": 3.14,
+  "prob": 0.986
+ },
+ {
+  "word": "belum",
+  "start": 3.14,
+  "end": 3.68,
+  "prob": 0.441
+ },
+ {
+  "word": "masuk",
+  "start": 3.68,
+  "end": 3.92,
+  "prob": 0.282
+ },
+ {
+  "word": "ke.",
+  "start": 3.92,
+  "end": 4.12,
+  "prob": 0.308
+ },
+ {
+  "word": "Lu",
+  "start": 4.62,
+  "end": 4.74,
+  "prob": 0.415
+ },
+ {
+  "word": "sekarang",
+  "start": 4.74,
+  "end": 5.0,
+  "prob": 0.191
+ },
+ {
+  "word": "lagi.",
+  "start": 5.0,
+  "end": 5.26,
+  "prob": 0.995
+ },
+ {
+  "word": "Tunggu",
+  "start": 5.7,
+  "end": 5.9,
+  "prob": 0.944
+ },
+ {
+  "word": "dulu,",
+  "start": 5.9,
+  "end": 6.12,
+  "prob": 0.983
+ },
+ {
+  "word": "kalau",
+  "start": 6.6,
+  "end": 6.84,
+  "prob": 0.854
+ },
+ {
+  "word": "kasirnya",
+  "start": 6.84,
+  "end": 7.32,
+  "prob": 0.853
+ },
+ {
+  "word": "pakai",
+  "start": 7.32,
+  "end": 7.54,
+  "prob": 0.758
+ },
+ {
+  "word": "mesin",
+  "start": 7.54,
+  "end": 7.86,
+  "prob": 0.887
+ },
+ {
+  "word": "EDC",
+  "start": 7.86,
+  "end": 8.26,
+  "prob": 0.724
+ },
+ {
+  "word": "BCAA,",
+  "start": 8.26,
+  "end": 8.84,
+  "prob": 0.43
+ },
+ {
+  "word": "hasil",
+  "start": 9.32,
+  "end": 9.4,
+  "prob": 0.971
+ },
+ {
+  "word": "pembayaran",
+  "start": 9.4,
+  "end": 9.92,
+  "prob": 0.933
+ },
+ {
+  "word": "bisa",
+  "start": 9.92,
+  "end": 10.26,
+  "prob": 0.992
+ },
+ {
+  "word": "belum",
+  "start": 10.26,
+  "end": 10.5,
+  "prob": 0.985
+ },
+ {
+  "word": "muncul",
+  "start": 10.5,
+  "end": 10.82,
+  "prob": 0.703
+ },
+ {
+  "word": "di",
+  "start": 10.82,
+  "end": 10.98,
+  "prob": 0.697
+ },
+ {
+  "word": "mesin.",
+  "start": 10.98,
+  "end": 11.38,
+  "prob": 0.988
+ },
+ {
+  "word": "Padahal",
+  "start": 11.66,
+  "end": 12.06,
+  "prob": 0.791
+ },
+ {
+  "word": "di",
+  "start": 12.06,
+  "end": 12.16,
+  "prob": 0.96
+ },
+ {
+  "word": "HP",
+  "start": 12.16,
+  "end": 12.34,
+  "prob": 0.994
+ },
+ {
+  "word": "-lu",
+  "start": 12.34,
+  "end": 12.56,
+  "prob": 0.981
+ },
+ {
+  "word": "udah",
+  "start": 12.56,
+  "end": 12.76,
+  "prob": 0.632
+ },
+ {
+  "word": "tertulis",
+  "start": 12.76,
+  "end": 13.16,
+  "prob": 0.809
+ },
+ {
+  "word": "berhasil.",
+  "start": 13.16,
+  "end": 13.64,
+  "prob": 0.982
+ },
+ {
+  "word": "Kasir",
+  "start": 14.28,
+  "end": 14.74,
+  "prob": 0.848
+ },
+ {
+  "word": "bisa",
+  "start": 14.74,
+  "end": 14.96,
+  "prob": 0.996
+ },
+ {
+  "word": "cek",
+  "start": 14.96,
+  "end": 15.22,
+  "prob": 0.879
+ },
+ {
+  "word": "transaksi",
+  "start": 15.22,
+  "end": 15.66,
+  "prob": 0.916
+ },
+ {
+  "word": "krisi",
+  "start": 15.66,
+  "end": 16.02,
+  "prob": 0.726
+ },
+ {
+  "word": "yang",
+  "start": 16.02,
+  "end": 16.14,
+  "prob": 0.974
+ },
+ {
+  "word": "tadi",
+  "start": 16.14,
+  "end": 16.42,
+  "prob": 0.991
+ },
+ {
+  "word": "di",
+  "start": 16.42,
+  "end": 16.62,
+  "prob": 0.946
+ },
+ {
+  "word": "mesinnya.",
+  "start": 16.62,
+  "end": 17.06,
+  "prob": 0.919
+ },
+ {
+  "word": "Kalau",
+  "start": 17.32,
+  "end": 17.52,
+  "prob": 0.911
+ },
+ {
+  "word": "setatusnya",
+  "start": 17.52,
+  "end": 18.0,
+  "prob": 0.584
+ },
+ {
+  "word": "berhasil,",
+  "start": 18.0,
+  "end": 18.48,
+  "prob": 0.989
+ },
+ {
+  "word": "bukti",
+  "start": 18.78,
+  "end": 18.96,
+  "prob": 0.723
+ },
+ {
+  "word": "bayarnya",
+  "start": 18.96,
+  "end": 19.24,
+  "prob": 0.931
+ },
+ {
+  "word": "bisa",
+  "start": 19.24,
+  "end": 19.48,
+  "prob": 0.997
+ },
+ {
+  "word": "dicatak.",
+  "start": 19.48,
+  "end": 20.02,
+  "prob": 0.831
+ },
+ {
+  "word": "Jadi",
+  "start": 20.56,
+  "end": 20.92,
+  "prob": 0.908
+ },
+ {
+  "word": "sebelum",
+  "start": 20.92,
+  "end": 21.4,
+  "prob": 0.928
+ },
+ {
+  "word": "sekarang",
+  "start": 21.4,
+  "end": 21.56,
+  "prob": 0.768
+ },
+ {
+  "word": "lagi,",
+  "start": 21.56,
+  "end": 21.88,
+  "prob": 0.996
+ },
+ {
+  "word": "coba",
+  "start": 22.04,
+  "end": 22.2,
+  "prob": 0.895
+ },
+ {
+  "word": "bilang,",
+  "start": 22.2,
+  "end": 22.42,
+  "prob": 0.951
+ },
+ {
+  "word": "ke",
+  "start": 22.92,
+  "end": 22.92,
+  "prob": 0.174
+ },
+ {
+  "word": "boleh",
+  "start": 22.92,
+  "end": 23.32,
+  "prob": 0.279
+ },
+ {
+  "word": "cek",
+  "start": 23.32,
+  "end": 23.56,
+  "prob": 0.996
+ },
+ {
+  "word": "dulu",
+  "start": 23.56,
+  "end": 23.74,
+  "prob": 0.992
+ },
+ {
+  "word": "transaksi",
+  "start": 23.74,
+  "end": 24.16,
+  "prob": 0.984
+ },
+ {
+  "word": "yang",
+  "start": 24.16,
+  "end": 24.28,
+  "prob": 0.998
+ },
+ {
+  "word": "tadi.",
+  "start": 24.28,
+  "end": 24.48,
+  "prob": 0.996
+ }
+]
