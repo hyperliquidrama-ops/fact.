@@ -1,0 +1,566 @@
+[
+ {
+  "word": "Scan",
+  "start": 0.0,
+  "end": 0.4,
+  "prob": 0.047
+ },
+ {
+  "word": "Chris",
+  "start": 0.4,
+  "end": 0.62,
+  "prob": 0.341
+ },
+ {
+  "word": "di",
+  "start": 0.62,
+  "end": 0.82,
+  "prob": 0.964
+ },
+ {
+  "word": "warung",
+  "start": 0.82,
+  "end": 1.26,
+  "prob": 0.751
+ },
+ {
+  "word": "nominalnya",
+  "start": 1.26,
+  "end": 2.04,
+  "prob": 0.631
+ },
+ {
+  "word": "langsung",
+  "start": 2.04,
+  "end": 2.26,
+  "prob": 0.989
+ },
+ {
+  "word": "muncul,",
+  "start": 2.26,
+  "end": 2.66,
+  "prob": 0.948
+ },
+ {
+  "word": "scan",
+  "start": 3.24,
+  "end": 3.48,
+  "prob": 0.644
+ },
+ {
+  "word": "di",
+  "start": 3.48,
+  "end": 3.6,
+  "prob": 0.515
+ },
+ {
+  "word": "toko",
+  "start": 3.6,
+  "end": 3.76,
+  "prob": 0.592
+ },
+ {
+  "word": "sebelah,",
+  "start": 3.76,
+  "end": 4.16,
+  "prob": 0.912
+ },
+ {
+  "word": "malah",
+  "start": 4.46,
+  "end": 4.7,
+  "prob": 0.884
+ },
+ {
+  "word": "disuruh",
+  "start": 4.7,
+  "end": 5.0,
+  "prob": 0.806
+ },
+ {
+  "word": "ketik",
+  "start": 5.0,
+  "end": 5.14,
+  "prob": 0.659
+ },
+ {
+  "word": "sendiri,",
+  "start": 5.14,
+  "end": 5.44,
+  "prob": 0.855
+ },
+ {
+  "word": "kok",
+  "start": 6.04,
+  "end": 6.14,
+  "prob": 0.219
+ },
+ {
+  "word": "bisa",
+  "start": 6.14,
+  "end": 6.3,
+  "prob": 0.973
+ },
+ {
+  "word": "beda,",
+  "start": 6.3,
+  "end": 6.64,
+  "prob": 0.817
+ },
+ {
+  "word": "soalnya",
+  "start": 7.18,
+  "end": 7.58,
+  "prob": 0.789
+ },
+ {
+  "word": "ada",
+  "start": 7.58,
+  "end": 7.76,
+  "prob": 0.984
+ },
+ {
+  "word": "2",
+  "start": 7.76,
+  "end": 7.9,
+  "prob": 0.531
+ },
+ {
+  "word": "jenis",
+  "start": 7.9,
+  "end": 8.14,
+  "prob": 0.883
+ },
+ {
+  "word": "Chris,",
+  "start": 8.14,
+  "end": 8.42,
+  "prob": 0.978
+ },
+ {
+  "word": "Chris",
+  "start": 8.9,
+  "end": 9.14,
+  "prob": 0.701
+ },
+ {
+  "word": "di",
+  "start": 9.14,
+  "end": 9.22,
+  "prob": 0.882
+ },
+ {
+  "word": "namis,",
+  "start": 9.22,
+  "end": 9.62,
+  "prob": 0.828
+ },
+ {
+  "word": "kasir",
+  "start": 10.06,
+  "end": 10.34,
+  "prob": 0.636
+ },
+ {
+  "word": "masukin",
+  "start": 10.34,
+  "end": 10.74,
+  "prob": 0.891
+ },
+ {
+  "word": "total",
+  "start": 10.74,
+  "end": 10.92,
+  "prob": 0.672
+ },
+ {
+  "word": "belanja,",
+  "start": 10.92,
+  "end": 11.36,
+  "prob": 0.882
+ },
+ {
+  "word": "mesin",
+  "start": 11.82,
+  "end": 12.06,
+  "prob": 0.967
+ },
+ {
+  "word": "bikin",
+  "start": 12.06,
+  "end": 12.36,
+  "prob": 0.968
+ },
+ {
+  "word": "kode",
+  "start": 12.36,
+  "end": 12.5,
+  "prob": 0.689
+ },
+ {
+  "word": "baru",
+  "start": 12.5,
+  "end": 12.72,
+  "prob": 0.802
+ },
+ {
+  "word": "buat",
+  "start": 12.72,
+  "end": 12.9,
+  "prob": 0.952
+ },
+ {
+  "word": "transaksi",
+  "start": 12.9,
+  "end": 13.22,
+  "prob": 0.911
+ },
+ {
+  "word": "itu",
+  "start": 13.22,
+  "end": 13.46,
+  "prob": 0.859
+ },
+ {
+  "word": "doang,",
+  "start": 13.46,
+  "end": 13.74,
+  "prob": 0.974
+ },
+ {
+  "word": "nominalnya",
+  "start": 14.08,
+  "end": 14.48,
+  "prob": 0.985
+ },
+ {
+  "word": "udah",
+  "start": 14.48,
+  "end": 14.62,
+  "prob": 0.929
+ },
+ {
+  "word": "keisi,",
+  "start": 14.62,
+  "end": 14.96,
+  "prob": 0.505
+ },
+ {
+  "word": "tinggal",
+  "start": 15.38,
+  "end": 15.54,
+  "prob": 0.982
+ },
+ {
+  "word": "scan",
+  "start": 15.54,
+  "end": 15.78,
+  "prob": 0.958
+ },
+ {
+  "word": "dan",
+  "start": 15.78,
+  "end": 16.06,
+  "prob": 0.874
+ },
+ {
+  "word": "confirmasi.",
+  "start": 16.06,
+  "end": 16.56,
+  "prob": 0.799
+ },
+ {
+  "word": "Chris",
+  "start": 17.24,
+  "end": 17.46,
+  "prob": 0.595
+ },
+ {
+  "word": "statis,",
+  "start": 17.46,
+  "end": 17.96,
+  "prob": 0.626
+ },
+ {
+  "word": "stiker",
+  "start": 18.46,
+  "end": 18.6,
+  "prob": 0.433
+ },
+ {
+  "word": "di",
+  "start": 18.6,
+  "end": 18.74,
+  "prob": 0.703
+ },
+ {
+  "word": "meja,",
+  "start": 18.74,
+  "end": 19.0,
+  "prob": 0.93
+ },
+ {
+  "word": "satu",
+  "start": 19.48,
+  "end": 19.64,
+  "prob": 0.828
+ },
+ {
+  "word": "kode",
+  "start": 19.64,
+  "end": 19.84,
+  "prob": 0.96
+ },
+ {
+  "word": "buat",
+  "start": 19.84,
+  "end": 20.04,
+  "prob": 0.99
+ },
+ {
+  "word": "semua",
+  "start": 20.04,
+  "end": 20.28,
+  "prob": 0.98
+ },
+ {
+  "word": "transaksi,",
+  "start": 20.28,
+  "end": 20.76,
+  "prob": 0.99
+ },
+ {
+  "word": "nominalnya",
+  "start": 21.3,
+  "end": 21.7,
+  "prob": 0.995
+ },
+ {
+  "word": "kosong,",
+  "start": 21.7,
+  "end": 22.12,
+  "prob": 0.922
+ },
+ {
+  "word": "jadi",
+  "start": 22.4,
+  "end": 22.58,
+  "prob": 0.985
+ },
+ {
+  "word": "lu",
+  "start": 22.58,
+  "end": 22.98,
+  "prob": 0.384
+ },
+ {
+  "word": "yang",
+  "start": 22.98,
+  "end": 23.1,
+  "prob": 0.903
+ },
+ {
+  "word": "ketik,",
+  "start": 23.1,
+  "end": 23.44,
+  "prob": 0.707
+ },
+ {
+  "word": "makanya",
+  "start": 23.86,
+  "end": 24.28,
+  "prob": 0.972
+ },
+ {
+  "word": "di",
+  "start": 24.28,
+  "end": 24.6,
+  "prob": 0.972
+ },
+ {
+  "word": "statis,",
+  "start": 24.6,
+  "end": 25.16,
+  "prob": 0.944
+ },
+ {
+  "word": "cek",
+  "start": 25.34,
+  "end": 25.44,
+  "prob": 0.79
+ },
+ {
+  "word": "dulu",
+  "start": 25.44,
+  "end": 25.58,
+  "prob": 0.827
+ },
+ {
+  "word": "nama",
+  "start": 25.58,
+  "end": 25.8,
+  "prob": 0.743
+ },
+ {
+  "word": "toko",
+  "start": 25.8,
+  "end": 26.04,
+  "prob": 0.956
+ },
+ {
+  "word": "dan",
+  "start": 26.04,
+  "end": 26.2,
+  "prob": 0.913
+ },
+ {
+  "word": "jumlahnya",
+  "start": 26.2,
+  "end": 26.6,
+  "prob": 0.802
+ },
+ {
+  "word": "sebelum",
+  "start": 26.6,
+  "end": 26.84,
+  "prob": 0.994
+ },
+ {
+  "word": "confirmasi,",
+  "start": 26.84,
+  "end": 27.4,
+  "prob": 0.97
+ },
+ {
+  "word": "biar",
+  "start": 27.72,
+  "end": 27.8,
+  "prob": 0.824
+ },
+ {
+  "word": "nggak",
+  "start": 27.8,
+  "end": 27.92,
+  "prob": 0.269
+ },
+ {
+  "word": "salah",
+  "start": 27.92,
+  "end": 28.04,
+  "prob": 0.977
+ },
+ {
+  "word": "ketik.",
+  "start": 28.04,
+  "end": 28.44,
+  "prob": 0.95
+ },
+ {
+  "word": "Jadi",
+  "start": 28.44,
+  "end": 29.46,
+  "prob": 0.37
+ },
+ {
+  "word": "kalau",
+  "start": 29.46,
+  "end": 29.66,
+  "prob": 0.581
+ },
+ {
+  "word": "nominalnya",
+  "start": 29.66,
+  "end": 30.06,
+  "prob": 0.335
+ },
+ {
+  "word": "muncul",
+  "start": 30.06,
+  "end": 30.26,
+  "prob": 0.775
+ },
+ {
+  "word": "sendiri,",
+  "start": 30.26,
+  "end": 30.72,
+  "prob": 0.951
+ },
+ {
+  "word": "itu",
+  "start": 31.12,
+  "end": 31.22,
+  "prob": 0.953
+ },
+ {
+  "word": "di",
+  "start": 31.22,
+  "end": 31.36,
+  "prob": 0.112
+ },
+ {
+  "word": "namis,",
+  "start": 31.36,
+  "end": 31.76,
+  "prob": 0.781
+ },
+ {
+  "word": "kalau",
+  "start": 32.18,
+  "end": 32.36,
+  "prob": 0.839
+ },
+ {
+  "word": "disuruh",
+  "start": 32.36,
+  "end": 32.68,
+  "prob": 0.83
+ },
+ {
+  "word": "ketik,",
+  "start": 32.68,
+  "end": 33.06,
+  "prob": 0.655
+ },
+ {
+  "word": "itu",
+  "start": 33.22,
+  "end": 33.26,
+  "prob": 0.86
+ },
+ {
+  "word": "statis,",
+  "start": 33.26,
+  "end": 33.74,
+  "prob": 0.687
+ },
+ {
+  "word": "lo",
+  "start": 34.14,
+  "end": 34.34,
+  "prob": 0.383
+ },
+ {
+  "word": "biasa",
+  "start": 34.34,
+  "end": 34.54,
+  "prob": 0.682
+ },
+ {
+  "word": "ketemu",
+  "start": 34.54,
+  "end": 34.82,
+  "prob": 0.837
+ },
+ {
+  "word": "yang",
+  "start": 34.82,
+  "end": 34.92,
+  "prob": 0.907
+ },
+ {
+  "word": "mana.",
+  "start": 34.92,
+  "end": 35.06,
+  "prob": 0.996
+ }
+]
