@@ -1,8 +1,8 @@
 # Lembar VO untuk Google AI Studio
 
-Salin lembar ini ke folder episode sebagai `vo-studio.md`. Pilih Gemini 3.8 Flash TTS dan satu speaker untuk narasi FACT. Gunakan suara FACT yang sudah dipakai jika namanya diketahui. Untuk episode tanpa pilihan sebelumnya, gunakan Achird dengan pembawaan ramah dan pitch sedang sebagai titik awal. Tulis nama atau ID suara yang dipakai di lembar episode agar bisa dipilih lagi.
+Salin lembar ini ke folder episode sebagai `vo-studio.md`. Pilih Gemini 3.8 Flash TTS dan satu speaker untuk narasi FACT. Gunakan suara FACT yang sudah dipakai jika namanya diketahui. Untuk episode tanpa pilihan sebelumnya, gunakan Achird dengan pembawaan ramah dan pitch sedang sebagai titik awal, Temperature 0.8. Tulis nama atau ID suara yang dipakai di lembar episode agar bisa dipilih lagi.
 
-**Suara episode** — [nama atau ID suara]
+**Suara episode** — Achird, Temperature 0.8
 
 | Text | Style |
 | --- | --- |

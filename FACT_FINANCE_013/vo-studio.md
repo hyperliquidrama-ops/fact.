@@ -1,6 +1,6 @@
 # VO · FACT Finance 013
 
-Google AI Studio · satu speaker · suara FACT yang biasa dipakai. Catat nama suara saat membuat `assets/vo.wav`.
+Google AI Studio · satu speaker · **Suara: Achird, Temperature 0.8** (suara FACT yang biasa dipakai).
 
 | Text | Style |
 | --- | --- |
