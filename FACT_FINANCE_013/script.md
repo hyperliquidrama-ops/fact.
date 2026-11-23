@@ -1,7 +1,7 @@
-Cashback lima puluh persen atau potongan lima belas ribu?
+Cashback lima puluh persen atau diskon lima belas ribu?
 
-Di belanjaan ini, diskon langsung menang lima ribu.
+Gua ambil diskon. Buat belanjaan ini, gua hemat lima ribu lebih banyak.
 
-Nih, lihat struknya. Totalnya delapan puluh ribu. Separuhnya memang empat puluh ribu, tapi cashback-nya maksimal sepuluh ribu.
+Total belanjanya delapan puluh ribu. Separuhnya empat puluh ribu, kan? Coba lihat tulisan kecil di voucher. Cashback-nya maksimal sepuluh ribu.
 
-Kalau ambil diskon, lima belas ribu langsung dipotong di kasir. Kalau ambil cashback, yang balik cuma sepuluh ribu.
+Lain kali, baca batas cashback-nya dulu. Kalau batasnya aja lebih kecil dari diskon langsung, ngapain repot ngitung persen?

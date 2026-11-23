@@ -1,6 +1,6 @@
 # Dua pilot Finance untuk Muse · 22 November 2026
 
-Mulai dari 012 (masalah di kasir), lalu 013 (tebak promo). Keduanya siap masuk tahap VO. Naskah dan lembar Google AI Studio sudah tersedia di folder episode. Setelah ada `assets/vo.wav`, gunakan timing rekaman dan alur EffectCraft di [AGENTS.md](../AGENTS.md). Gunakan satu master vertikal per episode untuk ketiga platform, dengan judul dan caption sesuai platform.
+Mulai dari 012 (masalah di kasir), lalu 013 (tebak promo). Naskah dan lembar Google AI Studio sudah tersedia di folder episode. Setelah ada `assets/vo.wav`, gunakan timing rekaman dan alur EffectCraft di [AGENTS.md](../AGENTS.md). Gunakan satu master vertikal per episode untuk ketiga platform, dengan judul dan caption sesuai platform.
 
 ## 012 · QRIS berhasil, kasir bilang belum masuk. Bayar lagi?
 
@@ -18,6 +18,7 @@ Mulai dari 012 (masalah di kasir), lalu 013 (tebak promo). Keduanya siap masuk t
 - **Pembuka (target 0–3 detik).** Perlihatkan struk Rp80.000 dan dua voucher. Tulisan “maks. Rp10.000” terbaca sejak frame pertama. VO menanyakan pilihan.
 - **Pilihan (3–5 detik).** Pertahankan dua voucher untuk satu ketukan agar penonton sempat memilih.
 - **Jawaban (5–9 detik).** Saat VO menyebut pemenang, sorot voucher diskon dan selisih Rp5.000. Setelah itu perlihatkan cara menghitung cashback dan sorot batasnya. Tandai sebagai contoh hitungan. Sesuaikan cut dengan rekaman VO.
+- **Penutup.** Saat VO mengajak membaca batas cashback, letakkan “Maks. Rp10.000” di sebelah “Potongan Rp15.000”. Pertahankan dua label itu sampai kalimat terakhir selesai supaya cara memilihnya bisa diikuti tanpa menghafal angka.
 - **Hipotesis.** Membuka jawaban lebih awal memberi lebih banyak penonton kesempatan melihat hasil dan alasannya. Bandingkan retensi pada detik jawaban muncul dengan episode diskon bertingkat pada platform dan umur posting yang sama jika grafik tersedia. Pada episode itu, [total struk muncul di detik 19,60](../FACT_FINANCE_002/scene3d.mjs).
 
 ## Pengukuran setelah tayang
