@@ -1,5 +1,12 @@
 # Review — FACT_FINANCE_015 (UMP 2027)
 
+## Temuan dari MP4 antrean 24 November 2026
+
+- **00:00–00:02,36.** Judul besar menampilkan “GAJI NAIK +42,15%” dengan label UMP yang lebih kecil. Angkanya merujuk pada kenaikan upah minimum provinsi. Perjelas subjeknya di judul utama, cover, dan VO pembuka supaya penonton memahami apa yang naik.
+- **00:02,36–00:03,86 dan 00:23,86–00:26.** Pembuka mengajak penonton mencari angka provinsinya. Penutup memperlihatkan DKI Jakarta, Bali, Jawa Barat, dan Jawa Timur. Sesuaikan janji pembuka dengan isi yang benar-benar tampil. Fokuskan adegan utama pada perubahan UMP Bali dari **Rp3.207.459 (2026)** ke **Rp4.559.287 (2027)**. Selisihnya **Rp1.351.828 per bulan (+42,15%)**. Letakkan dua nominal dan tahun dalam frame yang sama saat menjelaskan kenaikan. Detail provinsi lain bisa masuk deskripsi.
+
+Verifikasi nominal: [Pengumuman Disnaker Bali untuk 2026](https://disnakeresdm.baliprov.go.id/wp-content/uploads/2025/12/PENGUMUMAN-DAN-SK-UMP-UMSP-2026.pdf) · [Laporan penetapan UMP Bali 2027 dan nomor SK](https://www.detik.com/bali/berita/d-8762594/tok-ump-bali-2027-naik-jadi-rp-4-56-juta-berlaku-mulai-januari/amp). Cek [frame 00:02,10](output/spot_2.10.png) dari render saat ini.
+
 ## Pertanyaan penonton
 
 "Gaji gua naik berapa tahun depan?"
