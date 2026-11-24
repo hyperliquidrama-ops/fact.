@@ -28,6 +28,8 @@ Studi kualitatif Prasetyawati mendokumentasikan cara **Kok Bisa?** membakukan ri
 
 ## Cari topik sebelum render
 
+Kandidat Tech siap diriset lebih lanjut ada di [bahan cerita Google Foto di dua HP](bahan_google_foto.md).
+
 1. Kalau perlu ide topik, cari frasa yang mungkin diketik penonton, misalnya `wifi penuh tapi lemot`. Di TikTok, lihat **Creator Search Insights → Content gap**. Di YouTube Studio, lihat bagian riset atau **Trends → Content gaps for Shorts** jika tersedia. Di Instagram, perlakukan pertanyaan yang berulang di komentar Reels sejenis sebagai petunjuk kualitatif. Simpan frasa, asal petunjuk, dan tanggal cek. [TikTok Creator Search Insights][tiktok-search] · [YouTube Trends][youtube-trends]
 2. Tulis jawaban dalam satu kalimat. Cari rujukan yang langsung mendukungnya. Untuk AI dan teknologi, sebut model atau perangkat jika klaimnya bergantung pada implementasi. Untuk finance dan crypto, sebut negara, sistem, jaringan, atau tanggal jika itu menentukan jawabannya.
 3. Pilih topik yang bisa diperlihatkan dengan satu adegan pembuka dan satu aksi yang menjelaskan penyebabnya. Tentukan siapa yang mungkin dikirimi videonya dan dalam situasi apa. Pilihan pilot Wi-Fi di bawah berdasarkan kedekatan masalah dan kemudahan visualisasi. Minat pencariannya bisa dicek lewat langkah pertama.
