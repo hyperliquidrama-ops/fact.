@@ -9,7 +9,13 @@ Satu situasi untuk menjelaskannya adalah orang yang ingin mengosongkan ruang di 
 | **Hapus dari perangkat** | Dihapus | Tetap tersimpan | Foto tetap muncul |
 | **Hapus** di aplikasi Google Foto | Dihapus | Foto masuk Sampah | Foto menghilang dari galeri utama |
 
-**Adegan yang membawa jawaban.** Perlihatkan satu foto yang sama di HP A, di akun Google, dan di galeri HP B. Sorot perubahan pada ketiganya saat hanya file di HP A dihapus, lalu saat salinan di Google Foto dihapus. Bedakan file lokal dari foto yang terlihat di aplikasi agar adegannya tetap akurat saat foto cadangan masih bisa dibuka di HP A.
+## Arahan adegan dari data penonton
+
+Di ekspor YouTube FACT. dengan tayangan 18–22 November 2026, dari 8.402 views ada 7.988 dari perangkat Android (95,1%), 7.690 dari HP (91,5%), dan 7.348 dari penonton baru (87,5%).
+
+- **Situasi yang langsung kebaca.** Orang ingin mengosongkan HP lama sambil tetap menyimpan foto. Tunjukkan foto contoh yang sama di kedua HP supaya penonton baru paham apa yang hilang begitu tindakan diperlihatkan. Pakai label **HP lama** dan **HP kedua** untuk menjaga orientasi saat layar berpindah.
+- **Perbandingan yang muat di layar HP.** Gunakan tampilan Google Foto Android berbahasa Indonesia. Perbesar hanya layar yang sedang dipakai dan tombol yang ditekan. Saat membandingkan dua hasil, gunakan foto yang sama dan label perangkat yang konsisten. Perlihatkan salinan di akun Google saat menjelaskan kenapa hasil kedua tindakan berbeda.
+- **Hasil yang bisa dipakai.** Selesaikan adegan dengan cara menghapus salinan lokal foto yang sudah dicadangkan sambil tetap bisa membukanya di HP kedua. Saat QA visual, lihat preview seukuran layar HP. Nama tombol dan hilang atau tetapnya foto perlu terbaca dalam sekali lihat.
 
 **Batas klaim.** Contoh ini membahas tindakan dari aplikasi Google Foto pada foto yang sudah dicadangkan. Perilaku aplikasi galeri bawaan bergantung pada perangkat dan setelannya.
 
