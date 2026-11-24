@@ -1,0 +1,452 @@
+[
+ {
+  "word": "foto",
+  "start": 0.0,
+  "end": 0.3,
+  "prob": 0.303
+ },
+ {
+  "word": "nudimet",
+  "start": 0.3,
+  "end": 0.74,
+  "prob": 0.325
+ },
+ {
+  "word": "sos",
+  "start": 0.74,
+  "end": 0.94,
+  "prob": 0.678
+ },
+ {
+  "word": "bisa",
+  "start": 0.94,
+  "end": 1.38,
+  "prob": 0.918
+ },
+ {
+  "word": "diubah",
+  "start": 1.38,
+  "end": 1.74,
+  "prob": 0.927
+ },
+ {
+  "word": "jadi",
+  "start": 1.74,
+  "end": 1.98,
+  "prob": 0.931
+ },
+ {
+  "word": "video",
+  "start": 1.98,
+  "end": 2.3,
+  "prob": 0.937
+ },
+ {
+  "word": "pemerasaan",
+  "start": 2.3,
+  "end": 2.82,
+  "prob": 0.647
+ },
+ {
+  "word": "AI.",
+  "start": 2.82,
+  "end": 3.1,
+  "prob": 0.815
+ },
+ {
+  "word": "Kemarin,",
+  "start": 3.56,
+  "end": 3.98,
+  "prob": 0.915
+ },
+ {
+  "word": "polda",
+  "start": 4.2,
+  "end": 4.4,
+  "prob": 0.292
+ },
+ {
+  "word": "metrojayan",
+  "start": 4.4,
+  "end": 4.84,
+  "prob": 0.639
+ },
+ {
+  "word": "nangkap",
+  "start": 4.84,
+  "end": 5.1,
+  "prob": 0.909
+ },
+ {
+  "word": "9",
+  "start": 5.1,
+  "end": 5.38,
+  "prob": 0.714
+ },
+ {
+  "word": "orang.",
+  "start": 5.38,
+  "end": 5.78,
+  "prob": 0.945
+ },
+ {
+  "word": "Tiga",
+  "start": 6.4,
+  "end": 6.62,
+  "prob": 0.859
+ },
+ {
+  "word": "tersangka",
+  "start": 6.62,
+  "end": 7.1,
+  "prob": 0.732
+ },
+ {
+  "word": "ngedit",
+  "start": 7.1,
+  "end": 7.36,
+  "prob": 0.911
+ },
+ {
+  "word": "foto",
+  "start": 7.36,
+  "end": 7.62,
+  "prob": 0.859
+ },
+ {
+  "word": "korban",
+  "start": 7.62,
+  "end": 8.0,
+  "prob": 0.892
+ },
+ {
+  "word": "jadi",
+  "start": 8.0,
+  "end": 8.16,
+  "prob": 0.97
+ },
+ {
+  "word": "video",
+  "start": 8.16,
+  "end": 8.46,
+  "prob": 0.821
+ },
+ {
+  "word": "AI",
+  "start": 8.46,
+  "end": 8.78,
+  "prob": 0.983
+ },
+ {
+  "word": "terus",
+  "start": 8.78,
+  "end": 9.2,
+  "prob": 0.561
+ },
+ {
+  "word": "dipake",
+  "start": 9.2,
+  "end": 9.46,
+  "prob": 0.875
+ },
+ {
+  "word": "buat",
+  "start": 9.46,
+  "end": 9.74,
+  "prob": 0.961
+ },
+ {
+  "word": "ngancam",
+  "start": 9.74,
+  "end": 10.12,
+  "prob": 0.801
+ },
+ {
+  "word": "dan",
+  "start": 10.12,
+  "end": 10.3,
+  "prob": 0.979
+ },
+ {
+  "word": "meras.",
+  "start": 10.3,
+  "end": 10.8,
+  "prob": 0.941
+ },
+ {
+  "word": "Modus",
+  "start": 11.42,
+  "end": 11.86,
+  "prob": 0.612
+ },
+ {
+  "word": "lainnya,",
+  "start": 11.86,
+  "end": 12.24,
+  "prob": 0.966
+ },
+ {
+  "word": "love",
+  "start": 12.5,
+  "end": 12.6,
+  "prob": 0.131
+ },
+ {
+  "word": "scam",
+  "start": 12.6,
+  "end": 12.82,
+  "prob": 0.829
+ },
+ {
+  "word": "berkendok",
+  "start": 12.82,
+  "end": 13.12,
+  "prob": 0.65
+ },
+ {
+  "word": "investasi",
+  "start": 13.12,
+  "end": 13.64,
+  "prob": 0.887
+ },
+ {
+  "word": "kripto,",
+  "start": 13.64,
+  "end": 14.1,
+  "prob": 0.742
+ },
+ {
+  "word": "korban",
+  "start": 14.42,
+  "end": 14.7,
+  "prob": 0.984
+ },
+ {
+  "word": "rugi",
+  "start": 14.7,
+  "end": 14.98,
+  "prob": 0.771
+ },
+ {
+  "word": "136",
+  "start": 14.98,
+  "end": 15.86,
+  "prob": 0.964
+ },
+ {
+  "word": "juta,",
+  "start": 15.86,
+  "end": 16.24,
+  "prob": 0.938
+ },
+ {
+  "word": "sama",
+  "start": 16.58,
+  "end": 16.72,
+  "prob": 0.943
+ },
+ {
+  "word": "penipuan",
+  "start": 16.72,
+  "end": 17.12,
+  "prob": 0.87
+ },
+ {
+  "word": "ngaku",
+  "start": 17.12,
+  "end": 17.38,
+  "prob": 0.708
+ },
+ {
+  "word": "customer",
+  "start": 17.38,
+  "end": 17.68,
+  "prob": 0.861
+ },
+ {
+  "word": "service",
+  "start": 17.68,
+  "end": 18.02,
+  "prob": 0.851
+ },
+ {
+  "word": "trip",
+  "start": 18.02,
+  "end": 18.2,
+  "prob": 0.405
+ },
+ {
+  "word": ".com",
+  "start": 18.2,
+  "end": 18.6,
+  "prob": 0.971
+ },
+ {
+  "word": "rugi",
+  "start": 18.6,
+  "end": 19.08,
+  "prob": 0.901
+ },
+ {
+  "word": "344",
+  "start": 19.08,
+  "end": 20.04,
+  "prob": 0.942
+ },
+ {
+  "word": "juta.",
+  "start": 20.04,
+  "end": 20.44,
+  "prob": 0.918
+ },
+ {
+  "word": "Total",
+  "start": 20.88,
+  "end": 21.24,
+  "prob": 0.838
+ },
+ {
+  "word": "700",
+  "start": 21.24,
+  "end": 21.82,
+  "prob": 0.384
+ },
+ {
+  "word": "kruian",
+  "start": 21.82,
+  "end": 22.28,
+  "prob": 0.449
+ },
+ {
+  "word": "di",
+  "start": 22.28,
+  "end": 22.4,
+  "prob": 0.94
+ },
+ {
+  "word": "atas",
+  "start": 22.4,
+  "end": 22.58,
+  "prob": 0.901
+ },
+ {
+  "word": "1",
+  "start": 22.58,
+  "end": 22.84,
+  "prob": 0.965
+ },
+ {
+  "word": ",2",
+  "start": 22.84,
+  "end": 23.22,
+  "prob": 0.849
+ },
+ {
+  "word": "miliar.",
+  "start": 23.22,
+  "end": 23.56,
+  "prob": 0.747
+ },
+ {
+  "word": "Kalau",
+  "start": 23.88,
+  "end": 24.04,
+  "prob": 0.728
+ },
+ {
+  "word": "lu",
+  "start": 24.04,
+  "end": 24.18,
+  "prob": 0.529
+ },
+ {
+  "word": "diancam",
+  "start": 24.18,
+  "end": 24.52,
+  "prob": 0.814
+ },
+ {
+  "word": "pake",
+  "start": 24.52,
+  "end": 24.72,
+  "prob": 0.819
+ },
+ {
+  "word": "video",
+  "start": 24.72,
+  "end": 24.96,
+  "prob": 0.986
+ },
+ {
+  "word": "begitu,",
+  "start": 24.96,
+  "end": 25.22,
+  "prob": 0.979
+ },
+ {
+  "word": "jangan",
+  "start": 25.74,
+  "end": 25.74,
+  "prob": 0.987
+ },
+ {
+  "word": "transfer,",
+  "start": 25.74,
+  "end": 26.22,
+  "prob": 0.941
+ },
+ {
+  "word": "simpan",
+  "start": 26.66,
+  "end": 26.86,
+  "prob": 0.739
+ },
+ {
+  "word": "buktinya,",
+  "start": 26.86,
+  "end": 27.24,
+  "prob": 0.772
+ },
+ {
+  "word": "lapor",
+  "start": 27.62,
+  "end": 27.88,
+  "prob": 0.756
+ },
+ {
+  "word": "ke",
+  "start": 27.88,
+  "end": 28.02,
+  "prob": 0.867
+ },
+ {
+  "word": "layanan",
+  "start": 28.02,
+  "end": 28.2,
+  "prob": 0.789
+ },
+ {
+  "word": "anti",
+  "start": 28.2,
+  "end": 28.46,
+  "prob": 0.207
+ },
+ {
+  "word": "scam",
+  "start": 28.46,
+  "end": 28.6,
+  "prob": 0.527
+ },
+ {
+  "word": "polda",
+  "start": 28.6,
+  "end": 28.96,
+  "prob": 0.952
+ },
+ {
+  "word": "metrojaya.",
+  "start": 28.96,
+  "end": 29.4,
+  "prob": 0.913
+ }
+]

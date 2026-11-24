@@ -1,0 +1,67 @@
+{
+  "episode": "FACT_AI_015",
+  "duration": 30.5,
+  "cues": [
+    {"type": "paper_slap",     "at": 0.26,  "vol": 0.24, "pan": -0.14, "note": "S1 phone photo gallery lands on cream desk"},
+    {"type": "paper_slap",     "at": 2.26,  "vol": 0.25, "pan": 0.16,  "note": "S1 AI video frame slaps beside gallery on 'video'"},
+    {"type": "marker_scratch", "at": 2.30,  "vol": 0.19, "length": 0.34, "pan": -0.06, "note": "S1 orange oval circles PEMERASAN AI?"},
+    {"type": "shutter_snap",   "at": 2.82,  "vol": 0.21, "pan": 0.08,  "note": "S1 AI emphasis snap"},
+
+    {"type": "paper_whip",     "at": 3.24,  "vol": 0.22, "length": 0.30, "pan": 0.16,  "note": "S1->S2 3D Page Curl"},
+    {"type": "paper_slap",     "at": 3.60,  "vol": 0.23, "pan": 0.0,   "note": "S2 Polda dossier folder lands on dark desk"},
+    {"type": "shutter_snap",   "at": 4.20,  "vol": 0.21, "pan": -0.10, "note": "S2 POLDA METRO JAYA snap"},
+    {"type": "stamp_thud",     "at": 5.10,  "vol": 0.26, "pan": 0.0,   "note": "S2 9 ORANG heavy impact thud"},
+    {"type": "marker_scratch", "at": 5.18,  "vol": 0.18, "length": 0.34, "pan": 0.06,  "note": "S2 9 ORANG underline draw"},
+
+    {"type": "paper_whip",     "at": 6.14,  "vol": 0.20, "length": 0.26, "pan": -0.14, "note": "S2->S3 Analog darkroom film burn"},
+    {"type": "shutter_snap",   "at": 6.40,  "vol": 0.21, "pan": -0.12, "note": "S3 3 TERSANGKA badge snap"},
+    {"type": "paper_slap",     "at": 6.68,  "vol": 0.23, "pan": -0.16, "note": "S3 photo gallery phone lands left"},
+    {"type": "flip_tick",      "at": 7.10,  "vol": 0.18, "freq": 1920, "pan": -0.08, "note": "S3 NGEDIT FOTO KORBAN snap"},
+    {"type": "marker_scratch", "at": 8.16,  "vol": 0.19, "length": 0.34, "pan": 0.04,  "note": "S3 VIDEO AI highlighter sweep"},
+    {"type": "paper_slap",     "at": 8.44,  "vol": 0.25, "pan": 0.18,  "note": "S3 AI video frame slaps right"},
+
+    {"type": "paper_whip",     "at": 9.28,  "vol": 0.22, "length": 0.20, "pan": 0.0,   "note": "S3->S4 Fast radial zoom punch"},
+    {"type": "paper_slap",     "at": 10.00, "vol": 0.25, "pan": 0.18,  "note": "S4 threat chat bubble slaps beside AI frame"},
+    {"type": "shutter_snap",   "at": 9.74,  "vol": 0.22, "pan": -0.10, "note": "S4 NGANCAM snap"},
+    {"type": "stamp_thud",     "at": 10.30, "vol": 0.26, "pan": 0.0,   "note": "S4 & MERAS heavy impact"},
+    {"type": "marker_scratch", "at": 10.34, "vol": 0.18, "length": 0.32, "pan": 0.06,  "note": "S4 & MERAS underline draw"},
+
+    {"type": "paper_whip",     "at": 11.38, "vol": 0.24, "length": 0.28, "pan": 0.0,   "note": "S4->S5 Horizontal serrated paper tear"},
+    {"type": "paper_slap",     "at": 11.74, "vol": 0.23, "pan": 0.08,  "note": "S5 heart & coins prop lands on cream desk"},
+    {"type": "shutter_snap",   "at": 12.50, "vol": 0.22, "pan": -0.10, "note": "S5 LOVE SCAM snap"},
+    {"type": "marker_scratch", "at": 13.12, "vol": 0.19, "length": 0.34, "pan": 0.06,  "note": "S5 INVESTASI KRIPTO highlighter"},
+
+    {"type": "paper_whip",     "at": 14.24, "vol": 0.22, "length": 0.18, "pan": 0.16,  "note": "S5->S6 Horizontal directional whip"},
+    {"type": "paper_slap",     "at": 14.70, "vol": 0.22, "pan": -0.10, "note": "S6 heart & coins reframed drop"},
+    {"type": "stamp_thud",     "at": 14.98, "vol": 0.26, "pan": 0.0,   "note": "S6 Rp136 JT impact"},
+    {"type": "marker_scratch", "at": 15.06, "vol": 0.19, "length": 0.36, "pan": -0.06, "note": "S6 orange oval around Rp136 JT"},
+
+    {"type": "paper_whip",     "at": 16.54, "vol": 0.22, "length": 0.30, "pan": -0.18, "note": "S6->S7 Reverse 3D Page Curl"},
+    {"type": "paper_slap",     "at": 16.90, "vol": 0.23, "pan": 0.10,  "note": "S7 headset & tickets land on cream desk"},
+    {"type": "flip_tick",      "at": 17.38, "vol": 0.19, "freq": 2040, "pan": -0.08, "note": "S7 CUSTOMER SERVICE snap"},
+    {"type": "shutter_snap",   "at": 18.02, "vol": 0.23, "pan": 0.06,  "note": "S7 TRIP.COM snap"},
+    {"type": "marker_scratch", "at": 18.04, "vol": 0.18, "length": 0.30, "pan": 0.04,  "note": "S7 TRIP.COM underline"},
+
+    {"type": "paper_whip",     "at": 18.46, "vol": 0.21, "length": 0.18, "pan": 0.0,   "note": "S7->S8 Vertical whip out"},
+    {"type": "paper_slap",     "at": 18.92, "vol": 0.22, "pan": -0.10, "note": "S8 headset & tickets darkroom drop"},
+    {"type": "stamp_thud",     "at": 19.08, "vol": 0.26, "pan": 0.0,   "note": "S8 Rp304 JT impact"},
+    {"type": "marker_scratch", "at": 19.16, "vol": 0.19, "length": 0.36, "pan": 0.06,  "note": "S8 orange oval around Rp304 JT"},
+
+    {"type": "paper_whip",     "at": 20.84, "vol": 0.21, "length": 0.26, "pan": 0.14,  "note": "S8->S9 Diagonal editorial paper wipe"},
+    {"type": "paper_slap",     "at": 21.24, "vol": 0.24, "pan": 0.08,  "note": "S9 dossier folder lands on cream desk"},
+    {"type": "marker_scratch", "at": 21.34, "vol": 0.18, "length": 0.34, "pan": -0.08, "note": "S9 black oval around 7 KASUS"},
+    {"type": "stamp_thud",     "at": 22.58, "vol": 0.27, "pan": 0.0,   "note": "S9 Rp1,2 M+ heavy impact"},
+
+    {"type": "paper_whip",     "at": 23.84, "vol": 0.24, "length": 0.26, "pan": 0.0,   "note": "S9->S10 Vertical serrated paper tear"},
+    {"type": "paper_slap",     "at": 24.22, "vol": 0.23, "pan": -0.10, "note": "S10 threat bubble lands on dark desk"},
+    {"type": "shutter_snap",   "at": 24.18, "vol": 0.20, "pan": -0.12, "note": "S10 KALAU LU DIANCAM snap"},
+    {"type": "stamp_thud",     "at": 25.74, "vol": 0.26, "pan": 0.0,   "note": "S10 JANGAN TRANSFER! heavy thud"},
+    {"type": "marker_scratch", "at": 25.80, "vol": 0.18, "length": 0.32, "pan": 0.06,  "note": "S10 TRANSFER underline"},
+
+    {"type": "paper_whip",     "at": 26.58, "vol": 0.22, "length": 0.18, "pan": -0.16, "note": "S10->S11 Diagonal whip + radial punch"},
+    {"type": "paper_slap",     "at": 26.94, "vol": 0.24, "pan": 0.10,  "note": "S11 report folder lands on finale cream desk"},
+    {"type": "marker_scratch", "at": 26.72, "vol": 0.19, "length": 0.34, "pan": -0.08, "note": "S11 SIMPAN BUKTINYA highlighter"},
+    {"type": "stamp_thud",     "at": 27.62, "vol": 0.25, "pan": 0.0,   "note": "S11 LAPOR ANTI-SCAM stamp"},
+    {"type": "marker_scratch", "at": 28.62, "vol": 0.18, "length": 0.34, "pan": 0.06,  "note": "S11 Polda Metro Jaya finale underline"}
+  ]
+}
