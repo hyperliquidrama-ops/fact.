@@ -1,0 +1,374 @@
+[
+ {
+  "word": "Gajin",
+  "start": 0.0,
+  "end": 0.68,
+  "prob": 0.529
+ },
+ {
+  "word": "Nike",
+  "start": 0.68,
+  "end": 0.92,
+  "prob": 0.229
+ },
+ {
+  "word": "4",
+  "start": 0.92,
+  "end": 1.48,
+  "prob": 0.224
+ },
+ {
+  "word": ".2",
+  "start": 1.48,
+  "end": 1.8,
+  "prob": 0.433
+ },
+ {
+  "word": "%",
+  "start": 1.8,
+  "end": 2.04,
+  "prob": 0.833
+ },
+ {
+  "word": "di",
+  "start": 2.04,
+  "end": 2.5,
+  "prob": 0.767
+ },
+ {
+  "word": "Bali,",
+  "start": 2.5,
+  "end": 2.5,
+  "prob": 0.536
+ },
+ {
+  "word": "di",
+  "start": 2.7,
+  "end": 2.92,
+  "prob": 0.972
+ },
+ {
+  "word": "Provincielu",
+  "start": 2.92,
+  "end": 3.34,
+  "prob": 0.366
+ },
+ {
+  "word": "berapa?",
+  "start": 3.34,
+  "end": 3.74,
+  "prob": 0.865
+ },
+ {
+  "word": "UemP",
+  "start": 4.0,
+  "end": 4.26,
+  "prob": 0.396
+ },
+ {
+  "word": "2021",
+  "start": 4.26,
+  "end": 4.7,
+  "prob": 0.164
+ },
+ {
+  "word": "udah",
+  "start": 4.7,
+  "end": 5.46,
+  "prob": 0.517
+ },
+ {
+  "word": "di",
+  "start": 5.46,
+  "end": 5.64,
+  "prob": 0.937
+ },
+ {
+  "word": "umumin.",
+  "start": 5.64,
+  "end": 6.24,
+  "prob": 0.572
+ },
+ {
+  "word": "Tertinggi",
+  "start": 6.68,
+  "end": 7.04,
+  "prob": 0.486
+ },
+ {
+  "word": "tetap",
+  "start": 7.04,
+  "end": 7.22,
+  "prob": 0.854
+ },
+ {
+  "word": "Jakarta,",
+  "start": 7.22,
+  "end": 7.8,
+  "prob": 0.841
+ },
+ {
+  "word": "enam",
+  "start": 7.94,
+  "end": 8.3,
+  "prob": 0.398
+ },
+ {
+  "word": "kemasa",
+  "start": 8.3,
+  "end": 8.66,
+  "prob": 0.255
+ },
+ {
+  "word": "2021,",
+  "start": 8.66,
+  "end": 9.02,
+  "prob": 0.451
+ },
+ {
+  "word": "Bali",
+  "start": 9.8,
+  "end": 10.08,
+  "prob": 0.973
+ },
+ {
+  "word": "Nike",
+  "start": 10.08,
+  "end": 10.3,
+  "prob": 0.959
+ },
+ {
+  "word": "paling",
+  "start": 10.3,
+  "end": 10.5,
+  "prob": 0.946
+ },
+ {
+  "word": "gede",
+  "start": 10.5,
+  "end": 10.84,
+  "prob": 0.623
+ },
+ {
+  "word": "4",
+  "start": 10.84,
+  "end": 11.36,
+  "prob": 0.759
+ },
+ {
+  "word": ".2",
+  "start": 11.36,
+  "end": 11.76,
+  "prob": 0.967
+ },
+ {
+  "word": "%",
+  "start": 11.76,
+  "end": 12.1,
+  "prob": 0.909
+ },
+ {
+  "word": "jadi",
+  "start": 12.1,
+  "end": 12.38,
+  "prob": 0.912
+ },
+ {
+  "word": "4",
+  "start": 12.38,
+  "end": 12.78,
+  "prob": 0.815
+ },
+ {
+  "word": ".5",
+  "start": 12.78,
+  "end": 13.16,
+  "prob": 0.803
+ },
+ {
+  "word": "juta.",
+  "start": 13.16,
+  "end": 13.82,
+  "prob": 0.533
+ },
+ {
+  "word": "Jauh",
+  "start": 14.32,
+  "end": 14.46,
+  "prob": 0.596
+ },
+ {
+  "word": "barat",
+  "start": 14.46,
+  "end": 14.74,
+  "prob": 0.593
+ },
+ {
+  "word": "Nike",
+  "start": 14.74,
+  "end": 15.0,
+  "prob": 0.969
+ },
+ {
+  "word": "2",
+  "start": 15.0,
+  "end": 15.22,
+  "prob": 0.479
+ },
+ {
+  "word": ".5",
+  "start": 15.22,
+  "end": 15.6,
+  "prob": 0.631
+ },
+ {
+  "word": "%",
+  "start": 15.6,
+  "end": 16.0,
+  "prob": 0.788
+ },
+ {
+  "word": "jadi",
+  "start": 16.0,
+  "end": 16.18,
+  "prob": 0.991
+ },
+ {
+  "word": "3",
+  "start": 16.18,
+  "end": 16.44,
+  "prob": 0.433
+ },
+ {
+  "word": "juta",
+  "start": 16.44,
+  "end": 16.72,
+  "prob": 0.891
+ },
+ {
+  "word": "pas.",
+  "start": 16.72,
+  "end": 17.04,
+  "prob": 0.619
+ },
+ {
+  "word": "Jauh",
+  "start": 17.3,
+  "end": 17.46,
+  "prob": 0.971
+ },
+ {
+  "word": "ti",
+  "start": 17.46,
+  "end": 17.6,
+  "prob": 0.093
+ },
+ {
+  "word": "mur,",
+  "start": 17.6,
+  "end": 17.86,
+  "prob": 0.704
+ },
+ {
+  "word": "2",
+  "start": 17.92,
+  "end": 18.06,
+  "prob": 0.809
+ },
+ {
+  "word": ".5",
+  "start": 18.06,
+  "end": 18.4,
+  "prob": 0.612
+ },
+ {
+  "word": "juta.",
+  "start": 18.4,
+  "end": 18.68,
+  "prob": 0.979
+ },
+ {
+  "word": "3",
+  "start": 19.44,
+  "end": 19.6,
+  "prob": 0.564
+ },
+ {
+  "word": ".5",
+  "start": 19.6,
+  "end": 19.94,
+  "prob": 0.748
+ },
+ {
+  "word": "prof.",
+  "start": 19.94,
+  "end": 20.16,
+  "prob": 0.33
+ },
+ {
+  "word": "di",
+  "start": 20.3,
+  "end": 20.42,
+  "prob": 0.057
+ },
+ {
+  "word": "umumin,",
+  "start": 20.42,
+  "end": 20.96,
+  "prob": 0.76
+ },
+ {
+  "word": "5",
+  "start": 21.04,
+  "end": 21.24,
+  "prob": 0.632
+ },
+ {
+  "word": "belum.",
+  "start": 21.24,
+  "end": 21.6,
+  "prob": 0.366
+ },
+ {
+  "word": "Berlaku",
+  "start": 21.82,
+  "end": 22.2,
+  "prob": 0.816
+ },
+ {
+  "word": "satu",
+  "start": 22.2,
+  "end": 22.44,
+  "prob": 0.341
+ },
+ {
+  "word": "jahunwari",
+  "start": 22.44,
+  "end": 22.86,
+  "prob": 0.437
+ },
+ {
+  "word": "2021.",
+  "start": 22.86,
+  "end": 23.38,
+  "prob": 0.792
+ },
+ {
+  "word": "Provincielu,",
+  "start": 24.18,
+  "end": 24.64,
+  "prob": 0.954
+ },
+ {
+  "word": "Nek",
+  "start": 24.72,
+  "end": 24.8,
+  "prob": 0.391
+ },
+ {
+  "word": "berapa?",
+  "start": 24.8,
+  "end": 25.04,
+  "prob": 0.702
+ }
+]
