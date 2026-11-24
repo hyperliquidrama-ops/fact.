@@ -1,6 +1,6 @@
 # FACT Video Production — Project Rules & Pipeline (v5 EffectCraft Stop-Motion)
 
-Brief Muse untuk pilot Finance 012–013 (22 November 2026): [QRIS di kasir dan tebak cashback](docs/pilot_finance_qris_dan_cashback.md). Naskah, blok VO, dan rencana pengukuran tersedia di sana.
+Untuk episode berikutnya, Muse mengikuti [arah produksi FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru). Catatan episode Finance 012–013 ada di [pilot QRIS dan cashback](docs/pilot_finance_qris_dan_cashback.md).
 
 ## 1. Brand & Anti-Plagiarism Identity
 - **Channel Pillars**: Finance · AI · Crypto · Technology (`FACT ·`).
@@ -29,12 +29,12 @@ Primary engine for all new episodes is **EffectCraft CLI (`effectcraft-cli`, Rus
 
 ## Review naskah sebelum VO (semua pilar, termasuk berita)
 
-Muse bertindak sebagai editor untuk setiap episode. Pakai [review editorial FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru) untuk memilih sudut, membandingkan pembuka, dan memutuskan kapan penonton mendapat jawaban pertama. Di catatan naskah episode yang sama, rangkum pertanyaan penonton, jawaban satu kalimat, bukti (tautan sumber asli atau hasil pengamatan), dan batas kesimpulannya.
+Muse memilih satu cerita dan mengerjakan satu versi episode sesuai [arah produksi FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru). Buka pada kejadian yang penonton kenal, ikuti prosesnya di layar sampai ke titik yang mengubah hasil, lalu tunjukkan akibatnya. Di catatan naskah episode, rangkum pertanyaan penonton, jawaban satu kalimat, bukti (tautan sumber asli atau hasil pengamatan), dan batas kesimpulannya.
 
 - Mulai dari situasi yang gampang dibayangkan. Kalau hook bertanya “kenapa X terjadi?”, cek dulu apakah bukti menunjukkan X memang terjadi. Kalau buktinya belum cukup, persempit pertanyaan atau pilih sudut lain.
 - Cocokkan hook, ending, dan saat dibuat nanti, teks layar, cover, judul, dan caption dengan bukti yang sama. Sebutkan apa yang dihitung dan periodenya untuk angka. Bedakan pengamatan, dugaan penyebab, dan hasil tes. Tandai hasil simulasi sebagai ilustrasi bila bisa terbaca sebagai pengukuran nyata.
 - Sebelum menyerahkan VO, baca pembuka dan penutup berurutan. Pastikan penonton mendapat jawaban untuk pertanyaan awal. Pilih penutup yang cocok dengan topik: ajak mencoba satu langkah, jelaskan arti satu angka, atau tunjukkan bagian berita yang sudah terkonfirmasi. Pangkas kalimat yang sekadar mengulang atau terdengar seperti slogan.
-- Di catatan episode, tulis satu adegan yang membuat jawaban mudah dipahami. Untuk tes, perlihatkan apa yang dibandingkan dan apa yang dibuat sama. Untuk data, tunjukkan label, satuan, dan periode yang relevan. Untuk berita, sorot bagian sumber yang mendukung klaim. Pilih yang sesuai dengan cerita, lalu selaraskan adegannya dengan VO.
+- Di brief episode, sebut apa yang berubah di layar pada saat jawaban terlihat. Perlihatkan hubungan sebab dan hasil dengan gerakan atau perubahan keadaan. Kalau ceritanya memakai perbandingan, tunjukkan bagian yang berbeda. Untuk data dan berita, tampilkan label, periode, atau potongan sumber yang diperlukan untuk membaca bukti.
 - Contoh Tech B: bar lebih rendah di kamar menunjukkan HP menerima sinyal lebih lemah di titik itu. Ajak penonton mencoba posisi router lain lalu mengetes ulang video. Tes bar saja belum menjawab apakah jalur internet juga bermasalah.
 - Baca VO keras-keras sekali tanpa lihat layar. Kalau pendengar harus mengingat tiga angka untuk memahami satu kalimat, pilih perbandingan yang menjawab pertanyaan dan taruh rincian pendukung di visual dengan labelnya. Contoh episode survei AI: setelah angka penggunaan dan kepercayaan, beri contoh konkret seperti membandingkan produk bank. Jangan menebak alasan responden dari dua persentase itu.
 - Sesudah jawaban pertama, dengarkan apa yang ditambahkan kalimat berikutnya. Di episode cashback, selisih lima ribu menjawab pilihan hari ini. Cara membandingkan batas cashback dengan diskon langsung membantu penonton memilih besok. Kalau kalimat terakhir cuma membacakan dua nominal tadi sekali lagi, ganti dengan keputusan seperti ini atau akhiri satu kalimat lebih cepat.

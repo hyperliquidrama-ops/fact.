@@ -1,8 +1,18 @@
 # Riset narasi dan distribusi FACT
 
-19 November 2026 · Brief untuk Muse
+Riset awal 19 November 2026. Arahan produksi diperbarui 24 November 2026.
 
-**Mulai dari kejadian yang langsung dikenali penonton. Pakai animasi untuk memperlihatkan penyebabnya. Akhiri dengan jawaban yang bisa diceritakan kembali atau satu langkah yang bisa dicoba.** Ini format awal untuk video edukasi berbahasa Indonesia berdurasi 30–45 detik. Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master vertikal 9:16 untuk TikTok, YouTube Shorts, dan Instagram Reels.
+Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master vertikal 9:16 untuk TikTok, YouTube Shorts, dan Instagram Reels.
+
+## Review editorial untuk episode baru
+
+**Bikin satu cerita yang cara kerjanya bisa diikuti lewat animasi.** Muse pilih satu pertanyaan dari topik yang diminta. Kalau topiknya bebas, pilih satu dari pilar FACT yang punya kejadian konkret dan penjelasan yang bisa diverifikasi. Pakai satu versi cerita itu sampai siap VO.
+
+1. **Mulai saat kejadiannya berlangsung.** Tunjukkan benda, orang, atau layar yang mengalami masalah atau menghasilkan sesuatu yang bikin penasaran. Biarkan aksi pertama memberi konteks untuk kalimat pembuka.
+2. **Ikuti apa yang berubah.** Bawa benda, informasi, atau keputusan tadi dari satu keadaan ke keadaan berikutnya. Perlihatkan titik yang mengubah hasilnya. Misalnya, kalau alur bercabang, perlihatkan ke mana tiap jalur menuju. Gunakan VO untuk menjelaskan kenapa perubahan itu terjadi.
+3. **Kembali ke kejadian pembuka.** Tunjukkan bagaimana proses tadi menjelaskan hasilnya. Kalau penonton perlu mengambil tindakan, tunjukkan tindakan itu di adegan yang sama.
+
+Untuk berita, ikuti satu perubahan yang sudah terkonfirmasi sampai ke dampaknya. Muse lanjut ke naskah final dan blok VO begitu klaim dan urutan adegannya jelas. Saat QA visual, lihat adegan utama berurutan tanpa suara untuk memastikan titik perubahan dan akibatnya sama-sama terlihat.
 
 ## Dasar riset
 
@@ -18,18 +28,9 @@ Studi kualitatif Prasetyawati mendokumentasikan cara **Kok Bisa?** membakukan ri
 
 ## Cari topik sebelum render
 
-1. Cari frasa yang mungkin diketik penonton, misalnya `wifi penuh tapi lemot`. Di TikTok, lihat **Creator Search Insights → Content gap**. Di YouTube Studio, lihat bagian riset atau **Trends → Content gaps for Shorts** jika tersedia. Di Instagram, perlakukan pertanyaan yang berulang di komentar Reels sejenis sebagai petunjuk kualitatif. Simpan frasa, asal petunjuk, dan tanggal cek. [TikTok Creator Search Insights][tiktok-search] · [YouTube Trends][youtube-trends]
+1. Kalau perlu ide topik, cari frasa yang mungkin diketik penonton, misalnya `wifi penuh tapi lemot`. Di TikTok, lihat **Creator Search Insights → Content gap**. Di YouTube Studio, lihat bagian riset atau **Trends → Content gaps for Shorts** jika tersedia. Di Instagram, perlakukan pertanyaan yang berulang di komentar Reels sejenis sebagai petunjuk kualitatif. Simpan frasa, asal petunjuk, dan tanggal cek. [TikTok Creator Search Insights][tiktok-search] · [YouTube Trends][youtube-trends]
 2. Tulis jawaban dalam satu kalimat. Cari rujukan yang langsung mendukungnya. Untuk AI dan teknologi, sebut model atau perangkat jika klaimnya bergantung pada implementasi. Untuk finance dan crypto, sebut negara, sistem, jaringan, atau tanggal jika itu menentukan jawabannya.
 3. Pilih topik yang bisa diperlihatkan dengan satu adegan pembuka dan satu aksi yang menjelaskan penyebabnya. Tentukan siapa yang mungkin dikirimi videonya dan dalam situasi apa. Pilihan pilot Wi-Fi di bawah berdasarkan kedekatan masalah dan kemudahan visualisasi. Minat pencariannya bisa dicek lewat langkah pertama.
-
-## Review editorial untuk episode baru
-
-1. **Mulai dari pertanyaan penonton.** Cari pertanyaan susulan dari episode FACT yang responsnya menonjol di platform tujuan, atau cari masalah yang berulang di pencarian dan komentar. Bandingkan dua sudut untuk topik terpilih. Sebutkan situasi yang penonton kenali, apa gunanya buat mereka, dan bagaimana video bisa memperlihatkan jawabannya. Pilih sudut yang punya sumber atau demonstrasi yang jelas.
-2. **Selaraskan judul, frame pertama, dan VO.** Bandingkan dua pembuka untuk sudut yang sama. Lihat frame pertamanya tanpa suara, lalu dengarkan lima detik pertama. Situasi dan alasan untuk lanjut perlu segera kebaca. Untuk tips, coba beri langkah pertama lebih awal lalu tunjukkan caranya. Untuk explainer atau berita, beri temuan inti lalu perlihatkan mekanisme atau buktinya. Untuk tebakan, beri penonton satu ketukan sebelum buka hasil.
-3. **Bikin tiap bagian menjawab sesuatu.** Tandai saat jawaban awal muncul, lalu cek apa yang ditambahkan tiap kalimat setelahnya. Sisakan detail yang menjelaskan sebab, membuktikan klaim, atau membantu penonton mengambil keputusan. Pangkas statistik yang membawa cerita ke topik lain dan penutup yang mengulang. Catat sudut terpilih, alasannya, dan perkiraan detik jawaban pertama di catatan review episode. Cocokkan perkiraannya dengan VO setelah rekaman.
-4. **Uji perubahan sesuai pola tayang.** Untuk menguji sudut pertanyaan, pilih beberapa topik serumpun dengan durasi dan gaya visual yang sebanding. Untuk menguji timing jawaban, pilih episode dengan janji pembuka yang mirip dan geser kapan jawaban pertama muncul. Bandingkan pada platform dan umur posting yang sama. Pakai hasil dari beberapa episode saat memilih perubahan berikutnya. Lihat [metrik dan keputusan](#metrik-dan-keputusan).
-
-**Contoh dari snapshot Buffer 24 November 2026.** Cashback sudah memberi jawaban di awal dan mendapat 88 views di Reels pada umur sekitar 20 jam. Video nominal QRIS mendapat 392 views pada umur sekitar 16 jam. Topik, jam tayang, dan durasi berbeda. Gunakan selisih ini untuk memilih sudut yang layak diuji lagi. Untuk menguji timing, [episode struk palsu AI](../FACT_AI_012/script.md) memberi contoh jawaban yang baru muncul sekitar detik 27 dari 33. Cocokkan timing itu dengan grafik retensi jika tersedia.
 
 ## Narasi dan pilot Wi-Fi
 
@@ -60,7 +61,7 @@ Android mendokumentasikan level sinyal dari kekuatan sinyal Wi-Fi yang diterima.
 
 ## Delapan episode untuk tes awal
 
-Uji dua tipe pembuka. **A** mulai dari kejadian yang terasa janggal. **B** langsung menjanjikan manfaat yang spesifik. Buat satu pasangan topik berdekatan per pilar. Di dua pasangan, tayangkan A dulu. Di dua lainnya, tayangkan B dulu. Usahakan durasi dan tingkat kompleksitas visual serupa. Pakai cut yang sama di tiga platform, dengan judul, caption, atau cover mengikuti kebiasaan masing-masing.
+Rancangan pilot 19 November 2026 membandingkan dua tipe pembuka. **A** mulai dari kejadian yang terasa janggal. **B** langsung menjanjikan manfaat spesifik. Rancangan awal memasangkan topik serumpun dengan durasi dan kompleksitas visual yang sebanding.
 
 | Pilar | A · Kejadian janggal | B · Manfaat langsung | Rujukan awal |
 |---|---|---|---|
@@ -69,7 +70,7 @@ Uji dua tipe pembuka. **A** mulai dari kejadian yang terasa janggal. **B** langs
 | Finance | “Lu pakai mobile banking, temen lu pakai e-wallet. Kok QRIS warungnya sama?” | “Cara tahu kapan nominal QRIS muncul otomatis dan kapan perlu lu isi sendiri.” | [Bank Indonesia, standar QRIS serta MPM statis dan dinamis][qris] |
 | Crypto | “Alamat Bitcoin cuma deretan karakter. Kok transaksinya bisa dilihat orang?” | “Begini cara baca bedanya 0 dan 1 konfirmasi di Bitcoin.” | [Bitcoin, transaksi publik][bitcoin-privacy] · [Bitcoin Developer Guide, konfirmasi][bitcoin-conf] |
 
-Delapan episode memberi satu pasangan untuk tiap pilar. Perbedaan topik dan audiens tetap memengaruhi hasil, jadi perlakukan pola awal sebagai petunjuk untuk batch berikutnya. Saat mengukur, catat apakah ada distribusi berbayar atau perubahan besar pada aset, waktu upload, atau kemasan.
+Delapan ide di atas mencatat pasangan yang direncanakan saat pilot. Perbedaan topik, audiens, dan waktu upload perlu diperhitungkan saat membaca hasil tayang.
 
 ## Metrik dan keputusan
 
@@ -79,18 +80,18 @@ Delapan episode memberi satu pasangan untuk tiap pilar. Perbedaan topik dan audi
 | YouTube Shorts | Keputusan untuk nonton, rata-rata durasi tonton, rata-rata persentase ditonton, dan sinyal kepuasan dipakai dalam rekomendasi. `Engaged views` menghitung yang lanjut melewati detik awal dan mengecualikan loop. `Average percentage viewed` dihitung pada penonton yang lanjut. [YouTube Discovery][youtube-ranking] · [YouTube Analytics][youtube-analytics] | `Shown in feed` untuk jumlah kemunculan di Shorts Feed. [YouTube Help][youtube-feed] Catat `Views` untuk volume pemutaran, `Engaged views` untuk volume yang lanjut, `Stayed to watch` untuk keputusan lanjut atau swipe, dan `Average percentage viewed` untuk kedalaman tonton. Views publik menghitung mulai putar atau putar ulang. [YouTube Help, views Shorts][youtube-views] |
 | Instagram Reels | Meta menyediakan rata-rata durasi tonton. Adam Mosseri menjelaskan watch time, likes, dan kiriman sebagai sinyal ranking, dengan kiriman lebih relevan saat menjangkau orang yang belum mengikuti. [Meta Reels Insights][instagram-insights] · [Penjelasan Mosseri, dilaporkan Social Media Today][instagram-ranking] | `Accounts reached`, reach non-followers jika tersedia, rata-rata durasi tonton, dan `Shares`. Hitung `shares ÷ accounts reached × 1.000`. Catat `Sends` dengan nama aslinya jika panel menampilkannya tersendiri. |
 
-Ambil satu snapshot per posting pada **72 jam** dan **7 hari** setelah tayang. Itu jendela pengukuran FACT untuk melihat respons awal dan perkembangan berikutnya. Simpan ID episode, pilar, tipe hook, platform, durasi, waktu tayang WIB, umur saat snapshot, ukuran jangkauan, retensi, serta jumlah share. Tulis `NA` untuk metrik yang belum tersedia atau rate dengan pembagi nol. Baca rate bersama jumlah mentahnya. Satu share dari 20 views menghasilkan 50 per 1.000 dan mudah berubah karena satu orang.
+Untuk review hasil tayang, pakai snapshot sekitar **72 jam** dan **7 hari** jika tersedia agar respons awal dan perkembangan berikutnya bisa dibaca. Simpan ID episode, pilar, tipe hook, platform, durasi, waktu tayang WIB, umur saat snapshot, ukuran jangkauan, retensi, serta jumlah share. Tulis `NA` untuk metrik yang belum tersedia atau rate dengan pembagi nol. Baca rate bersama jumlah mentahnya. Satu share dari 20 views menghasilkan 50 per 1.000 dan mudah berubah karena satu orang.
 
-Bandingkan setiap pasangan pada platform dan usia yang sama. Lihat arah perubahan retensi dan share per pasangan, serta seberapa luas distribusinya dibanding median episode FACT yang sebanding. Kalau riwayatnya masih tipis, pakai batch ini untuk membentuk baseline. Gunakan episode sebagai satuan uji, dengan tiga pembacaan audiens untuk setiap episode. Satu klip yang melonjak bisa jadi kandidat topik lanjutan. Pola yang muncul pada beberapa pasangan lebih layak dipakai sebagai pembuka batch berikutnya.
+Saat meninjau hasil tayang, bandingkan episode sejenis pada platform dan umur posting yang sama. Lihat retensi, share, dan seberapa luas distribusinya dibanding median episode FACT yang sebanding. Pakai pola yang berulang di beberapa video untuk menentukan bagian yang perlu diperjelas di episode berikutnya.
 
 - **Kemunculan di feed masih sedikit.** Bandingkan `Shown in feed` dengan episode sejenis pada umur yang sama. Pakai snapshot berikutnya untuk melihat apakah datanya cukup untuk menilai pembuka.
-- **Banyak yang swipe, yang lanjut nonton cukup jauh.** Jika `Stayed to watch` rendah dan `Average percentage viewed` kuat dibanding episode sejenis, uji sudut pertanyaan atau frame pembuka.
-- **Orang lanjut di awal, lalu keluar saat penjelasan.** Cocokkan penurunan di grafik retensi dengan adegan dan VO pada detik itu. Uji satu perubahan yang sesuai, seperti memajukan jawaban atau mengganti penjelasan panjang dengan demonstrasi singkat.
+- **Banyak yang swipe, yang lanjut nonton cukup jauh.** Jika `Stayed to watch` rendah dan `Average percentage viewed` kuat dibanding episode sejenis, cek apakah kejadian di frame pertama dan kalimat pembuka langsung bisa dipahami.
+- **Orang lanjut di awal, lalu keluar saat penjelasan.** Cocokkan penurunan di grafik retensi dengan adegan dan VO pada detik itu. Perjelas bagian itu di episode berikutnya, misalnya dengan memperlihatkan akibat yang selama ini hanya disebutkan di VO.
 - **Ditonton cukup jauh, sedikit yang membagikan.** Uji ending yang memberi satu temuan atau tindakan yang relevan buat seseorang yang mereka kenal.
 
 ## Brief pilot Wi-Fi
 
-> Pakai dokumen ini sebagai acuan produksi FACT. Mulai dari pilot Wi-Fi menurut brief di atas. Untuk tiap episode, buat satu pertanyaan penonton, satu jawaban yang bisa diverifikasi, dan tautan sumber untuk klaim utamanya. Susun voice-over bahasa Indonesia yang terdengar natural selama 30–45 detik. Buat tabel waktu, voice-over, aksi visual, dan teks layar. Jadikan animasi sebagai cara memperlihatkan hubungan sebab-akibat. Gunakan scene dan aset orisinal yang bisa dipakai ulang dengan pipeline kode yang tersedia di repo FACT dan sesuai kemampuan Muse VM. Siapkan satu master 9:16 serta judul Shorts, caption TikTok, dan cover/caption Reels. Catat pilar dan tipe pembuka episode supaya hasilnya bisa dibandingkan setelah tayang.
+> Pada pilot Wi-Fi, gunakan adegan dan kemasan yang dirinci di bagian pilot di atas. Untuk tiap episode, buat satu pertanyaan penonton, satu jawaban yang bisa diverifikasi, dan tautan sumber untuk klaim utamanya. Susun voice-over bahasa Indonesia yang terdengar natural selama 30–45 detik. Buat tabel waktu, voice-over, aksi visual, dan teks layar. Jadikan animasi sebagai cara memperlihatkan hubungan sebab-akibat. Gunakan scene dan aset orisinal yang bisa dipakai ulang dengan pipeline kode yang tersedia di repo FACT dan sesuai kemampuan Muse VM. Siapkan satu master 9:16 serta judul Shorts, caption TikTok, dan cover/caption Reels. Catat pilar dan tipe pembuka episode supaya hasilnya bisa dibandingkan setelah tayang.
 
 [bunquin]: https://pubmed.ncbi.nlm.nih.gov/42533308/
 [berger]: https://doi.org/10.1509/jmr.10.0353
