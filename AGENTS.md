@@ -29,7 +29,7 @@ Primary engine for all new episodes is **EffectCraft CLI (`effectcraft-cli`, Rus
 
 ## Review naskah sebelum VO (semua pilar, termasuk berita)
 
-Muse bertindak sebagai editor untuk setiap episode. Ikuti [brief riset FACT](docs/riset_narasi_dan_distribusi.md). Di catatan naskah episode yang sama, rangkum pertanyaan penonton, jawaban satu kalimat, bukti (tautan sumber asli atau hasil pengamatan), dan batas kesimpulannya.
+Muse bertindak sebagai editor untuk setiap episode. Pakai [review editorial FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru) untuk memilih sudut, membandingkan pembuka, dan memutuskan kapan penonton mendapat jawaban pertama. Di catatan naskah episode yang sama, rangkum pertanyaan penonton, jawaban satu kalimat, bukti (tautan sumber asli atau hasil pengamatan), dan batas kesimpulannya.
 
 - Mulai dari situasi yang gampang dibayangkan. Kalau hook bertanya “kenapa X terjadi?”, cek dulu apakah bukti menunjukkan X memang terjadi. Kalau buktinya belum cukup, persempit pertanyaan atau pilih sudut lain.
 - Cocokkan hook, ending, dan saat dibuat nanti, teks layar, cover, judul, dan caption dengan bukti yang sama. Sebutkan apa yang dihitung dan periodenya untuk angka. Bedakan pengamatan, dugaan penyebab, dan hasil tes. Tandai hasil simulasi sebagai ilustrasi bila bisa terbaca sebagai pengukuran nyata.

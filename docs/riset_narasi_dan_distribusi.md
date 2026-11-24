@@ -22,7 +22,18 @@ Studi kualitatif Prasetyawati mendokumentasikan cara **Kok Bisa?** membakukan ri
 2. Tulis jawaban dalam satu kalimat. Cari rujukan yang langsung mendukungnya. Untuk AI dan teknologi, sebut model atau perangkat jika klaimnya bergantung pada implementasi. Untuk finance dan crypto, sebut negara, sistem, jaringan, atau tanggal jika itu menentukan jawabannya.
 3. Pilih topik yang bisa diperlihatkan dengan satu adegan pembuka dan satu aksi yang menjelaskan penyebabnya. Tentukan siapa yang mungkin dikirimi videonya dan dalam situasi apa. Pilihan pilot Wi-Fi di bawah berdasarkan kedekatan masalah dan kemudahan visualisasi. Minat pencariannya bisa dicek lewat langkah pertama.
 
+## Review editorial untuk episode baru
+
+1. **Pilih satu sudut.** Bandingkan dua atau tiga cara membahas topik yang sama. Untuk tiap sudut, sebutkan siapa yang penasaran, situasi yang memicu pertanyaan, dan apa yang bisa diperlihatkan untuk menjawabnya. Pilih sudut yang paling relevan buat penonton dan bisa dibuktikan dengan sumber atau demonstrasi.
+2. **Cek apa yang didapat penonton di awal.** Coba dua pembuka dengan janji yang sama. Baca lima detik pertama dan lihat adegan pembukanya. Situasi dan alasan untuk lanjut harus segera kebaca. Untuk tips, uji memberi langkah pertama lebih awal lalu tunjukkan caranya. Untuk explainer atau berita, sampaikan temuan inti lalu perlihatkan mekanisme atau buktinya. Kalau formatnya tebakan, beri waktu satu ketukan sebelum buka hasil.
+3. **Bikin tiap bagian menjawab sesuatu.** Tandai saat jawaban awal muncul, lalu cek apa yang ditambahkan tiap kalimat setelahnya. Sisakan detail yang menjelaskan sebab, membuktikan klaim, atau membantu penonton mengambil keputusan. Pangkas statistik yang membawa cerita ke topik lain dan penutup yang mengulang.
+4. **Uji satu perubahan utama per batch kecil.** Misalnya, bandingkan posisi jawaban di beberapa episode sejenis sebelum ganti gaya visual atau durasi. Pakai data pada platform dan umur posting yang sebanding. Di Shorts, pakai `Stayed to watch` untuk membaca pembuka dan grafik retensi untuk mencari bagian yang kehilangan penonton. Lihat cara membacanya di [metrik dan keputusan](#metrik-dan-keputusan).
+
+Di episode [struk palsu AI](../FACT_AI_012/script.md), langkah praktis mulai sekitar detik 27 dari 33. Itu contoh bagian yang bisa dimajukan pada episode tips berikutnya. Catat sudut terpilih, alasan memilihnya, dan perkiraan detik jawaban pertama di catatan review episode. Cocokkan perkiraannya dengan timing VO setelah rekaman.
+
 ## Narasi dan pilot Wi-Fi
+
+Bagian ini mencatat alur pilot Wi-Fi awal. Pakai [review editorial](#review-editorial-untuk-episode-baru) saat menyusun episode baru.
 
 Gunakan alur ini sebagai perkiraan penyuntingan. Ukur durasi dengan voice-over yang benar-benar dipakai.
 
@@ -76,7 +87,7 @@ Bandingkan setiap pasangan pada platform dan usia yang sama. Lihat arah perubaha
 - **Pembuka menarik, penonton keluar saat penjelasan.** Cek grafik retensi jika tersedia. Uji penjelasan yang memperlihatkan sebab lebih awal atau memakai satu contoh konkret.
 - **Ditonton cukup jauh, sedikit yang membagikan.** Uji ending yang memberi satu temuan atau tindakan yang relevan buat seseorang yang mereka kenal.
 
-## Brief yang bisa langsung dipakai Muse
+## Brief pilot Wi-Fi
 
 > Pakai dokumen ini sebagai acuan produksi FACT. Mulai dari pilot Wi-Fi menurut brief di atas. Untuk tiap episode, buat satu pertanyaan penonton, satu jawaban yang bisa diverifikasi, dan tautan sumber untuk klaim utamanya. Susun voice-over bahasa Indonesia yang terdengar natural selama 30–45 detik. Buat tabel waktu, voice-over, aksi visual, dan teks layar. Jadikan animasi sebagai cara memperlihatkan hubungan sebab-akibat. Gunakan scene dan aset orisinal yang bisa dipakai ulang dengan pipeline kode yang tersedia di repo FACT dan sesuai kemampuan Muse VM. Siapkan satu master 9:16 serta judul Shorts, caption TikTok, dan cover/caption Reels. Catat pilar dan tipe pembuka episode supaya hasilnya bisa dibandingkan setelah tayang.
 
