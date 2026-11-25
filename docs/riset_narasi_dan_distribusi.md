@@ -8,7 +8,7 @@ Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master 
 
 **Bikin satu cerita yang cara kerjanya bisa diikuti lewat animasi.** Muse pilih satu pertanyaan dari topik yang diminta. Kalau topiknya bebas, pilih satu dari pilar FACT yang punya kejadian konkret dan penjelasan yang bisa diverifikasi. Pakai satu versi cerita itu sampai siap VO.
 
-Saat menyusun batch AI atau Tech dan masih mencari angle, pakai [riset dengan `last30days`](#riset-dengan-last30days) sebelum memilih cerita.
+Kalau masih mencari angle untuk batch FACT, pakai [riset dengan `last30days`](#riset-dengan-last30days) sebelum memilih cerita.
 
 1. **Mulai saat kejadiannya berlangsung.** Tunjukkan benda, orang, atau layar yang mengalami masalah atau menghasilkan sesuatu yang bikin penasaran. Biarkan aksi pertama memberi konteks untuk kalimat pembuka.
 2. **Ikuti apa yang berubah.** Bawa benda, informasi, atau keputusan tadi dari satu keadaan ke keadaan berikutnya. Perlihatkan titik yang mengubah hasilnya. Misalnya, kalau alur bercabang, perlihatkan ke mana tiap jalur menuju. Gunakan VO untuk menjelaskan kenapa perubahan itu terjadi.
@@ -38,7 +38,7 @@ Kandidat Tech siap diriset lebih lanjut ada di [bahan cerita Google Foto di dua 
 
 ### Riset dengan `last30days`
 
-Untuk batch AI atau Tech yang masih butuh angle, mulai dari 2–3 kandidat dan pakai `last30days` sebelum menulis naskah. Gunakan skill yang sudah terpasang di host Muse. Kalau host-nya Codex CLI, jalankan perintah ini sekali dari folder repo untuk memasangnya di proyek. Engine-nya butuh Python 3.12 atau lebih baru. [Panduan instalasi upstream](https://github.com/mvanhorn/last30days-skill#install)
+Pakai alur ini untuk Finance, AI, Crypto, dan Tech. Kalau masih mencari angle, mulai dari 2–3 kandidat dan pakai `last30days` sebelum menulis naskah. Gunakan skill yang sudah terpasang di host Muse. Kalau host-nya Codex CLI, jalankan perintah ini sekali dari folder repo untuk memasangnya di proyek. Engine-nya butuh Python 3.12 atau lebih baru. [Panduan instalasi upstream](https://github.com/mvanhorn/last30days-skill#install)
 
 ```bash
 npx skills add mvanhorn/last30days-skill -a codex
@@ -50,9 +50,15 @@ Untuk kandidat Google Foto, gunakan permintaan ini di Codex.
 $last30days Cari diskusi 30 hari terakhir tentang foto yang ikut hilang dari Google Foto di HP kedua setelah dihapus di HP pertama. Prioritaskan pertanyaan pengguna Android di Indonesia. Cari kebingungan soal Hapus dari perangkat dan Hapus. Cantumkan frasa pengguna, tanggal, dan tautan ke diskusi asli. Sebutkan konteks negara jika diketahui.
 ```
 
+Untuk Finance, contoh pencariannya pakai kasus cashback yang hasilnya beda dari perkiraan.
+
+```text
+$last30days Cari diskusi 30 hari terakhir tentang cashback belanja di Indonesia yang diterima lebih kecil dari perkiraan. Cari pertanyaan yang berulang soal batas cashback, minimum belanja, dan cashback yang masuk sebagai poin. Cantumkan frasa pengguna, tanggal, tautan diskusi, dan nama promo jika disebut.
+```
+
 1. Catat pertanyaan yang berulang, frasa penonton, dan tautan aslinya. Lihat cakupan sumber di hasil riset sebelum menilai pola yang muncul.
 2. Pilih satu kejadian yang bisa diperlihatkan di layar. Masukkan pertanyaan penonton, opsi hook, dan tautan diskusi ke catatan episode. Cek minat lokal lewat langkah pencarian platform di atas.
-3. Buka dokumentasi resmi, pengumuman asli, atau hasil tes yang mendukung jawaban sebelum naskah masuk VO. Kalau skill belum tersedia atau hasilnya tipis, lanjutkan lewat pencarian platform dan sumber asli.
+3. Buka dokumentasi resmi, pengumuman asli, atau hasil tes yang mendukung jawaban sebelum naskah masuk VO. Untuk kasus cashback, cek persentase, batas maksimum, dan bentuk cashback di syarat promo yang berlaku. Kalau skill belum tersedia atau hasilnya tipis, lanjutkan lewat pencarian platform dan sumber asli.
 
 ## Narasi dan pilot Wi-Fi
 
