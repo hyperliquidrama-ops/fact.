@@ -1,0 +1,482 @@
+[
+ {
+  "word": "Dan",
+  "start": 0.0,
+  "end": 0.24,
+  "prob": 0.929
+ },
+ {
+  "word": "antara",
+  "start": 0.24,
+  "end": 0.64,
+  "prob": 0.962
+ },
+ {
+  "word": "akhirnya",
+  "start": 0.64,
+  "end": 1.28,
+  "prob": 0.753
+ },
+ {
+  "word": "buka",
+  "start": 1.28,
+  "end": 1.46,
+  "prob": 0.79
+ },
+ {
+  "word": "-bukaan",
+  "start": 1.46,
+  "end": 1.92,
+  "prob": 0.648
+ },
+ {
+  "word": "laporan",
+  "start": 1.92,
+  "end": 2.64,
+  "prob": 0.637
+ },
+ {
+  "word": "kewangan",
+  "start": 2.64,
+  "end": 2.88,
+  "prob": 0.618
+ },
+ {
+  "word": "pertama",
+  "start": 2.88,
+  "end": 3.04,
+  "prob": 0.769
+ },
+ {
+  "word": "-nya",
+  "start": 3.04,
+  "end": 3.4,
+  "prob": 0.517
+ },
+ {
+  "word": "rilis",
+  "start": 3.4,
+  "end": 3.98,
+  "prob": 0.559
+ },
+ {
+  "word": "hari",
+  "start": 3.98,
+  "end": 4.12,
+  "prob": 0.976
+ },
+ {
+  "word": "ini.",
+  "start": 4.12,
+  "end": 4.34,
+  "prob": 0.997
+ },
+ {
+  "word": "Laporan",
+  "start": 4.8,
+  "end": 5.12,
+  "prob": 0.827
+ },
+ {
+  "word": "ini",
+  "start": 5.12,
+  "end": 5.28,
+  "prob": 0.997
+ },
+ {
+  "word": "gabungan",
+  "start": 5.28,
+  "end": 5.62,
+  "prob": 0.942
+ },
+ {
+  "word": "seluruh",
+  "start": 5.62,
+  "end": 5.88,
+  "prob": 0.983
+ },
+ {
+  "word": "BOMN",
+  "start": 5.88,
+  "end": 6.38,
+  "prob": 0.691
+ },
+ {
+  "word": "dari",
+  "start": 6.38,
+  "end": 6.76,
+  "prob": 0.582
+ },
+ {
+  "word": "marat",
+  "start": 6.76,
+  "end": 7.2,
+  "prob": 0.492
+ },
+ {
+  "word": "sampai",
+  "start": 7.2,
+  "end": 7.56,
+  "prob": 0.884
+ },
+ {
+  "word": "december",
+  "start": 7.56,
+  "end": 7.9,
+  "prob": 0.64
+ },
+ {
+  "word": "2025.",
+  "start": 7.9,
+  "end": 8.54,
+  "prob": 0.821
+ },
+ {
+  "word": "Sempat",
+  "start": 9.3,
+  "end": 9.52,
+  "prob": 0.636
+ },
+ {
+  "word": "mudur",
+  "start": 9.52,
+  "end": 9.78,
+  "prob": 0.463
+ },
+ {
+  "word": "dua",
+  "start": 9.78,
+  "end": 9.92,
+  "prob": 0.355
+ },
+ {
+  "word": "hari,",
+  "start": 9.92,
+  "end": 10.12,
+  "prob": 0.949
+ },
+ {
+  "word": "nunggu",
+  "start": 10.52,
+  "end": 10.6,
+  "prob": 0.812
+ },
+ {
+  "word": "audit",
+  "start": 10.6,
+  "end": 10.84,
+  "prob": 0.784
+ },
+ {
+  "word": "ppk.",
+  "start": 10.84,
+  "end": 11.18,
+  "prob": 0.606
+ },
+ {
+  "word": "Sehari",
+  "start": 11.76,
+  "end": 12.18,
+  "prob": 0.614
+ },
+ {
+  "word": "sebelumnya,",
+  "start": 12.18,
+  "end": 12.66,
+  "prob": 0.956
+ },
+ {
+  "word": "unit",
+  "start": 12.84,
+  "end": 12.94,
+  "prob": 0.7
+ },
+ {
+  "word": "investasinya",
+  "start": 12.94,
+  "end": 13.46,
+  "prob": 0.906
+ },
+ {
+  "word": "udah",
+  "start": 13.46,
+  "end": 13.62,
+  "prob": 0.822
+ },
+ {
+  "word": "ngaku",
+  "start": 13.62,
+  "end": 13.84,
+  "prob": 0.598
+ },
+ {
+  "word": "duluan.",
+  "start": 13.84,
+  "end": 14.14,
+  "prob": 0.743
+ },
+ {
+  "word": "Laba",
+  "start": 14.56,
+  "end": 14.82,
+  "prob": 0.856
+ },
+ {
+  "word": "2016",
+  "start": 14.82,
+  "end": 15.5,
+  "prob": 0.46
+ },
+ {
+  "word": "cuma",
+  "start": 15.5,
+  "end": 15.94,
+  "prob": 0.686
+ },
+ {
+  "word": "800",
+  "start": 15.94,
+  "end": 16.44,
+  "prob": 0.773
+ },
+ {
+  "word": "miliar.",
+  "start": 16.44,
+  "end": 16.92,
+  "prob": 0.713
+ },
+ {
+  "word": "Jauh",
+  "start": 17.42,
+  "end": 17.76,
+  "prob": 0.845
+ },
+ {
+  "word": "dari",
+  "start": 17.76,
+  "end": 17.92,
+  "prob": 0.958
+ },
+ {
+  "word": "target",
+  "start": 17.92,
+  "end": 18.18,
+  "prob": 0.969
+ },
+ {
+  "word": "3",
+  "start": 18.18,
+  "end": 18.5,
+  "prob": 0.901
+ },
+ {
+  "word": ".4",
+  "start": 18.5,
+  "end": 18.88,
+  "prob": 0.724
+ },
+ {
+  "word": "triliun.",
+  "start": 18.88,
+  "end": 19.24,
+  "prob": 0.752
+ },
+ {
+  "word": "Katanya",
+  "start": 19.7,
+  "end": 20.24,
+  "prob": 0.903
+ },
+ {
+  "word": "pasar",
+  "start": 20.24,
+  "end": 20.8,
+  "prob": 0.538
+ },
+ {
+  "word": "modal",
+  "start": 20.8,
+  "end": 20.96,
+  "prob": 0.32
+ },
+ {
+  "word": "lagi",
+  "start": 20.96,
+  "end": 21.14,
+  "prob": 0.745
+ },
+ {
+  "word": "jeblok.",
+  "start": 21.14,
+  "end": 21.5,
+  "prob": 0.573
+ },
+ {
+  "word": "Tapi",
+  "start": 22.16,
+  "end": 22.48,
+  "prob": 0.975
+ },
+ {
+  "word": "asetnya",
+  "start": 22.48,
+  "end": 22.8,
+  "prob": 0.707
+ },
+ {
+  "word": "di",
+  "start": 22.8,
+  "end": 22.88,
+  "prob": 0.501
+ },
+ {
+  "word": "targetin",
+  "start": 22.88,
+  "end": 23.32,
+  "prob": 0.961
+ },
+ {
+  "word": "248",
+  "start": 23.32,
+  "end": 24.42,
+  "prob": 0.846
+ },
+ {
+  "word": "triliun",
+  "start": 24.42,
+  "end": 24.86,
+  "prob": 0.993
+ },
+ {
+  "word": "tahun",
+  "start": 24.86,
+  "end": 25.0,
+  "prob": 0.994
+ },
+ {
+  "word": "ini.",
+  "start": 25.0,
+  "end": 25.3,
+  "prob": 0.998
+ },
+ {
+  "word": "Nah,",
+  "start": 25.86,
+  "end": 26.06,
+  "prob": 0.894
+ },
+ {
+  "word": "ke",
+  "start": 26.24,
+  "end": 26.48,
+  "prob": 0.674
+ },
+ {
+  "word": "421",
+  "start": 26.48,
+  "end": 27.28,
+  "prob": 0.63
+ },
+ {
+  "word": "triliun",
+  "start": 27.28,
+  "end": 27.8,
+  "prob": 0.995
+ },
+ {
+  "word": "tahun",
+  "start": 27.8,
+  "end": 27.96,
+  "prob": 0.69
+ },
+ {
+  "word": "depan.",
+  "start": 27.96,
+  "end": 28.26,
+  "prob": 0.997
+ },
+ {
+  "word": "Laba",
+  "start": 28.26,
+  "end": 29.22,
+  "prob": 0.468
+ },
+ {
+  "word": "mulai",
+  "start": 29.22,
+  "end": 29.44,
+  "prob": 0.572
+ },
+ {
+  "word": "set,",
+  "start": 29.44,
+  "end": 29.74,
+  "prob": 0.966
+ },
+ {
+  "word": "aset",
+  "start": 30.08,
+  "end": 30.32,
+  "prob": 0.732
+ },
+ {
+  "word": "tetap",
+  "start": 30.32,
+  "end": 30.54,
+  "prob": 0.94
+ },
+ {
+  "word": "naik.",
+  "start": 30.54,
+  "end": 30.98,
+  "prob": 0.769
+ },
+ {
+  "word": "Menurut",
+  "start": 31.62,
+  "end": 32.2,
+  "prob": 0.981
+ },
+ {
+  "word": "lu,",
+  "start": 32.2,
+  "end": 32.38,
+  "prob": 0.671
+ },
+ {
+  "word": "ini",
+  "start": 32.76,
+  "end": 33.0,
+  "prob": 0.967
+ },
+ {
+  "word": "cuma",
+  "start": 33.0,
+  "end": 33.16,
+  "prob": 0.961
+ },
+ {
+  "word": "pasar",
+  "start": 33.16,
+  "end": 33.58,
+  "prob": 0.628
+ },
+ {
+  "word": "yang",
+  "start": 33.58,
+  "end": 33.72,
+  "prob": 0.997
+ },
+ {
+  "word": "lagi",
+  "start": 33.72,
+  "end": 34.0,
+  "prob": 0.909
+ },
+ {
+  "word": "jelek.",
+  "start": 34.0,
+  "end": 34.3,
+  "prob": 0.486
+ }
+]
