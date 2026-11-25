@@ -1,4 +1,6 @@
-# FACT Video Production — Project Rules & Pipeline (v5 EffectCraft Stop-Motion)
+# FACT Video Production — Project Rules & Pipeline (v6 Growth-First Hybrid Editorial)
+
+> **v6 Upgrade (effective on merge to `main` — 26 Nov 2026+)**: Built from real YouTube Shorts (`10.897` views, `32,57%` Stayed to watch, `95,1%` Android) & TikTok (`2.440` views, `0` comments, `1` share) data. Full baseline & 3-episode validation plan: [docs/v6_growth_upgrade.md](docs/v6_growth_upgrade.md).
 
 Untuk episode berikutnya, Muse mengikuti [arah produksi FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru). Catatan episode Finance 012–013 ada di [pilot QRIS dan cashback](docs/pilot_finance_qris_dan_cashback.md).
 
@@ -6,26 +8,37 @@ Untuk episode berikutnya, Muse mengikuti [arah produksi FACT](docs/riset_narasi_
 - **Channel Pillars**: Finance · AI · Crypto · Technology (`FACT ·`).
 - **Palette**: Warm Cream textured paper (`#F6F1E7`) ↔ Deep Darkroom Black (`#040407`) contrast, FACT Orange (`#FF632B` / `#FF8551`), FACT Violet (`#A579E3`).
 - **Typography**: `Inter` (Bold/SemiBold, tight negative tracking `-0.05em`) + `URW Bookman Light Italic` (`BookItalic`) for editorial accents.
-- **Originality Rule**: Take only *motion grammar & art direction* from references (asymmetric macro crop, zoom-in hook, word-by-word kinetic beats, overshoot bounce, blur-to-sharp, strobe/1-frame dips, clean pure-black optical bloom). **NEVER** reuse reference cutouts, scripts, or competitor color palettes.
+- **Originality Rule**: Take only *motion grammar & art direction* from references. **NEVER** reuse reference cutouts, scripts, or competitor color palettes.
 
-## 2. Visual Standard — v5 3D Cinema Stop-Motion (`FACT_ec_kit`)
-Primary engine for all new episodes is **EffectCraft CLI (`effectcraft-cli`, Rust standalone — runs fast on pure-CPU Muse VM and GPU laptops)** using the reusable toolkit in [FACT_ec_kit](FACT_ec_kit/README.md) (golden reference implementation: [FACT_AI_008_effectcraft/build_fact008_v3.jsx](FACT_AI_008_effectcraft/build_fact008_v3.jsx)).
+## 2. Visual Standard — v6 Growth-First Hybrid Editorial (`FACT_ec_kit`)
+Primary engine remains **EffectCraft CLI (`effectcraft-cli`, Rust standalone — fast on pure-CPU Muse VM)** via [FACT_ec_kit](FACT_ec_kit/README.md).
 
-- **Primary Mode (Daily — EffectCraft 3D Cinema Stop-Motion)**:
-  - **4–6 original photorealistic studio macro cutouts per episode** (generated on clean flat `#FFFFFF` background → auto-cutout + irregular scissor-cut ivory paper sticker border via `FACT_ec_kit/tools/cutout_props.py`).
-  - **True 3D Multi-Plane Parallax (`EC.add3DCamera` + `EC.set3DPlane`)**: Background cotton paper desk (`z = +260`) → Midground typography & dossiers (`z = 0`) → Hero studio cutout props (`z = -115` with 3D `RotationX` slap via `EC.addRostrumDrop3D`) → Out-of-focus blurred torn paper scraps (`z = -290` via `EC.addForegroundScrap`).
-  - **Real Cotton Paper & Film Look**: Procedural cotton paper stocks (`paper-cream.png` / `paper-dark.png`) + global monochrome film grain + rostrum vignette (`EC.addFilmLook`).
-  - **Physical Stop-Motion Craft**: Dynamic rostrum contact shadows (far/blurry while lifted → tight/sharp on desk landing), 10fps stop-motion jitter & turbulent line boil (`EC.addLineBoil`), 12fps stepped text/stamp snaps (`EC.animSnap`), hand-drawn marker reveals (`EC.animRadialReveal` / `EC.animLinearReveal`), multi-pose frame sequences (`EC.addStopMotionSeq`), and **varied physical transitions** (**3D Page Curl** `EC.addPageCurl`, **Analog Darkroom Film Burn** `EC.addFilmBurnOut`, **Serrated Paper Tear** `EC.addPaperTearIn`, **Fast Radial Zoom Blur** `EC.addRadialBlurOut`, **Directional Whip** `EC.addWhipOut`).
-  - **CPU-Safe Rule for Muse VM**: Avoid `ec.blur.cameralens` (slow bokeh on CPU); use `ec.blur.gaussian` for foreground blur (`EC.addForegroundScrap`). All other `FACT_ec_kit` v3 3D effects render smoothly on pure CPU (~3–6 min per 30s episode).
-- **Fallback Mode (HTML/HyperFrames)**: Only use `FACT_template_v3` or HyperFrames if an episode explicitly requires interactive web DOM/3D WebGL.
+**Core v6 Shift (Data-Driven)**: Channel analytics proved that literal, high-clarity visuals (real Rupiah photos, animated price tags, clean UI) beat decorative "text-top / sticker-bottom" slides on `Stayed to watch` (`41–49%` vs `11–29%`). Keep FACT's tactile paper identity as the *world*, while making the hero visuals **literal, immediate, and action-driven**:
+
+- **Mix the Right Asset Type per Story** (minimum **4 distinct bespoke assets** total across `assets/props/` and `assets/ui/`):
+  - **Pixel-Sharp Indonesian UI / Price Tags / Receipts / Conflict Cards** (`FACT_ec_kit/tools/make_ui_card.py` → `assets/ui/*.png`): ALWAYS use Python/PIL UI rendering instead of AI image generation for phone screens, Android menus, receipts, and price tags (zero AI typos, razor sharp on 95% Android screens). Generate 2–3 states (e.g., `before → tap → result`) and switch with `EC.addStateSwitch`.
+  - **Clean Photorealistic Props & Real Local Objects** (`FACT_ec_kit/tools/cutout_props.py` → `assets/props/<stem>.png` & `<stem>-sticker.png`):
+    - For **white/light props** (letters, receipts, envelopes, paper docs), generate on flat `#00FF00` green chroma background — `cutout_props.py` auto-detects chroma & despills so edges NEVER get eaten.
+    - On **Dark Mode (`paper-dark.png`)**, prefer **clean transparent cutouts (`<stem>.png`)** instead of thick white `-sticker.png` borders. Reserve `-sticker.png` for warm cream paper scenes where a paper-craft cutout genuinely fits.
+- **Break the "50% Top Text / 50% Bottom Sticker" Monotony** — use the **4 v6 Hero Archetypes**:
+  1. **Split-Screen Conflict (`EC.addSplitScreen`)**: Instant visual clash at Frame 0 (e.g., Phone green `"BERHASIL"` vs Cashier red `"BELUM MASUK!"`).
+  2. **Centered Transforming Hero (`EC.addStateSwitch` / `EC.addHeroFocus`)**: One large hero object in the middle changing state in real time (e.g., `Rp100.000 → Rp50.000 → Rp40.000` price tag, zero dead space).
+  3. **Close-Up Android UI Action**: Large legible phone UI showing the exact button press & consequence (95% of viewers watch on Android phones).
+  4. **Editorial Data / Real Object Punch**: Giant number + real local object / growing bar chart with clean editorial contrast.
+- **Crisp Editorial Look (No Cheap Blur/Repetition)**:
+  - Keep dark-mode glow subtle or off (`intensity <= 0.45`, prefer crisp solid blocks/highlights over blurry neon text).
+  - Vary marker accents across scenes (`fx-underline-single.png`, `fx-cross-red.png`, `fx-box-highlight.png`, `fx-arrow-down.png`, `fx-highlighter.png`) — NEVER slap the same orange oval onto every episode.
+  - **CPU-Safe Rule for Muse VM**: Avoid `ec.blur.cameralens`; use `ec.blur.gaussian` only.
 
 ### Hard Guardrails (NEVER Violate)
-1. **No Flat CSS / Zero-Asset Regression (Anti-007/008 Rule)**: NEVER produce an episode with `0` photographic cutouts or rely on flat CSS UI boxes/bullet-point slides. Every episode MUST have **at least 4–6 newly generated studio macro cutout props** verified via `cutouts_verify.png` (never recycle props from a previous episode as the main visuals).
-2. **No Static 8–10 Second Holds**: Build at least **8–12 distinct visual scenes/beats for a 30–35s video** (target **1.5–3.5 seconds per scene**; NEVER hold one static layout >4.5 seconds).
-3. **Frame 0 Must Hook Immediately**: Frame `t = 0.05s` MUST already show a bold hero number/headline AND a studio cutout prop in frame — **NEVER start on a blank cream or empty dark screen**.
-4. **No Plain-Text Thumbnails**: `output/thumbnail.png` MUST be a high-contrast visual cover featuring a real studio cutout prop + bold readable headline (rendered from the sharpest hero frame via `render_episode.py --qa`, never plain black text on empty cream).
-5. **No Cloning One Formula**: Keep the FACT palette, tactile paper DNA, and fonts, but vary transitions and framing per story (don't repeat the exact same transition on every cut). Choose framing, camera moves, and transitions that make the cause/comparison immediately obvious.
-6. **Clean Editorial Breathing Room**: Minimal top header plate (`FACT ·` + topic tag) only. **No bottom subtitle box, no footer progress bars, no dense multi-paragraph cards.** Always explicitly set `ParagraphJustification.LEFT_JUSTIFY` or `CENTER_JUSTIFY` in EffectCraft text layers (`EC.addTxt`).
+1. **Sweet-Spot Duration `22–26s` (Hard Target `<= 28s`)**: Channel data shows viewers average `18–24s` watch time (`23–26s` episodes hit **88.6–93.1% APV** vs `47–59%` at `34s+`). Keep scripts tight and punchy (`55–75` Indonesian words). Only exceed `28s` with `--allow-long` when a multi-step story truly demands it.
+2. **Frame 0 Conflict/Curiosity Rule & Anti-Ad Check (`t = 0.05s`)**:
+   - Frame `t = 0.05s` MUST immediately communicate **conflict, a paradox, or a quiz challenge** — readable within `1 second` on a **muted phone screen**.
+   - **Anti-Ad Guardrail**: NEVER open with visuals that look like an e-wallet/discount ad (`Rp38.000 Berhasil`, `Cashback 50%` without visible clash/question — those caused `11–14%` Stayed to watch).
+3. **Mandatory Comment/Share Trigger Ending (Last 3s)**: Every episode MUST close with one specific engagement hook directly tied to the story (quiz check *"Tadi nebak bener atau kejebak?"*, polarized choice *"Tim cash atau tim QRIS?"*, or share prompt *"Kirim ke temen/ortu lu yang..."*).
+4. **No Zero-Asset Slides & No Static >4s Holds**: Minimum **4 distinct bespoke visual assets** (`props` + `ui`) and **>= 5 scene pre-comps** (`1.8–3.5s` per visual beat, visible state change on every beat).
+5. **Poster-Grade Thumbnail (`output/thumbnail.png`)**: One dominant hero focal visual + max 3–5 punchy hook words, verified at grid size in `output/thumbnail-preview.png`. Never a cluttered or half-empty random frame.
+6. **Clean Editorial Breathing Room**: Minimal top header plate (`FACT ·` + topic tag) only. No bottom subtitle box, no footer progress bars, no dense multi-paragraph cards. Always explicitly set `ParagraphJustification.LEFT_JUSTIFY` or `CENTER_JUSTIFY` in `EC.addTxt`.
 
 ## Review naskah sebelum VO (semua pilar, termasuk berita)
 
