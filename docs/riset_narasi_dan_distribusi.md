@@ -1,12 +1,14 @@
 # Riset narasi dan distribusi FACT
 
-Riset awal 19 November 2026. Arahan produksi diperbarui 24 November 2026.
+Riset awal 19 November 2026. Arahan produksi diperbarui 25 November 2026.
 
 Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master vertikal 9:16 untuk TikTok, YouTube Shorts, dan Instagram Reels.
 
 ## Review editorial untuk episode baru
 
 **Bikin satu cerita yang cara kerjanya bisa diikuti lewat animasi.** Muse pilih satu pertanyaan dari topik yang diminta. Kalau topiknya bebas, pilih satu dari pilar FACT yang punya kejadian konkret dan penjelasan yang bisa diverifikasi. Pakai satu versi cerita itu sampai siap VO.
+
+Saat menyusun batch AI atau Tech dan masih mencari angle, pakai [riset dengan `last30days`](#riset-dengan-last30days) sebelum memilih cerita.
 
 1. **Mulai saat kejadiannya berlangsung.** Tunjukkan benda, orang, atau layar yang mengalami masalah atau menghasilkan sesuatu yang bikin penasaran. Biarkan aksi pertama memberi konteks untuk kalimat pembuka.
 2. **Ikuti apa yang berubah.** Bawa benda, informasi, atau keputusan tadi dari satu keadaan ke keadaan berikutnya. Perlihatkan titik yang mengubah hasilnya. Misalnya, kalau alur bercabang, perlihatkan ke mana tiap jalur menuju. Gunakan VO untuk menjelaskan kenapa perubahan itu terjadi.
@@ -33,6 +35,24 @@ Kandidat Tech siap diriset lebih lanjut ada di [bahan cerita Google Foto di dua 
 1. Kalau perlu ide topik, cari frasa yang mungkin diketik penonton, misalnya `wifi penuh tapi lemot`. Di TikTok, lihat **Creator Search Insights → Content gap**. Di YouTube Studio, lihat bagian riset atau **Trends → Content gaps for Shorts** jika tersedia. Di Instagram, perlakukan pertanyaan yang berulang di komentar Reels sejenis sebagai petunjuk kualitatif. Simpan frasa, asal petunjuk, dan tanggal cek. [TikTok Creator Search Insights][tiktok-search] · [YouTube Trends][youtube-trends]
 2. Tulis jawaban dalam satu kalimat. Cari rujukan yang langsung mendukungnya. Untuk AI dan teknologi, sebut model atau perangkat jika klaimnya bergantung pada implementasi. Untuk finance dan crypto, sebut negara, sistem, jaringan, atau tanggal jika itu menentukan jawabannya.
 3. Pilih topik yang bisa diperlihatkan dengan satu adegan pembuka dan satu aksi yang menjelaskan penyebabnya. Tentukan siapa yang mungkin dikirimi videonya dan dalam situasi apa. Pilihan pilot Wi-Fi di bawah berdasarkan kedekatan masalah dan kemudahan visualisasi. Minat pencariannya bisa dicek lewat langkah pertama.
+
+### Riset dengan `last30days`
+
+Untuk batch AI atau Tech yang masih butuh angle, mulai dari 2–3 kandidat dan pakai `last30days` sebelum menulis naskah. Gunakan skill yang sudah terpasang di host Muse. Kalau host-nya Codex CLI, jalankan perintah ini sekali dari folder repo untuk memasangnya di proyek. Engine-nya butuh Python 3.12 atau lebih baru. [Panduan instalasi upstream](https://github.com/mvanhorn/last30days-skill#install)
+
+```bash
+npx skills add mvanhorn/last30days-skill -a codex
+```
+
+Untuk kandidat Google Foto, gunakan permintaan ini di Codex.
+
+```text
+$last30days Cari diskusi 30 hari terakhir tentang foto yang ikut hilang dari Google Foto di HP kedua setelah dihapus di HP pertama. Prioritaskan pertanyaan pengguna Android di Indonesia. Cari kebingungan soal Hapus dari perangkat dan Hapus. Cantumkan frasa pengguna, tanggal, dan tautan ke diskusi asli. Sebutkan konteks negara jika diketahui.
+```
+
+1. Catat pertanyaan yang berulang, frasa penonton, dan tautan aslinya. Lihat cakupan sumber di hasil riset sebelum menilai pola yang muncul.
+2. Pilih satu kejadian yang bisa diperlihatkan di layar. Masukkan pertanyaan penonton, opsi hook, dan tautan diskusi ke catatan episode. Cek minat lokal lewat langkah pencarian platform di atas.
+3. Buka dokumentasi resmi, pengumuman asli, atau hasil tes yang mendukung jawaban sebelum naskah masuk VO. Kalau skill belum tersedia atau hasilnya tipis, lanjutkan lewat pencarian platform dan sumber asli.
 
 ## Narasi dan pilot Wi-Fi
 
