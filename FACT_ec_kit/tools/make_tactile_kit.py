@@ -147,6 +147,54 @@ def make_torn_scrap(path: Path, color_rgb=(244, 238, 224), w=420, h=260, seed=60
     Image.fromarray(arr.astype(np.uint8), 'RGBA').save(path)
 
 
+def make_underline_single(path: Path, color_rgb=(255, 99, 43)):
+    w, h = 640, 64
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    pts = [(24 + i * 5.9, 34 + 4.2 * math.sin(i * 0.075)) for i in range(100)]
+    draw.line(pts, fill=(*color_rgb, 245), width=13, joint='curve')
+    im.save(path)
+
+
+def make_cross_red(path: Path):
+    w, h = 420, 200
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    p1 = [(36 + i * 3.48, 34 + i * 1.32 + 3.5 * math.sin(i * 0.14)) for i in range(100)]
+    p2 = [(384 - i * 3.48, 36 + i * 1.28 + 3.5 * math.cos(i * 0.13)) for i in range(100)]
+    draw.line(p1, fill=(235, 58, 42, 245), width=15, joint='curve')
+    draw.line(p2, fill=(235, 58, 42, 245), width=15, joint='curve')
+    im.save(path)
+
+
+def make_box_highlight(path: Path, color_rgb=(255, 99, 43)):
+    w, h = 680, 210
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    draw.rounded_rectangle([14, 14, w - 14, h - 14], radius=22, outline=(*color_rgb, 245), width=10)
+    im.save(path)
+
+
+def make_arrow_down(path: Path, color_rgb=(255, 99, 43)):
+    w, h = 220, 260
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    shaft = [(92 + 24 * math.sin(i / 60.0 * math.pi), 22 + i * 3.2) for i in range(61)]
+    draw.line(shaft, fill=(*color_rgb, 250), width=11, joint='curve')
+    tip_x, tip_y = shaft[-1]
+    draw.line([(tip_x - 30, tip_y - 26), (tip_x, tip_y + 4), (tip_x + 30, tip_y - 26)],
+              fill=(*color_rgb, 250), width=11, joint='curve')
+    im.save(path)
+
+
+def make_split_divider(path: Path):
+    w, h = 28, 1920
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    draw.rectangle([10, 0, 18, h], fill=(255, 99, 43, 255))
+    im.save(path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True, help='Episode assets/ directory')
@@ -164,13 +212,18 @@ def main():
     make_marker_oval(out / 'fx-oval-black.png', (20, 19, 25), 580, 260, 102)
     make_tape(out / 'fx-tape.png')
     make_underline(out / 'fx-underline.png')
+    make_underline_single(out / 'fx-underline-single.png')
+    make_cross_red(out / 'fx-cross-red.png')
+    make_box_highlight(out / 'fx-box-highlight.png')
+    make_arrow_down(out / 'fx-arrow-down.png')
+    make_split_divider(out / 'fx-split-divider.png')
     make_highlighter(out / 'fx-highlighter.png')
     make_compare_arrows(out / 'fx-compare-arrows.png')
     make_torn_scrap(out / 'fx-scrap-cream.png', (244, 238, 224), 420, 260, 606)
     make_torn_scrap(out / 'fx-scrap-orange.png', (255, 99, 43), 340, 220, 607)
     make_header(out / 'fx-header-dark-ink.png', fonts_dir, args.tag, (20, 19, 25))
     make_header(out / 'fx-header-light-ink.png', fonts_dir, args.tag, (246, 241, 231))
-    print(f'Tactile stop-motion kit generated in {out} (tag={args.tag})')
+    print(f'Tactile stop-motion kit (v6) generated in {out} (tag={args.tag})')
 
 
 if __name__ == '__main__':

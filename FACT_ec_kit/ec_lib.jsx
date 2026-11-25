@@ -395,5 +395,102 @@ var EC = {
       layers.push(dl);
     }
     return layers;
+  },
+
+  // ==================== V6 GROWTH-FIRST HYBRID HELPERS ====================
+
+  /**
+   * Frame 0 High-Contrast Split-Screen backdrop (left/right vertical split with crisp divider).
+   * Great for instant conflict hooks (e.g. HP "BERHASIL" vs Kasir "BELUM MASUK").
+   */
+  addSplitScreen: function (comp, leftRGB, rightRGB, dur, splitX, dividerRGB) {
+    var sx = splitX !== undefined ? splitX : EC.W / 2;
+    var leftW = Math.round(sx);
+    var rightW = EC.W - leftW;
+
+    var lSolid = comp.layers.addSolid(leftRGB || EC.COLOR.CREAM, "Split_Left", leftW, EC.H, 1, dur);
+    EC.set3DPlane(lSolid, leftW / 2, EC.H / 2, 240, 118);
+
+    var rSolid = comp.layers.addSolid(rightRGB || EC.COLOR.BLACK, "Split_Right", rightW, EC.H, 1, dur);
+    EC.set3DPlane(rSolid, leftW + rightW / 2, EC.H / 2, 240, 118);
+
+    var div = comp.layers.addSolid(dividerRGB || EC.COLOR.ORANGE, "Split_Divider", 8, EC.H, 1, dur);
+    EC.set3DPlane(div, sx, EC.H / 2, 220, 118);
+    return { left: lSolid, right: rSolid, divider: div };
+  },
+
+  /**
+   * Clean Hero Focus entrance for literal objects, Android UI mockups, and price tags.
+   * Uses tight editorial shadow & minimal/clean settle (no heavy sticker wobble that hurts UI legibility).
+   */
+  addHeroFocus: function (layer, tStart, tLand, endXYZ, scalePct, isDark, subtleFloat) {
+    layer.threeDLayer = true;
+    layer.motionBlur = true;
+    var sc = scalePct !== undefined ? scalePct : 100;
+    var tr = layer.property("Transform");
+    var p = tr.property("Position");
+    var s = tr.property("Scale");
+    var o = tr.property("Opacity");
+
+    o.setValueAtTime(Math.max(0, tStart - 0.02), tStart <= 0.02 ? 100 : 0);
+    o.setValueAtTime(tStart + 0.04, 100);
+
+    var startXYZ = [endXYZ[0], endXYZ[1] + (tStart <= 0.02 ? 18 : 44), endXYZ[2] - 35];
+    p.setValueAtTime(tStart, startXYZ);
+    p.setValueAtTime(tLand, endXYZ);
+
+    s.setValueAtTime(tStart, [sc * 0.94, sc * 0.94, sc * 0.94]);
+    s.setValueAtTime(tLand, [sc, sc, sc]);
+
+    if (subtleFloat) {
+      p.expression =
+        "posterizeTime(12); var v = value; " +
+        "if (time > " + (tLand + 0.05).toFixed(2) + ") { " +
+        "  [v[0], v[1] + Math.sin(time * 3.8) * 3.0, v[2]]; " +
+        "} else { v; }";
+    }
+
+    var ds = layer.property("Effects").addProperty("ec.perspective.dropshadow");
+    ds.property("Shadow Color").setValue([0, 0, 0, 1]);
+    ds.property("Direction").setValue(160);
+    ds.property("Opacity").setValue(isDark ? 190 : 95);
+    ds.property("Distance").setValue(isDark ? 24 : 18);
+    ds.property("Softness").setValue(isDark ? 42 : 28);
+    return ds;
+  },
+
+  /**
+   * Multi-state visual demonstrator (e.g. price tag Rp100k -> Rp50k -> Rp40k, or Phone Before -> Tap -> Deleted).
+   * Gives a crisp 1-beat punch scale on each state transition without blurry glow.
+   */
+  addStateSwitch: function (comp, footageArr, timesArr, tEnd, posXYZ, scalePct, isDark) {
+    var layers = [];
+    var sc = scalePct !== undefined ? scalePct : 100;
+    for (var i = 0; i < footageArr.length; i++) {
+      var dl = comp.layers.add(footageArr[i]);
+      dl.threeDLayer = true;
+      dl.property("Transform").property("Position").setValue(posXYZ);
+      var t0 = timesArr[i];
+      var t1 = (i < footageArr.length - 1) ? timesArr[i + 1] : tEnd;
+      dl.inPoint = t0;
+      dl.outPoint = t1;
+
+      var s = dl.property("Transform").property("Scale");
+      if (i === 0 && t0 <= 0.02) {
+        s.setValue([sc, sc, sc]);
+      } else {
+        s.setValueAtTime(t0, [sc * 1.05, sc * 1.05, sc * 1.05]);
+        s.setValueAtTime(Math.min(t1, t0 + 0.10), [sc, sc, sc]);
+      }
+
+      var ds = dl.property("Effects").addProperty("ec.perspective.dropshadow");
+      ds.property("Shadow Color").setValue([0, 0, 0, 1]);
+      ds.property("Direction").setValue(160);
+      ds.property("Opacity").setValue(isDark ? 185 : 90);
+      ds.property("Distance").setValue(20);
+      ds.property("Softness").setValue(32);
+      layers.push(dl);
+    }
+    return layers;
   }
 };
