@@ -1,0 +1,488 @@
+[
+ {
+  "word": "Gmail",
+  "start": 0.0,
+  "end": 0.46,
+  "prob": 0.567
+ },
+ {
+  "word": "lo",
+  "start": 0.46,
+  "end": 0.62,
+  "prob": 0.184
+ },
+ {
+  "word": "bisa",
+  "start": 0.62,
+  "end": 0.8,
+  "prob": 0.991
+ },
+ {
+  "word": "dibacai",
+  "start": 0.8,
+  "end": 1.12,
+  "prob": 0.564
+ },
+ {
+  "word": "manusia,",
+  "start": 1.12,
+  "end": 1.56,
+  "prob": 0.968
+ },
+ {
+  "word": "tapi",
+  "start": 1.92,
+  "end": 2.4,
+  "prob": 0.972
+ },
+ {
+  "word": "cuma",
+  "start": 2.4,
+  "end": 2.88,
+  "prob": 0.915
+ },
+ {
+  "word": "kalau",
+  "start": 2.88,
+  "end": 3.08,
+  "prob": 0.259
+ },
+ {
+  "word": "lu",
+  "start": 3.08,
+  "end": 3.24,
+  "prob": 0.181
+ },
+ {
+  "word": "nyalain",
+  "start": 3.24,
+  "end": 3.52,
+  "prob": 0.753
+ },
+ {
+  "word": "satu",
+  "start": 3.52,
+  "end": 3.78,
+  "prob": 0.884
+ },
+ {
+  "word": "setelan",
+  "start": 3.78,
+  "end": 4.14,
+  "prob": 0.676
+ },
+ {
+  "word": "ini.",
+  "start": 4.14,
+  "end": 4.38,
+  "prob": 0.973
+ },
+ {
+  "word": "Sejak",
+  "start": 5.22,
+  "end": 5.62,
+  "prob": 0.927
+ },
+ {
+  "word": "October",
+  "start": 5.62,
+  "end": 5.9,
+  "prob": 0.576
+ },
+ {
+  "word": "lalu",
+  "start": 5.9,
+  "end": 6.28,
+  "prob": 0.806
+ },
+ {
+  "word": "Google",
+  "start": 6.28,
+  "end": 6.62,
+  "prob": 0.647
+ },
+ {
+  "word": "ngubah",
+  "start": 6.62,
+  "end": 6.86,
+  "prob": 0.756
+ },
+ {
+  "word": "jencil",
+  "start": 6.86,
+  "end": 7.14,
+  "prob": 0.57
+ },
+ {
+  "word": "amanya.",
+  "start": 7.14,
+  "end": 7.5,
+  "prob": 0.345
+ },
+ {
+  "word": "Kalau",
+  "start": 8.0,
+  "end": 8.22,
+  "prob": 0.822
+ },
+ {
+  "word": "lo",
+  "start": 8.22,
+  "end": 8.38,
+  "prob": 0.867
+ },
+ {
+  "word": "sambungin",
+  "start": 8.38,
+  "end": 8.74,
+  "prob": 0.805
+ },
+ {
+  "word": "Gmail",
+  "start": 8.74,
+  "end": 8.96,
+  "prob": 0.971
+ },
+ {
+  "word": "ke",
+  "start": 8.96,
+  "end": 9.1,
+  "prob": 0.983
+ },
+ {
+  "word": "jemini,",
+  "start": 9.1,
+  "end": 9.44,
+  "prob": 0.593
+ },
+ {
+  "word": "ringkasan",
+  "start": 9.84,
+  "end": 10.2,
+  "prob": 0.554
+ },
+ {
+  "word": "email",
+  "start": 10.2,
+  "end": 10.42,
+  "prob": 0.886
+ },
+ {
+  "word": "lo",
+  "start": 10.42,
+  "end": 10.6,
+  "prob": 0.972
+ },
+ {
+  "word": "boleh",
+  "start": 10.6,
+  "end": 10.76,
+  "prob": 0.943
+ },
+ {
+  "word": "dipake",
+  "start": 10.76,
+  "end": 11.06,
+  "prob": 0.822
+ },
+ {
+  "word": "buat",
+  "start": 11.06,
+  "end": 11.4,
+  "prob": 0.894
+ },
+ {
+  "word": "melati",
+  "start": 11.4,
+  "end": 11.72,
+  "prob": 0.845
+ },
+ {
+  "word": "AI.",
+  "start": 11.72,
+  "end": 12.04,
+  "prob": 0.889
+ },
+ {
+  "word": "Katanya",
+  "start": 12.8,
+  "end": 13.3,
+  "prob": 0.908
+ },
+ {
+  "word": "yang",
+  "start": 13.3,
+  "end": 13.44,
+  "prob": 0.794
+ },
+ {
+  "word": "dilatih",
+  "start": 13.44,
+  "end": 13.66,
+  "prob": 0.818
+ },
+ {
+  "word": "tuh",
+  "start": 13.66,
+  "end": 13.84,
+  "prob": 0.439
+ },
+ {
+  "word": "ringkasan,",
+  "start": 13.84,
+  "end": 14.3,
+  "prob": 0.986
+ },
+ {
+  "word": "bukan",
+  "start": 14.52,
+  "end": 14.66,
+  "prob": 0.98
+ },
+ {
+  "word": "isi",
+  "start": 14.66,
+  "end": 14.92,
+  "prob": 0.81
+ },
+ {
+  "word": "emailutunya,",
+  "start": 14.92,
+  "end": 15.4,
+  "prob": 0.714
+ },
+ {
+  "word": "tapi",
+  "start": 15.98,
+  "end": 16.38,
+  "prob": 0.977
+ },
+ {
+  "word": "buat",
+  "start": 16.38,
+  "end": 16.78,
+  "prob": 0.876
+ },
+ {
+  "word": "email",
+  "start": 16.78,
+  "end": 17.06,
+  "prob": 0.978
+ },
+ {
+  "word": "pendek",
+  "start": 17.06,
+  "end": 17.44,
+  "prob": 0.811
+ },
+ {
+  "word": "ringkasannya",
+  "start": 17.44,
+  "end": 18.1,
+  "prob": 0.892
+ },
+ {
+  "word": "ya",
+  "start": 18.1,
+  "end": 18.24,
+  "prob": 0.874
+ },
+ {
+  "word": "isinya.",
+  "start": 18.24,
+  "end": 18.6,
+  "prob": 0.921
+ },
+ {
+  "word": "Dan",
+  "start": 19.26,
+  "end": 19.5,
+  "prob": 0.946
+ },
+ {
+  "word": "dalam",
+  "start": 19.5,
+  "end": 19.92,
+  "prob": 0.887
+ },
+ {
+  "word": "kadang",
+  "start": 19.92,
+  "end": 20.18,
+  "prob": 0.673
+ },
+ {
+  "word": "tertentu",
+  "start": 20.18,
+  "end": 20.66,
+  "prob": 0.91
+ },
+ {
+  "word": "bisa",
+  "start": 20.66,
+  "end": 20.96,
+  "prob": 0.723
+ },
+ {
+  "word": "dicek",
+  "start": 20.96,
+  "end": 21.26,
+  "prob": 0.332
+ },
+ {
+  "word": "manusia",
+  "start": 21.26,
+  "end": 21.64,
+  "prob": 0.991
+ },
+ {
+  "word": "juga.",
+  "start": 21.64,
+  "end": 21.88,
+  "prob": 1.0
+ },
+ {
+  "word": "Moaman,",
+  "start": 22.6,
+  "end": 23.24,
+  "prob": 0.57
+ },
+ {
+  "word": "putusin",
+  "start": 23.74,
+  "end": 24.1,
+  "prob": 0.93
+ },
+ {
+  "word": "sambungan",
+  "start": 24.1,
+  "end": 24.42,
+  "prob": 0.889
+ },
+ {
+  "word": "Gmail",
+  "start": 24.42,
+  "end": 24.66,
+  "prob": 0.95
+ },
+ {
+  "word": "di",
+  "start": 24.66,
+  "end": 24.82,
+  "prob": 0.989
+ },
+ {
+  "word": "Connected",
+  "start": 24.82,
+  "end": 25.24,
+  "prob": 0.77
+ },
+ {
+  "word": "Apps",
+  "start": 25.24,
+  "end": 25.44,
+  "prob": 0.967
+ },
+ {
+  "word": "atau",
+  "start": 25.44,
+  "end": 25.86,
+  "prob": 0.952
+ },
+ {
+  "word": "matiin",
+  "start": 25.86,
+  "end": 26.26,
+  "prob": 0.81
+ },
+ {
+  "word": "KIP",
+  "start": 26.26,
+  "end": 26.5,
+  "prob": 0.433
+ },
+ {
+  "word": "Activity,",
+  "start": 26.5,
+  "end": 26.92,
+  "prob": 0.387
+ },
+ {
+  "word": "tapi",
+  "start": 27.46,
+  "end": 27.68,
+  "prob": 0.991
+ },
+ {
+  "word": "jemini",
+  "start": 27.68,
+  "end": 28.1,
+  "prob": 0.912
+ },
+ {
+  "word": "jadi",
+  "start": 28.1,
+  "end": 28.24,
+  "prob": 0.713
+ },
+ {
+  "word": "ga",
+  "start": 28.24,
+  "end": 28.4,
+  "prob": 0.23
+ },
+ {
+  "word": "bisa",
+  "start": 28.4,
+  "end": 28.56,
+  "prob": 0.993
+ },
+ {
+  "word": "baca",
+  "start": 28.56,
+  "end": 28.74,
+  "prob": 0.823
+ },
+ {
+  "word": "email",
+  "start": 28.74,
+  "end": 28.92,
+  "prob": 0.867
+ },
+ {
+  "word": "lo",
+  "start": 28.92,
+  "end": 29.06,
+  "prob": 0.651
+ },
+ {
+  "word": "lagi.",
+  "start": 29.06,
+  "end": 29.26,
+  "prob": 0.995
+ },
+ {
+  "word": "Lo",
+  "start": 30.0,
+  "end": 30.16,
+  "prob": 0.178
+ },
+ {
+  "word": "pilih",
+  "start": 30.16,
+  "end": 30.56,
+  "prob": 0.676
+ },
+ {
+  "word": "yang",
+  "start": 30.56,
+  "end": 30.62,
+  "prob": 0.249
+ },
+ {
+  "word": "mana.",
+  "start": 30.62,
+  "end": 30.76,
+  "prob": 0.982
+ }
+]
