@@ -1,0 +1,6 @@
+[
+  {"type": "splitcard", "name": "card-sold", "tag": "DIJUAL", "title": "Rp4,06 T", "subtitle": "19 Okt 2026 · 1,4 M saham", "footer": "HARGA Rp2.870", "bg": "dark", "accent": "red"},
+  {"type": "splitcard", "name": "card-bought", "tag": "DIBELI LAGI", "title": "Rp4,06 T", "subtitle": "19 Nov 2026 · harga sama", "footer": "HARGA Rp2.870", "bg": "dark", "accent": "green"},
+  {"type": "pricetag", "name": "tag-price", "kicker": "HARGA JUAL-BELI", "price": "Rp2.870", "subtitle": "harga pasar cuma Rp870", "badge": "3,3× PASAR", "badge_color": "red"},
+  {"type": "splitcard", "name": "card-answer", "tag": "KATA WIFI", "title": "BUKAN REPO", "subtitle": "restrukturisasi internal", "footer": "ISB <-> SGK · SATU GRUP", "bg": "dark", "accent": "orange"}
+]
