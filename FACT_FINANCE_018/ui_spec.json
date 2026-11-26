@@ -1,0 +1,6 @@
+[
+  {"type": "splitcard", "name": "card-laba", "tag": "LABA BERSIH", "title": "Rp203,4 T", "subtitle": "9 bulan · Apr–Des 2025", "footer": "DIAUDIT BPK · WTP", "bg": "dark", "accent": "green"},
+  {"type": "splitcard", "name": "card-aset", "tag": "TOTAL ASET", "title": "Rp11.607 T", "subtitle": "per 31 Des 2025", "footer": "EKUITAS Rp2.980 T", "bg": "dark", "accent": "orange"},
+  {"type": "splitcard", "name": "card-proforma", "tag": "PRO FORMA 12 BULAN", "title": "Rp259,6 T", "subtitle": "Jan–Des 2025 · tidak diaudit", "footer": "PRO FORMA", "bg": "dark", "accent": "violet"},
+  {"type": "splitcard", "name": "card-dim", "tag": "LABA DIM 2026", "title": "Rp800 M", "subtitle": "proyeksi · unit investasi", "footer": "VS TARGET Rp3,4 T", "bg": "dark", "accent": "red"}
+]
