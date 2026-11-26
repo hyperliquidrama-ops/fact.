@@ -1,0 +1,5 @@
+[
+  {"type": "phone", "name": "phone-blocked", "app_title": "Signal", "banner_title": "SCREENSHOT", "banner_value": "DIBLOKIR", "banner_sub": "Sejak 20 November 2026", "banner_color": "red"},
+  {"type": "splitcard", "name": "card-ai-read", "tag": "AI BISA BACA", "title": "LAYAR LU", "subtitle": "Siri AI · Gemini", "footer": "SCREEN SECURITY", "bg": "dark", "accent": "orange"},
+  {"type": "splitcard", "name": "card-bank-block", "tag": "BANK BLOKIR", "title": "AGEN AI", "subtitle": "login pakai akun nasabah", "footer": "EFEKTIF 24 NOV 2026", "bg": "dark", "accent": "red"}
+]
