@@ -54,12 +54,13 @@ Muse memilih satu cerita dan mengerjakan satu versi episode sesuai [arah produks
 - Muse langsung memperbaiki klaim yang terlalu luas lalu menyerahkan satu naskah final siap VO. Simpan catatan review di luar teks VO. Bahas dengan pemilik hanya jika penyelesaiannya mengubah topik yang sudah dipesan atau membutuhkan informasi yang hanya dia punya.
 
 ## 3. Mandatory Production Workflow (VO-First)
-Untuk episode baru yang masuk tahap VO, Muse menyerahkan `vo-studio.md` bersama `script.md` setelah review naskah. Isi [template Text dan Style](FACT_template_v3/vo-studio.md) dari naskah final, lalu cocokkan teks semua blok secara berurutan dengan `script.md` setiap kali naskah direvisi sebelum rekaman.
+Untuk episode baru yang masuk tahap VO, Muse menyerahkan `vo-studio.md` **dan** `image-prompts.md` bersama `script.md` setelah review naskah. Isi [template Text dan Style](FACT_template_v3/vo-studio.md) dari naskah final (cocokkan teks semua blok secara berurutan dengan `script.md` setiap kali direvisi), dan isi [template Prompt Gambar Nano Banana](FACT_template_v3/image-prompts.md) berisi 3–5 prompt siap copy-paste (lengkap dengan nama file target, background `#00FF00`/`#FFFFFF`, aturan anti-*false positive* Gemini, serta daftar aset UI yang tetap dibuat lokal via `make_ui_card.py`).
 
-1. **VO (+ Optional BGM) First**: User supplies `assets/vo.wav` (Google AI Studio) and optional `assets/bgm.mp3` (instrumental, e.g., Gemini/Lyria).
-2. **Auto-Trim Pacing & Timestamp Extraction**: Measure speech/silence boundaries from `assets/vo.wav`. If pauses exceed `0.40s`, tighten dead silence so pacing feels crisp and rapid-fire (target ~24–34s). Lock every scene cut, prop drop, and word snap to actual speech timestamps.
-3. **Studio Props & Tactile Kit Preparation**:
-   - Generate 4–6 bespoke studio macro props on pure flat `#FFFFFF` white background → run `FACT_ec_kit/tools/cutout_props.py` → inspect `cutouts_verify.png`.
+1. **VO + Raw Images (+ Optional BGM) First**: User supplies `assets/vo.wav` (Google AI Studio), generated images from `image-prompts.md` (`assets/raw_props/*.png` & optional `assets/scenes/*.png` via Nano Banana / Gemini Pro), and optional `assets/bgm.mp3` (instrumental, e.g., Gemini/Lyria).
+2. **Auto-Trim Pacing & Timestamp Extraction**: Measure speech/silence boundaries from `assets/vo.wav`. If pauses exceed `0.40s`, tighten dead silence so pacing feels crisp and rapid-fire (target `22–26s`, hard cap `<= 28s` unless `--allow-long`). Lock every scene cut, prop drop, and word snap to actual speech timestamps.
+3. **Hybrid Visual Assets & Tactile Kit Preparation**:
+   - Run `FACT_ec_kit/tools/cutout_props.py` on user's `assets/raw_props/` (`#00FF00` chroma green for white/light objects; `#FFFFFF` pure white for dark/colored objects) → inspect `cutouts_verify.png`.
+   - Render all crisp Indonesian phone screens, receipts, price tags, and conflict cards locally via `FACT_ec_kit/tools/make_ui_card.py` → `assets/ui/*.png` (0% AI typos).
    - Run `FACT_ec_kit/tools/make_tactile_kit.py --out <EP>/assets --tag "<PILLAR> / <NUM>"`.
 4. **3-Layer Stop-Motion Audio Mix**:
    - Author episode-specific `<EP>/sfx_cues.json` synced to actual scene transitions & stamps (NEVER reuse old episode timestamps!).
