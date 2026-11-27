@@ -1,0 +1,50 @@
+[
+  {
+    "accent": "orange",
+    "bg": "dark",
+    "footer": "STUDI IBM–PERBANAS · OKT 2026",
+    "height": 420,
+    "name": "card-tried",
+    "subtitle": "sudah mencoba AI",
+    "tag": "BANK DI INDONESIA",
+    "title": "88%",
+    "type": "splitcard",
+    "width": 540
+  },
+  {
+    "accent": "red",
+    "bg": "dark",
+    "footer": "SISANYA TANPA ATURAN RESMI",
+    "height": 420,
+    "name": "card-governed",
+    "subtitle": "AI terintegrasi ke tata kelola",
+    "tag": "TATA KELOLA RESMI",
+    "title": "4%",
+    "type": "splitcard",
+    "width": 540
+  },
+  {
+    "accent": "red",
+    "bg": "dark",
+    "footer": "AGEN AI KEPUTUSAN KOMPAK",
+    "height": 420,
+    "name": "card-risks",
+    "subtitle": "suara & wajah palsu",
+    "tag": "PERINGATAN BANK INDONESIA",
+    "title": "2 RISIKO",
+    "type": "splitcard",
+    "width": 560
+  },
+  {
+    "accent": "orange",
+    "bg": "dark",
+    "footer": "AI BANK: TANPA TATA KELOLA RESMI",
+    "height": 420,
+    "name": "card-blocked",
+    "subtitle": "bank blokir agen AI nasabah",
+    "tag": "KEMARIN",
+    "title": "AGEN AI DIBLOKIR",
+    "type": "splitcard",
+    "width": 600
+  }
+]
