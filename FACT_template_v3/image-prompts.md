@@ -1,23 +1,23 @@
-# Lembar Prompt Gambar untuk Nano Banana (Gemini Pro)
+# Lembar Prompt Foto Editorial untuk Nano Banana (Gemini Pro) — v7
 
 Salin lembar ini ke folder episode sebagai `image-prompts.md` bersama `script.md` dan `vo-studio.md` sebelum tahap produksi visual.
 
-Generator utama: **Nano Banana (Gemini App di browser)** — prompt di bawah juga kompatibel dengan generator gambar lain. Simpan hasil gambar sesuai kolom **File Target** agar Muse langsung bisa memproses `cutout_props.py` dan `episode.jsx` tanpa rename manual.
+Generator utama: **Nano Banana (Gemini App di browser)**. Simpan hasil foto di `assets/images/` sesuai kolom **File Target** agar Muse langsung bisa memasangnya ke scene HyperFrames tanpa rename manual.
 
-## Aturan Wajib Saat Muse Menyusun Prompt
+## Aturan Wajib v7 (Anti-Slop — 0 Cutout Stiker!)
 
-1. **Pisahkan Aset Foto vs UI Kode:**
-   - **Generate di Nano Banana (3–5 gambar/episode):** Prop benda fisik nyata (uang Rupiah, dompet, router, struk kosong, kartu) dan foto adegan editorial manusia (terutama Hook 0–3 detik + Pose 2 untuk *state-switch*).
-   - **JANGAN generate di Nano Banana:** Layar HP Android, struk bernominal, *price tag*, grafik angka, dan kartu konflik — semuanya dibuat Muse lokal dengan `FACT_ec_kit/tools/make_ui_card.py` agar 100% tajam dan 0% typo.
-2. **Background Wajib untuk `cutout_props.py`:**
-   - **Objek putih / terang** (kertas, struk, surat, amplop) → wajib **flat solid bright chroma key green `#00FF00`**, *zero cast shadow*, *generous empty margin*.
-   - **Objek berwarna / gelap** (uang Rupiah, HP, router, dompet, gembok) → wajib **flat solid pure white `#FFFFFF`**, *zero cast shadow*, *generous empty margin*.
-3. **Anti-False-Positive Filter Gemini:**
-   - **DILARANG** memakai kata pemicu filter keamanan: `candid`, `natural skin texture`, `journalistic`, atau nama merek/sistem pembayaran resmi (`QRIS`, `Android`, `iPhone`, `BCA`, `BRI`, `GoPay`, `OVO`, `Indomaret`, `Alfamart`).
-   - Pakai padanan aman: `editorial lifestyle photo`, `sleek black smartphone`, `small white acrylic tabletop QR code stand`, `local convenience store counter in Southeast Asia`, `Indonesian Rupiah banknotes` (tanpa nomor seri tajam).
-   - Selalu tambahkan `blank generic screen, no legible text, no logos, no watermark` agar tidak muncul teks halusinasi.
-4. **Trik 2 Pose Konsisten (State-Switch):**
-   - Jika adegan butuh perubahan reaksi (*sebelum → kaget/ditolak*), tulis **Pose 1** sebagai prompt utama dan **Pose 2** sebagai *follow-up prompt* di **chat Nano Banana yang sama** (`Keep the exact same...`).
+1. **Peran Nano Banana = Foto Dokumenter 35mm (0–2 gambar/episode):**
+   - Generate **hanya 1–2 foto suasana/dunia nyata** dengan estetika fotografi editorial 35mm (*Bloomberg Businessweek / NYT mini-doc look*) — ditampilkan **full-bleed** (`9:16`) di Hook 0–3 detik atau sebagai **strip foto terbingkai** (`16:9`) di beat bukti.
+   - **Boleh `0` gambar AI**: Jika episode murni simulasi kalkulasi, struk, voucher, atau layar HP Android (seperti perbandingan diskon vs cashback), tulis `"Episode ini 100% visual HTML/SVG — tidak perlu generate gambar di Nano Banana."`
+2. **JANGAN Generate di Nano Banana:**
+   - **DILARANG** generate cutout prop 3D di background putih `#FFFFFF` atau hijau `#00FF00` (robot abu-abu, kardus polos, tanda tanya 3D, koin anonim, celengan).
+   - **DILARANG** generate layar HP bertulis, struk belanja, voucher, grafik angka, atau kartu teks — semuanya dibuat 100% tajam & animatif oleh Muse di HyperFrames (HTML/SVG/GSAP).
+3. **Komposisi Ramah Tipografi (Negative Space):**
+   - Untuk foto **Hook `9:16`**, wajib minta bayangan dalam (*rich deep shadows / dark negative space*) di 2/3 bagian bawah agar headline dan matriks/grafik HyperFrames di atasnya langsung kontras dan terbaca.
+4. **Anti-False-Positive Filter Gemini:**
+   - **DILARANG** memakai kata pemicu filter keamanan: `candid`, `natural skin texture`, `journalistic`, mata uang/uang kertas asli (`banknotes`), atau nama merek/bank/pembayaran resmi (`QRIS`, `Android`, `iPhone`, `BCA`, `BRI`, `GoPay`, `OVO`, `Indomaret`, `Alfamart`).
+   - Pakai padanan aman: `35mm editorial documentary photograph`, `modern Southeast Asian corporate interior / desk / convenience counter`, `unbranded matte black smartphone with completely blank off screen`.
+   - Selalu tutup prompt dengan: `Strictly NO legible text, NO brand logos, NO icons on screen, NO watermarks.`
 
 ---
 
@@ -25,22 +25,22 @@ Generator utama: **Nano Banana (Gemini App di browser)** — prompt di bawah jug
 
 | # | File Target | Tipe & Rasio | Scene / Beat | Prompt (Copy-Paste ke Nano Banana) |
 | --- | --- | --- | --- | --- |
-| 1 | `assets/raw_props/[nama_prop_gelap].png` | Cutout Prop (`#FFFFFF`) · `1:1` | [Beat / Detik] | `Studio macro product photography of [OBJEK WARNA/GELAP], realistic texture, sharp focus, soft even studio lighting. Isolated centered on a completely flat, solid pure white (#FFFFFF) background with generous empty margin around the object. Zero cast shadow, zero floor shadow, zero gradient, no legible text, no logos, no watermark. Aspect ratio 1:1.` |
-| 2 | `assets/raw_props/[nama_prop_terang].png` | Cutout Prop (`#00FF00`) · `1:1` | [Beat / Detik] | `Studio product photography of [OBJEK PUTIH/KERTAS], realistic paper grain, sharp crisp edges, clean neutral studio lighting with no color bounce. Isolated centered on a completely flat, solid bright chroma key green (#00FF00) background with generous empty margin around the object. Zero shadow on the green background, zero gradient, no legible text, no logos. Aspect ratio 1:1.` |
-| 3 | `assets/scenes/[adegan_pose1].png` | Foto Adegan (Pose 1) · `4:5` | [Hook 0–3s] | `Editorial lifestyle close-up photo in [LATAR LOKAL ASIA TENGGARA], [AKSI/POSISI TANGAN ATAU OBJEK], warm indoor lighting, shallow depth of field, crisp 35mm photography look. Blank generic screens, no legible text, no brand logos, no watermark. Aspect ratio 4:5.` |
-| 4 | `assets/scenes/[adegan_pose2].png` | Follow-up Pose 2 (chat sama) · `4:5` | [Beat Reaksi] | `Keep the exact same person, clothing, lighting, and background from the previous image, but change the action so [PERUBAHAN REAKSI/KEADAAN]. Blank generic screens, no legible text or logos.` |
+| 1 | `assets/images/[hook-editorial].jpg` | Foto Full-Bleed · `9:16` | Hook 0–5 dtk | `Atmospheric 35mm editorial documentary photograph inside [LATAR LOKAL ASIA TENGGARA YANG SESUAI TOPIK] at dusk, warm amber architectural lighting, subtle blurred background silhouettes, rich deep shadows and clean dark negative space across the lower two-thirds for typography, shot on Leica 35mm f/2, subtle natural film grain, Bloomberg Businessweek editorial photography aesthetic. Strictly NO legible text, NO brand logos, NO screens with words, NO watermarks. Aspect ratio 9:16.` |
+| 2 | `assets/images/[evidence-strip].jpg` *(opsional)* | Strip Terbingkai · `16:9` | Beat Bukti / Risiko | `Moody 35mm editorial close-up photograph in a dim modern Southeast Asian office or cafe, [SUBJEK NYATA, MISAL: a person's hand holding an unbranded matte black smartphone with a completely blank off screen near a warm tungsten desk lamp], dark obsidian ambient background, shallow depth of field, subtle natural film grain, documentary magazine photography aesthetic. Strictly NO legible text, NO icons on screen, NO brand logos, NO watermarks. Aspect ratio 16:9.` |
 
 ---
 
-## Aset UI yang Dibuat Otomatis oleh Muse (Tidak Perlu Digenerate)
+## Elemen Visual yang Dibuat Langsung oleh Muse di HyperFrames (HTML/SVG/GSAP)
 
-- `assets/ui/[contoh_ui_1].png` — `[Deskripsi singkat: misal layar HP state 1 & state 2 via make_ui_card.py]`
-- `assets/ui/[contoh_ui_2].png` — `[Deskripsi singkat: misal price tag / struk bernominal via make_ui_card.py]`
+- `compositions/scene1_hook.html` — `[Contoh: Foto 35mm full-bleed + matriks 100 titik animasi]`
+- `compositions/scene2_*.html` — `[Contoh: Kliping studi/dokumen dengan stabilo tactile 12fps + bar proporsional]`
+- `compositions/scene3_*.html` — `[Contoh: Strip foto 35mm + waveform / simulasi UI HP / diagram mekanisme]`
+- `compositions/scene4_*.html` — `[Contoh: Perbandingan ringkas + stempel tactile 12fps + kalimat penutup bersih]`
 
 ---
 
 ## Checklist Serah Terima ke Muse
 
 - [ ] `assets/vo.wav` sudah disimpan di folder episode
-- [ ] Semua gambar `assets/raw_props/*.png` (untuk cutout) sudah disimpan sesuai nama target
-- [ ] Semua gambar `assets/scenes/*.png` (jika ada adegan foto) sudah disimpan sesuai nama target
+- [ ] Foto editorial `assets/images/*.jpg` (0–2 file sesuai tabel di atas) sudah disimpan sesuai nama target
+- [ ] *(Opsional)* `assets/bgm.mp3` jika ingin mengganti BGM default
