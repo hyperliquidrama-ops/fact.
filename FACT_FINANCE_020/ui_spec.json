@@ -1,0 +1,45 @@
+[
+  {
+    "accent": "red",
+    "bg": "dark",
+    "footer": "MELEMAH 32 POIN",
+    "name": "card-close",
+    "subtitle": "26 Nov 2026 · rekor terlemah",
+    "tag": "PENUTUPAN KAMIS",
+    "title": "Rp18.364",
+    "type": "splitcard"
+  },
+  {
+    "accent": "orange",
+    "bg": "dark",
+    "footer": "SEBELUM REKOR",
+    "name": "card-prev",
+    "subtitle": "25 Nov 2026 · penutupan sebelumnya",
+    "tag": "RABU",
+    "title": "Rp18.332",
+    "type": "splitcard"
+  },
+  {
+    "badge": "REKOR",
+    "badge_color": "red",
+    "height": 460,
+    "kicker": "INTRADAY KAMIS",
+    "name": "tag-intraday",
+    "price": "TEMBUS Rp18.400",
+    "subtitle": "rekor intraday sepanjang sejarah",
+    "type": "pricetag",
+    "width": 1120
+  },
+  {
+    "accent": "orange",
+    "bg": "dark",
+    "footer": "FAKTOR YANG DILAPORKAN SUMBER",
+    "height": 420,
+    "name": "card-drivers",
+    "subtitle": "ancaman tarif baru · ketidakpastian MSCI",
+    "tag": "PEMICU",
+    "title": "INFLASI AS 3,8%",
+    "type": "splitcard",
+    "width": 580
+  }
+]
