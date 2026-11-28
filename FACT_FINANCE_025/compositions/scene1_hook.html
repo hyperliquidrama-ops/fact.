@@ -1,0 +1,279 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0B0F;
+      font-family: "Inter", sans-serif;
+    }
+
+    .s1-photo-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .s1-photo {
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      object-position: 50% 56%;
+      display: block;
+    }
+
+    /* Editorial darkroom scrim: deep negative space top & bottom, glowing building centered */
+    .s1-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 11, 15, 0.90) 0%,
+        rgba(10, 11, 15, 0.84) 30%,
+        rgba(10, 11, 15, 0.24) 47%,
+        rgba(10, 11, 15, 0.34) 60%,
+        rgba(10, 11, 15, 0.88) 76%,
+        rgba(10, 11, 15, 0.96) 100%
+      );
+    }
+
+    .s1-header {
+      position: absolute;
+      top: 184px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(244, 239, 228, 0.24);
+    }
+
+    .s1-brand {
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      color: #F4EFE4;
+    }
+
+    .s1-brand-dot {
+      color: #FF6B35;
+    }
+
+    .s1-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #C7CAD4;
+    }
+
+    .s1-hero {
+      position: absolute;
+      top: 274px;
+      left: 88px;
+      width: 880px;
+    }
+
+    .s1-source-line {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #C7CAD4;
+      margin-bottom: 16px;
+    }
+
+    .s1-headline {
+      font-weight: 900;
+      font-size: 92px;
+      line-height: 1.03;
+      letter-spacing: -0.045em;
+      color: #F4EFE4;
+    }
+
+    .s1-accent {
+      color: #FF6B35;
+    }
+
+    .s1-underline-svg {
+      display: block;
+      margin-top: 8px;
+      width: 440px;
+      height: 22px;
+      overflow: visible;
+    }
+
+    .s1-scope-chip {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      background: rgba(244, 239, 228, 0.14);
+      border: 1.5px solid rgba(244, 239, 228, 0.28);
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #F4EFE4;
+    }
+
+    /* Live editorial question fork in lower safe zone (y <= 1310px) */
+    .s1-fork {
+      position: absolute;
+      top: 1004px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .s1-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 34px;
+      border-radius: 12px;
+      background: rgba(16, 18, 26, 0.92);
+      border: 1.5px solid rgba(244, 239, 228, 0.24);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.50);
+    }
+
+    .s1-option-text {
+      font-weight: 900;
+      font-size: 40px;
+      letter-spacing: -0.03em;
+      color: #F4EFE4;
+    }
+
+    .s1-option-mark {
+      font-family: "Space Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #C7CAD4;
+    }
+
+    .s1-option-hit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 34px;
+      border-radius: 12px;
+      background: #C4380B;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .s1-option-hit-text {
+      font-weight: 900;
+      font-size: 40px;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+
+    .s1-option-hit-mark {
+      font-family: "Space Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #F4EFE4;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1-hook" data-width="1080" data-height="1920">
+    <div class="s1-photo-wrap" data-layout-ignore>
+      <img id="s1-photo" class="s1-photo" src="assets/images/gov-building.jpg" alt="" />
+    </div>
+    <div class="s1-scrim" data-layout-ignore></div>
+
+    <div class="s1-header">
+      <div class="s1-brand">FACT<span class="s1-brand-dot">.</span></div>
+      <div class="s1-tag">FINANCE / 025</div>
+    </div>
+
+    <div class="s1-hero">
+      <div class="s1-source-line">KATA PRABOWO · PTBI, 27 NOV 2026</div>
+      <div class="s1-headline">
+        Rp386 TRILIUN<br />
+        <span class="s1-accent">BOCOR?</span>
+      </div>
+      <svg class="s1-underline-svg" viewBox="0 0 440 22" data-layout-ignore>
+        <path
+          id="s1-underline-path"
+          d="M 6 15 Q 140 6, 280 14 T 428 10"
+          fill="none"
+          stroke="#FF6B35"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+      </svg>
+      <div id="s1-scope-chip" class="s1-scope-chip">DARI ANGGARAN PENGADAAN</div>
+    </div>
+
+    <div class="s1-fork">
+      <div id="s1-opt-hilang" class="s1-option">
+        <span class="s1-option-text">DUIT BENERAN HILANG?</span>
+        <span class="s1-option-mark">?</span>
+      </div>
+
+      <div id="s1-opt-hitungan" class="s1-option-hit">
+        <span class="s1-option-hit-text">ATAU CUMA HITUNGAN?</span>
+        <span class="s1-option-hit-mark">→</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 1: global 0.00 - 7.68s
+    // Frame 0 is immediately live (building + source line + headline)
+    gsap.set("#s1-photo", { scale: 1.08 });
+    gsap.set("#s1-underline-path", { strokeDasharray: 440, strokeDashoffset: 440 });
+    gsap.set("#s1-scope-chip", { opacity: 0, y: 18 });
+    gsap.set("#s1-opt-hilang", { opacity: 0, y: 40, rotation: 0.8 });
+    gsap.set("#s1-opt-hitungan", { opacity: 0, scale: 1.08, rotation: -1.6 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Smooth 30fps editorial 35mm push-out across full hook
+    tl.fromTo(
+      "#s1-photo",
+      { scale: 1.08 },
+      { scale: 1.0, duration: 7.60, ease: "power1.out" },
+      0.0
+    );
+
+    // 2.50s — scope chip arrives cleanly under headline (keeps early hook alive < 3s)
+    tl.fromTo(
+      "#s1-scope-chip",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" },
+      2.50
+    );
+
+    // 3.28s — "bocor" tactile hand-drawn underline
+    tl.fromTo(
+      "#s1-underline-path",
+      { strokeDashoffset: 440 },
+      { strokeDashoffset: 0, duration: 0.34, ease: "steps(5)" },
+      3.28
+    );
+
+    // 4.72s — "itu duit yang beneran hilang" tactile paper card lands
+    tl.fromTo(
+      "#s1-opt-hilang",
+      { opacity: 0, y: 40, rotation: 0.8 },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.34, ease: "steps(5)" },
+      4.72
+    );
+
+    // 6.30s — "atau cuma hitungan?" tactile stamp snap (1.38s on screen > 1.05s reading floor)
+    tl.fromTo(
+      "#s1-opt-hitungan",
+      { opacity: 0, scale: 1.08, rotation: -1.6 },
+      { opacity: 1, scale: 1.0, rotation: -0.6, duration: 0.28, ease: "steps(4)" },
+      6.30
+    );
+
+    window.__timelines["scene1-hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

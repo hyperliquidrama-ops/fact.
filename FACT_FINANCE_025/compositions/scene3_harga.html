@@ -1,0 +1,363 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0B0F;
+      font-family: "Inter", sans-serif;
+    }
+
+    .s3-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-color: #0A0B0F;
+      background-image: radial-gradient(rgba(244, 239, 228, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .s3-header {
+      position: absolute;
+      top: 184px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(244, 239, 228, 0.18);
+    }
+
+    .s3-brand {
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      color: #F4EFE4;
+    }
+
+    .s3-brand-dot {
+      color: #FF6B35;
+    }
+
+    .s3-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #C7CAD4;
+    }
+
+    /* Framed 16:9 35mm documentary strip (pharmacy-shelf.jpg 2752x1536) */
+    .s3-photo-frame {
+      position: absolute;
+      top: 262px;
+      left: 88px;
+      width: 880px;
+      height: 404px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #151720;
+      border: 1.5px solid rgba(244, 239, 228, 0.18);
+    }
+
+    .s3-photo-inner {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .s3-photo {
+      width: 880px;
+      height: 404px;
+      object-fit: cover;
+      object-position: 56% 52%;
+      display: block;
+    }
+
+    .s3-photo-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 11, 15, 0.36) 0%,
+        rgba(10, 11, 15, 0.06) 45%,
+        rgba(10, 11, 15, 0.56) 100%
+      );
+    }
+
+    .s3-contoh-badge {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      background: #F4EFE4;
+      color: #121319;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* Hero claim right below photo on clean obsidian */
+    .s3-headline-wrap {
+      position: absolute;
+      top: 696px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+
+    .s3-h-obat {
+      font-weight: 900;
+      font-size: 76px;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      word-spacing: 0.08em;
+      color: #F4EFE4;
+    }
+
+    .s3-h-harga {
+      font-weight: 900;
+      font-size: 76px;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      word-spacing: 0.06em;
+      color: #FF6B35;
+    }
+
+    /* Live 15-price-tag spectrum strip (pure HTML/SVG, zero invented Rupiah numbers) */
+    .s3-tags-panel {
+      position: absolute;
+      top: 804px;
+      left: 88px;
+      width: 880px;
+      height: 304px;
+      background: #14161F;
+      border: 1.5px solid rgba(244, 239, 228, 0.16);
+      border-radius: 14px;
+      padding: 22px 26px 20px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s3-rail {
+      width: 100%;
+      height: 4px;
+      background: rgba(244, 239, 228, 0.24);
+      border-radius: 2px;
+    }
+
+    .s3-tag-bars {
+      width: 828px;
+      height: 196px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .s3-ptag {
+      flex: 1;
+      border-radius: 4px 4px 8px 8px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 10px;
+    }
+
+    .s3-ptag-hole {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #14161F;
+    }
+
+    .s3-ptag-low { background: #5EEAD4; }
+    .s3-ptag-mid { background: #F4EFE4; }
+    .s3-ptag-high { background: #FF6B35; }
+
+    .s3-tags-axis {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1.5px dashed rgba(244, 239, 228, 0.16);
+    }
+
+    .s3-axis-low {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #5EEAD4;
+      letter-spacing: 0.04em;
+    }
+
+    .s3-axis-high {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #FF6B35;
+      letter-spacing: 0.04em;
+    }
+
+    /* Archival cream paper cause strip inside safe zone (y <= 1310px) */
+    .s3-cause-strip {
+      position: absolute;
+      top: 1138px;
+      left: 88px;
+      width: 880px;
+      background-color: #F4EFE4;
+      background-image: radial-gradient(rgba(18, 19, 25, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-left: 10px solid #C4380B;
+      border-radius: 6px 14px 14px 6px;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .s3-cause-main {
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #121319;
+    }
+
+    .s3-cause-sub {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 34px;
+      color: #4E4B46;
+      line-height: 1.15;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3-harga" data-width="1080" data-height="1920">
+    <div class="s3-bg-grid" data-layout-ignore></div>
+
+    <div class="s3-header">
+      <div class="s3-brand">FACT<span class="s3-brand-dot">.</span></div>
+      <div class="s3-tag">FINANCE / 025</div>
+    </div>
+
+    <div class="s3-photo-frame">
+      <div class="s3-photo-inner" data-layout-ignore>
+        <img id="s3-photo" class="s3-photo" src="assets/images/pharmacy-shelf.jpg" alt="" />
+      </div>
+      <div class="s3-photo-scrim" data-layout-ignore></div>
+      <div id="s3-contoh-badge" class="s3-contoh-badge">CONTOHNYA:</div>
+    </div>
+
+    <div class="s3-headline-wrap">
+      <span id="s3-h-obat" class="s3-h-obat">1 OBAT,</span>
+      <span id="s3-h-harga" class="s3-h-harga">15 HARGA</span>
+    </div>
+
+    <div id="s3-tags-panel" class="s3-tags-panel">
+      <div class="s3-rail" data-layout-ignore></div>
+      <div class="s3-tag-bars" data-layout-ignore>
+        <div id="s3-t1" class="s3-ptag s3-ptag-low" style="height: 52px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t2" class="s3-ptag s3-ptag-low" style="height: 64px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t3" class="s3-ptag s3-ptag-low" style="height: 70px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t4" class="s3-ptag s3-ptag-low" style="height: 78px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t5" class="s3-ptag s3-ptag-mid" style="height: 90px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t6" class="s3-ptag s3-ptag-mid" style="height: 98px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t7" class="s3-ptag s3-ptag-mid" style="height: 108px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t8" class="s3-ptag s3-ptag-mid" style="height: 118px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t9" class="s3-ptag s3-ptag-mid" style="height: 126px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t10" class="s3-ptag s3-ptag-mid" style="height: 136px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t11" class="s3-ptag s3-ptag-high" style="height: 146px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t12" class="s3-ptag s3-ptag-high" style="height: 158px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t13" class="s3-ptag s3-ptag-high" style="height: 168px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t14" class="s3-ptag s3-ptag-high" style="height: 178px"><span class="s3-ptag-hole"></span></div>
+        <div id="s3-t15" class="s3-ptag s3-ptag-high" style="height: 190px"><span class="s3-ptag-hole"></span></div>
+      </div>
+      <div class="s3-tags-axis">
+        <span class="s3-axis-low">HARGA RENDAH</span>
+        <span class="s3-axis-high">HARGA TINGGI</span>
+      </div>
+    </div>
+
+    <div id="s3-cause-strip" class="s3-cause-strip">
+      <div class="s3-cause-main">TIAP RS BELI SENDIRI-SENDIRI</div>
+      <div class="s3-cause-sub">Contoh di pidato · pengadaan jalan terpisah</div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 3 local clock starts at global 14.28s (duration 6.00s -> ends 20.28s)
+    // Photo strip + CONTOHNYA badge are immediately live at local 0.00s
+    const tagIds = [
+      "#s3-t1", "#s3-t2", "#s3-t3", "#s3-t4", "#s3-t5",
+      "#s3-t6", "#s3-t7", "#s3-t8", "#s3-t9", "#s3-t10",
+      "#s3-t11", "#s3-t12", "#s3-t13", "#s3-t14", "#s3-t15"
+    ];
+    gsap.set("#s3-photo", { scale: 1.07 });
+    gsap.set("#s3-h-obat", { opacity: 0, y: 22 });
+    gsap.set("#s3-h-harga", { opacity: 0, scale: 1.12 });
+    gsap.set("#s3-tags-panel", { opacity: 0, y: 24 });
+    gsap.set(tagIds, { scaleY: 0, transformOrigin: "top center" });
+    gsap.set("#s3-cause-strip", { opacity: 0, y: 44, rotation: 1.0 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Smooth 30fps editorial 35mm push-out
+    tl.fromTo(
+      "#s3-photo",
+      { scale: 1.07 },
+      { scale: 1.0, duration: 5.90, ease: "power1.out" },
+      0.0
+    );
+
+    // Local 0.62s (global 14.90s) — right after "Contohnya," introduce "1 OBAT," and price-tag rail
+    tl.fromTo(
+      "#s3-h-obat",
+      { opacity: 0, y: 22 },
+      { opacity: 1, y: 0, duration: 0.30, ease: "expo.out" },
+      0.62
+    );
+
+    tl.fromTo(
+      "#s3-tags-panel",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.30, ease: "power3.out" },
+      0.94
+    );
+
+    // Local 2.24s (global 16.52s) — "15 harga berbeda" headline punch + 15 price tags cascade smoothly
+    tl.fromTo(
+      "#s3-h-harga",
+      { opacity: 0, scale: 1.12 },
+      { opacity: 1, scale: 1.0, duration: 0.28, ease: "steps(4)" },
+      2.24
+    );
+
+    tagIds.forEach((id, idx) => {
+      tl.fromTo(
+        id,
+        { scaleY: 0 },
+        { scaleY: 1, duration: 0.36, ease: "expo.out" },
+        2.24 + idx * 0.06
+      );
+    });
+
+    // Local 3.82s (global 18.10s) — "tiap rumah sakit beli sendiri-sendiri" tactile cream paper strip lands
+    tl.fromTo(
+      "#s3-cause-strip",
+      { opacity: 0, y: 44, rotation: 1.0 },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.36, ease: "steps(5)" },
+      3.82
+    );
+
+    window.__timelines["scene3-harga"] = tl;
+    tl.seek(0);
+  </script>
+</template>

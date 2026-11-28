@@ -1,0 +1,10 @@
+{
+  "name": "fact_finance_025",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes preview",
+    "check": "npx --yes hyperframes check",
+    "render": "npx --yes hyperframes render --quality delivery -o output/FACT_FINANCE_025.mp4"
+  }
+}

@@ -1,0 +1,319 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F4EFE4;
+      font-family: "Inter", sans-serif;
+    }
+
+    .s4-bg-cream {
+      position: absolute;
+      inset: 0;
+      background-color: #F4EFE4;
+      background-image: radial-gradient(rgba(18, 19, 25, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .s4-header {
+      position: absolute;
+      top: 184px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(18, 19, 25, 0.16);
+    }
+
+    .s4-brand {
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      color: #121319;
+    }
+
+    .s4-brand-dot {
+      color: #C4380B;
+    }
+
+    .s4-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #4E4B46;
+    }
+
+    .s4-kicker {
+      position: absolute;
+      top: 264px;
+      left: 88px;
+      width: 880px;
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 46px;
+      color: #4E4B46;
+    }
+
+    /* Two-row editorial verdict ledger */
+    .s4-ledger {
+      position: absolute;
+      top: 334px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .s4-row-ilustrasi {
+      background: #EAE2D1;
+      border-left: 10px solid #4E4B46;
+      border-radius: 6px 14px 14px 6px;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .s4-row-konkret {
+      background: #FCF9F2;
+      border-left: 10px solid #C4380B;
+      border-radius: 6px 14px 14px 6px;
+      padding: 28px 34px;
+      box-shadow: 0 12px 28px rgba(18, 19, 25, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .s4-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .s4-row-tag-muted {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #4E4B46;
+    }
+
+    .s4-row-tag-accent {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #C4380B;
+    }
+
+    .s4-row-title {
+      font-weight: 900;
+      font-size: 56px;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      color: #121319;
+    }
+
+    .s4-hl-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 0 6px;
+    }
+
+    .s4-hl-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 22px;
+      background: rgba(196, 56, 11, 0.24);
+      border-radius: 3px;
+    }
+
+    .s4-hl-text {
+      position: relative;
+      color: #121319;
+    }
+
+    .s4-konkret-word {
+      color: #C4380B;
+    }
+
+    .s4-row-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 400;
+      color: #4E4B46;
+    }
+
+    /* Lead-in italic on cream page right above closing obsidian card */
+    .s4-lead-wrap {
+      position: absolute;
+      top: 830px;
+      left: 88px;
+      width: 880px;
+    }
+
+    .s4-lead {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 50px;
+      color: #4E4B46;
+    }
+
+    /* Dead-still closing question card (hold >= 2.2s, inside y <= 1310px) */
+    .s4-finale {
+      position: absolute;
+      top: 904px;
+      left: 88px;
+      width: 880px;
+      background: #121319;
+      border-radius: 18px;
+      padding: 40px 44px 44px 44px;
+      box-shadow: 0 22px 48px rgba(18, 19, 25, 0.26);
+    }
+
+    .s4-question {
+      font-weight: 900;
+      font-size: 68px;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: #F4EFE4;
+    }
+
+    .s4-q-accent {
+      color: #FF6B35;
+    }
+
+    .s4-underline-svg {
+      display: block;
+      margin-top: 12px;
+      width: 620px;
+      height: 20px;
+      overflow: visible;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4-tutup" data-width="1080" data-height="1920">
+    <div class="s4-bg-cream" data-layout-ignore></div>
+
+    <div class="s4-header">
+      <div class="s4-brand">FACT<span class="s4-brand-dot">.</span></div>
+      <div class="s4-tag">FINANCE / 025</div>
+    </div>
+
+    <div class="s4-kicker">Jadi kesimpulannya</div>
+
+    <div class="s4-ledger">
+      <div id="s4-row-ilustrasi" class="s4-row-ilustrasi">
+        <div class="s4-row-top">
+          <span class="s4-row-tag-muted">Rp386 TRILIUN</span>
+        </div>
+        <div class="s4-row-title">
+          ANGKANYA <span class="s4-hl-wrap"><span id="s4-hl-bar" class="s4-hl-bar" data-layout-ignore></span><span class="s4-hl-text">ILUSTRASI</span></span>
+        </div>
+        <div class="s4-row-sub">Hitungan "kalau" 30% · bukan audit</div>
+      </div>
+
+      <div id="s4-row-konkret" class="s4-row-konkret">
+        <div class="s4-row-top">
+          <span class="s4-row-tag-accent">1 OBAT, 15 HARGA</span>
+        </div>
+        <div class="s4-row-title">
+          CONTOHNYA <span id="s4-konkret-word" class="s4-konkret-word">KONKRET</span>
+        </div>
+        <div class="s4-row-sub">Tiap RS beli sendiri-sendiri</div>
+      </div>
+    </div>
+
+    <div class="s4-lead-wrap">
+      <div id="s4-lead" class="s4-lead">Menurut lu,</div>
+    </div>
+
+    <div id="s4-finale" class="s4-finale" data-hold>
+      <div id="s4-question" class="s4-question">
+        APANYA YANG HARUS<br />
+        <span class="s4-q-accent">DIBENERIN DULU?</span>
+      </div>
+      <svg class="s4-underline-svg" viewBox="0 0 620 20" data-layout-ignore>
+        <path
+          id="s4-underline-path"
+          d="M 4 13 Q 190 5, 390 12 T 608 9"
+          fill="none"
+          stroke="#FF6B35"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Scene 4 local clock starts at global 20.28s (duration 7.21s -> ends 27.49s)
+    // Last animation finishes at local 4.46s (global 24.74s) -> 2.75s dead-still hold (>= 2.2s)!
+    gsap.set("#s4-row-ilustrasi", { opacity: 0, y: 28 });
+    gsap.set("#s4-hl-bar", { scaleX: 0, transformOrigin: "left center" });
+    gsap.set("#s4-row-konkret", { opacity: 0, y: 42, rotation: 1.0 });
+    gsap.set("#s4-lead", { opacity: 0, y: 18 });
+    gsap.set("#s4-finale", { opacity: 0, y: 42, rotation: 0.8 });
+    gsap.set("#s4-underline-path", { strokeDasharray: 620, strokeDashoffset: 620 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Local 0.08s (global 20.36s) — "Jadi angkanya" first verdict row lands right on scene cut
+    tl.fromTo(
+      "#s4-row-ilustrasi",
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "steps(5)" },
+      0.08
+    );
+
+    // Local 1.20s (global 21.48s) — "ilustrasi" tactile highlighter sweep
+    tl.fromTo(
+      "#s4-hl-bar",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.38, ease: "steps(6)" },
+      1.20
+    );
+
+    // Local 2.16s (global 22.44s) — "contohnya konkret" tactile paper card lands
+    tl.fromTo(
+      "#s4-row-konkret",
+      { opacity: 0, y: 42, rotation: 1.0 },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.36, ease: "steps(5)" },
+      2.16
+    );
+
+    // Local 3.22s (global 23.50s) — "Menurut lu," italic lead-in appears cleanly on cream canvas
+    tl.fromTo(
+      "#s4-lead",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+      3.22
+    );
+
+    // Local 4.10s (global 24.38s) — "apanya yang harus dibenerin dulu?" card lands (settles at 4.46s -> 2.75s dead-still hold)
+    tl.fromTo(
+      "#s4-finale",
+      { opacity: 0, y: 42, rotation: 0.8 },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.34, ease: "steps(5)" },
+      4.10
+    );
+
+    tl.fromTo(
+      "#s4-underline-path",
+      { strokeDashoffset: 620 },
+      { strokeDashoffset: 0, duration: 0.34, ease: "steps(5)" },
+      4.12
+    );
+
+    window.__timelines["scene4-tutup"] = tl;
+    tl.seek(0);
+  </script>
+</template>

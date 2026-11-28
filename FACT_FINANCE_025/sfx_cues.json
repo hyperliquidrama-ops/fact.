@@ -1,0 +1,104 @@
+{
+  "duration": 27.49,
+  "cues": [
+    {
+      "time": 2.53,
+      "kind": "click",
+      "amp": 0.14,
+      "note": "Scene 1: 'DARI ANGGARAN PENGADAAN' scope chip lands (+0.03s after 2.50s)"
+    },
+    {
+      "time": 3.31,
+      "kind": "brush",
+      "amp": 0.09,
+      "length": 0.34,
+      "note": "Scene 1: hand-drawn underline under 'BOCOR?' (+0.03s after 3.28s)"
+    },
+    {
+      "time": 4.75,
+      "kind": "paper_land",
+      "amp": 0.13,
+      "note": "Scene 1: 'DUIT BENERAN HILANG?' option card lands (+0.03s after 4.72s)"
+    },
+    {
+      "time": 6.33,
+      "kind": "stamp",
+      "amp": 0.22,
+      "note": "Scene 1: 'ATAU CUMA HITUNGAN?' terracotta snap (+0.03s after 6.30s)"
+    },
+    {
+      "time": 7.71,
+      "kind": "whoosh",
+      "amp": 0.095,
+      "note": "Cut Scene 1 -> Scene 2 (+0.03s after 7.68s)"
+    },
+    {
+      "time": 8.41,
+      "kind": "brush",
+      "amp": 0.09,
+      "length": 0.36,
+      "note": "Scene 2: tactile highlighter sweeps across 'KALAU' (+0.03s after 8.38s)"
+    },
+    {
+      "time": 9.39,
+      "kind": "thud",
+      "amp": 0.20,
+      "note": "Scene 2: 30% proportional budget slice surges (+0.03s after 9.36s)"
+    },
+    {
+      "time": 11.77,
+      "kind": "paper_land",
+      "amp": 0.14,
+      "note": "Scene 2: 'Rp386 TRILIUN' result card lands (+0.03s after 11.74s)"
+    },
+    {
+      "time": 12.39,
+      "kind": "stamp",
+      "amp": 0.23,
+      "note": "Scene 2: 'HITUNGAN KALAU, BUKAN HASIL AUDIT' stamp lands (+0.03s after 12.36s)"
+    },
+    {
+      "time": 14.31,
+      "kind": "whoosh",
+      "amp": 0.095,
+      "note": "Cut Scene 2 -> Scene 3 (+0.03s after 14.28s)"
+    },
+    {
+      "time": 16.55,
+      "kind": "click",
+      "amp": 0.17,
+      "note": "Scene 3: '15 HARGA' punch + 15 price tags cascade (+0.03s after 16.52s)"
+    },
+    {
+      "time": 18.13,
+      "kind": "paper_land",
+      "amp": 0.14,
+      "note": "Scene 3: 'TIAP RS BELI SENDIRI-SENDIRI' cream strip lands (+0.03s after 18.10s)"
+    },
+    {
+      "time": 20.31,
+      "kind": "whoosh",
+      "amp": 0.095,
+      "note": "Cut Scene 3 -> Scene 4 (+0.03s after 20.28s)"
+    },
+    {
+      "time": 21.51,
+      "kind": "brush",
+      "amp": 0.09,
+      "length": 0.36,
+      "note": "Scene 4: highlighter sweeps across 'ILUSTRASI' (+0.03s after 21.48s)"
+    },
+    {
+      "time": 22.47,
+      "kind": "paper_land",
+      "amp": 0.14,
+      "note": "Scene 4: 'CONTOHNYA KONKRET' card lands (+0.03s after 22.44s)"
+    },
+    {
+      "time": 24.41,
+      "kind": "thud",
+      "amp": 0.20,
+      "note": "Scene 4: closing question 'APANYA YANG HARUS DIBENERIN DULU?' lands (+0.03s after 24.38s)"
+    }
+  ]
+}

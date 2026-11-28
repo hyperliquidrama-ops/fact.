@@ -1,0 +1,144 @@
+<!doctype html>
+<html
+  lang="id"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Brand","default":"FACT"},
+    {"id":"episodeTag","type":"string","label":"Episode Tag","default":"FINANCE / 025"},
+    {"id":"creamBg","type":"color","label":"Cream Paper","default":"#F4EFE4"},
+    {"id":"darkBg","type":"color","label":"Darkroom","default":"#0A0B0F"},
+    {"id":"accentOrange","type":"color","label":"FACT Orange","default":"#FF6B35"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>FACT_FINANCE_025 — Prabowo: Rp386 Triliun Bocor, Beneran Hilang?</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --creamBg: #F4EFE4;
+        --darkBg: #0A0B0F;
+        --accentOrange: #FF6B35;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--darkBg);
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .scene-host { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="27.49"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- Scene 1: Hook — Gov Building + Rp386 Triliun Bocor? (0.00 - 7.68s) -->
+      <div
+        id="scene1-hook"
+        class="clip scene-host"
+        style="z-index: 1"
+        data-composition-id="scene1-hook"
+        data-composition-src="compositions/scene1_hook.html"
+        data-start="0"
+        data-duration="7.68"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 2: Hitungan 'Kalau' — 30% x Anggaran ±US$70M -> Rp386 T (7.68 - 14.28s) -->
+      <div
+        id="scene2-kalau"
+        class="clip scene-host"
+        style="z-index: 2"
+        data-composition-id="scene2-kalau"
+        data-composition-src="compositions/scene2_kalau.html"
+        data-start="7.68"
+        data-duration="6.60"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 3: Contoh — 1 Obat, 15 Harga + Tiap RS Beli Sendiri (14.28 - 20.28s) -->
+      <div
+        id="scene3-harga"
+        class="clip scene-host"
+        style="z-index: 3"
+        data-composition-id="scene3-harga"
+        data-composition-src="compositions/scene3_harga.html"
+        data-start="14.28"
+        data-duration="6.00"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- Scene 4: Tutup — Angkanya Ilustrasi, Contohnya Konkret + Hold >=2.2s (20.28 - 27.49s) -->
+      <div
+        id="scene4-tutup"
+        class="clip scene-host"
+        style="z-index: 4"
+        data-composition-id="scene4-tutup"
+        data-composition-src="compositions/scene4_tutup.html"
+        data-start="20.28"
+        data-duration="7.21"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <audio
+        id="vo-track"
+        class="clip"
+        src="assets/audio/vo_trimmed.wav"
+        data-start="0"
+        data-duration="25.69"
+        data-volume="1"
+        data-track-index="4"
+      ></audio>
+
+      <audio
+        id="bgm-track"
+        class="clip"
+        src="assets/audio/bgm.mp3"
+        data-start="0"
+        data-duration="27.49"
+        data-volume="0.13"
+        data-fade-in="0.3"
+        data-fade-out="1.5"
+        data-track-index="5"
+      ></audio>
+
+      <audio
+        id="sfx-track"
+        class="clip"
+        src="assets/audio/sfx_layer.wav"
+        data-start="0"
+        data-duration="27.49"
+        data-volume="0.9"
+        data-track-index="6"
+      ></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
