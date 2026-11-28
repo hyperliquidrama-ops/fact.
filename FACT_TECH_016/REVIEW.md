@@ -25,6 +25,7 @@ VO mentah 30,94 dtk → trim jeda 28,67 dtk → video 30,47 dtk. Melebihi target
 `output/thumbnail.png` (1080×1920) dari frame 0,2 dtk — foto wa-chat + headline "CEK BANSOS LEWAT WA KOK SIBUK TERUS?", terbaca di grid 360 px (cek `thumbnail-preview.png`).
 
 ## Penjadwalan
-- Buffer IG/TT/YT jam 11:00, thumbnailOffset 2500 ms (IG/TT). **YT 11:00 berisiko:** 2 kiriman YT via Buffer sudah tayang dalam 24 jam terakhir (Bank AI 27 Nov 15:00 + Nvidia 27 Nov 19:00) — kemungkinan LimitReachedError. Coba Buffer dulu; kalau ditolak/gagal, coba lagi setelah hapus post gagal (slot bebas, terbukti 27 Nov); kalau tetap tidak bisa, serahkan manual kit ke user.
+- Buffer IG/TT/YT jam 11:00, thumbnailOffset 2500 ms (IG/TT). **Post ID (28 Nov 2026, dueAt 04:00Z = 11:00 WIB): YT `6b0a4b7970e80ae8f1cbfd16` · IG `6b0a4b7a2a2e4f66caf74e14` · TT `6b0a4b7ceada83daa6c02b51`** — ketiganya `PostActionSuccess`, status `scheduled`. Video URL (berlaku s.d. 30 Nov 10:33 WIB): https://muse.ai/files/1275804012293700/1443837541247870/sqsliolkl6k2bltijm2vqcw3/FACT_TECH_016.mp4
+- **Hasil tayang 11:00 (dicek 11:02): IG TERKIRIM 11:00:58 https://www.instagram.com/reel/DgRWK39BN5A/ · TT TERKIRIM 11:00:58 https://tiktok.com/@fact1709/video/7713067198163701000 · YT GAGAL saat kirim — Buffer: "The daily posting limit for this channel has been reached!" (2 kiriman YT sudah ada dalam 24 jam terakhir: Bank AI 27 Nov 15:00 + Nvidia 27 Nov 19:00).** Manual kit YT diserahkan ke user (video + judul + deskripsi + hashtag dari publish_kit.md). Pelajaran: YT lolos penjadwalan ≠ lolos kirim; cap dihitung dari kiriman sukses dalam 24 jam bergulir.
 - X manual (caption di publish_kit.md).
 - **Cek hasil tayang segera setelah 11:00** (get_post per channel) dan laporkan.
