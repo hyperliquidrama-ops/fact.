@@ -1,0 +1,65 @@
+[
+  {
+    "k": "01",
+    "kind": "cinema_hook",
+    "t": 0.0,
+    "e": 4.86,
+    "d": 4.86,
+    "at": "Cek",
+    "spoken": "Cek bahan sosial buat whatsapp. Katanya gampang. Kirim halo, masukin Nick beres."
+  },
+  {
+    "k": "02",
+    "kind": "paper_intertitle",
+    "t": 4.86,
+    "e": 6.88,
+    "d": 2.02,
+    "at": "Tapi",
+    "spoken": "Tapi ku banyak yang bilang sibuk terus?"
+  },
+  {
+    "k": "03",
+    "kind": "spotlight_intro",
+    "t": 6.88,
+    "e": 11.32,
+    "d": 4.44,
+    "at": "Yang jawab",
+    "spoken": "Yang jawab sekarang AI lapor bin sos. Diluncurin ke man sos 26 November."
+  },
+  {
+    "k": "04",
+    "kind": "phone_desk",
+    "t": 11.32,
+    "e": 16.26,
+    "d": 4.94,
+    "at": "Nomor",
+    "spoken": "Nomor resmi nya 0887 717 1717."
+  },
+  {
+    "k": "05",
+    "kind": "cutting_mat_compare",
+    "t": 16.26,
+    "e": 22.92,
+    "d": 6.66,
+    "at": "Pas masa",
+    "spoken": "Pas masa penyaluran, kanal ini ditarimah lebih dari 100 ribu pertanyaan sehari. Dibanding sekitar 10 ribu di hari biasa."
+  },
+  {
+    "k": "06",
+    "kind": "photo_subtitle",
+    "t": 22.92,
+    "e": 25.3,
+    "d": 2.38,
+    "at": "Jadi kalau",
+    "spoken": "Jadi kalau sibuk, antreanya yang membeludak."
+  },
+  {
+    "k": "07",
+    "kind": "spotlight_finale",
+    "t": 25.3,
+    "e": 30.8,
+    "d": 5.5,
+    "at": "Coba lagi",
+    "spoken": "Coba lagi di luar jam sibuk. Cek Nick cuma ke nomor resmi itu."
+  }
+]

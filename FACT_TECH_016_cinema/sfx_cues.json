@@ -1,0 +1,101 @@
+{
+  "duration": 30.8,
+  "cues": [
+    {
+      "time": 1.53,
+      "kind": "brush",
+      "amp": 0.2,
+      "note": "S01: hook ink stroke"
+    },
+    {
+      "time": 2.33,
+      "kind": "click",
+      "amp": 0.16,
+      "note": "S01: subtitle 0"
+    },
+    {
+      "time": 4.91,
+      "kind": "paper_land",
+      "amp": 0.22,
+      "note": "S02: paper wipe transition"
+    },
+    {
+      "time": 5.98,
+      "kind": "brush",
+      "amp": 0.22,
+      "note": "S02: intertitle crimson ink"
+    },
+    {
+      "time": 7.61,
+      "kind": "thud",
+      "amp": 0.22,
+      "note": "S03: spotlight hero reveal"
+    },
+    {
+      "time": 9.29,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S03: spotlight meta line"
+    },
+    {
+      "time": 11.37,
+      "kind": "whoosh",
+      "amp": 0.18,
+      "note": "S04: camera zoom transition"
+    },
+    {
+      "time": 12.09,
+      "kind": "click",
+      "amp": 0.2,
+      "note": "S04: digit group 0"
+    },
+    {
+      "time": 13.51,
+      "kind": "click",
+      "amp": 0.2,
+      "note": "S04: digit group 1"
+    },
+    {
+      "time": 14.49,
+      "kind": "click",
+      "amp": 0.2,
+      "note": "S04: digit group 2"
+    },
+    {
+      "time": 16.31,
+      "kind": "paper_land",
+      "amp": 0.22,
+      "note": "S05: paper wipe transition"
+    },
+    {
+      "time": 18.63,
+      "kind": "whoosh",
+      "amp": 0.22,
+      "note": "S05: ledger bar 0"
+    },
+    {
+      "time": 21.53,
+      "kind": "click",
+      "amp": 0.22,
+      "note": "S05: ledger bar 1"
+    },
+    {
+      "time": 22.97,
+      "kind": "whoosh",
+      "amp": 0.18,
+      "note": "S06: camera zoom transition"
+    },
+    {
+      "time": 23.98,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S06: photo subtitle reveal"
+    },
+    {
+      "time": 26.81,
+      "kind": "brush",
+      "amp": 0.22,
+      "note": "S07: finale spotlight underline"
+    }
+  ]
+}

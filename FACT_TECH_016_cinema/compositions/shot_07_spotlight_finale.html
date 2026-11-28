@@ -1,0 +1,77 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #0F0D0B; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .sf-veil {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 76% 52% at 50% 42%, rgba(12,10,8,0.58) 0%, rgba(12,10,8,0.22) 100%);
+    }
+    .sf-stage {
+      position: absolute; top: 470px; left: 96px; width: 888px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px;
+    }
+    .sf-lead {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 500;
+      font-size: 50px; color: #F2ECE0; text-shadow: 0 4px 18px rgba(0,0,0,0.90);
+    }
+    .sf-q {
+      font-family: "EB Garamond", serif; font-weight: 700;
+      font-size: 80px; line-height: 1.08; letter-spacing: -0.015em;
+      color: #FFFFFF; text-shadow: 0 8px 34px rgba(0,0,0,0.95);
+    }
+    .sf-em { font-style: italic; color: #FF8E5E; }
+    .sf-ul { display: block; width: 480px; height: 20px; margin-top: 2px; overflow: visible; }
+    .sf-sub {
+      margin-top: 12px; font-family: "Space Mono", monospace; font-size: 36px; font-weight: 700;
+      letter-spacing: 0.04em; color: #FF8E5E; text-shadow: 0 4px 18px rgba(0,0,0,0.95);
+    }
+    .sf-mark {
+      margin-top: 46px; font-family: "Inter", sans-serif; font-weight: 900;
+      font-size: 32px; letter-spacing: 0.14em; color: #F2ECE0;
+    }
+    .sf-dot { color: #FF8E5E; }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-07-spotlight-finale" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <img id="sf-bg" class="full-img" src="assets/textures/dark-spotlight.jpg" alt="" data-layout-ignore />
+      <div class="sf-veil" data-layout-ignore></div>
+      <div id="sf-hold" class="sf-stage" data-hold>
+        <div class="sf-lead">Coba lagi di luar jam sibuk —</div>
+        <div id="sf-q" class="sf-q">NIK cuma ke<br /><span class="sf-em">nomor resmi itu.</span></div>
+        <svg class="sf-ul" viewBox="0 0 480 20" data-layout-ignore>
+          <path id="sf-ul-path" d="M 10 12 Q 150 4, 320 12 T 470 9" fill="none" stroke="#FF8E5E" stroke-width="4.5" stroke-linecap="round" />
+        </svg>
+        <div id="sf-sub" class="sf-sub">0887-7171-171</div>
+        <div id="sf-mark" class="sf-mark">FACT<span class="sf-dot">.</span></div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#tr-wrap", { opacity: 0.01 }); gsap.set("#sf-bg", { scale: 1.05 }); gsap.set("#sf-q", { opacity: 0, y: 20 }); gsap.set("#sf-ul-path", { strokeDasharray: 480, strokeDashoffset: 480 }); gsap.set("#sf-mark", { opacity: 0 }); gsap.set("#sf-sub", { opacity: 0, y: 12 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tr-wrap", { opacity: 0.01 }, { opacity: 1, duration: 0.26, ease: "power1.out" }, 0.0);
+    tl.fromTo("#sf-bg", { scale: 1.05 }, { scale: 1.0, duration: 1.98, ease: "power2.out" }, 0.0);
+    tl.fromTo("#sf-q", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }, 1.48);
+    tl.fromTo("#sf-ul-path", { strokeDashoffset: 480 }, { strokeDashoffset: 0, duration: 0.36, ease: "power2.out" }, 1.60);
+    tl.fromTo("#sf-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 1.64);
+    tl.fromTo("#sf-mark", { opacity: 0 }, { opacity: 1.0, duration: 0.28, ease: "power1.out" }, 1.66);
+    window.__timelines["shot-07-spotlight-finale"] = tl;
+    tl.seek(0);
+  </script>
+</template>

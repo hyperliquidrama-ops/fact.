@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>FACT_TECH_016 — Cek Bansos Lewat WA Kok Sibuk Terus?</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0D0C0B;
+        font-family: "EB Garamond", serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .scene-host { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="30.80"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- Shot 01: cinema_hook (0.00 - 4.86s) -->
+      <div
+        id="shot-01-cinema-hook"
+        class="clip scene-host"
+        style="z-index: 1"
+        data-composition-id="shot-01-cinema-hook"
+        data-composition-src="compositions/shot_01_cinema_hook.html"
+        data-start="0.000"
+        data-duration="4.860"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 02: paper_intertitle (4.86 - 6.88s) -->
+      <div
+        id="shot-02-paper-intertitle"
+        class="clip scene-host"
+        style="z-index: 2"
+        data-composition-id="shot-02-paper-intertitle"
+        data-composition-src="compositions/shot_02_paper_intertitle.html"
+        data-start="4.860"
+        data-duration="2.020"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 03: spotlight_intro (6.88 - 11.32s) -->
+      <div
+        id="shot-03-spotlight-intro"
+        class="clip scene-host"
+        style="z-index: 3"
+        data-composition-id="shot-03-spotlight-intro"
+        data-composition-src="compositions/shot_03_spotlight_intro.html"
+        data-start="6.880"
+        data-duration="4.440"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 04: phone_desk (11.32 - 16.26s) -->
+      <div
+        id="shot-04-phone-desk"
+        class="clip scene-host"
+        style="z-index: 4"
+        data-composition-id="shot-04-phone-desk"
+        data-composition-src="compositions/shot_04_phone_desk.html"
+        data-start="11.320"
+        data-duration="4.940"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 05: cutting_mat_compare (16.26 - 22.92s) -->
+      <div
+        id="shot-05-cutting-mat-compare"
+        class="clip scene-host"
+        style="z-index: 5"
+        data-composition-id="shot-05-cutting-mat-compare"
+        data-composition-src="compositions/shot_05_cutting_mat_compare.html"
+        data-start="16.260"
+        data-duration="6.660"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 06: photo_subtitle (22.92 - 25.30s) -->
+      <div
+        id="shot-06-photo-subtitle"
+        class="clip scene-host"
+        style="z-index: 6"
+        data-composition-id="shot-06-photo-subtitle"
+        data-composition-src="compositions/shot_06_photo_subtitle.html"
+        data-start="22.920"
+        data-duration="2.380"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 07: spotlight_finale (25.30 - 30.80s) -->
+      <div
+        id="shot-07-spotlight-finale"
+        class="clip scene-host"
+        style="z-index: 7"
+        data-composition-id="shot-07-spotlight-finale"
+        data-composition-src="compositions/shot_07_spotlight_finale.html"
+        data-start="25.300"
+        data-duration="5.500"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Global 12fps 35mm analog film grain & dust overlay -->
+      <div
+        id="film-grain"
+        class="clip scene-host"
+        style="z-index: 99; pointer-events: none"
+        data-composition-id="film-grain"
+        data-composition-src="compositions/film_grain.html"
+        data-start="0"
+        data-duration="30.80"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-layout-ignore
+      ></div>
+
+      <audio id="vo-track" class="clip" src="assets/audio/vo_trimmed.wav" data-start="0" data-duration="28.67" data-volume="1" data-track-index="4"></audio>
+      <audio id="bgm-track" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="30.80" data-volume="0.14" data-fade-in="0.3" data-fade-out="1.6" data-track-index="5"></audio>
+      <audio id="sfx-track" class="clip" src="assets/audio/sfx_layer.wav" data-start="0" data-duration="30.80" data-volume="0.9" data-track-index="6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

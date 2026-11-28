@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: transparent; pointer-events: none;
+    }
+    .gr-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block; opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="film-grain" data-width="1080" data-height="1920">
+    <img id="gr-0" class="gr-img" src="assets/textures/grain/grain_0.png" alt="" data-layout-ignore />
+    <img id="gr-1" class="gr-img" src="assets/textures/grain/grain_1.png" alt="" data-layout-ignore />
+    <img id="gr-2" class="gr-img" src="assets/textures/grain/grain_2.png" alt="" data-layout-ignore />
+    <img id="gr-3" class="gr-img" src="assets/textures/grain/grain_3.png" alt="" data-layout-ignore />
+    <img id="gr-4" class="gr-img" src="assets/textures/grain/grain_4.png" alt="" data-layout-ignore />
+    <img id="gr-5" class="gr-img" src="assets/textures/grain/grain_5.png" alt="" data-layout-ignore />
+  </div>
+
+  <script>
+    const frames = [0, 1, 2, 3, 4, 5].map(i => document.getElementById("gr-" + i));
+    frames.forEach((el, i) => gsap.set(el, { opacity: i === 0 ? 0.55 : 0 }));
+    const tl = gsap.timeline({ paused: true });
+    for (let k = 0; k < 370; k++) {
+      const cur = k % 6;
+      const prev = (k + 5) % 6;
+      const t = +(k * 0.0833).toFixed(4);
+      if (k > 0) {
+        tl.set(frames[prev], { opacity: 0 }, t);
+        tl.set(frames[cur], { opacity: 0.55 }, t);
+      }
+    }
+    window.__timelines["film-grain"] = tl;
+    tl.seek(0);
+  </script>
+</template>

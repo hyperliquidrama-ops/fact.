@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0F0D0B;
+      font-family: "EB Garamond", serif;
+    }
+    .s9-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+    /* Subtle atmospheric center toning so spotlight glows warmly while ivory & coral text hit > 6:1 WCAG AA */
+    .s9-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 76% 52% at 50% 42%, rgba(12, 10, 8, 0.58) 0%, rgba(12, 10, 8, 0.22) 100%);
+    }
+    /* Museum gallery spotlight finale — zero boxes, dead-still >= 2.2s (data-hold) */
+    .s9-stage {
+      position: absolute;
+      top: 520px;
+      left: 100px;
+      width: 880px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .s9-lead {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 50px;
+      color: #F2ECE0;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.90);
+    }
+    .s9-q {
+      font-family: "EB Garamond", serif;
+      font-weight: 700;
+      font-size: 84px;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.95);
+    }
+    .s9-accent {
+      font-style: italic;
+      color: #FF8E5E;
+    }
+    .s9-ul {
+      display: block;
+      width: 480px;
+      height: 20px;
+      margin-top: 2px;
+      overflow: visible;
+    }
+    .s9-mark {
+      margin-top: 54px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 32px;
+      letter-spacing: 0.14em;
+      color: #F2ECE0;
+    }
+    .s9-dot {
+      color: #FF8E5E;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene9-finale" data-width="1080" data-height="1920">
+    <img id="s9-bg" class="s9-bg" src="assets/images/dark-spotlight.jpg" alt="" data-layout-ignore />
+    <div class="s9-veil" data-layout-ignore></div>
+
+    <div id="s9-hold" class="s9-stage" data-hold>
+      <div class="s9-lead">Menurut lu,</div>
+      <div id="s9-q" class="s9-q">
+        apanya yang harus<br />
+        <span class="s9-accent">dibenerin dulu?</span>
+      </div>
+      <svg class="s9-ul" viewBox="0 0 480 20" data-layout-ignore>
+        <path id="s9-ul-path" d="M 10 12 Q 150 4, 320 12 T 470 9" fill="none" stroke="#FF8E5E" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <div id="s9-mark" class="s9-mark">FACT<span class="s9-dot">.</span></div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 9: global 23.44 - 27.50s (local duration 4.06s)
+    // Last animation finishes at local 1.24s (global 24.68s) -> 2.82s completely dead-still hold (>= 2.2s)!
+    gsap.set("#s9-bg", { scale: 1.05 });
+    gsap.set("#s9-q", { opacity: 0, y: 20 });
+    gsap.set("#s9-ul-path", { strokeDasharray: 480, strokeDashoffset: 480 });
+    gsap.set("#s9-mark", { opacity: 0 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s9-bg", { scale: 1.05 }, { scale: 1.0, duration: 1.20, ease: "power2.out" }, 0.0);
+    tl.fromTo("#s9-q", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.36, ease: "power2.out" }, 0.72);
+    tl.fromTo("#s9-ul-path", { strokeDashoffset: 480 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }, 0.86);
+    tl.fromTo("#s9-mark", { opacity: 0 }, { opacity: 1.0, duration: 0.32, ease: "power1.out" }, 0.90);
+
+    window.__timelines["scene9-finale"] = tl;
+    tl.seek(0);
+  </script>
+</template>

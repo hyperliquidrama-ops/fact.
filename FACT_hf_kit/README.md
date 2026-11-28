@@ -1,77 +1,60 @@
-# FACT HyperFrames Kit (`FACT_hf_kit` — v7 Print-Cinema Editorial)
+# FACT HyperFrames Kit (`FACT_hf_kit` — v8 Cinema-Collage Editorial)
 
-Toolkit produksi video vertikal (`1080×1920 @ 30fps`) untuk FACT menggunakan **HyperFrames (HTML + SVG + GSAP → MP4)** dengan arah artistik **Smooth 30fps + Tactile 12fps Accent**.
+Toolkit produksi video vertikal (`1080×1920 @ 30fps`) untuk FACT menggunakan **Declarative Cinema-Collage Engine (`engine/build.py`) → HyperFrames MP4**.
 
 ---
 
-## 1. Filosofi Visual v7 ("Mulus + Sedikit Aksen Tactile")
+## 1. Filosofi Visual v8 (Cinema-Collage Editorial — 0 Kartu CSS)
 
-| Elemen | Gaya Gerak | Contoh |
-| --- | --- | --- |
-| **Foto Editorial 35mm** (Nano Banana) | **Mulus (`30fps`, `power1.out`)** | *Push-out* lembut `scale 1.07 → 1.00`, full-bleed atau strip terbingkai + scrim gelap |
-| **Grafik Data, Matriks & UI HP** | **Mulus (`30fps`, `expo.out`)** | Bar proporsional, matriks 100 titik `88 → 4`, gelombang suara, simulasi klik Android |
-| **Kliping Kertas, Struk, Voucher** | **Aksen Tactile (`steps(5)` ~12fps)** | Mendarat ke meja dengan bayangan kontak halus & tekstur kertas arsip |
-| **Stempel, Stabilo, Coretan Garis** | **Aksen Tactile (`steps(4..6)` ~12fps)** | Stempel `DIBLOKIR`, stabilo menyapu kutipan, garis bawah/coret merah `strokeDashoffset` |
+| Aspek | Standar v8 |
+| --- | --- |
+| **Permukaan Fisik (`textures/`)** | Kertas kapas berserat (`paper-cream.jpg`), cutting mat hijau zamrud (`cutting-mat.jpg`), meja koran vintage (`newspaper-bg.jpg`), dinding spotlight galeri (`dark-spotlight.jpg`), lembar dossier + klip kuningan (`dossier-page.png`) |
+| **Atmosfer Film** | Global **12fps 35mm analog film grain & dust** (`textures/grain/grain_0..5.png`) otomatis terpasang di seluruh video |
+| **Transisi Antar-Scene** | `paper_wipe`, `zoom_in`, `veil`, `cut` (bukan hard-cut kaku antar-slide) |
+| **Tipografi** | `EB Garamond` tenang & tajam (subtitle miring 2–5 kata, *typewriter* di kertas kapas), `Space Mono` untuk metadata/angka/stempel |
+| **Audio & SFX** | Auto-trim jeda mati VO (`-16 LUFS`), BGM normalized, + foley asli di `sfx/<kind>.wav` (otomatis fallback ke micro-SFX sintetis organik) |
 
 ### Daftar BANNED (Anti-Slop Wajib)
-- **DILARANG** memakai `splitcard` kotak hitam berborder merah/oranye ala dashboard.
-- **DILARANG** menempel prop 3D AI generik mengambang di pojok (robot plastik, kardus polos, tanda tanya 3D, celengan, koin anonim).
-- **DILARANG** menumpuk >2 blok teks yang mengulang kata sama di satu layar (pill + headline + subhead + kartu + footer).
-- **DILARANG** memakai kartu ending bot `TIM A vs TIM B / Drop prediksi lu di bawah!`. Tutup dengan 1 punchline atau 1 kalimat tanya natural yang bersih (`data-hold`, minimal `2,2s` diam).
-- **DILARANG** animasi *idle floating/breathing* pada judul atau UI yang sudah mendarat (judul yang sudah mendarat harus **diam sempurna**).
+- **DILARANG** menulis HTML/CSS kartu rounded (`border-radius`) bertumpuk ala PowerPoint / web dashboard.
+- **DILARANG** memasang header `FACT. | PILLAR / NUM` statis di setiap scene.
+- **DILARANG** memakai latar hex datar tanpa tekstur fisik nyata atau foto 35mm.
+- **DILARANG** prop 3D AI generik mengambang, kartu ending bot (`TIM A vs TIM B` / `TULIS DI KOMENTAR`), dan efek `ccburnfilm`.
 
 ---
 
-## 2. Token Desain & Zona Aman HP (`1080×1920`)
+## 2. Alur Produksi Cepat (Muse Workflow)
 
-- **Palette**:
-  - Cream Archival: `#F4EFE4` (ink `#121319`, muted `#4E4B46`, accent `#C4380B`, crimson `#C81E1E`)
-  - Obsidian Darkroom: `#0A0B0F` (ivory `#F4EFE4`, silver `#C7CAD4`, accent `#FF6B35`, teal `#149E92`)
-- **Tipografi (Bundled HyperFrames — 0 font error)**:
-  - Display & Angka: `Inter` (700 / 900, tracking `-0.04em`)
-  - Aksen Editorial: `EB Garamond` (italic)
-  - Struk / Label / Metadata: `Space Mono` (400 / 700)
-- **Ukuran Font Minimum**: **`>= 30px`** untuk semua teks yang dibaca penonton (aman dari `text_below_floor` walau di-scale `0.9x`).
-- **Zona Aman Vertikal (Shorts / Reels / TikTok)**:
-  - Header `FACT.` + tag episode di `y = 184px` (di bawah bar status `168px`).
-  - Semua headline, visual hero, dan penutup **wajib di dalam `y = 184px – 1310px`**, `x = 88px – 968px` (aman dari caption bawah dan tombol kanan HP).
-
----
-
-## 3. Alur Produksi Cepat (Muse Workflow)
+Lihat katalog lengkap 12 jenis shot di [engine/KINDS.md](engine/KINDS.md) dan contoh jadi di [FACT_TECH_016_cinema/shots.py](../FACT_TECH_016_cinema/shots.py).
 
 ```bash
-# 1. Scaffold folder episode baru
-python3 FACT_hf_kit/tools/scaffold_episode.py --ep FACT_FINANCE_021 --tag "FINANCE / 021"
+# 1. Tulis <EP>/shots.py (META style="cinema", film_grain=True + SHOTS 6-10 shot)
+# 2. Kompilasi shots.py + words_trimmed.json -> compositions/ + index.html + sfx_cues.json + textures/
+python3 FACT_hf_kit/engine/build.py <EP>
 
-# 2. Pangkas jeda mati VO (>0.38s -> 0.26s), normalisasi -16 LUFS, BGM, & micro-SFX foley
+# 3. Trim VO (-16 LUFS), BGM, dan Real Foley / Micro-SFX
 python3 FACT_hf_kit/tools/prepare_audio.py \
-  --vo FACT_FINANCE_021/assets/vo.wav \
-  --bgm FACT_FINANCE_021/assets/bgm.mp3 \
-  --sfx-spec FACT_FINANCE_021/sfx_cues.json \
-  --out FACT_FINANCE_021/assets/audio
+  --vo <EP>/assets/vo.wav \
+  --bgm "BG Music.mp3" \
+  --sfx-spec <EP>/sfx_cues.json \
+  --out <EP>/assets/audio
 
-# 3. Tulis 4-5 scene di FACT_FINANCE_021/compositions/ (sinkron dengan audio_map.json)
-#    Lalu validasi & snapshot visual SEBELUM render:
-cd FACT_FINANCE_021
-npx hyperframes check --json
-npx hyperframes snapshot --review --json
-cd ..
-python3 FACT_hf_kit/tools/verify_hf_episode.py --ep FACT_FINANCE_021 --stage pre-render
+# 4. Validasi kontrak HyperFrames + Storyboard 1-frame-per-shot SEBELUM render
+npx --yes hyperframes check <EP> --json
+python3 FACT_hf_kit/engine/storyboard.py <EP>
 
-# 4. Inspeksi visual review-beats.jpg, review-phone.jpg, & review-seam-*.jpg!
-#    Perbaiki semua P0/P1, lalu render MP4 delivery:
-cd FACT_FINANCE_021
-npx hyperframes render --quality delivery -o output/FACT_FINANCE_021.mp4
-cd ..
+# 5. Inspeksi <EP>/storyboard/storyboard.jpg -> perbaiki shots.py bila ada defect -> Render MP4:
+HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome \
+  npx --yes hyperframes render <EP> --quality delivery -o <EP>/output/<EP>.mp4
 
-# 5. Ekstrak cover thumbnail + preview grid 360px, tulis REVIEW.md & output/publish_kit.md, lalu final check:
-python3 FACT_hf_kit/tools/make_thumbnail.py --video FACT_FINANCE_021/output/FACT_FINANCE_021.mp4 --at 0.5 --out FACT_FINANCE_021/output
-python3 FACT_hf_kit/tools/verify_hf_episode.py --ep FACT_FINANCE_021 --stage final
+# 6. Ekstrak cover thumbnail + preview grid 360px, tulis REVIEW.md & publish_kit.md, lalu verifikasi final:
+python3 FACT_hf_kit/tools/make_thumbnail.py --video <EP>/output/<EP>.mp4 --at 0.5 --out <EP>/output
+python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final
 ```
 
 ---
 
-## 4. Pola Referensi Episode v7
-- **Hybrid Mini-Doc (Foto 35mm + Matriks + Waveform + Jaringan)**: gunakan 1–2 foto editorial 35mm (`assets/images/*.jpg`) + data/diagram hidup di HTML/SVG (lihat pola di `lib/tactile_patterns.md`).
-- **Kalkulasi / Struk / Fine-Print (0 Gambar AI)**: bangun 100% di HTML/SVG presisi (voucher berlubang, struk thermal vektor, zoom tulisan kecil, bar proporsional).
+## 3. Struktur Folder `FACT_hf_kit/`
+- `engine/` — `build.py`, `cinema_kinds.py` (12 shot Cinema-Collage), `storyboard.py`, `KINDS.md`, `theme.py`
+- `textures/` — Permukaan fisik permanen & 6 frame *35mm film grain* 12fps
+- `sfx/` — Drop-in file foley asli (`.wav`/`.mp3`, lihat [sfx/README.md](sfx/README.md))
+- `tools/` — `prepare_audio.py`, `make_thumbnail.py`, `verify_hf_episode.py`, `scaffold_episode.py`

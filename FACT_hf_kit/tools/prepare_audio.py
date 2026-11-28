@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""FACT v7 HyperFrames Audio Pipeline: VO Pause Trimmer + Loudnorm + BGM + Tactile Micro-SFX.
+"""FACT v8 HyperFrames Audio Pipeline: VO Pause Trimmer + Loudnorm + BGM + Real Foley / Tactile Micro-SFX.
 
 Features:
   1. Detects dead pauses (> --pause-threshold, default 0.38s) in raw vo.wav and tightens
      each long pause down to --target-pause (default 0.24s) with 20ms crossfades.
   2. Normalizes VO to -16 LUFS / -1.5 dBTP (`assets/audio/vo_trimmed.wav`).
-  3. Writes `assets/audio/audio_map.json` documenting original vs trimmed speech segments
-     so scenes can lock cuts directly to real speech boundaries.
-  4. Optionally normalizes BGM (`assets/audio/bgm.mp3`, ready for data-volume="0.13").
-  5. Synthesizes deterministic, organic tactile micro-SFX (`assets/audio/sfx_layer.wav`)
-     from `--sfx-spec` JSON (thud, whoosh, brush, click, paper_land, stamp).
+  3. Writes `assets/audio/audio_map.json` documenting original vs trimmed speech segments.
+  4. Optionally normalizes BGM (`assets/audio/bgm.mp3`, ready for data-volume="0.14").
+  5. Builds `assets/audio/sfx_layer.wav` from `--sfx-spec` JSON:
+     - Automatically loads REAL foley files from `FACT_hf_kit/sfx/<kind>.(wav|mp3|ogg)` when present!
+     - Falls back cleanly to deterministic organic tactile micro-SFX synthesis when a file is absent.
 """
 import argparse
 import json
@@ -20,6 +20,8 @@ import struct
 import subprocess
 import wave
 from pathlib import Path
+
+DEFAULT_SFX_DIR = Path(__file__).resolve().parent.parent / "sfx"
 
 
 def ffprobe_duration(path: Path) -> float:
@@ -55,13 +57,10 @@ def detect_silences(vo_path: Path, noise_db: float = -35.0, min_dur: float = 0.2
 
 
 def build_trim_segments(total_dur: float, silences: list, threshold: float, keep_pause: float):
-    """Build kept [start, end] segments tightening long pauses > threshold down to keep_pause."""
     cuts = []
     for s in silences:
-        # Trim trailing silence at the very end cleanly (keep 0.14s breath)
         if s["end"] >= total_dur - 0.05 and s["duration"] > 0.20:
             cuts.append((s["start"] + 0.14, total_dur))
-        # Trim leading silence if > 0.12s
         elif s["start"] <= 0.05 and s["duration"] > 0.12:
             cuts.append((0.0, s["end"] - 0.04))
         elif s["duration"] > threshold:
@@ -112,23 +111,57 @@ def trim_and_normalize_vo(vo_path: Path, out_wav: Path, segments: list, xfade: f
     )
 
 
-def synthesize_sfx_layer(cues: list, total_dur: float, out_wav: Path, sr: int = 48000):
+def _find_foley_file(sfx_dir: Path, kind: str):
+    if not sfx_dir or not sfx_dir.exists():
+        return None
+    for ext in (".wav", ".mp3", ".ogg", ".flac", ".m4a"):
+        p = sfx_dir / f"{kind}{ext}"
+        if p.exists():
+            return p
+    return None
+
+
+def _decode_foley_mono(path: Path, sr: int = 48000):
+    raw = subprocess.check_output(
+        ["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"]
+    )
+    cnt = len(raw) // 2
+    samples = struct.unpack(f"<{cnt}h", raw)
+    peak = max((abs(v) for v in samples), default=1) or 1
+    scale = 1.0 / peak
+    return [v * scale for v in samples]
+
+
+def synthesize_sfx_layer(cues: list, total_dur: float, out_wav: Path, sr: int = 48000, sfx_dir: Path = DEFAULT_SFX_DIR):
     n = int(sr * total_dur)
     buf = [0.0] * n
     rng = random.Random(2026)
+    foley_cache = {}
+    foley_hits = 0
 
     def add_thud(t0, amp=0.20, f0=118.0, f1=44.0, length=0.15):
         i0, cnt = int(t0 * sr), int(length * sr)
         ph = 0.0
         for k in range(cnt):
             idx = i0 + k
-            if idx < 0 or idx >= n:
-                continue
-            u = k / cnt
-            freq = f0 * ((f1 / f0) ** u)
-            ph += 2.0 * math.pi * freq / sr
-            env = math.sin(min(1.0, u * 18.0) * math.pi * 0.5) * ((1.0 - u) ** 2.6)
-            buf[idx] += amp * env * math.sin(ph)
+            if 0 <= idx < n:
+                u = k / cnt
+                freq = f0 * ((f1 / f0) ** u)
+                ph += 2.0 * math.pi * freq / sr
+                env = math.sin(min(1.0, u * 18.0) * math.pi * 0.5) * ((1.0 - u) ** 2.6)
+                buf[idx] += amp * env * math.sin(ph)
+
+    def add_click(t0, amp=0.18, length=0.045):
+        i0, cnt = int(t0 * sr), int(length * sr)
+        lp = 0.0
+        for k in range(cnt):
+            idx = i0 + k
+            if 0 <= idx < n:
+                u = k / cnt
+                w = rng.uniform(-1.0, 1.0)
+                lp += 0.35 * (w - lp)
+                env = (1.0 - u) ** 4.0
+                buf[idx] += amp * env * (lp * 0.65 + 0.35 * math.sin(2.0 * math.pi * 260.0 * k / sr))
 
     def add_stamp(t0, amp=0.25):
         add_thud(t0, amp=amp, f0=142.0, f1=46.0, length=0.14)
@@ -139,14 +172,13 @@ def synthesize_sfx_layer(cues: list, total_dur: float, out_wav: Path, sr: int = 
         lp = 0.0
         for k in range(cnt):
             idx = i0 + k
-            if idx < 0 or idx >= n:
-                continue
-            u = k / cnt
-            w = rng.uniform(-1.0, 1.0)
-            alpha = 0.04 + 0.14 * math.sin(u * math.pi)
-            lp += alpha * (w - lp)
-            env = math.sin(u * math.pi) ** 1.6
-            buf[idx] += amp * env * lp
+            if 0 <= idx < n:
+                u = k / cnt
+                w = rng.uniform(-1.0, 1.0)
+                alpha = 0.04 + 0.14 * math.sin(u * math.pi)
+                lp += alpha * (w - lp)
+                env = math.sin(u * math.pi) ** 1.6
+                buf[idx] += amp * env * lp
 
     def add_paper_land(t0, amp=0.13, length=0.16):
         add_whoosh(t0, amp=amp * 0.7, length=length)
@@ -157,27 +189,21 @@ def synthesize_sfx_layer(cues: list, total_dur: float, out_wav: Path, sr: int = 
         lp1, lp2 = 0.0, 0.0
         for k in range(cnt):
             idx = i0 + k
-            if idx < 0 or idx >= n:
-                continue
-            u = k / cnt
-            w = rng.uniform(-1.0, 1.0)
-            lp1 += 0.22 * (w - lp1)
-            lp2 += 0.04 * (w - lp2)
-            env = math.sin(u * math.pi) ** 1.2
-            buf[idx] += amp * env * (lp1 - lp2)
+            if 0 <= idx < n:
+                u = k / cnt
+                w = rng.uniform(-1.0, 1.0)
+                lp1 += 0.22 * (w - lp1)
+                lp2 += 0.04 * (w - lp2)
+                env = math.sin(u * math.pi) ** 1.2
+                buf[idx] += amp * env * (lp1 - lp2)
 
-    def add_click(t0, amp=0.18, length=0.045):
-        i0, cnt = int(t0 * sr), int(length * sr)
-        lp = 0.0
-        for k in range(cnt):
-            idx = i0 + k
-            if idx < 0 or idx >= n:
-                continue
-            u = k / cnt
-            w = rng.uniform(-1.0, 1.0)
-            lp += 0.35 * (w - lp)
-            env = (1.0 - u) ** 4.0
-            buf[idx] += amp * env * (lp * 0.65 + 0.35 * math.sin(2.0 * math.pi * 260.0 * k / sr))
+    def add_typewriter(t0, amp=0.14):
+        for j in range(5):
+            add_click(t0 + j * 0.075, amp=amp * (0.75 + 0.25 * (j % 2)), length=0.032)
+
+    def add_shutter(t0, amp=0.18):
+        add_click(t0, amp=amp, length=0.025)
+        add_click(t0 + 0.045, amp=amp * 0.75, length=0.035)
 
     dispatch = {
         "thud": lambda c: add_thud(c["time"], amp=c.get("amp", 0.20)),
@@ -186,11 +212,27 @@ def synthesize_sfx_layer(cues: list, total_dur: float, out_wav: Path, sr: int = 
         "paper_land": lambda c: add_paper_land(c["time"], amp=c.get("amp", 0.13)),
         "brush": lambda c: add_brush(c["time"], amp=c.get("amp", 0.085), length=c.get("length", 0.36)),
         "click": lambda c: add_click(c["time"], amp=c.get("amp", 0.18)),
+        "typewriter": lambda c: add_typewriter(c["time"], amp=c.get("amp", 0.14)),
+        "shutter": lambda c: add_shutter(c["time"], amp=c.get("amp", 0.18)),
     }
 
     for cue in cues:
-        fn = dispatch.get(cue.get("kind", "thud"))
-        if fn:
+        kind = cue.get("kind", "thud")
+        if kind not in foley_cache:
+            f_path = _find_foley_file(sfx_dir, kind)
+            foley_cache[kind] = _decode_foley_mono(f_path, sr=sr) if f_path else None
+
+        samples = foley_cache[kind]
+        if samples is not None:
+            foley_hits += 1
+            amp = min(0.85, float(cue.get("amp", 0.22)) * 1.45)
+            i0 = int(float(cue["time"]) * sr)
+            for k, sv in enumerate(samples):
+                idx = i0 + k
+                if 0 <= idx < n:
+                    buf[idx] += amp * sv
+        else:
+            fn = dispatch.get(kind, dispatch["thud"])
             fn(cue)
 
     with wave.open(str(out_wav), "wb") as wf:
@@ -204,12 +246,15 @@ def synthesize_sfx_layer(cues: list, total_dur: float, out_wav: Path, sr: int = 
             frames += struct.pack("<hh", iv, iv)
         wf.writeframes(frames)
 
+    return foley_hits
+
 
 def main():
-    ap = argparse.ArgumentParser(description="Prepare trimmed VO, normalized BGM, and tactile micro-SFX for FACT v7.")
+    ap = argparse.ArgumentParser(description="Prepare trimmed VO, normalized BGM, and Foley/Micro-SFX for FACT v8.")
     ap.add_argument("--vo", required=True, help="Path to raw vo.wav")
     ap.add_argument("--bgm", default=None, help="Optional path to bgm.mp3 / bgm.wav")
     ap.add_argument("--sfx-spec", default=None, help="Optional JSON file with list of SFX cues")
+    ap.add_argument("--sfx-dir", default=str(DEFAULT_SFX_DIR), help="Directory containing optional real foley <kind>.wav/.mp3 files")
     ap.add_argument("--out", required=True, help="Output audio folder, e.g. <EP>/assets/audio")
     ap.add_argument("--pause-threshold", type=float, default=0.38, help="Trim silences longer than this (sec)")
     ap.add_argument("--target-pause", type=float, default=0.24, help="Keep this much pause when trimming (sec)")
@@ -229,7 +274,6 @@ def main():
     trimmed_dur = ffprobe_duration(vo_out)
     rec_video_dur = round(trimmed_dur + args.tail_hold, 2)
 
-    # Build time-mapping report for scene authoring
     mapped = []
     acc = 0.0
     for i, (s0, s1) in enumerate(segments):
@@ -277,8 +321,8 @@ def main():
         cues = raw_sfx if isinstance(raw_sfx, list) else raw_sfx.get("cues", [])
         sfx_dur = raw_sfx.get("duration", rec_video_dur) if isinstance(raw_sfx, dict) else rec_video_dur
         sfx_out = out_dir / "sfx_layer.wav"
-        synthesize_sfx_layer(cues, float(sfx_dur), sfx_out)
-        print(f"Micro-SFX ({len(cues)} cues) -> {sfx_out} ({sfx_dur:.2f}s)")
+        foley_hits = synthesize_sfx_layer(cues, float(sfx_dur), sfx_out, sfx_dir=Path(args.sfx_dir))
+        print(f"SFX ({len(cues)} cues, {foley_hits} real foley) -> {sfx_out} ({sfx_dur:.2f}s)")
 
 
 if __name__ == "__main__":

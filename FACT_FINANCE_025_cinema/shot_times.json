@@ -1,0 +1,11 @@
+[
+  {"k": "01", "kind": "gallery_hook", "t": 0.00, "e": 4.66, "d": 4.66, "at": "Prabowo", "spoken": "Prabowo bilang Rp386 triliun bocor dari pengadaan,"},
+  {"k": "02", "kind": "hands_coin", "t": 4.66, "e": 7.74, "d": 3.08, "at": "itu duit", "spoken": "itu duit yang beneran hilang atau cuma hitungan?"},
+  {"k": "03", "kind": "paper_intertitle", "t": 7.74, "e": 9.10, "d": 1.36, "at": "Itu hitungan", "spoken": "Itu hitungan kalau,"},
+  {"k": "04", "kind": "cutting_mat", "t": 9.10, "e": 14.28, "d": 5.18, "at": "kalau 30", "spoken": "kalau 30% anggaran pengadaan bocor, nilainya Rp386T."},
+  {"k": "05", "kind": "pharmacy_depth", "t": 14.28, "e": 16.02, "d": 1.74, "at": "Contohnya", "spoken": "Contohnya, satu jenis obat"},
+  {"k": "06", "kind": "gallery_bottles", "t": 16.02, "e": 17.68, "d": 1.66, "at": "15 harga", "spoken": "bisa punya 15 harga berbeda"},
+  {"k": "07", "kind": "newspaper_collage", "t": 17.68, "e": 20.36, "d": 2.68, "at": "tiap RS", "spoken": "karena tiap rumah sakit beli sendiri-sendiri."},
+  {"k": "08", "kind": "verdict_paper", "t": 20.36, "e": 23.44, "d": 3.08, "at": "ilustrasi", "spoken": "Jadi angkanya ilustrasi, contohnya konkret."},
+  {"k": "09", "kind": "spotlight_finale", "t": 23.44, "e": 27.50, "d": 4.06, "at": "Menurut lu", "spoken": "Menurut lu, apanya yang harus dibenerin dulu?"}
+]

@@ -1,0 +1,127 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #E8E1D2;
+      font-family: "EB Garamond", serif;
+    }
+    .s8-layer {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s8-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+    .s8-veil {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 72% 48% at 50% 42%, rgba(12, 10, 8, 0.56) 0%, rgba(12, 10, 8, 0.22) 100%);
+    }
+    .s8-center {
+      position: absolute;
+      top: 630px;
+      left: 100px;
+      width: 880px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .s8-lead-light {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 52px;
+      color: #3C352E;
+    }
+    .s8-word-light {
+      font-family: "EB Garamond", serif;
+      font-weight: 700;
+      font-size: 108px;
+      line-height: 1.0;
+      color: #1A1816;
+    }
+    .s8-sub-light {
+      margin-top: 12px;
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      color: #463E36;
+    }
+    .s8-lead-dark {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 52px;
+      color: #F0E8DA;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.90);
+    }
+    .s8-word-dark {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 114px;
+      line-height: 1.0;
+      color: #FFFFFF;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.92);
+    }
+    .s8-sub-dark {
+      margin-top: 12px;
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #FF8E5E;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene8-verdict" data-width="1080" data-height="1920">
+    <!-- Beat A: Quiet archival paper ("Angkanya ilustrasi.") -->
+    <div id="s8-a" class="s8-layer">
+      <img id="s8-bg-a" class="s8-bg" src="assets/images/paper-cream.jpg" alt="" data-layout-ignore />
+      <div class="s8-center">
+        <div class="s8-lead-light">Jadi angkanya</div>
+        <div class="s8-word-light">ilustrasi.</div>
+        <div class="s8-sub-light">Rp386 T · bukan audit</div>
+      </div>
+    </div>
+
+    <!-- Beat B: Warm gallery spotlight wall ("Contohnya konkret.") -->
+    <div id="s8-b" class="s8-layer">
+      <img id="s8-bg-b" class="s8-bg" src="assets/images/dark-spotlight.jpg" alt="" data-layout-ignore />
+      <div class="s8-veil" data-layout-ignore></div>
+      <div class="s8-center">
+        <div class="s8-lead-dark">Contohnya</div>
+        <div class="s8-word-dark">konkret.</div>
+        <div class="s8-sub-dark">1 obat, 15 harga</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 8: global 20.36 - 23.44s (local duration 3.08s)
+    // Beat A fades completely to 0 before Beat B appears (zero content_overlap, 1.52s read hold)
+    gsap.set("#s8-bg-a", { scale: 1.0 });
+    gsap.set("#s8-b", { opacity: 0 });
+    gsap.set("#s8-bg-b", { scale: 1.06 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s8-bg-a", { scale: 1.0 }, { scale: 1.035, duration: 1.54, ease: "none" }, 0.0);
+
+    // Local 1.50s -> fade out A cleanly, then reveal B at 1.56s
+    tl.to("#s8-a", { opacity: 0, duration: 0.08, ease: "none" }, 1.48);
+    tl.to("#s8-b", { opacity: 1, duration: 0.16, ease: "power2.out" }, 1.56);
+    tl.fromTo("#s8-bg-b", { scale: 1.06 }, { scale: 1.0, duration: 1.50, ease: "power1.out" }, 1.56);
+
+    window.__timelines["scene8-verdict"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,22 @@
+{
+  "duration": 27.5,
+  "cues": [
+    { "time": 2.40, "kind": "brush", "amp": 0.20, "note": "S1 crimson ink stroke" },
+    { "time": 3.30, "kind": "click", "amp": 0.16, "note": "S1 subtitle reveal" },
+    { "time": 4.70, "kind": "paper_land", "amp": 0.22, "note": "S2 hands collage enter" },
+    { "time": 6.32, "kind": "click", "amp": 0.22, "note": "S2 coin -> question mark" },
+    { "time": 7.78, "kind": "paper_land", "amp": 0.20, "note": "S3 archival paper intertitle" },
+    { "time": 8.40, "kind": "brush", "amp": 0.22, "note": "S3 kalau ink stroke" },
+    { "time": 9.16, "kind": "paper_land", "amp": 0.24, "note": "S4 dossier lands on cutting mat" },
+    { "time": 9.60, "kind": "whoosh", "amp": 0.22, "note": "S4 red acetate 30% sweep" },
+    { "time": 12.18, "kind": "stamp", "amp": 0.28, "note": "S4 Rp386 T BUKAN AUDIT stamp" },
+    { "time": 14.32, "kind": "whoosh", "amp": 0.18, "note": "S5 pharmacy depth cut" },
+    { "time": 16.08, "kind": "paper_land", "amp": 0.22, "note": "S6 gallery wall bottles slide" },
+    { "time": 17.74, "kind": "paper_land", "amp": 0.22, "note": "S7 hospital clipping 1" },
+    { "time": 18.20, "kind": "click", "amp": 0.18, "note": "S7 hospital clipping 2" },
+    { "time": 18.68, "kind": "click", "amp": 0.18, "note": "S7 hospital clipping 3" },
+    { "time": 20.42, "kind": "paper_land", "amp": 0.20, "note": "S8 archival paper ilustrasi" },
+    { "time": 22.30, "kind": "thud", "amp": 0.24, "note": "S8 spotlight konkret reveal" },
+    { "time": 24.22, "kind": "brush", "amp": 0.22, "note": "S9 finale spotlight underline" }
+  ]
+}

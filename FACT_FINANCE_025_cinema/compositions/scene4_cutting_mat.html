@@ -1,0 +1,168 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #173428;
+      font-family: "EB Garamond", serif;
+    }
+    .s4-cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s4-mat {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+    /* Physical archival ledger sheet resting on the emerald cutting mat */
+    .s4-sheet-wrap {
+      position: absolute;
+      top: 256px;
+      left: 192px;
+      width: 696px;
+      height: 922px;
+      box-shadow: 0 34px 68px rgba(0, 0, 0, 0.62), 0 8px 20px rgba(0, 0, 0, 0.38);
+    }
+    .s4-sheet-img {
+      position: absolute;
+      inset: 0;
+      width: 696px;
+      height: 922px;
+      object-fit: fill;
+      display: block;
+    }
+    /* Ref 1 0:26 red translucent acetate scanner strip sweeping across 30% of the ledger */
+    .s4-acetate {
+      position: absolute;
+      top: 146px;
+      left: 0px;
+      width: 696px;
+      height: 276px;
+      background: linear-gradient(180deg, rgba(186, 36, 20, 0.34) 0%, rgba(186, 36, 20, 0.24) 100%);
+      border-top: 3px solid rgba(186, 36, 20, 0.85);
+      border-bottom: 3px solid rgba(186, 36, 20, 0.85);
+    }
+    /* Ink printed directly onto the physical ledger page */
+    .s4-ink-top {
+      position: absolute;
+      top: 176px;
+      left: 62px;
+      width: 572px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .s4-pct {
+      font-family: "EB Garamond", serif;
+      font-weight: 700;
+      font-size: 112px;
+      line-height: 0.94;
+      color: #8E1B0E;
+    }
+    .s4-pct-label {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #2B241E;
+    }
+    .s4-base-line {
+      position: absolute;
+      top: 472px;
+      left: 62px;
+      width: 572px;
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 42px;
+      line-height: 1.2;
+      color: #2D2722;
+    }
+    /* Physical red-ink rubber stamp slamming onto lower ledger (tactile 12fps) */
+    .s4-stamp {
+      position: absolute;
+      top: 616px;
+      left: 56px;
+      padding: 18px 30px;
+      border: 5px solid #9B1E11;
+      border-radius: 6px;
+      background: rgba(246, 239, 224, 0.82);
+    }
+    .s4-stamp-num {
+      font-family: "EB Garamond", serif;
+      font-weight: 700;
+      font-size: 74px;
+      line-height: 0.98;
+      color: #9B1E11;
+    }
+    .s4-stamp-sub {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #9B1E11;
+      margin-top: 6px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4-mat" data-width="1080" data-height="1920">
+    <div id="s4-cam" class="s4-cam">
+      <img class="s4-mat" src="assets/images/cutting-mat.jpg" alt="" data-layout-ignore />
+
+      <div id="s4-sheet" class="s4-sheet-wrap">
+        <img class="s4-sheet-img" src="assets/images/dossier-page.png" alt="" data-layout-ignore />
+        <div id="s4-acetate" class="s4-acetate" data-layout-ignore></div>
+
+        <div class="s4-ink-top">
+          <div id="s4-pct" class="s4-pct">30%</div>
+          <div id="s4-pct-label" class="s4-pct-label">ASUMSI BOCOR</div>
+        </div>
+
+        <div id="s4-base" class="s4-base-line">dari anggaran pengadaan (±US$70 miliar)</div>
+
+        <div id="s4-stamp" class="s4-stamp">
+          <div class="s4-stamp-num">Rp386 Triliun</div>
+          <div class="s4-stamp-sub">ILUSTRASI · BUKAN AUDIT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 4: global 9.10 - 14.28s (local duration 5.18s)
+    // Cutting mat + dossier sheet live immediately, sliding smoothly into desk frame
+    gsap.set("#s4-cam", { scale: 1.0, y: 0, rotation: 0 });
+    gsap.set("#s4-sheet", { y: 46, rotation: -3.2 });
+    gsap.set("#s4-acetate", { scaleX: 0, transformOrigin: "left center" });
+    gsap.set("#s4-pct", { opacity: 0, y: 12 });
+    gsap.set("#s4-pct-label", { opacity: 0 });
+    gsap.set("#s4-base", { opacity: 0, y: 14 });
+    gsap.set("#s4-stamp", { opacity: 0, scale: 1.24, rotation: -5.5 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // 0.00s — dossier paper glides onto the emerald cutting mat
+    tl.fromTo("#s4-sheet", { y: 46, rotation: -3.2 }, { y: 0, rotation: -1.4, duration: 0.44, ease: "expo.out" }, 0.0);
+
+    // 0.26s ("30 persen") — red translucent acetate strip sweeps across 30% of the sheet
+    tl.fromTo("#s4-acetate", { scaleX: 0 }, { scaleX: 1, duration: 0.56, ease: "expo.out" }, 0.26);
+    tl.fromTo("#s4-pct", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 0.32);
+    tl.fromTo("#s4-pct-label", { opacity: 0 }, { opacity: 1, duration: 0.24, ease: "power2.out" }, 0.52);
+
+    // 1.00s ("anggaran pengadaan") — archival italic line appears on ledger
+    tl.fromTo("#s4-base", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 1.00);
+
+    // 2.64s ("nilainya 386 triliun", global 11.74s) — camera pushes in smoothly onto lower sheet + tactile red-ink stamp hits!
+    tl.to("#s4-cam", { scale: 1.14, y: -96, rotation: 0.8, duration: 2.30, ease: "power2.out" }, 2.60);
+    tl.fromTo("#s4-stamp", { opacity: 0, scale: 1.24, rotation: -5.5 }, { opacity: 1, scale: 1.0, rotation: -2.2, duration: 0.26, ease: "steps(4)" }, 2.96);
+
+    window.__timelines["scene4-mat"] = tl;
+    tl.seek(0);
+  </script>
+</template>

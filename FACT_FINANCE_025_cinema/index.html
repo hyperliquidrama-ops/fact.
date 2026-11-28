@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>FACT_FINANCE_025 — Cinema-Collage Editorial</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0D0C0B;
+        font-family: "EB Garamond", serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .scene-host { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="27.50"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div id="scene1-hook" class="clip scene-host" style="z-index: 1" data-composition-id="scene1-hook" data-composition-src="compositions/scene1_gallery_hook.html" data-start="0.00" data-duration="4.66" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene2-hands" class="clip scene-host" style="z-index: 2" data-composition-id="scene2-hands" data-composition-src="compositions/scene2_hands_coin.html" data-start="4.66" data-duration="3.08" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene3-intertitle" class="clip scene-host" style="z-index: 3" data-composition-id="scene3-intertitle" data-composition-src="compositions/scene3_paper_intertitle.html" data-start="7.74" data-duration="1.36" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene4-mat" class="clip scene-host" style="z-index: 4" data-composition-id="scene4-mat" data-composition-src="compositions/scene4_cutting_mat.html" data-start="9.10" data-duration="5.18" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene5-pharmacy" class="clip scene-host" style="z-index: 5" data-composition-id="scene5-pharmacy" data-composition-src="compositions/scene5_pharmacy_depth.html" data-start="14.28" data-duration="1.74" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene6-gallery" class="clip scene-host" style="z-index: 6" data-composition-id="scene6-gallery" data-composition-src="compositions/scene6_gallery_bottles.html" data-start="16.02" data-duration="1.66" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene7-newspaper" class="clip scene-host" style="z-index: 7" data-composition-id="scene7-newspaper" data-composition-src="compositions/scene7_newspaper_collage.html" data-start="17.68" data-duration="2.68" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene8-verdict" class="clip scene-host" style="z-index: 8" data-composition-id="scene8-verdict" data-composition-src="compositions/scene8_verdict_paper.html" data-start="20.36" data-duration="3.08" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="scene9-finale" class="clip scene-host" style="z-index: 9" data-composition-id="scene9-finale" data-composition-src="compositions/scene9_spotlight_finale.html" data-start="23.44" data-duration="4.06" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <audio id="vo-track" class="clip" src="assets/audio/vo_trimmed.wav" data-start="0" data-duration="25.69" data-volume="1" data-track-index="4"></audio>
+      <audio id="bgm-track" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="27.50" data-volume="0.14" data-fade-in="0.3" data-fade-out="1.6" data-track-index="5"></audio>
+      <audio id="sfx-track" class="clip" src="assets/audio/sfx_layer.wav" data-start="0" data-duration="27.50" data-volume="0.88" data-track-index="6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

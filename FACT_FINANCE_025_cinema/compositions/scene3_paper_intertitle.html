@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #E8E1D2;
+      font-family: "EB Garamond", serif;
+    }
+    .s3-paper {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+    /* Ref 2 signature: vast real-paper negative space + 1 quiet centered editorial serif phrase */
+    .s3-center {
+      position: absolute;
+      top: 660px;
+      left: 100px;
+      width: 880px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .s3-line1 {
+      font-family: "EB Garamond", serif;
+      font-weight: 500;
+      font-size: 62px;
+      line-height: 1.1;
+      color: #1D1A17;
+    }
+    .s3-line2 {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 86px;
+      line-height: 1.02;
+      color: #A62B17;
+    }
+    .s3-stroke {
+      display: block;
+      width: 280px;
+      height: 18px;
+      overflow: visible;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3-intertitle" data-width="1080" data-height="1920">
+    <img id="s3-paper" class="s3-paper" src="assets/images/paper-cream.jpg" alt="" data-layout-ignore />
+
+    <div class="s3-center">
+      <div id="s3-l1" class="s3-line1">Itu hitungan</div>
+      <div id="s3-l2" class="s3-line2">“kalau.”</div>
+      <svg class="s3-stroke" viewBox="0 0 280 18" data-layout-ignore>
+        <path id="s3-ink" d="M 8 11 Q 100 4, 272 10" fill="none" stroke="#A62B17" stroke-width="4" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Scene 3: global 7.74 - 9.10s (local duration 1.36s)
+    // Quiet museum paper breather — "Itu hitungan" live at 0.00s, "kalau." snaps cleanly at 0.42s
+    gsap.set("#s3-paper", { scale: 1.0 });
+    gsap.set("#s3-l2", { opacity: 0, y: 12 });
+    gsap.set("#s3-ink", { strokeDasharray: 280, strokeDashoffset: 280 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s3-paper", { scale: 1.0 }, { scale: 1.035, duration: 1.35, ease: "none" }, 0.0);
+    tl.fromTo("#s3-l2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.42);
+    tl.fromTo("#s3-ink", { strokeDashoffset: 280 }, { strokeDashoffset: 0, duration: 0.30, ease: "steps(5)" }, 0.56);
+
+    window.__timelines["scene3-intertitle"] = tl;
+    tl.seek(0);
+  </script>
+</template>

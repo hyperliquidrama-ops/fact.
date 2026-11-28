@@ -1,0 +1,68 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #0F0D0B; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .si-veil {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 76% 52% at 50% 42%, rgba(12,10,8,0.58) 0%, rgba(12,10,8,0.22) 100%);
+    }
+    .si-center {
+      position: absolute; top: 570px; left: 100px; width: 880px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .si-lead {
+      font-family: "EB Garamond", serif; font-style: italic; font-size: 50px;
+      color: #EFE7D8; text-shadow: 0 4px 18px rgba(0,0,0,0.90);
+    }
+    .si-hero {
+      font-family: "EB Garamond", serif; font-weight: 700;
+      font-size: 102px; line-height: 1.0; color: #FFFFFF;
+      text-shadow: 0 8px 34px rgba(0,0,0,0.94);
+    }
+    .si-em { font-style: italic; color: #FF8E5E; }
+    .si-rule { width: 320px; height: 3px; background: #FF8E5E; margin-top: 8px; }
+    .si-sub {
+      margin-top: 8px; font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700;
+      letter-spacing: 0.05em; color: #F0E8DA; text-shadow: 0 3px 14px rgba(0,0,0,0.95);
+    }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-03-spotlight-intro" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <img id="si-bg" class="full-img" src="assets/textures/dark-spotlight.jpg" alt="" data-layout-ignore />
+      <div class="si-veil" data-layout-ignore></div>
+      <div class="si-center">
+        <div class="si-lead">Yang jawab sekarang</div>
+        <div id="si-hero" class="si-hero"><span class="si-em">AI</span> Lapor Minsos</div>
+        <div id="si-rule" class="si-rule" data-layout-ignore></div>
+        <div id="si-sub" class="si-sub">KEMENSOS · 26 NOVEMBER 2026</div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#tr-wrap", { opacity: 0.01 }); gsap.set("#si-bg", { scale: 1.07 }); gsap.set("#si-hero", { opacity: 0, y: 20 }); gsap.set("#si-rule", { scaleX: 0, transformOrigin: "center center" }); gsap.set("#si-sub", { opacity: 0, y: 14 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tr-wrap", { opacity: 0.01 }, { opacity: 1, duration: 0.26, ease: "power1.out" }, 0.0);
+    tl.fromTo("#si-bg", { scale: 1.07 }, { scale: 1.0, duration: 4.44, ease: "power1.out" }, 0.0);
+    tl.fromTo("#si-hero", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" }, 0.70);
+    tl.fromTo("#si-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "expo.out" }, 0.84);
+    tl.fromTo("#si-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 2.38);
+    window.__timelines["shot-03-spotlight-intro"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,114 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #E8E1D2;
+      font-family: "EB Garamond", serif;
+    }
+    .s6-paper {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+    /* Ref 1 0:21-0:24 signature: framed studio prints gliding horizontally in opposing gallery rows! */
+    .s6-row {
+      position: absolute;
+      left: -180px;
+      display: flex;
+      gap: 44px;
+      align-items: center;
+    }
+    .s6-row-top { top: 270px; }
+    .s6-row-bot { top: 830px; }
+
+    .s6-frame {
+      width: 310px;
+      height: 356px;
+      padding: 16px 16px 46px 16px;
+      background: #FAF6ED;
+      border: 6px solid #4A3525;
+      box-shadow: 0 22px 44px rgba(24, 18, 12, 0.28), 0 4px 10px rgba(24, 18, 12, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .s6-pic {
+      width: 266px;
+      height: 266px;
+      object-fit: cover;
+      display: block;
+    }
+    .s6-tag {
+      margin-top: 8px;
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #8E1B0E;
+      letter-spacing: 0.03em;
+    }
+    /* Quiet centered italic serif right in the clean gallery gutter between rows (Ref 1 0:22.847 "Paint/Pastel"!) */
+    .s6-gutter {
+      position: absolute;
+      top: 684px;
+      left: 100px;
+      width: 880px;
+      text-align: center;
+    }
+    .s6-title {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 82px;
+      line-height: 1.05;
+      color: #1A1816;
+    }
+    .s6-num {
+      color: #A62B17;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene6-gallery" data-width="1080" data-height="1920">
+    <img class="s6-paper" src="assets/images/paper-cream.jpg" alt="" data-layout-ignore />
+
+    <div id="s6-row-top" class="s6-row s6-row-top" data-layout-ignore>
+      <div class="s6-frame"><img class="s6-pic" src="assets/images/medicine-bottle-raw.jpg" alt="" /><div class="s6-tag">#01</div></div>
+      <div class="s6-frame"><img class="s6-pic" src="assets/images/medicine-bottle-raw.jpg" alt="" /><div class="s6-tag">#04</div></div>
+      <div class="s6-frame"><img class="s6-pic" src="assets/images/medicine-bottle-raw.jpg" alt="" /><div class="s6-tag">#07</div></div>
+      <div class="s6-frame"><img class="s6-pic" src="assets/images/medicine-bottle-raw.jpg" alt="" /><div class="s6-tag">#10</div></div>
+    </div>
+
+    <div class="s6-gutter">
+      <div id="s6-title" class="s6-title"><span class="s6-num">15 harga</span> berbeda</div>
+    </div>
+
+    <div id="s6-row-bot" class="s6-row s6-row-bot" data-layout-ignore>
+      <div class="s6-frame"><img class="s6-pic" src="assets/images/medicine-bottle-raw.jpg" alt="" /><div class="s6-tag">#06</div></div>
+      <div class="s6-frame"><img class="s6-pic" src="assets/images/medicine-bottle-raw.jpg" alt="" /><div class="s6-tag">#09</div></div>
+      <div class="s6-frame"><img class="s6-pic" src="assets/images/medicine-bottle-raw.jpg" alt="" /><div class="s6-tag">#12</div></div>
+      <div class="s6-frame"><img class="s6-pic" src="assets/images/medicine-bottle-raw.jpg" alt="" /><div class="s6-tag">#15</div></div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 6: global 16.02 - 17.68s (local duration 1.66s)
+    // Opposing gallery rows glide smoothly across textured paper while title sits crisp in gutter
+    gsap.set("#s6-row-top", { x: -120 });
+    gsap.set("#s6-row-bot", { x: 110 });
+    gsap.set("#s6-title", { scale: 0.94 });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s6-row-top", { x: -120 }, { x: 75, duration: 1.65, ease: "power1.out" }, 0.0);
+    tl.fromTo("#s6-row-bot", { x: 110 }, { x: -85, duration: 1.65, ease: "power1.out" }, 0.0);
+    tl.fromTo("#s6-title", { scale: 0.94 }, { scale: 1.02, duration: 1.65, ease: "power1.out" }, 0.0);
+
+    window.__timelines["scene6-gallery"] = tl;
+    tl.seek(0);
+  </script>
+</template>

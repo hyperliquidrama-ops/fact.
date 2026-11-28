@@ -1,44 +1,50 @@
-# FACT Video Production — Project Rules & Pipeline (v7 Print-Cinema Editorial)
+# FACT Video Production — Project Rules & Pipeline (v8 Cinema-Collage Editorial)
 
-> **v7 Upgrade (effective 27 Nov 2026+)**: Migrasi engine utama dari EffectCraft + PIL `splitcard` ke **HyperFrames (`FACT_hf_kit` — HTML/SVG/GSAP → MP4)** dengan arah artistik **"Mulus 30fps + Aksen Tactile 12fps"**. Baseline data & 3-episode validation plan tetap merujuk [docs/v6_growth_upgrade.md](docs/v6_growth_upgrade.md). Legacy `FACT_ec_kit/` disimpan sebagai arsip saja — jangan dipakai untuk episode baru kecuali diminta eksplisit.
+> **v8 Upgrade (effective 28 Nov 2026+)**: Upgrade visual utama dari HTML kartu manual v7 ke **Cinema-Collage Shot Engine (`FACT_hf_kit/engine/` — deklaratif `shots.py` → HyperFrames MP4)** dengan permukaan fisik nyata (kertas kapas, cutting mat hijau, koran vintage, dinding spotlight galeri), global **12fps 35mm film grain**, transisi kamera/kertas antar-scene, dan tipografi serif tenang (`EB Garamond`). Baseline data & 3-episode validation plan tetap merujuk [docs/v6_growth_upgrade.md](docs/v6_growth_upgrade.md). Legacy `FACT_ec_kit/` disimpan sebagai arsip saja — jangan dipakai untuk episode baru kecuali diminta eksplisit.
 
 Untuk episode berikutnya, Muse mengikuti [arah produksi FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru). Catatan episode Finance 012–013 ada di [pilot QRIS dan cashback](docs/pilot_finance_qris_dan_cashback.md).
 
 ## 1. Brand & Anti-Plagiarism Identity
 - **Channel Pillars**: Finance · AI · Crypto · Technology (`FACT.`).
-- **Palette**: Cream Archival (`#F4EFE4`, ink `#121319`, muted `#4E4B46`, accent `#C4380B`) ↔ Obsidian Darkroom (`#0A0B0F`, ivory `#F4EFE4`, silver `#C7CAD4`, accent `#FF6B35`, teal `#149E92`).
+- **Physical Palette & Surfaces (`FACT_hf_kit/textures/`)**:
+  - **Archival Cotton Paper** (`paper-cream.jpg`, ink `#1A1816`, muted `#4A433B`, archival crimson `#A62B17`)
+  - **Museum Spotlight Darkroom** (`dark-spotlight.jpg`, ivory `#FFFFFF`/`#F2ECE0`, warm coral `#FF8E5E`/`#E87A48`)
+  - **Emerald Cutting Mat + Deckle Dossier** (`cutting-mat.jpg` + `dossier-page.png`, red acetate `#BA2414`)
+  - **Vintage Newspaper Flat-Lay Desk** (`newspaper-bg.jpg`, physical smartphone / taped polaroid clippings)
 - **Typography (Bundled HyperFrames — 0 font error)**:
-  - Display & Angka: `Inter` (700/900, tight tracking `-0.04em`)
-  - Editorial Italic Accent: `EB Garamond` (italic)
-  - Struk / Label / Metadata: `Space Mono` (400/700)
+  - Utama (Editorial Cinema & Subtitles): `EB Garamond` (regular/bold/italic — tenang, tajam, bukan teks sans raksasa yang teriak)
+  - Metadata / Nomor / Stempel / Label: `Space Mono` (400/700)
+  - Brand Mark Finale (`FACT.`): `Inter` (900)
 - **Originality Rule**: Take only *motion grammar & art direction* from references. **NEVER** reuse reference assets, scripts, or competitor color palettes.
 
-## 2. Visual Standard — v7 Print-Cinema Editorial (`FACT_hf_kit`)
-Primary engine is **HyperFrames CLI (`npx hyperframes`)** via [FACT_hf_kit](FACT_hf_kit/README.md) (renders in ~2–3 min at 1080×1920 @ 30fps, razor-sharp typography & vector motion, 0% AI typos).
+## 2. Visual Standard — v8 Cinema-Collage Editorial (`FACT_hf_kit/engine/`)
+Primary engine is **Declarative Cinema-Collage Shot Engine (`FACT_hf_kit/engine/build.py`)** rendered via **HyperFrames CLI (`npx --yes hyperframes`)** — lihat [FACT_hf_kit/README.md](FACT_hf_kit/README.md) dan katalog 12 jenis shot di [FACT_hf_kit/engine/KINDS.md](FACT_hf_kit/engine/KINDS.md).
 
-**Core v7 Shift (Anti-Slop + Tactile Craft)**:
-- **Smooth `30fps` + Tactile `12fps` Accent** (lihat pola lengkap di [FACT_hf_kit/lib/tactile_patterns.md](FACT_hf_kit/lib/tactile_patterns.md)):
-  - **Mulus (`30fps`)**: Foto editorial 35mm (*push-out* lembut), grafik/bar proporsional, matriks 100 titik, gelombang suara, jaringan node, dan simulasi layar HP Android.
-  - **Aksen Tactile (`steps(4..6)` ~12fps + tekstur kertas halus)**: Kliping dokumen/struk/voucher mendarat ke meja, stempel (`DIBLOKIR`, `VERIFIED`), sapuan stabilo, dan coretan garis bawah/merah tangan.
-- **Peran Baru Nano Banana (0–2 Foto Editorial 35mm, BUKAN Cutout Stiker)**:
-  - Gunakan Nano Banana **hanya** untuk 1–2 **foto dokumenter 35mm** (`9:16` full-bleed untuk Hook 0–3s, atau `16:9` framed strip untuk beat bukti) dengan pencahayaan hangat dan ruang negatif gelap untuk tipografi.
-  - Untuk topik hitungan/UI murni (mis. struk, voucher, diskon, simulasi HP), **0 gambar AI** pun diperbolehkan — bangun 100% di HTML/SVG presisi!
-- **Visual Demonstrasi Hidup (1 Layar = 1 Fokus Visual + Maks 4–6 Kata Utama)**:
-  - Bangun visual yang **benar-benar bekerja di layar**: matriks 100 titik yang padam dari `88 → 4`, kliping riset berstabilo hidup, struk thermal vektor + zoom *tulisan kecil*, layar HP Android yang diklik & berubah state, bar perbandingan proporsional nyata.
-  - Seluruh copy dan visual utama **wajib berada di dalam zona aman vertikal HP (`y = 184px – 1310px`, `x = 88px – 968px`)** dengan ukuran teks **`>= 30px`** (aman dari UI Shorts/Reels/TikTok).
+**Core v8 Shift (Anti-Slop — 0 Kartu CSS Manual)**:
+- **WAJIB Pakai `shots.py` → `build.py` (DILARANG Mengarang HTML Kartu dari Nol)**:
+  - Muse bertindak sebagai **sutradara**, menulis 1 file `<EP>/shots.py` (~80–120 baris, `META = {"style": "cinema", "film_grain": True, ...}`) yang menyusun **6–10 shot fisik pendek** terkunci langsung ke kata di `words_trimmed.json`.
+  - `build.py` otomatis memasang **global 12fps 35mm film grain**, menyalin tekstur permanen dari `FACT_hf_kit/textures/`, menyusun **transisi fisik antar-scene** (`paper_wipe`, `zoom_in`, `veil`), dan menghasilkan `sfx_cues.json` (`>= 0.35s` anti-tabrakan).
+- **Peran Nano Banana / Image Generator (2–4 Foto 35mm / Prop Fisik per Episode)**:
+  - Tekstur dasar (`paper-cream.jpg`, `cutting-mat.jpg`, `newspaper-bg.jpg`, `dark-spotlight.jpg`, `dossier-page.png`, `grain/`) **sudah permanen** di `FACT_hf_kit/textures/` — tidak perlu generate ulang.
+  - Generate **2–4 foto dokumenter 35mm / foto kolase fisik** spesifik topik episode (mis. foto hook suasana `9:16`, foto bukti/objek `1:1` atau `4:3`, kolase metafora fisik di atas kertas kapas) sesuai [FACT_template_v3/image-prompts.md](FACT_template_v3/image-prompts.md).
+- **1 Layar = 1 Dunia Fisik + Tipografi Tenang**:
+  - Biarkan **85% layar berupa dunia fisik bertekstur & fotografi**, dan **15% tipografi serif tenang** (`EB Garamond`, 2–5 kata per beat, *typewriter* di kertas kapas, atau subtitle miring halus di atas foto 35mm).
+  - Seluruh teks terbaca **wajib berada di zona aman vertikal HP (`y = 184px – 1310px`, `x = 88px – 968px`)** dengan ukuran **`>= 30px`** dan kontras WCAG AA (`>= 4.5:1`).
 
 ### Hard Guardrails & Anti-Slop Ban List (NEVER Violate)
 1. **Sweet-Spot Duration `22–26s` (Hard Target `<= 28s`)**: Pangkas jeda mati VO (`>0.38s → 0.24s`) lewat `prepare_audio.py`. Hanya lewati `28s` dengan `--allow-long` bila cerita multi-langkah benar-benar menuntutnya.
-2. **BANNED by Default (Auto-Fail di `verify_hf_episode.py`)**:
-   - **DILARANG** memakai `splitcard` kotak hitam berborder merah/oranye (`make_ui_card.py` dipensiunkan).
-   - **DILARANG** membuat cutout prop 3D AI generik melayang di pojok (robot plastik, kardus polos, tanda tanya 3D, celengan, koin anonim).
-   - **DILARANG** menumpuk >2 blok teks yang mengulang kata sama di satu layar (pill + headline + subhead + kartu + footer).
-   - **DILARANG** memakai kartu ending bot `TIM A vs TIM B` / `TULIS DI KOMENTAR` / `Drop prediksi lu di bawah!`. Tutup dengan 1 punchline tajam atau 1 kalimat tanya natural (`data-hold`, diam minimal `2,2s`).
-   - **DILARANG** efek `ccburnfilm`, glow neon berlebihan, dan animasi *idle floating/breathing* pada teks atau UI yang sudah mendarat.
+2. **BANNED by Default (Auto-Fail / Reject)**:
+   - **DILARANG** menulis HTML/CSS kartu rounded (`border-radius`) bertumpuk ala slide PowerPoint / dashboard web, atau memasang header `FACT. | PILLAR / NUM` statis di setiap scene (tanda `FACT.` cukup muncul tenang di `spotlight_finale`).
+   - **DILARANG** memakai latar warna hex polos (`#0A0B0F` / `#F4EFE4` datar) tanpa tekstur fisik nyata (`FACT_hf_kit/textures/` atau foto 35mm).
+   - **DILARANG** memakai `splitcard` kotak hitam berborder merah/oranye (`make_ui_card.py` dipensiunkan) atau membuat cutout prop 3D AI generik melayang di pojok (robot plastik, kardus polos, tanda tanya 3D, celengan, koin anonim).
+   - **DILARANG** menumpuk >2 blok teks yang mengulang kata sama di satu layar.
+   - **DILARANG** memakai kartu ending bot `TIM A vs TIM B` / `TULIS DI KOMENTAR` / `Drop prediksi lu di bawah!`. Tutup dengan `spotlight_finale` (`data-hold`, diam sempurna minimal `2,2s`).
+   - **DILARANG** efek `ccburnfilm`, glow neon berlebihan, dan animasi *idle floating/breathing* pada teks yang sudah mendarat.
 3. **Frame 0 Conflict/Curiosity & Anti-Ad Check (`t = 0.05s`)**:
-   - Frame `t = 0.05s` harus langsung hidup (bukan layar kosong/fade-in dari hitam) dan terbaca dalam **1 detik saat HP dibisukan**.
+   - Frame `t = 0.05s` harus langsung hidup (`cinema_hook` foto 35mm + judul serif) dan terbaca dalam **1 detik saat HP dibisukan**.
    - **Anti-Ad Guardrail**: Jangan pernah membuka dengan visual yang menyerupai iklan promo/e-wallet tanpa konflik atau pertanyaan jelas.
-4. **Minimum Scene Structure & Zero-Error Gate**: Minimal `>= 3` scene sub-composition di `compositions/`, lulus `npx hyperframes check --json` (**0 lint/layout/contrast error**), dan wajib inspeksi visual `npx hyperframes snapshot --review` sebelum render final.
+4. **Minimum Scene Structure, Zero-Error Gate & Storyboard Review**:
+   - Minimal `>= 5` shot sub-composition di `compositions/`, lulus `npx --yes hyperframes check <EP> --json` (**0 lint/layout/contrast/craft/audio error**), dan wajib inspeksi visual `storyboard/storyboard.jpg` hasil `FACT_hf_kit/engine/storyboard.py` sebelum render final.
 5. **Poster-Grade Cover (`output/thumbnail.png`)**: Diekstrak dari frame hero terkuat via `make_thumbnail.py` dan diverifikasi keterbacaannya pada ukuran grid HP di `output/thumbnail-preview.png`.
 
 ## Review naskah sebelum VO (semua pilar, termasuk berita)
@@ -70,25 +76,23 @@ Uji apakah satu pertanyaan yang dijawab sampai tuntas membantu penonton bertahan
 - **Ending.** Akhiri saat pertanyaan awal terjawab dan akibatnya jelas. Tambahkan ajakan komentar hanya jika penonton bisa menjawab dari pengalamannya sendiri.
 - **Evaluasi.** Sesudah lima episode tayang, bandingkan dengan episode terdahulu yang durasinya mirip pada platform dan umur posting yang sama. Utamakan rata-rata waktu tonton jika tersedia. Catat views secara terpisah. Untuk menilai dugaan penonton pergi pada kalimat tertentu, cocokkan waktunya dengan grafik retensi bila tersedia.
 
-## 3. Mandatory Production Workflow (VO-First · v7 HyperFrames)
-Untuk episode baru yang masuk tahap VO, Muse menyerahkan `vo-studio.md` **dan** `image-prompts.md` bersama `script.md` setelah review naskah. Isi [template Text dan Style](FACT_template_v3/vo-studio.md) dari naskah final (cocokkan teks semua blok secara berurutan dengan `script.md` setiap kali direvisi), dan isi [template Prompt Foto Editorial Nano Banana v7](FACT_template_v3/image-prompts.md) berisi **0–2 prompt foto editorial 35mm** siap copy-paste (atau tulis eksplisit `0 gambar AI` bila topik murni visual HTML/SVG/UI).
+## 3. Mandatory Production Workflow (VO-First · v8 Cinema-Collage Engine)
+Untuk episode baru yang masuk tahap VO, Muse menyerahkan `vo-studio.md` **dan** `image-prompts.md` bersama `script.md` setelah review naskah. Isi [template Text dan Style](FACT_template_v3/vo-studio.md) dari naskah final (cocokkan teks semua blok secara berurutan dengan `script.md` setiap kali direvisi), dan isi [template Prompt Foto Editorial v8](FACT_template_v3/image-prompts.md) berisi **2–4 prompt foto 35mm / prop kolase fisik** (atau langsung generate lewat image-generator Antigravity bila dikerjakan oleh Muse).
 
-1. **VO + Editorial Photo(s) (+ Optional BGM) First**: User supplies `assets/vo.wav` (Google AI Studio), 0–2 editorial 35mm photos from `image-prompts.md` (`assets/images/*.jpg` via Nano Banana), and optional `assets/bgm.mp3`.
-2. **Scaffold & Audio Prep (Auto-Trim Pacing + Tactile Micro-SFX)**:
-   - Run `python3 FACT_hf_kit/tools/scaffold_episode.py --ep <EP> --tag "<PILLAR> / <NUM>"`.
-   - Author episode-specific `<EP>/sfx_cues.json` synced 1 frame (`+0.03s`) after key visual accents (`thud`, `stamp`, `whoosh`, `paper_land`, `brush`, `click`).
-   - Run `python3 FACT_hf_kit/tools/prepare_audio.py --vo <EP>/assets/vo.wav --bgm <EP>/assets/bgm.mp3 --sfx-spec <EP>/sfx_cues.json --out <EP>/assets/audio` → produces `vo_trimmed.wav` (`-16 LUFS`), `bgm.mp3`, `sfx_layer.wav`, and `audio_map.json`.
-3. **Author 4–5 HyperFrames Scenes (`<EP>/compositions/*.html` + `<EP>/index.html`)**:
-   - Lock every cut and reveal to actual timestamps from `audio_map.json`.
-   - Mix **Smooth 30fps** (photos, charts, matrices, UI) with **Tactile 12fps accents** (`steps(4..6)` on stamps, paper landings, highlighters, strokes). Follow all HyperFrames contract rules (`gsap.set` outside timeline, `>=30px` reading text, `y = 184–1310px` safe zone).
-4. **Automated Check & Visual Snapshot Review Before Render**:
-   - Inside `<EP>/`, run `npx hyperframes check --json` (fix all lint/layout/contrast errors; weigh craft warnings) and `npx hyperframes snapshot --review --json`.
-   - Run `python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage pre-render` (MUST exit `0`).
-   - **Visually inspect `review-beats.jpg`, `review-phone.jpg`, and `review-seam-*.jpg`** (confirm Frame 0 is alive, zero clipping/overlap, crisp contrast, readable at 360px phone width). Fix any P0/P1 defect and re-snapshot changed frames before full render.
+1. **VO + Editorial Photos (+ Optional BGM) First**: Siapkan `assets/vo.wav` (Google AI Studio), 2–4 foto dokumenter/kolase di `assets/images/*.jpg`, `words_trimmed.json` (timestamp per kata dari `vo_trimmed.wav`), dan opsional `assets/bgm.mp3` (default pakai `"BG Music.mp3"` di root).
+2. **Author Declarative `<EP>/shots.py` & Compile via `FACT_hf_kit/engine/build.py`**:
+   - Tulis **1 file `<EP>/shots.py`** (~80–120 baris, `META = {"style": "cinema", "film_grain": True, ...}`) memakai 12 shot kinds Cinema-Collage di [FACT_hf_kit/engine/KINDS.md](FACT_hf_kit/engine/KINDS.md) (contoh referensi: [FACT_TECH_016_cinema/shots.py](FACT_TECH_016_cinema/shots.py)).
+   - Jalankan `python3 FACT_hf_kit/engine/build.py <EP>` → otomatis menghasilkan `compositions/shot_*.html`, `compositions/film_grain.html` (12fps 35mm grain), `index.html`, `shot_times.json`, `sfx_cues.json`, dan menyalin `FACT_hf_kit/textures/`.
+3. **Audio Prep (Auto-Trim Pacing + Real Foley / Tactile Micro-SFX)**:
+   - Jalankan `python3 FACT_hf_kit/tools/prepare_audio.py --vo <EP>/assets/vo.wav --bgm "BG Music.mp3" --sfx-spec <EP>/sfx_cues.json --out <EP>/assets/audio` → menghasilkan `vo_trimmed.wav` (`-16 LUFS`), `bgm.mp3`, `sfx_layer.wav` (otomatis memakai foley asli di `FACT_hf_kit/sfx/` jika ada, fallback ke micro-SFX sintetis organik), dan `audio_map.json`.
+4. **Automated Check & Storyboard Visual Inspection Before Render**:
+   - Jalankan `npx --yes hyperframes check <EP> --json` (**0 lint/layout/contrast/craft/audio error**).
+   - Jalankan `python3 FACT_hf_kit/engine/storyboard.py <EP>` → menghasilkan `<EP>/storyboard/storyboard.jpg` (1 frame per shot + teks VO-nya).
+   - **Wajib inspeksi visual `storyboard/storyboard.jpg`**: pastikan Frame 0 langsung hidup, zero overlap/clipping, teks bersih dari objek/tangan, dan kontras tajam. Perbaiki di `shots.py` lalu rebuild jika ada defect.
 5. **Delivery Render, Cover Extraction & Final Verification**:
-   - Inside `<EP>/`, run `npx hyperframes render --quality delivery -o output/<EP>.mp4` (~2–3 min on CPU/software GPU).
-   - Run `python3 FACT_hf_kit/tools/make_thumbnail.py --video <EP>/output/<EP>.mp4 --at <hero_sec> --out <EP>/output` and visually check `output/thumbnail-preview.png`.
-   - Write `<EP>/REVIEW.md` and `<EP>/output/publish_kit.md`, then run `python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final` (MUST exit `0`).
+   - Jalankan `HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome npx --yes hyperframes render <EP> --quality delivery -o <EP>/output/<EP>.mp4` (~2–3 menit).
+   - Jalankan `python3 FACT_hf_kit/tools/make_thumbnail.py --video <EP>/output/<EP>.mp4 --at <hero_sec> --out <EP>/output` dan cek visual `output/thumbnail-preview.png`.
+   - Tulis `<EP>/REVIEW.md` dan `<EP>/output/publish_kit.md`, lalu jalankan `python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final` (MUST exit `0`).
 6. **Mandatory Multi-Platform Publish Kit (Every Episode)**:
    - Always generate `output/publish_kit.md` containing ready-to-paste copy for all 4 upload targets:
      - **X (Twitter)**: Clean organic copy with natural keywords / cashtags (`$TICKER`) + engagement question (**0–1 hashtag max**, never spam hashtags).

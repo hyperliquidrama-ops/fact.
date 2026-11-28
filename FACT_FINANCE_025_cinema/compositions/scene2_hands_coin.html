@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #E8E1D2;
+      font-family: "EB Garamond", serif;
+    }
+    .s2-cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s2-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+    /* Textured paper veil that swaps the center gold coin into an archival '?' (Ref 2 0:11 -> 0:13!) */
+    .s2-q-disc {
+      position: absolute;
+      top: 760px;
+      left: 390px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F1ECE1;
+      box-shadow: 0 0 38px 28px #F1ECE1;
+    }
+    .s2-q-mark {
+      font-family: "EB Garamond", serif;
+      font-weight: 700;
+      font-size: 164px;
+      line-height: 1;
+      color: #1A1816;
+    }
+    /* Clean whisper-serif caption nestled in open cotton paper band between coin & lower palm */
+    .s2-cap {
+      position: absolute;
+      top: 1054px;
+      left: 100px;
+      width: 880px;
+      text-align: center;
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 52px;
+      line-height: 1.12;
+      color: #1A1816;
+      text-shadow: 0 2px 16px rgba(241, 236, 225, 0.95);
+    }
+    .s2-cap-b {
+      color: #A62B17;
+      font-weight: 700;
+      font-size: 56px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2-hands" data-width="1080" data-height="1920">
+    <div id="s2-cam" class="s2-cam" data-layout-ignore>
+      <img id="s2-bg" class="s2-bg-img" src="assets/images/hands-money.jpg" alt="" />
+    </div>
+
+    <div id="s2-q-disc" class="s2-q-disc">
+      <div class="s2-q-mark">?</div>
+    </div>
+
+    <div id="s2-cap-a" class="s2-cap">duit yang beneran hilang</div>
+    <div id="s2-cap-b" class="s2-cap s2-cap-b">atau cuma hitungan?</div>
+  </div>
+
+  <script>
+    // Scene 2: global 4.66 - 7.74s (local duration 3.08s)
+    // Hands + gold coin live immediately; clean swap on cotton paper (zero arm/hand collision, zero overlap)
+    gsap.set("#s2-cam", { scale: 1.07 });
+    gsap.set("#s2-q-disc", { opacity: 0, scale: 0.72 });
+    gsap.set("#s2-cap-b", { opacity: 0, y: 12 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s2-cam", { scale: 1.07 }, { scale: 1.0, duration: 3.05, ease: "power1.out" }, 0.0);
+
+    // Local 1.44s — fade out phrase A completely before phrase B enters at 1.56s (zero overlap!)
+    tl.to("#s2-cap-a", { opacity: 0, y: -10, duration: 0.14, ease: "power2.in" }, 1.40);
+    tl.fromTo("#s2-q-disc", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1.0, duration: 0.30, ease: "back.out(1.6)" }, 1.54);
+    tl.fromTo("#s2-cap-b", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 1.56);
+
+    window.__timelines["scene2-hands"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,117 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #173428; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .cm-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .cm-sheet {
+      position: absolute; top: 236px; left: 162px; width: 756px; height: 970px;
+      box-shadow: 0 36px 72px rgba(0,0,0,0.64), 0 8px 22px rgba(0,0,0,0.40);
+    }
+    .cm-sheet-img { position: absolute; inset: 0; width: 756px; height: 970px; object-fit: fill; display: block; }
+    .cm-content {
+      position: absolute; top: 148px; left: 58px; width: 640px;
+      display: flex; flex-direction: column; gap: 28px;
+    }
+    .cm-head {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
+      font-size: 52px; line-height: 1.08; color: #1E1B18;
+      padding-bottom: 12px; border-bottom: 2px solid rgba(30,27,24,0.22);
+    }
+    .cm-row { display: flex; flex-direction: column; gap: 10px; }
+    .cm-row-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .cm-lbl { font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #3D362F; }
+    .cm-val { font-family: "EB Garamond", serif; font-weight: 700; font-size: 64px; line-height: 1; color: #1E1B18; }
+    .cm-val.red { color: #8E1B0E; }
+    .cm-track {
+      position: relative; width: 640px; height: 92px;
+      border: 2px solid rgba(30,27,24,0.24); background: rgba(30,27,24,0.05); overflow: hidden;
+    }
+    .cm-ticks {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 62.5px, rgba(30,27,24,0.16) 62.5px, rgba(30,27,24,0.16) 64px);
+    }
+    .cm-bar-red {
+      position: absolute; top: 0; left: 0; height: 92px;
+      background: linear-gradient(180deg, rgba(186,36,20,0.52) 0%, rgba(160,28,16,0.42) 100%);
+      border-right: 4px solid #8E1B0E;
+    }
+    .cm-bar-ink {
+      position: absolute; top: 0; left: 0; height: 92px;
+      background: rgba(26,24,22,0.78); border-right: 4px solid #1A1816;
+    }
+    .cm-stamp {
+      margin-top: 10px; align-self: flex-start;
+      padding: 16px 30px; border: 5px solid #9B1E11; border-radius: 6px;
+      background: rgba(246,239,224,0.88);
+      font-family: "Space Mono", monospace; font-size: 34px; font-weight: 700;
+      letter-spacing: 0.04em; color: #9B1E11;
+    }
+    .cm-source { font-family: "Space Mono", monospace; font-size: 30px; color: #4A433B; }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-05-cutting-mat-compare" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="cm-cam" class="cm-cam">
+        <img class="full-img" src="assets/textures/cutting-mat.jpg" alt="" data-layout-ignore />
+        <div id="cm-sheet" class="cm-sheet">
+          <img class="cm-sheet-img" src="assets/textures/dossier-page.png" alt="" data-layout-ignore />
+          <div class="cm-content">
+            <div class="cm-head">Pertanyaan masuk per hari</div>
+            
+        <div id="cm-r-0" class="cm-row">
+          <div class="cm-row-top">
+            <div class="cm-lbl">MASA PENYALURAN</div>
+            <div id="cm-v-0" class="cm-val red">&gt;100 ribu</div>
+          </div>
+          <div class="cm-track">
+            <div class="cm-ticks" data-layout-ignore></div>
+            <div id="cm-b-0" class="cm-bar-red" style="width:640px" data-layout-ignore></div>
+          </div>
+        </div>
+        <div id="cm-r-1" class="cm-row">
+          <div class="cm-row-top">
+            <div class="cm-lbl">HARI BIASA</div>
+            <div id="cm-v-1" class="cm-val ">~10 ribu</div>
+          </div>
+          <div class="cm-track">
+            <div class="cm-ticks" data-layout-ignore></div>
+            <div id="cm-b-1" class="cm-bar-ink" style="width:64px" data-layout-ignore></div>
+          </div>
+        </div>
+            <div id="cm-stamp" class="cm-stamp">LONJAKAN ~10× LIPAT</div>
+            <div class="cm-source">Briefing Kemensos · 26 Nov 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#tr-wrap", { y: 150, opacity: 0.01 }); gsap.set("#cm-cam", { scale: 1.0, y: 0, rotation: 0 }); gsap.set("#cm-sheet", { y: 42, rotation: -2.8 }); gsap.set("#cm-b-0", { scaleX: 0, transformOrigin: "left center" }); gsap.set("#cm-v-0", { opacity: 0, y: 10 }); gsap.set("#cm-b-1", { scaleX: 0, transformOrigin: "left center" }); gsap.set("#cm-v-1", { opacity: 0, y: 10 }); gsap.set("#cm-stamp", { opacity: 0, scale: 1.22, rotation: -5.0 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tr-wrap", { y: 150, opacity: 0.01 }, { y: 0, opacity: 1, duration: 0.34, ease: "expo.out" }, 0.0);
+    tl.fromTo("#cm-sheet", { y: 42, rotation: -2.8 }, { y: 0, rotation: -1.1, duration: 0.42, ease: "expo.out" }, 0.0);
+    tl.fromTo("#cm-b-0", { scaleX: 0 }, { scaleX: 1, duration: 0.62, ease: "expo.out" }, 2.34);
+    tl.fromTo("#cm-v-0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 2.34);
+    tl.fromTo("#cm-b-1", { scaleX: 0 }, { scaleX: 1, duration: 0.62, ease: "expo.out" }, 5.24);
+    tl.fromTo("#cm-v-1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 5.24);
+    tl.to("#cm-cam", { scale: 1.09, y: -56, rotation: 0.6, duration: 1.35, ease: "power2.out" }, 5.16);
+    tl.fromTo("#cm-stamp", { opacity: 0, scale: 1.22, rotation: -5.0 }, { opacity: 1, scale: 1.0, rotation: -1.8, duration: 0.26, ease: "steps(4)" }, 5.31);
+    window.__timelines["shot-05-cutting-mat-compare"] = tl;
+    tl.seek(0);
+  </script>
+</template>

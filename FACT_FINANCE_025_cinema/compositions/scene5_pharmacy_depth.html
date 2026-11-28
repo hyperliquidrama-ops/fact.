@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0D0C0B;
+      font-family: "EB Garamond", serif;
+    }
+    .s5-photo {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      object-position: 54% 50%;
+      display: block;
+    }
+    .s5-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 74% 54% at 50% 48%, rgba(12, 10, 9, 0.22) 0%, rgba(12, 10, 9, 0.78) 100%),
+        linear-gradient(180deg, rgba(12, 10, 9, 0.65) 0%, rgba(12, 10, 9, 0.28) 45%, rgba(12, 10, 9, 0.84) 100%);
+    }
+    /* Ref 3 cinema subtitle grammar: quiet centered italic serif over rich 35mm photography */
+    .s5-cap {
+      position: absolute;
+      top: 760px;
+      left: 100px;
+      width: 880px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .s5-lead {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 46px;
+      color: #DDD5C7;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.92);
+    }
+    .s5-main {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 86px;
+      line-height: 1.04;
+      color: #F4EFE4;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.96);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5-pharmacy" data-width="1080" data-height="1920">
+    <img id="s5-photo" class="s5-photo" src="assets/images/pharmacy-shelf.jpg" alt="" data-layout-ignore />
+    <div class="s5-scrim" data-layout-ignore></div>
+
+    <div class="s5-cap">
+      <div class="s5-lead">Contohnya,</div>
+      <div id="s5-main" class="s5-main">satu jenis obat</div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 5: global 14.28 - 16.02s (local duration 1.74s)
+    gsap.set("#s5-photo", { scale: 1.11 });
+    gsap.set("#s5-main", { opacity: 0, y: 18 });
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-photo", { scale: 1.11 }, { scale: 1.01, duration: 1.72, ease: "power1.out" }, 0.0);
+    // Reveal immediately at 0.24s so 3-word phrase holds 1.50s (>= reading floor)
+    tl.fromTo("#s5-main", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 0.24);
+
+    window.__timelines["scene5-pharmacy"] = tl;
+    tl.seek(0);
+  </script>
+</template>

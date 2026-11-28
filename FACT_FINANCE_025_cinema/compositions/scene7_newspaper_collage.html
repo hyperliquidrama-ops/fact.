@@ -1,0 +1,161 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #1B1815;
+      font-family: "EB Garamond", serif;
+    }
+    .s7-cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s7-news {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      display: block;
+    }
+    .s7-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 68% 58% at 50% 44%, rgba(16, 13, 10, 0.36) 0%, rgba(10, 9, 8, 0.80) 100%);
+    }
+    /* Physical archival photo clippings scattered on the vintage newspaper desk (Ref 2 0:17-0:18!) */
+    .s7-clip {
+      position: absolute;
+      width: 368px;
+      padding: 14px 14px 44px 14px;
+      background: #EFE7D8;
+      box-shadow: 0 26px 52px rgba(0, 0, 0, 0.64), 0 4px 12px rgba(0, 0, 0, 0.42);
+    }
+    .s7-clip img {
+      width: 340px;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+    .s7-clip-cap {
+      margin-top: 10px;
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #2B241E;
+      text-align: center;
+    }
+    .s7-tape {
+      position: absolute;
+      top: -16px;
+      left: 126px;
+      width: 116px;
+      height: 32px;
+      background: rgba(235, 224, 198, 0.58);
+    }
+    /* Scattered corners leaving clean spotlight stage in middle-lower safe zone */
+    #s7-c1 { top: 244px; left: 94px; }
+    #s7-c2 { top: 274px; left: 586px; }
+    #s7-c3 { top: 826px; left: 102px; }
+    #s7-c4 { top: 846px; left: 578px; }
+
+    /* Quiet crimson broken divider lines showing isolation */
+    .s7-lines {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* Centered cinema editorial subtitle band (dark archival vignette behind text — zero rounded box!) */
+    .s7-sub-band {
+      position: absolute;
+      top: 604px;
+      left: 96px;
+      width: 888px;
+      text-align: center;
+      padding: 18px 20px;
+      background: radial-gradient(ellipse 92% 90% at 50% 50%, rgba(14, 12, 10, 0.86) 0%, rgba(14, 12, 10, 0.0) 100%);
+    }
+    .s7-sub {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 62px;
+      line-height: 1.08;
+      color: #F4EFE4;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.96);
+    }
+    .s7-em {
+      color: #E87A48;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene7-newspaper" data-width="1080" data-height="1920">
+    <div id="s7-cam" class="s7-cam">
+      <img class="s7-news" src="assets/images/newspaper-bg.jpg" alt="" data-layout-ignore />
+      <div class="s7-vignette" data-layout-ignore></div>
+
+      <svg class="s7-lines" viewBox="0 0 1080 1920" data-layout-ignore>
+        <line id="s7-l1" x1="462" y1="384" x2="586" y2="412" stroke="#D94A27" stroke-width="4" stroke-dasharray="12 10" />
+        <line id="s7-l2" x1="470" y1="970" x2="578" y2="990" stroke="#D94A27" stroke-width="4" stroke-dasharray="12 10" />
+      </svg>
+
+      <div id="s7-c1" class="s7-clip" data-layout-ignore>
+        <div class="s7-tape"></div>
+        <img src="assets/images/hospital-clipping.jpg" style="object-position: 20% 45%" alt="" />
+        <div class="s7-clip-cap">RS A · #01</div>
+      </div>
+
+      <div id="s7-c2" class="s7-clip" data-layout-ignore>
+        <div class="s7-tape"></div>
+        <img src="assets/images/hospital-clipping.jpg" style="object-position: 80% 55%" alt="" />
+        <div class="s7-clip-cap">RS B · #05</div>
+      </div>
+
+      <div id="s7-c3" class="s7-clip" data-layout-ignore>
+        <div class="s7-tape"></div>
+        <img src="assets/images/hospital-clipping.jpg" style="object-position: 45% 35%" alt="" />
+        <div class="s7-clip-cap">RS C · #11</div>
+      </div>
+
+      <div id="s7-c4" class="s7-clip" data-layout-ignore>
+        <div class="s7-tape"></div>
+        <img src="assets/images/hospital-clipping.jpg" style="object-position: 65% 60%" alt="" />
+        <div class="s7-clip-cap">RS D · #15</div>
+      </div>
+    </div>
+
+    <div class="s7-sub-band">
+      <div id="s7-sub" class="s7-sub">tiap rumah sakit<br /><span class="s7-em">beli sendiri-sendiri.</span></div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 7: global 17.68 - 20.36s (local duration 2.68s)
+    // Clippings slide onto vintage newspaper desk at tactile organic angles!
+    gsap.set("#s7-cam", { scale: 1.0 });
+    gsap.set("#s7-c1", { x: -42, y: -24, rotation: -6.2 });
+    gsap.set("#s7-c2", { opacity: 0, x: 56, y: -18, rotation: 5.8 });
+    gsap.set("#s7-c3", { opacity: 0, x: -52, y: 40, rotation: -4.8 });
+    gsap.set("#s7-c4", { opacity: 0, x: 52, y: 40, rotation: 6.4 });
+    gsap.set("#s7-l1", { opacity: 0 });
+    gsap.set("#s7-l2", { opacity: 0 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s7-cam", { scale: 1.0 }, { scale: 1.045, duration: 2.66, ease: "none" }, 0.0);
+    tl.fromTo("#s7-c1", { x: -42, y: -24, rotation: -6.2 }, { x: 0, y: 0, rotation: -4.0, duration: 0.36, ease: "expo.out" }, 0.0);
+    tl.fromTo("#s7-c2", { opacity: 0, x: 56, y: -18, rotation: 5.8 }, { opacity: 1, x: 0, y: 0, rotation: 3.4, duration: 0.34, ease: "expo.out" }, 0.34);
+    tl.fromTo("#s7-l1", { opacity: 0 }, { opacity: 0.85, duration: 0.24 }, 0.56);
+    tl.fromTo("#s7-c3", { opacity: 0, x: -52, y: 40, rotation: -4.8 }, { opacity: 1, x: 0, y: 0, rotation: -2.8, duration: 0.34, ease: "expo.out" }, 0.72);
+    tl.fromTo("#s7-c4", { opacity: 0, x: 52, y: 40, rotation: 6.4 }, { opacity: 1, x: 0, y: 0, rotation: 4.2, duration: 0.34, ease: "expo.out" }, 1.02);
+    tl.fromTo("#s7-l2", { opacity: 0 }, { opacity: 0.85, duration: 0.24 }, 1.24);
+
+    window.__timelines["scene7-newspaper"] = tl;
+    tl.seek(0);
+  </script>
+</template>

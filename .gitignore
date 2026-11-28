@@ -12,10 +12,16 @@ __pycache__/
 **/output_v3/qa/
 **/.hyperframes/
 **/ref_frames/
+**/storyboard/frames/
+**/assets/textures/
+**/assets/audio/vo_trimmed.wav
+**/assets/audio/bgm.mp3
+**/assets/audio/sfx_layer.wav
 **/assets/sfx-bed.wav
 **/assets/sfx-stopmotion.wav
 **/assets/master-audio.wav
 **/assets/pilot-sound.wav
+*-raw.jpg
 *.mp4
 *.zip
 *.ecproj
