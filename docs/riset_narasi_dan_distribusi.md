@@ -12,6 +12,8 @@ Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master 
 2. **Ikuti apa yang berubah.** Bawa benda, informasi, atau keputusan tadi dari satu keadaan ke keadaan berikutnya. Perlihatkan titik yang mengubah hasilnya. Misalnya, kalau alur bercabang, perlihatkan ke mana tiap jalur menuju. Gunakan VO untuk menjelaskan kenapa perubahan itu terjadi.
 3. **Kembali ke kejadian pembuka.** Tunjukkan bagaimana proses tadi menjelaskan hasilnya. Kalau penonton perlu mengambil tindakan, tunjukkan tindakan itu di adegan yang sama.
 
+**Untuk Tech yang menjelaskan cara kerja,** bawa penonton dari kejadian pembuka langsung ke bagian atau proses yang menjawab pertanyaannya. Pakai detik 5–6 sebagai acuan untuk mulai memperlihatkan bagian itu bekerja, sesuai ritme VO. Pilih close-up, potongan bagian dalam, atau diagram sederhana sesuai prosesnya.
+
 Untuk berita, ikuti satu perubahan yang sudah terkonfirmasi sampai ke dampaknya. Muse lanjut ke naskah final dan blok VO begitu klaim dan urutan adegannya jelas. Saat QA visual, lihat adegan utama berurutan tanpa suara untuk memastikan titik perubahan dan akibatnya sama-sama terlihat.
 
 ## Dasar riset
