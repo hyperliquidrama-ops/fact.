@@ -1,0 +1,246 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0B0F;
+      font-family: "Inter", sans-serif;
+    }
+
+    .s4-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-color: #0A0B0F;
+      background-image: radial-gradient(rgba(244, 239, 228, 0.055) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .s4-header {
+      position: absolute;
+      top: 184px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(244, 239, 228, 0.18);
+    }
+
+    .s4-brand {
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      color: #F4EFE4;
+    }
+
+    .s4-brand-dot {
+      color: #FF6B35;
+    }
+
+    .s4-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #C7CAD4;
+    }
+
+    /* Framed 16:9 35mm documentary strip (exact aspect match for 2752x1536) */
+    .s4-photo-frame {
+      position: absolute;
+      top: 268px;
+      left: 88px;
+      width: 880px;
+      height: 492px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #151720;
+      border: 1.5px solid rgba(244, 239, 228, 0.16);
+    }
+
+    .s4-photo-inner {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .s4-photo {
+      width: 880px;
+      height: 492px;
+      object-fit: cover;
+      object-position: 50% 55%;
+      display: block;
+    }
+
+    .s4-photo-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 11, 15, 0.08) 0%,
+        rgba(10, 11, 15, 0.12) 55%,
+        rgba(10, 11, 15, 0.72) 100%
+      );
+    }
+
+    .s4-queue-stamp {
+      position: absolute;
+      left: 26px;
+      bottom: 24px;
+      background: #C4380B;
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-family: "Space Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    /* Finale action + security reminder (dead-still hold >= 2.2s) */
+    .s4-finale {
+      position: absolute;
+      top: 804px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .s4-advice {
+      font-weight: 900;
+      font-size: 72px;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: #F4EFE4;
+    }
+
+    .s4-advice-accent {
+      color: #FF6B35;
+    }
+
+    .s4-nik-card {
+      background-color: #F4EFE4;
+      background-image: radial-gradient(rgba(18, 19, 25, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-left: 10px solid #C4380B;
+      border-radius: 6px 14px 14px 6px;
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .s4-nik-headline {
+      font-weight: 900;
+      font-size: 38px;
+      letter-spacing: -0.025em;
+      color: #121319;
+      line-height: 1.15;
+    }
+
+    .s4-nik-number-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .s4-nik-number {
+      font-family: "Space Mono", monospace;
+      font-size: 46px;
+      font-weight: 700;
+      color: #C4380B;
+      letter-spacing: -0.01em;
+    }
+
+    .s4-nik-org {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #4E4B46;
+      letter-spacing: 0.04em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4-antrean" data-width="1080" data-height="1920">
+    <div class="s4-bg-grid" data-layout-ignore></div>
+
+    <div class="s4-header">
+      <div class="s4-brand">FACT<span class="s4-brand-dot">.</span></div>
+      <div class="s4-tag">TECH / 016</div>
+    </div>
+
+    <div class="s4-photo-frame">
+      <div class="s4-photo-inner" data-layout-ignore>
+        <img id="s4-photo" class="s4-photo" src="assets/queue-crowd.jpg" alt="" />
+      </div>
+      <div class="s4-photo-scrim" data-layout-ignore></div>
+      <div id="s4-queue-stamp" class="s4-queue-stamp">ANTREAN MEMBLUDAK</div>
+    </div>
+
+    <div id="s4-finale" class="s4-finale" data-hold>
+      <div id="s4-advice" class="s4-advice">
+        COBA LAGI DI LUAR<br />
+        <span class="s4-advice-accent">JAM SIBUK.</span>
+      </div>
+
+      <div id="s4-nik-card" class="s4-nik-card">
+        <div class="s4-nik-headline">NIK CUMA KE NOMOR RESMI</div>
+        <div class="s4-nik-number-row">
+          <span class="s4-nik-number">0887-7171-171</span>
+          <span class="s4-nik-org">· KEMENSOS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 4 local clock starts at global 22.88s (duration 7.59s -> ends 30.47s)
+    // Last animation finishes at local 4.24s (global 27.12s) -> 3.35s dead-still hold!
+    gsap.set("#s4-photo", { scale: 1.07 });
+    gsap.set("#s4-queue-stamp", { opacity: 0, scale: 1.18, rotation: -2.8 });
+    gsap.set("#s4-advice", { opacity: 0, y: 28 });
+    gsap.set("#s4-nik-card", { opacity: 0, y: 44, rotation: 1.0 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Smooth 30fps editorial 35mm push-out, settling cleanly before the finale hold
+    tl.fromTo(
+      "#s4-photo",
+      { scale: 1.07 },
+      { scale: 1.0, duration: 4.10, ease: "power1.out" },
+      0.0
+    );
+
+    // Local 1.08s (global 23.96s) — "antreannya yang membludak" tactile stamp
+    tl.fromTo(
+      "#s4-queue-stamp",
+      { opacity: 0, scale: 1.18, rotation: -2.8 },
+      { opacity: 1, scale: 1.0, rotation: -1.1, duration: 0.28, ease: "steps(4)" },
+      1.08
+    );
+
+    // Local 2.50s (global 25.38s) — "Coba lagi di luar jam sibuk"
+    tl.fromTo(
+      "#s4-advice",
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" },
+      2.50
+    );
+
+    // Local 3.90s (global 26.78s) — "NIK cuma ke nomor resmi itu" tactile archival card land
+    tl.fromTo(
+      "#s4-nik-card",
+      { opacity: 0, y: 44, rotation: 1.0 },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.34, ease: "steps(5)" },
+      3.90
+    );
+
+    window.__timelines["scene4-antrean"] = tl;
+    tl.seek(0);
+  </script>
+</template>

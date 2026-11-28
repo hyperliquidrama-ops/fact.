@@ -1,0 +1,274 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0B0F;
+      font-family: "Inter", sans-serif;
+    }
+
+    .s1-photo-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .s1-photo {
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+      object-position: 47% 58%;
+      display: block;
+    }
+
+    /* Editorial dark scrim: deep top negative space for headline, open window over phone */
+    .s1-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 11, 15, 0.92) 0%,
+        rgba(10, 11, 15, 0.86) 33%,
+        rgba(10, 11, 15, 0.36) 54%,
+        rgba(10, 11, 15, 0.56) 72%,
+        rgba(10, 11, 15, 0.92) 100%
+      );
+    }
+
+    .s1-header {
+      position: absolute;
+      top: 184px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(244, 239, 228, 0.22);
+    }
+
+    .s1-brand {
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      color: #F4EFE4;
+    }
+
+    .s1-brand-dot {
+      color: #FF6B35;
+    }
+
+    .s1-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #C7CAD4;
+    }
+
+    .s1-hero {
+      position: absolute;
+      top: 274px;
+      left: 88px;
+      width: 880px;
+    }
+
+    .s1-headline {
+      font-weight: 900;
+      font-size: 74px;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      color: #F4EFE4;
+    }
+
+    .s1-accent {
+      color: #FF6B35;
+    }
+
+    .s1-underline-svg {
+      display: block;
+      margin-top: 8px;
+      width: 720px;
+      height: 22px;
+      overflow: visible;
+    }
+
+    /* Minimal editorial chat demonstration in lower safe zone */
+    .s1-chat-stage {
+      position: absolute;
+      top: 860px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .s1-bubble-row-out {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .s1-bubble-out {
+      background: #0F3D37;
+      border: 1.5px solid rgba(94, 234, 212, 0.42);
+      border-radius: 18px 18px 4px 18px;
+      padding: 20px 30px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+    }
+
+    .s1-bubble-text {
+      font-family: "Space Mono", monospace;
+      font-size: 34px;
+      font-weight: 700;
+      color: #F4EFE4;
+      letter-spacing: -0.01em;
+    }
+
+    .s1-ticks {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #5EEAD4;
+    }
+
+    .s1-reply-row {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .s1-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #C4380B;
+      color: #FFFFFF;
+      padding: 18px 32px;
+      border-radius: 10px;
+      font-family: "Space Mono", monospace;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .s1-stamp-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1-hook" data-width="1080" data-height="1920">
+    <div class="s1-photo-wrap" data-layout-ignore>
+      <img id="s1-photo" class="s1-photo" src="assets/wa-chat.jpg" alt="" />
+    </div>
+    <div class="s1-scrim" data-layout-ignore></div>
+
+    <div class="s1-header">
+      <div class="s1-brand">FACT<span class="s1-brand-dot">.</span></div>
+      <div class="s1-tag">TECH / 016</div>
+    </div>
+
+    <div class="s1-hero">
+      <div class="s1-headline">
+        CEK BANSOS LEWAT WA<br />
+        KOK <span class="s1-accent">SIBUK TERUS?</span>
+      </div>
+      <svg class="s1-underline-svg" viewBox="0 0 720 22" data-layout-ignore>
+        <path
+          id="s1-underline-path"
+          d="M 164 14 Q 340 6, 510 13 T 708 10"
+          fill="none"
+          stroke="#FF6B35"
+          stroke-width="8"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <div class="s1-chat-stage">
+      <div id="s1-msg-halo" class="s1-bubble-row-out">
+        <div class="s1-bubble-out">
+          <span class="s1-bubble-text">"Halo"</span>
+          <span class="s1-ticks">✓✓</span>
+        </div>
+      </div>
+
+      <div id="s1-msg-nik" class="s1-bubble-row-out">
+        <div class="s1-bubble-out">
+          <span class="s1-bubble-text">NIK: 3201••••4821</span>
+          <span class="s1-ticks">✓✓</span>
+        </div>
+      </div>
+
+      <div class="s1-reply-row">
+        <div id="s1-busy-stamp" class="s1-stamp">
+          <span class="s1-stamp-dot" data-layout-ignore></span>
+          <span>ANTRIAN SIBUK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Frame 0: photo + header + headline are immediately live (no fade from black)
+    gsap.set("#s1-photo", { scale: 1.07 });
+    gsap.set("#s1-msg-halo", { opacity: 0, y: 24 });
+    gsap.set("#s1-msg-nik", { opacity: 0, y: 24 });
+    gsap.set("#s1-busy-stamp", { opacity: 0, scale: 1.18, rotation: -3.2 });
+    gsap.set("#s1-underline-path", { strokeDasharray: 660, strokeDashoffset: 660 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Smooth 30fps editorial 35mm push-out across full scene
+    tl.fromTo(
+      "#s1-photo",
+      { scale: 1.07 },
+      { scale: 1.0, duration: 6.8, ease: "power1.out" },
+      0.0
+    );
+
+    // 2.30s — "Kirim 'Halo'"
+    tl.fromTo(
+      "#s1-msg-halo",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+      2.30
+    );
+
+    // 3.40s — "masukin NIK"
+    tl.fromTo(
+      "#s1-msg-nik",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" },
+      3.40
+    );
+
+    // 5.90s — "sibuk terus?" (tactile 12fps stamp + hand-drawn underline)
+    tl.fromTo(
+      "#s1-busy-stamp",
+      { opacity: 0, scale: 1.18, rotation: -3.2 },
+      { opacity: 1, scale: 1.0, rotation: -1.4, duration: 0.28, ease: "steps(4)" },
+      5.90
+    );
+
+    tl.fromTo(
+      "#s1-underline-path",
+      { strokeDashoffset: 660 },
+      { strokeDashoffset: 0, duration: 0.34, ease: "steps(5)" },
+      5.90
+    );
+
+    window.__timelines["scene1-hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

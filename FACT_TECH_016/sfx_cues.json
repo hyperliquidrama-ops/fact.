@@ -1,0 +1,113 @@
+{
+  "duration": 30.47,
+  "cues": [
+    {
+      "time": 2.33,
+      "kind": "click",
+      "amp": 0.16,
+      "note": "Scene 1: 'Halo' chat bubble lands (+0.03s after 2.30s)"
+    },
+    {
+      "time": 3.43,
+      "kind": "click",
+      "amp": 0.16,
+      "note": "Scene 1: NIK chat bubble lands (+0.03s after 3.40s)"
+    },
+    {
+      "time": 5.93,
+      "kind": "stamp",
+      "amp": 0.24,
+      "note": "Scene 1: 'ANTRIAN SIBUK' stamp + underline (+0.03s after 5.90s)"
+    },
+    {
+      "time": 6.85,
+      "kind": "whoosh",
+      "amp": 0.09,
+      "note": "Cut Scene 1 -> Scene 2 (+0.03s after 6.82s)"
+    },
+    {
+      "time": 9.29,
+      "kind": "paper_land",
+      "amp": 0.12,
+      "note": "Scene 2: launch metadata strip lands (+0.03s after 9.26s)"
+    },
+    {
+      "time": 11.43,
+      "kind": "paper_land",
+      "amp": 0.14,
+      "note": "Scene 2: archival number slip lands (+0.03s after 11.40s)"
+    },
+    {
+      "time": 12.09,
+      "kind": "click",
+      "amp": 0.17,
+      "note": "Scene 2: '0887' digits reveal (+0.03s after 12.06s)"
+    },
+    {
+      "time": 13.51,
+      "kind": "click",
+      "amp": 0.17,
+      "note": "Scene 2: '-7171' digits reveal (+0.03s after 13.48s)"
+    },
+    {
+      "time": 14.49,
+      "kind": "click",
+      "amp": 0.19,
+      "note": "Scene 2: '-171' digits reveal (+0.03s after 14.46s)"
+    },
+    {
+      "time": 14.81,
+      "kind": "stamp",
+      "amp": 0.23,
+      "note": "Scene 2: 'RESMI KEMENSOS' stamp lands (+0.03s after 14.78s)"
+    },
+    {
+      "time": 16.23,
+      "kind": "whoosh",
+      "amp": 0.095,
+      "note": "Cut Scene 2 -> Scene 3 (+0.03s after 16.20s)"
+    },
+    {
+      "time": 18.63,
+      "kind": "thud",
+      "amp": 0.22,
+      "note": "Scene 3: '>100 RIBU' peak bar surges (+0.03s after 18.60s)"
+    },
+    {
+      "time": 20.59,
+      "kind": "paper_land",
+      "amp": 0.13,
+      "note": "Scene 3: 'HARI BIASA' row lands (+0.03s after 20.56s)"
+    },
+    {
+      "time": 21.53,
+      "kind": "stamp",
+      "amp": 0.22,
+      "note": "Scene 3: '~10 RIBU' + 'LONJAKAN ~10x LIPAT' stamp (+0.03s after 21.50s)"
+    },
+    {
+      "time": 22.91,
+      "kind": "whoosh",
+      "amp": 0.095,
+      "note": "Cut Scene 3 -> Scene 4 (+0.03s after 22.88s)"
+    },
+    {
+      "time": 23.99,
+      "kind": "stamp",
+      "amp": 0.22,
+      "note": "Scene 4: 'ANTREAN MEMBLUDAK' stamp (+0.03s after 23.96s)"
+    },
+    {
+      "time": 25.41,
+      "kind": "paper_land",
+      "amp": 0.13,
+      "note": "Scene 4: 'COBA LAGI DI LUAR JAM SIBUK' lands (+0.03s after 25.38s)"
+    },
+    {
+      "time": 26.81,
+      "kind": "stamp",
+      "amp": 0.24,
+      "note": "Scene 4: 'NIK CUMA KE NOMOR RESMI' card lands (+0.03s after 26.78s)"
+    }
+  ]
+}

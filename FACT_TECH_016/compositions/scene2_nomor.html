@@ -1,0 +1,312 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0A0B0F;
+      font-family: "Inter", sans-serif;
+    }
+
+    .s2-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-color: #0A0B0F;
+      background-image: radial-gradient(rgba(244, 239, 228, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .s2-header {
+      position: absolute;
+      top: 184px;
+      left: 88px;
+      width: 880px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid rgba(244, 239, 228, 0.18);
+    }
+
+    .s2-brand {
+      font-weight: 900;
+      font-size: 34px;
+      letter-spacing: -0.04em;
+      color: #F4EFE4;
+    }
+
+    .s2-brand-dot {
+      color: #FF6B35;
+    }
+
+    .s2-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #C7CAD4;
+    }
+
+    .s2-identity {
+      position: absolute;
+      top: 286px;
+      left: 88px;
+      width: 880px;
+    }
+
+    .s2-kicker {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 52px;
+      color: #C7CAD4;
+      margin-bottom: 14px;
+    }
+
+    .s2-title {
+      font-weight: 900;
+      font-size: 80px;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      color: #F4EFE4;
+    }
+
+    .s2-ai-teal {
+      color: #5EEAD4;
+      margin-right: 12px;
+    }
+
+    .s2-launch-strip {
+      margin-top: 32px;
+      background: #151720;
+      border-left: 8px solid #FF6B35;
+      padding: 20px 26px;
+      border-radius: 4px 10px 10px 4px;
+    }
+
+    .s2-launch-text {
+      font-family: "Space Mono", monospace;
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #F4EFE4;
+      line-height: 1.3;
+    }
+
+    .s2-launch-bar-wrap {
+      margin-top: 12px;
+      width: 100%;
+      height: 6px;
+      background: rgba(244, 239, 228, 0.12);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .s2-launch-bar {
+      width: 100%;
+      height: 100%;
+      background: #5EEAD4;
+    }
+
+    /* Archival cream paper contact slip on darkroom desk */
+    .s2-slip {
+      position: absolute;
+      top: 660px;
+      left: 88px;
+      width: 880px;
+      background-color: #F4EFE4;
+      background-image: radial-gradient(rgba(18, 19, 25, 0.045) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-radius: 14px;
+      padding: 40px 44px 36px 44px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+    }
+
+    .s2-slip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 2px dashed rgba(18, 19, 25, 0.22);
+      margin-bottom: 34px;
+    }
+
+    .s2-slip-label {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #4E4B46;
+    }
+
+    .s2-slip-channel {
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #121319;
+    }
+
+    .s2-number-row {
+      font-family: "Space Mono", monospace;
+      font-size: 82px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: #121319;
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .s2-dash {
+      color: #C4380B;
+      margin: 0 4px;
+    }
+
+    .s2-slip-footer {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1.5px solid rgba(18, 19, 25, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .s2-slip-note {
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-size: 38px;
+      color: #4E4B46;
+    }
+
+    .s2-resmi-stamp {
+      background: #C4380B;
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-family: "Space Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2-nomor" data-width="1080" data-height="1920">
+    <div class="s2-bg-grid" data-layout-ignore></div>
+
+    <div class="s2-header">
+      <div class="s2-brand">FACT<span class="s2-brand-dot">.</span></div>
+      <div class="s2-tag">TECH / 016</div>
+    </div>
+
+    <div class="s2-identity">
+      <div id="s2-kicker" class="s2-kicker">Yang jawab sekarang</div>
+      <div id="s2-title" class="s2-title">
+        <span class="s2-ai-teal">AI</span>LAPOR MINSOS
+      </div>
+      <div id="s2-launch" class="s2-launch-strip">
+        <div class="s2-launch-text">DILUNCURIN KEMENSOS · 26 NOVEMBER 2026</div>
+        <div class="s2-launch-bar-wrap" data-layout-ignore>
+          <div id="s2-launch-bar" class="s2-launch-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s2-slip" class="s2-slip">
+      <div class="s2-slip-top">
+        <div class="s2-slip-label">NOMOR RESMI</div>
+        <div class="s2-slip-channel">WHATSAPP</div>
+      </div>
+
+      <div class="s2-number-row">
+        <span id="s2-num-1">0887</span><span id="s2-num-2"><span class="s2-dash">-</span>7171</span><span id="s2-num-3"><span class="s2-dash">-</span>171</span>
+      </div>
+
+      <div class="s2-slip-footer">
+        <div class="s2-slip-note">Kirim "Halo" untuk mulai</div>
+        <div id="s2-stamp" class="s2-resmi-stamp">RESMI KEMENSOS</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Scene 2 local clock starts at global 6.82s (duration 9.38s -> ends 16.20s)
+    // Kicker is live immediately at local 0.00s so scene cut is crisp
+    gsap.set("#s2-title", { opacity: 0, y: 26 });
+    gsap.set("#s2-launch", { opacity: 0, y: 36 });
+    gsap.set("#s2-launch-bar", { scaleX: 0, transformOrigin: "left center" });
+    gsap.set("#s2-slip", { opacity: 0, y: 56, rotation: 1.2 });
+    gsap.set("#s2-num-1", { opacity: 0 });
+    gsap.set("#s2-num-2", { opacity: 0 });
+    gsap.set("#s2-num-3", { opacity: 0 });
+    gsap.set("#s2-stamp", { opacity: 0, scale: 1.2, rotation: -3.2 });
+
+    const tl = gsap.timeline({ paused: true });
+
+    // Local 0.76s (global 7.58s) — "AI Lapor Minsos"
+    tl.fromTo(
+      "#s2-title",
+      { opacity: 0, y: 26 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "expo.out" },
+      0.76
+    );
+
+    // Local 2.44s (global 9.26s) — "Diluncurin Kemensos 26 November"
+    tl.fromTo(
+      "#s2-launch",
+      { opacity: 0, y: 36 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "steps(5)" },
+      2.44
+    );
+
+    // Local 3.22s (global 10.04s) — "26 November" tactile highlighter sweep
+    tl.fromTo(
+      "#s2-launch-bar",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.42, ease: "steps(6)" },
+      3.22
+    );
+
+    // Local 4.58s (global 11.40s) — "Nomor resminya" archival slip lands tactile
+    tl.fromTo(
+      "#s2-slip",
+      { opacity: 0, y: 56, rotation: 1.2 },
+      { opacity: 1, y: 0, rotation: 0, duration: 0.36, ease: "steps(5)" },
+      4.58
+    );
+
+    // Local 5.24s (global 12.06s) — "0887"
+    tl.fromTo(
+      "#s2-num-1",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.16, ease: "steps(3)" },
+      5.24
+    );
+
+    // Local 6.66s (global 13.48s) — "-7171"
+    tl.fromTo(
+      "#s2-num-2",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.16, ease: "steps(3)" },
+      6.66
+    );
+
+    // Local 7.64s (global 14.46s) — "-171"
+    tl.fromTo(
+      "#s2-num-3",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.16, ease: "steps(3)" },
+      7.64
+    );
+
+    // Local 7.96s (global 14.78s) — "RESMI KEMENSOS" tactile stamp
+    tl.fromTo(
+      "#s2-stamp",
+      { opacity: 0, scale: 1.2, rotation: -3.2 },
+      { opacity: 1, scale: 1.0, rotation: -1.2, duration: 0.28, ease: "steps(4)" },
+      7.96
+    );
+
+    window.__timelines["scene2-nomor"] = tl;
+    tl.seek(0);
+  </script>
+</template>
