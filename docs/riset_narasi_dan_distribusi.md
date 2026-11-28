@@ -6,9 +6,7 @@ Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master 
 
 ## Review editorial untuk episode baru
 
-**Bikin satu cerita yang cara kerjanya bisa diikuti lewat animasi.** Muse pilih satu pertanyaan dari topik yang diminta. Kalau topiknya bebas, pilih satu dari pilar FACT yang punya kejadian konkret dan penjelasan yang bisa diverifikasi. Pakai satu versi cerita itu sampai siap VO.
-
-Kalau masih mencari angle untuk batch FACT, pakai [riset dengan `last30days`](#riset-dengan-last30days) sebelum memilih cerita.
+**Bikin satu cerita yang cara kerjanya bisa diikuti lewat animasi.** Muse pilih satu pertanyaan untuk setiap episode. Kalau topiknya belum ditentukan, ikuti [seleksi topik](#cari-topik-sebelum-render) sebelum menulis. Pakai satu versi cerita itu sampai siap VO.
 
 1. **Mulai saat kejadiannya berlangsung.** Tunjukkan benda, orang, atau layar yang mengalami masalah atau menghasilkan sesuatu yang bikin penasaran. Biarkan aksi pertama memberi konteks untuk kalimat pembuka.
 2. **Ikuti apa yang berubah.** Bawa benda, informasi, atau keputusan tadi dari satu keadaan ke keadaan berikutnya. Perlihatkan titik yang mengubah hasilnya. Misalnya, kalau alur bercabang, perlihatkan ke mana tiap jalur menuju. Gunakan VO untuk menjelaskan kenapa perubahan itu terjadi.
@@ -30,21 +28,22 @@ Studi kualitatif Prasetyawati mendokumentasikan cara **Kok Bisa?** membakukan ri
 
 ## Cari topik sebelum render
 
-Kandidat Tech siap diriset lebih lanjut ada di [bahan cerita Google Foto di dua HP](bahan_google_foto.md).
+Untuk batch harian dengan topik bebas, pilih **tiga topik siap produksi**. Pilar yang sedang aktif adalah **Finance, Tech, dan AI**. Crypto dijeda sampai pemilik mengaktifkannya kembali. Jika brief menentukan topik atau jumlah episode, ikuti brief.
 
-1. Kalau perlu ide topik, cari frasa yang mungkin diketik penonton, misalnya `wifi penuh tapi lemot`. Di TikTok, lihat **Creator Search Insights → Content gap**. Di YouTube Studio, lihat bagian riset atau **Trends → Content gaps for Shorts** jika tersedia. Di Instagram, perlakukan pertanyaan yang berulang di komentar Reels sejenis sebagai petunjuk kualitatif. Simpan frasa, asal petunjuk, dan tanggal cek. [TikTok Creator Search Insights][tiktok-search] · [YouTube Trends][youtube-trends]
-2. Tulis jawaban dalam satu kalimat. Cari rujukan yang langsung mendukungnya. Untuk AI dan teknologi, sebut model atau perangkat jika klaimnya bergantung pada implementasi. Untuk finance dan crypto, sebut negara, sistem, jaringan, atau tanggal jika itu menentukan jawabannya.
-3. Pilih topik yang bisa diperlihatkan dengan satu adegan pembuka dan satu aksi yang menjelaskan penyebabnya. Tentukan siapa yang mungkin dikirimi videonya dan dalam situasi apa. Pilihan pilot Wi-Fi di bawah berdasarkan kedekatan masalah dan kemudahan visualisasi. Minat pencariannya bisa dicek lewat langkah pertama.
+1. Kalau perlu ide topik, cari frasa yang mungkin diketik penonton, misalnya `wifi penuh tapi lemot`. Di TikTok, lihat **Creator Search Insights → Content gap**. Di YouTube Studio, lihat bagian riset atau **Trends → Content gaps for Shorts** jika tersedia. Di Instagram, perlakukan pertanyaan yang berulang di komentar Reels sejenis sebagai petunjuk kualitatif. Catat pertanyaan yang relevan, asal petunjuk, tautan jika tersedia, dan tanggal cek. [TikTok Creator Search Insights][tiktok-search] · [YouTube Trends][youtube-trends]
+2. Tulis jawaban dalam satu kalimat dan catat bagian sumber yang langsung mendukungnya. Kalau pertanyaannya soal penyebab, cek apakah sumber menjelaskan penyebabnya. Jika bukti hanya mengonfirmasi kejadian atau gejalanya, persempit pertanyaan atau ganti kandidat. Untuk AI dan teknologi, sebut model atau perangkat jika klaimnya bergantung pada implementasi. Untuk Finance dan Crypto, sebut negara, sistem, jaringan, atau tanggal jika itu menentukan jawabannya.
+3. Cek pertanyaan dan jawaban terhadap riwayat episode agar tiap video membawa penjelasan baru. Tentukan satu adegan pembuka dan satu aksi atau perubahan di layar yang menunjukkan jawabannya. Tentukan siapa yang mungkin dikirimi videonya dan dalam situasi apa.
+4. Urutkan topik yang lolos dengan sinyal minat yang relevan. Saat membandingkan angka engagement, perhatikan platform, umur postingan, dan jumlah postingan yang dihitung. Kalau ada slot kosong, Muse persempit sudut yang masih bisa dijawab atau cari kandidat lain sampai jumlah batch terpenuhi. Untuk tiap pilihan, ringkas pertanyaan, jawaban, bukti minat, sumber jawaban, dan adegan utama.
 
 ### Riset dengan `last30days`
 
-Pakai alur ini untuk Finance, AI, Crypto, dan Tech. Kalau masih mencari angle, mulai dari 2–3 kandidat dan pakai `last30days` sebelum menulis naskah. Gunakan skill yang sudah terpasang di host Muse. Kalau host-nya Codex CLI, jalankan perintah ini sekali dari folder repo untuk memasangnya di proyek. Engine-nya butuh Python 3.12 atau lebih baru. [Panduan instalasi upstream](https://github.com/mvanhorn/last30days-skill#install)
+Pakai `last30days` untuk mencari diskusi dan pertanyaan penonton dari pilar yang sedang aktif. Gunakan skill yang sudah terpasang di host Muse. Kalau host-nya Codex CLI, jalankan perintah ini sekali dari folder repo untuk memasangnya di proyek. Engine-nya butuh Python 3.12 atau lebih baru. [Panduan instalasi upstream](https://github.com/mvanhorn/last30days-skill#install)
 
 ```bash
 npx skills add mvanhorn/last30days-skill -a codex
 ```
 
-Untuk kandidat Google Foto, gunakan permintaan ini di Codex.
+Contoh kueri Tech menggunakan kasus Google Foto dalam [catatan riset](bahan_google_foto.md).
 
 ```text
 $last30days Cari diskusi 30 hari terakhir tentang foto yang ikut hilang dari Google Foto di HP kedua setelah dihapus di HP pertama. Prioritaskan pertanyaan pengguna Android di Indonesia. Cari kebingungan soal Hapus dari perangkat dan Hapus. Cantumkan frasa pengguna, tanggal, dan tautan ke diskusi asli. Sebutkan konteks negara jika diketahui.
@@ -58,7 +57,7 @@ $last30days Cari diskusi 30 hari terakhir tentang cashback belanja di Indonesia 
 
 1. Catat pertanyaan yang berulang, frasa penonton, dan tautan aslinya. Lihat cakupan sumber di hasil riset sebelum menilai pola yang muncul.
 2. Pilih satu kejadian yang bisa diperlihatkan di layar. Masukkan pertanyaan penonton, opsi hook, dan tautan diskusi ke catatan episode. Cek minat lokal lewat langkah pencarian platform di atas.
-3. Buka dokumentasi resmi, pengumuman asli, atau hasil tes yang mendukung jawaban sebelum naskah masuk VO. Untuk kasus cashback, cek persentase, batas maksimum, dan bentuk cashback di syarat promo yang berlaku. Kalau skill belum tersedia atau hasilnya tipis, lanjutkan lewat pencarian platform dan sumber asli.
+3. Buka dokumentasi resmi, pengumuman asli, atau hasil tes yang mendukung jawaban sebelum menetapkan kandidat. Untuk kasus cashback, cek persentase, batas maksimum, dan bentuk cashback di syarat promo yang berlaku. Kalau skill belum tersedia atau hasilnya tipis, lanjutkan lewat pencarian platform dan sumber asli.
 
 ## Narasi dan pilot Wi-Fi
 
