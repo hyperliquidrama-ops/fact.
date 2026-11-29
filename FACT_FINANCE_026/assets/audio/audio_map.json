@@ -1,0 +1,114 @@
+{
+  "rawDuration": 22.42,
+  "trimmedDuration": 18.991,
+  "recommendedVideoDuration": 20.79,
+  "savedSeconds": 3.429,
+  "silencesDetected": [
+    {
+      "start": 1.738417,
+      "end": 2.01425,
+      "duration": 0.275833
+    },
+    {
+      "start": 3.31925,
+      "end": 3.581458,
+      "duration": 0.262208
+    },
+    {
+      "start": 4.587875,
+      "end": 5.512667,
+      "duration": 0.924792
+    },
+    {
+      "start": 6.299458,
+      "end": 7.105,
+      "duration": 0.805542
+    },
+    {
+      "start": 11.004583,
+      "end": 11.91375,
+      "duration": 0.909167
+    },
+    {
+      "start": 13.6875,
+      "end": 14.105083,
+      "duration": 0.417583
+    },
+    {
+      "start": 14.843083,
+      "end": 15.070875,
+      "duration": 0.227792
+    },
+    {
+      "start": 16.424583,
+      "end": 17.452792,
+      "duration": 1.028208
+    },
+    {
+      "start": 18.731917,
+      "end": 19.029542,
+      "duration": 0.297625
+    },
+    {
+      "start": 20.015792,
+      "end": 20.56825,
+      "duration": 0.552458
+    },
+    {
+      "start": 22.16875,
+      "end": 22.42,
+      "duration": 0.25125
+    }
+  ],
+  "segments": [
+    {
+      "segment": 0,
+      "origStart": 0.0,
+      "origEnd": 4.7079,
+      "newStart": 0.0,
+      "newEnd": 4.708
+    },
+    {
+      "segment": 1,
+      "origStart": 5.3927,
+      "origEnd": 6.4195,
+      "newStart": 4.688,
+      "newEnd": 5.715
+    },
+    {
+      "segment": 2,
+      "origStart": 6.985,
+      "origEnd": 11.1246,
+      "newStart": 5.695,
+      "newEnd": 9.834
+    },
+    {
+      "segment": 3,
+      "origStart": 11.7938,
+      "origEnd": 13.8075,
+      "newStart": 9.814,
+      "newEnd": 11.828
+    },
+    {
+      "segment": 4,
+      "origStart": 13.9851,
+      "origEnd": 16.5446,
+      "newStart": 11.808,
+      "newEnd": 14.368
+    },
+    {
+      "segment": 5,
+      "origStart": 17.3328,
+      "origEnd": 20.1358,
+      "newStart": 14.348,
+      "newEnd": 17.151
+    },
+    {
+      "segment": 6,
+      "origStart": 20.4482,
+      "origEnd": 22.3087,
+      "newStart": 17.131,
+      "newEnd": 18.991
+    }
+  ]
+}

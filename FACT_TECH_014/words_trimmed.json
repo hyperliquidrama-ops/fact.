@@ -1,0 +1,292 @@
+[
+ {
+  "word": " Toilet",
+  "start": 0.0,
+  "end": 0.64
+ },
+ {
+  "word": " dijaga",
+  "start": 0.64,
+  "end": 1.12
+ },
+ {
+  "word": " AI,",
+  "start": 1.12,
+  "end": 1.52
+ },
+ {
+  "word": " tapi",
+  "start": 1.92,
+  "end": 2.1
+ },
+ {
+  "word": " nggak",
+  "start": 2.1,
+  "end": 2.26
+ },
+ {
+  "word": " ada",
+  "start": 2.26,
+  "end": 2.36
+ },
+ {
+  "word": " kameranya.",
+  "start": 2.36,
+  "end": 2.86
+ },
+ {
+  "word": " Terus",
+  "start": 3.1,
+  "end": 3.46
+ },
+ {
+  "word": " dia",
+  "start": 3.46,
+  "end": 3.7
+ },
+ {
+  "word": " ngawasin",
+  "start": 3.7,
+  "end": 4.14
+ },
+ {
+  "word": " apa?",
+  "start": 4.14,
+  "end": 4.4
+ },
+ {
+  "word": " Masih",
+  "start": 4.76,
+  "end": 5.08
+ },
+ {
+  "word": " suatu",
+  "start": 5.08,
+  "end": 5.28
+ },
+ {
+  "word": " UI,",
+  "start": 5.28,
+  "end": 5.6
+ },
+ {
+  "word": " bikin",
+  "start": 5.9,
+  "end": 6.4
+ },
+ {
+  "word": " AI",
+  "start": 6.4,
+  "end": 6.7
+ },
+ {
+  "word": " mantu.",
+  "start": 6.7,
+  "end": 7.32
+ },
+ {
+  "word": " Dia",
+  "start": 7.52,
+  "end": 7.64
+ },
+ {
+  "word": " dengar,",
+  "start": 7.64,
+  "end": 8.1
+ },
+ {
+  "word": " bukan",
+  "start": 8.22,
+  "end": 8.42
+ },
+ {
+  "word": " lihat.",
+  "start": 8.42,
+  "end": 8.76
+ },
+ {
+  "word": " Sensor",
+  "start": 9.04,
+  "end": 9.38
+ },
+ {
+  "word": " suara,",
+  "start": 9.38,
+  "end": 9.92
+ },
+ {
+  "word": " plus",
+  "start": 10.14,
+  "end": 10.5
+ },
+ {
+  "word": " sensor",
+  "start": 10.5,
+  "end": 10.96
+ },
+ {
+  "word": " jarak.",
+  "start": 10.96,
+  "end": 11.42
+ },
+ {
+  "word": " Soalnya",
+  "start": 11.5,
+  "end": 11.8
+ },
+ {
+  "word": " suara",
+  "start": 11.8,
+  "end": 12.08
+ },
+ {
+  "word": " keras",
+  "start": 12.08,
+  "end": 12.3
+ },
+ {
+  "word": " doang",
+  "start": 12.3,
+  "end": 12.52
+ },
+ {
+  "word": " nggak",
+  "start": 12.52,
+  "end": 12.66
+ },
+ {
+  "word": " cukup,",
+  "start": 12.66,
+  "end": 13.02
+ },
+ {
+  "word": " pintu",
+  "start": 13.2,
+  "end": 13.42
+ },
+ {
+  "word": " kebanting",
+  "start": 13.42,
+  "end": 13.68
+ },
+ {
+  "word": " juga",
+  "start": 13.68,
+  "end": 13.94
+ },
+ {
+  "word": " keras.",
+  "start": 13.94,
+  "end": 14.36
+ },
+ {
+  "word": " Makanya",
+  "start": 14.72,
+  "end": 15.02
+ },
+ {
+  "word": " dia",
+  "start": 15.02,
+  "end": 15.18
+ },
+ {
+  "word": " cek",
+  "start": 15.18,
+  "end": 15.46
+ },
+ {
+  "word": " gerakan",
+  "start": 15.46,
+  "end": 15.84
+ },
+ {
+  "word": " di",
+  "start": 15.84,
+  "end": 16.06
+ },
+ {
+  "word": " 64",
+  "start": 16.06,
+  "end": 16.48
+ },
+ {
+  "word": " zona.",
+  "start": 16.48,
+  "end": 16.96
+ },
+ {
+  "word": " Kalau",
+  "start": 17.2,
+  "end": 17.38
+ },
+ {
+  "word": " polanya",
+  "start": 17.38,
+  "end": 17.68
+ },
+ {
+  "word": " bahaya,",
+  "start": 17.68,
+  "end": 18.14
+ },
+ {
+  "word": " sirina",
+  "start": 18.44,
+  "end": 18.82
+ },
+ {
+  "word": " sama",
+  "start": 18.82,
+  "end": 19.04
+ },
+ {
+  "word": " lampu",
+  "start": 19.04,
+  "end": 19.36
+ },
+ {
+  "word": " strobo",
+  "start": 19.36,
+  "end": 19.66
+ },
+ {
+  "word": " nyala.",
+  "start": 19.66,
+  "end": 19.94
+ },
+ {
+  "word": " Manggil",
+  "start": 20.12,
+  "end": 20.42
+ },
+ {
+  "word": " petugas,",
+  "start": 20.42,
+  "end": 20.9
+ },
+ {
+  "word": " privasi",
+  "start": 21.12,
+  "end": 21.46
+ },
+ {
+  "word": " aman,",
+  "start": 21.46,
+  "end": 21.7
+ },
+ {
+  "word": " tanpa",
+  "start": 22.1,
+  "end": 22.52
+ },
+ {
+  "word": " rekaman",
+  "start": 22.52,
+  "end": 22.8
+ },
+ {
+  "word": " wajah.",
+  "start": 22.8,
+  "end": 23.14
+ }
+]

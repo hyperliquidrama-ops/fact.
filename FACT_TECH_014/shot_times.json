@@ -1,0 +1,56 @@
+[
+  {
+    "k": "01",
+    "kind": "cinema_hook",
+    "t": 0.0,
+    "e": 4.68,
+    "d": 4.68,
+    "at": "Toilet",
+    "spoken": "Toilet dijaga AI, tapi nggak ada kameranya. Terus dia ngawasin apa?"
+  },
+  {
+    "k": "02",
+    "kind": "paper_intertitle",
+    "t": 4.68,
+    "e": 8.96,
+    "d": 4.28,
+    "at": "Masih suatu",
+    "spoken": "Masih suatu UI, bikin AI mantu. Dia dengar, bukan lihat."
+  },
+  {
+    "k": "03",
+    "kind": "spotlight_intro",
+    "t": 8.96,
+    "e": 11.42,
+    "d": 2.46,
+    "at": "Sensor",
+    "spoken": "Sensor suara, plus sensor jarak."
+  },
+  {
+    "k": "04",
+    "kind": "photo_subtitle",
+    "t": 11.42,
+    "e": 14.64,
+    "d": 3.22,
+    "at": "Soalnya",
+    "spoken": "Soalnya suara keras doang nggak cukup, pintu kebanting juga keras."
+  },
+  {
+    "k": "05",
+    "kind": "paper_intertitle",
+    "t": 14.64,
+    "e": 17.12,
+    "d": 2.48,
+    "at": "Makanya",
+    "spoken": "Makanya dia cek gerakan di 64 zona."
+  },
+  {
+    "k": "06",
+    "kind": "spotlight_finale",
+    "t": 17.12,
+    "e": 25.65,
+    "d": 8.53,
+    "at": "Kalau",
+    "spoken": "Kalau polanya bahaya, sirina sama lampu strobo nyala. Manggil petugas, privasi aman, tanpa rekaman wajah."
+  }
+]

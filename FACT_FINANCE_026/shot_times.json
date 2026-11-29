@@ -1,0 +1,56 @@
+[
+  {
+    "k": "01",
+    "kind": "cinema_hook",
+    "t": 0.0,
+    "e": 4.62,
+    "d": 4.62,
+    "at": "BI Rate",
+    "spoken": "BI rate udah naik jadi 6%, tapi rupiah kok masih melemah, duit asinnya kemana?"
+  },
+  {
+    "k": "02",
+    "kind": "paper_intertitle",
+    "t": 4.62,
+    "e": 6.92,
+    "d": 2.3,
+    "at": "Duitnya masuk",
+    "spoken": "Duitnya masuk kok, 23 triliun masuk"
+  },
+  {
+    "k": "03",
+    "kind": "spotlight_intro",
+    "t": 6.92,
+    "e": 10.36,
+    "d": 3.44,
+    "at": "lewat",
+    "spoken": "lewat surat utang jangan pendek BI, setelah bunga naik. Tapi cuma"
+  },
+  {
+    "k": "04",
+    "kind": "photo_subtitle",
+    "t": 10.36,
+    "e": 14.4,
+    "d": 4.04,
+    "at": "mampir",
+    "spoken": "mampir di surat utang. Di pasar saham, investor asing masih jualan,"
+  },
+  {
+    "k": "05",
+    "kind": "paper_intertitle",
+    "t": 14.4,
+    "e": 17.12,
+    "d": 2.72,
+    "at": "Jadi duitnya",
+    "spoken": "jadi duitnya ada. Cuma nggak kesaham,"
+  },
+  {
+    "k": "06",
+    "kind": "spotlight_finale",
+    "t": 17.12,
+    "e": 21.34,
+    "d": 4.22,
+    "at": "Makanya",
+    "spoken": "makanya rupiahnya belum ketolong."
+  }
+]

@@ -1,0 +1,79 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #0D0C0B; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .ch-photo { object-position: 50% 50%; }
+    .ch-scrim {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 54%, rgba(255,205,150,0.08) 0%, rgba(12,10,9,0.0) 65%),
+        linear-gradient(180deg,
+          rgba(12,10,9,0.90) 0%,
+          rgba(12,10,9,0.68) 28%,
+          rgba(12,10,9,0.16) 52%,
+          rgba(12,10,9,0.34) 68%,
+          rgba(12,10,9,0.90) 88%,
+          rgba(12,10,9,0.97) 100%);
+    }
+    .ch-head {
+      position: absolute; top: 274px; left: 96px; width: 888px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .ch-whisper {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 500;
+      font-size: 48px; color: #EFE7D8; text-shadow: 0 4px 20px rgba(0,0,0,0.90);
+    }
+    .ch-hero {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
+      font-size: 88px; line-height: 0.98; letter-spacing: -0.02em;
+      color: #E87A48; text-shadow: 0 8px 34px rgba(0,0,0,0.92);
+    }
+    .ch-ink { display: block; width: 500px; height: 22px; margin-top: 4px; overflow: visible; }
+    .ch-sub-wrap {
+      position: absolute; top: 1120px; left: 96px; width: 888px; text-align: center;
+    }
+    .ch-sub {
+      position: absolute; top: 0; left: 0; width: 888px; text-align: center;
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 600;
+      font-size: 54px; line-height: 1.14; color: #FFFFFF;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.96), 0 1px 6px rgba(0,0,0,0.96);
+    }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-01-cinema-hook" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <img id="ch-photo" class="full-img ch-photo" src="assets/images/toilet-sensor.jpg" alt="" data-layout-ignore />
+      <div class="ch-scrim" data-layout-ignore></div>
+      <div class="ch-head">
+        <div class="ch-whisper">Toilet dijaga AI,</div>
+        <div class="ch-hero">tapi nggak ada kameranya?</div>
+        <svg class="ch-ink" viewBox="0 0 500 22" data-layout-ignore><path id="ch-ink-path" d="M 10 14 Q 165 5, 330 13 T 490 9" fill="none" stroke="#E87A48" stroke-width="4.5" stroke-linecap="round" /></svg>
+      </div>
+      <div class="ch-sub-wrap"><div id="ch-sub-0" class="ch-sub">Terus dia ngawasin apa?</div></div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#ch-photo", { scale: 1.11, y: 12 }); gsap.set("#ch-ink-path", { strokeDasharray: 500, strokeDashoffset: 500 }); gsap.set("#ch-sub-0", { opacity: 0, y: 16 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#ch-photo", { scale: 1.11, y: 12 }, { scale: 1.0, y: 0, duration: 4.64, ease: "power1.out" }, 0.0);
+    tl.fromTo("#ch-ink-path", { strokeDashoffset: 500 }, { strokeDashoffset: 0, duration: 0.42, ease: "power2.out" }, 2.36);
+    tl.fromTo("#ch-sub-0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 3.70);
+    window.__timelines["shot-01-cinema-hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

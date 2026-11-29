@@ -1,0 +1,71 @@
+{
+  "duration": 21.34,
+  "cues": [
+    {
+      "time": 2.81,
+      "kind": "brush",
+      "amp": 0.2,
+      "note": "S01: hook ink stroke"
+    },
+    {
+      "time": 4.11,
+      "kind": "click",
+      "amp": 0.16,
+      "note": "S01: subtitle 0"
+    },
+    {
+      "time": 4.67,
+      "kind": "paper_land",
+      "amp": 0.22,
+      "note": "S02: paper wipe transition"
+    },
+    {
+      "time": 6.24,
+      "kind": "brush",
+      "amp": 0.22,
+      "note": "S02: intertitle crimson ink"
+    },
+    {
+      "time": 7.41,
+      "kind": "thud",
+      "amp": 0.22,
+      "note": "S03: spotlight hero reveal"
+    },
+    {
+      "time": 9.37,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S03: spotlight meta line"
+    },
+    {
+      "time": 10.41,
+      "kind": "whoosh",
+      "amp": 0.18,
+      "note": "S04: camera zoom transition"
+    },
+    {
+      "time": 12.21,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S04: photo subtitle reveal"
+    },
+    {
+      "time": 14.45,
+      "kind": "paper_land",
+      "amp": 0.22,
+      "note": "S05: paper wipe transition"
+    },
+    {
+      "time": 16.38,
+      "kind": "brush",
+      "amp": 0.22,
+      "note": "S05: intertitle crimson ink"
+    },
+    {
+      "time": 17.23,
+      "kind": "brush",
+      "amp": 0.22,
+      "note": "S06: finale spotlight underline"
+    }
+  ]
+}

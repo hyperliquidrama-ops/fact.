@@ -1,0 +1,57 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #E8E1D2; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .pi-center {
+      position: absolute; top: 610px; left: 100px; width: 880px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .pi-l1 {
+      font-family: "EB Garamond", serif; font-weight: 500;
+      font-size: 56px; line-height: 1.15; color: #1D1A17;
+    }
+    .pi-l1 .ch { opacity: 0; }
+    .pi-l2 {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
+      font-size: 86px; line-height: 1.04; color: #A62B17;
+    }
+    .pi-stroke { display: block; width: 320px; height: 20px; overflow: visible; }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-02-paper-intertitle" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <img id="pi-paper" class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
+      <div class="pi-center">
+        <div id="pi-l1" class="pi-l1"><span class="ch">D</span><span class="ch">u</span><span class="ch">i</span><span class="ch">t</span><span class="ch">n</span><span class="ch">y</span><span class="ch">a</span><span class="ch"> </span><span class="ch">m</span><span class="ch">a</span><span class="ch">s</span><span class="ch">u</span><span class="ch">k</span><span class="ch">,</span><span class="ch"> </span><span class="ch">k</span><span class="ch">o</span><span class="ch">k</span><span class="ch">.</span></div>
+        <div id="pi-l2" class="pi-l2">Rp23 triliun.</div>
+        <svg class="pi-stroke" viewBox="0 0 320 20" data-layout-ignore><path id="pi-ink" d="M 8 12 Q 115 4, 312 10" fill="none" stroke="#A62B17" stroke-width="4" stroke-linecap="round" /></svg>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#tr-wrap", { y: 150, opacity: 0.01 }); gsap.set("#pi-paper", { scale: 1.0 }); gsap.set("#pi-l2", { opacity: 0, y: 14 }); gsap.set("#pi-ink", { strokeDasharray: 320, strokeDashoffset: 320 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tr-wrap", { y: 150, opacity: 0.01 }, { y: 0, opacity: 1, duration: 0.34, ease: "expo.out" }, 0.0);
+    tl.fromTo("#pi-paper", { scale: 1.0 }, { scale: 1.04, duration: 2.30, ease: "none" }, 0.0);
+    document.querySelectorAll("#pi-l1 .ch").forEach((el, i) => tl.set(el, { opacity: 1 }, 0.08 + i * 0.0474));
+    tl.fromTo("#pi-l2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }, 1.54);
+    tl.fromTo("#pi-ink", { strokeDashoffset: 320 }, { strokeDashoffset: 0, duration: 0.30, ease: "steps(5)" }, 1.64);
+    window.__timelines["shot-02-paper-intertitle"] = tl;
+    tl.seek(0);
+  </script>
+</template>
