@@ -92,10 +92,11 @@ Untuk episode baru yang masuk tahap VO, Muse menyerahkan `vo-studio.md` **dan** 
 5. **Delivery Render, Cover Extraction & Final Verification**:
    - Jalankan `HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome npx --yes hyperframes render <EP> --quality delivery -o <EP>/output/<EP>.mp4` (~2–3 menit).
    - Jalankan `python3 FACT_hf_kit/tools/make_thumbnail.py --video <EP>/output/<EP>.mp4 --at <hero_sec> --out <EP>/output` dan cek visual `output/thumbnail-preview.png`.
-   - Tulis `<EP>/REVIEW.md` dan `<EP>/output/publish_kit.md`, lalu jalankan `python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final` (MUST exit `0`).
+   - Tulis `<EP>/REVIEW.md` dan `<EP>/output/publish_kit.md`, lalu jalankan `python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final --require-threads` (MUST exit `0`).
 6. **Mandatory Multi-Platform Publish Kit (Every Episode)**:
-   - Always generate `output/publish_kit.md` containing ready-to-paste copy for all 4 upload targets:
-     - **X (Twitter)**: Clean organic copy with natural keywords / cashtags (`$TICKER`) + engagement question (**0–1 hashtag max**, never spam hashtags).
+   - Siapkan `output/publish_kit.md` dengan jalur MP4 final dan caption siap pakai untuk lima channel FACT. Pakai satu master vertikal yang sama dan ikuti [alur penjadwalan di Buffer](docs/riset_narasi_dan_distribusi.md#distribusi-lima-channel-lewat-buffer).
+     - **X (Twitter)**: Caption ringkas yang menjelaskan manfaat atau temuan utama video. Pakai keyword alami dan maksimal satu hashtag kalau relevan.
+     - **Threads**: Buat heading `## Threads` dan isi dengan caption satu atau dua kalimat. Beri konteks yang langsung kebaca sebelum penonton memutar MP4. Maksimal 500 byte UTF-8.
      - **Instagram Reels**: 1-line scroll-stopping hook before `...more`, short body, CTA question, and 4–5 targeted Indonesian hashtags.
      - **TikTok**: Ultra-short 1–2 line curiosity caption (never blocks visuals) + 3–4 searchable hashtags.
      - **YouTube Shorts**: Clickable **Title** (`<= 60` characters) + concise **Description** + 3 hashtags (`#shorts` + 2 topic tags).

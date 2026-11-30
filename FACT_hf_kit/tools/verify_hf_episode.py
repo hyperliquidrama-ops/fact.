@@ -63,6 +63,11 @@ def main():
     ap.add_argument("--ep", required=True, help="Episode directory path")
     ap.add_argument("--stage", choices=["pre-render", "final"], required=True)
     ap.add_argument("--allow-long", action="store_true", help="Allow duration > 28s")
+    ap.add_argument(
+        "--require-threads",
+        action="store_true",
+        help="Require a Threads caption in the final publish kit",
+    )
     args = ap.parse_args()
 
     ep = Path(args.ep).resolve()
@@ -155,6 +160,20 @@ def main():
             for plat in ("X", "Instagram", "TikTok", "YouTube"):
                 if plat.lower() not in ptxt.lower():
                     errors.append(f"output/publish_kit.md missing section for {plat}")
+
+            if args.require_threads:
+                threads = re.search(
+                    r"^#{1,6}[ \t]+(?:\d+\.[ \t]+)?Threads[ \t]*\n(.*?)(?=^#{1,6}[ \t]+|\Z)",
+                    ptxt,
+                    flags=re.IGNORECASE | re.MULTILINE | re.DOTALL,
+                )
+                caption = ""
+                if threads:
+                    caption = re.sub(r"^[ \t]*```[^\n]*$", "", threads[1], flags=re.MULTILINE).strip()
+                if not caption:
+                    errors.append("output/publish_kit.md missing caption under the Threads heading")
+                elif len(caption.encode("utf-8")) > 500:
+                    errors.append("Threads caption in output/publish_kit.md exceeds 500 UTF-8 bytes")
 
     print(f"=== FACT v7 Verify [{args.stage}] — {ep.name} ===")
     print(f"Canvas: {width}x{height} | Duration: {dur:.2f}s | Scenes: {len(scenes)}")

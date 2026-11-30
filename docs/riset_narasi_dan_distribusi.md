@@ -2,7 +2,7 @@
 
 Riset awal 19 November 2026. Arahan produksi diperbarui 25 November 2026.
 
-Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master vertikal 9:16 untuk TikTok, YouTube Shorts, dan Instagram Reels.
+Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master vertikal 9:16 untuk [distribusi ke lima channel](#distribusi-lima-channel-lewat-buffer).
 
 ## Review editorial untuk episode baru
 
@@ -100,6 +100,16 @@ Rancangan pilot 19 November 2026 membandingkan dua tipe pembuka. **A** mulai dar
 | Crypto | “Alamat Bitcoin cuma deretan karakter. Kok transaksinya bisa dilihat orang?” | “Begini cara baca bedanya 0 dan 1 konfirmasi di Bitcoin.” | [Bitcoin, transaksi publik][bitcoin-privacy] · [Bitcoin Developer Guide, konfirmasi][bitcoin-conf] |
 
 Delapan ide di atas mencatat pasangan yang direncanakan saat pilot. Perbedaan topik, audiens, dan waktu upload perlu diperhitungkan saat membaca hasil tayang.
+
+## Distribusi lima channel lewat Buffer
+
+Target harian FACT adalah tiga episode. Pakai MP4 final yang sama untuk YouTube Shorts, TikTok, Instagram Reels, X, dan Threads. Siapkan judul dan deskripsi YouTube serta caption per channel di `output/publish_kit.md`. LinkedIn digunakan untuk posting manual.
+
+1. Di **New Post → Channels**, pilih akun FACT untuk episode tersebut dan unggah MP4 final sekali. Pakai **Customize for each network** untuk mengisi judul YouTube dan menyesuaikan caption dari publish kit.
+2. Saat menyusun jadwal baru, pakai **11.00, 15.30, dan 19.30 WIB** sebagai slot awal. Ikuti jam yang sudah diminta atau tercatat di kit untuk episode yang sudah punya jadwal. Di Buffer, gunakan zona waktu Jakarta.
+3. Untuk penjadwalan lima channel, gunakan akun X dan Threads FACT yang sudah terhubung dan kuota Buffer yang mendukung tiga Shorts per hari. Pada Buffer Free, ikuti batas dua Shorts per 24 jam. Saat meneruskan episode yang sebagian sudah tayang atau masuk antrean, jadwalkan hanya channel yang masih kosong.
+
+Panduan [penjadwalan Buffer](https://support.buffer.com/en-us/articles/scheduling-posts-4Qdld7giAZ) · [Threads](https://support.buffer.com/en-us/articles/using-threads-with-buffer-HN9ZUFnVZv) · [batas publikasi](https://support.buffer.com/en-us/articles/daily-posting-limits-kJ0JtpsdvD).
 
 ## Metrik dan keputusan
 

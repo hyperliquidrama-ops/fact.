@@ -48,7 +48,7 @@ HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome \
 
 # 6. Ekstrak cover thumbnail + preview grid 360px, tulis REVIEW.md & publish_kit.md, lalu verifikasi final:
 python3 FACT_hf_kit/tools/make_thumbnail.py --video <EP>/output/<EP>.mp4 --at 0.5 --out <EP>/output
-python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final
+python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final --require-threads
 ```
 
 ---
