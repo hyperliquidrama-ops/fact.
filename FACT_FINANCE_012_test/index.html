@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>FACT_FINANCE_012_test — QRIS Berhasil, Kasir Bilang Belum Masuk</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0D0C0B;
+        font-family: "EB Garamond", serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .scene-host { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="23.21"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- Shot 01: cinema_hook (0.00 - 5.16s) -->
+      <div
+        id="shot-01-cinema-hook"
+        class="clip scene-host"
+        style="z-index: 1"
+        data-composition-id="shot-01-cinema-hook"
+        data-composition-src="compositions/shot_01_cinema_hook.html"
+        data-start="0.000"
+        data-duration="5.156"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 02: headline_evidence (5.16 - 8.70s) -->
+      <div
+        id="shot-02-headline-evidence"
+        class="clip scene-host"
+        style="z-index: 2"
+        data-composition-id="shot-02-headline-evidence"
+        data-composition-src="compositions/shot_02_headline_evidence.html"
+        data-start="5.156"
+        data-duration="3.540"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 03: diagram_board (8.70 - 13.35s) -->
+      <div
+        id="shot-03-diagram-board"
+        class="clip scene-host"
+        style="z-index: 3"
+        data-composition-id="shot-03-diagram-board"
+        data-composition-src="compositions/shot_03_diagram_board.html"
+        data-start="8.696"
+        data-duration="4.657"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 04: newspaper_collage (13.35 - 19.27s) -->
+      <div
+        id="shot-04-newspaper-collage"
+        class="clip scene-host"
+        style="z-index: 4"
+        data-composition-id="shot-04-newspaper-collage"
+        data-composition-src="compositions/shot_04_newspaper_collage.html"
+        data-start="13.353"
+        data-duration="5.922"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 05: spotlight_finale (19.27 - 23.21s) -->
+      <div
+        id="shot-05-spotlight-finale"
+        class="clip scene-host"
+        style="z-index: 5"
+        data-composition-id="shot-05-spotlight-finale"
+        data-composition-src="compositions/shot_05_spotlight_finale.html"
+        data-start="19.275"
+        data-duration="3.935"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Global 12fps 35mm analog film grain & dust overlay -->
+      <div
+        id="film-grain"
+        class="clip scene-host"
+        style="z-index: 99; pointer-events: none"
+        data-composition-id="film-grain"
+        data-composition-src="compositions/film_grain.html"
+        data-start="0"
+        data-duration="23.21"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-layout-ignore
+      ></div>
+
+      <audio id="vo-track" class="clip" src="assets/audio/vo_trimmed.wav" data-start="0" data-duration="23.21" data-volume="1" data-track-index="4"></audio>
+      <audio id="bgm-track" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="23.21" data-volume="0.14" data-fade-in="0.12" data-fade-out="0.12" data-track-index="5"></audio>
+      <audio id="sfx-track" class="clip" src="assets/audio/sfx_layer.wav" data-start="0" data-duration="23.21" data-volume="0.9" data-track-index="6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

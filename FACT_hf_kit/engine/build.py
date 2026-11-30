@@ -6,6 +6,12 @@ Supports BOTH:
     global 12fps 35mm film grain overlay, physical transitions, and quiet EB Garamond serif)
   - style="editorial" (legacy graphic kinds in kinds.py)
 
+Compile-time Visual Pacing Guardrails (v8.1):
+  1. Opening 0-3s slow zoom-in + progressive VO-rhythmic text reveal (never full static text at t=0)
+  2. Anti-duplicate asset validation on collage/Polaroid scenes (every slot must use unique photo/icon/diagram)
+  3. Max 1 plain-text slide per episode; remaining scenes must show visual object, chart/diagram, photo, or evidence clipping
+  4. Seamless loop end trimming: total render duration stops tightly at VO completion (default tail_hold=0.0s)
+
 Usage:
   python3 FACT_hf_kit/engine/build.py <EPISODE_DIR>
 """
@@ -23,10 +29,20 @@ TEXTURES_DIR = KIT_DIR / "textures"
 if str(ENGINE_DIR) not in sys.path:
     sys.path.insert(0, str(ENGINE_DIR))
 
-from cinema_kinds import CINEMA_REGISTRY, render_cinema_shot_html, render_grain_overlay_html  # noqa: E402
+from cinema_kinds import (  # noqa: E402
+    CINEMA_REGISTRY,
+    is_plain_text_shot,
+    normalize_collage_slots,
+    render_cinema_shot_html,
+    render_grain_overlay_html,
+    validate_unique_collage_slots,
+)
 from kinds import render_shot_html  # noqa: E402
 from theme import CANVAS_H, CANVAS_W, FPS  # noqa: E402
 
+
+MAX_PLAIN_TEXT_SLIDES = 1
+MAX_SEAMLESS_TAIL_S = 0.20
 
 HYPERFRAMES_JSON = {
     "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
@@ -125,7 +141,73 @@ def sync_textures(ep: Path):
             shutil.copy2(item, target)
 
 
-def resolve_timeline(shots: list, words: list, meta: dict) -> tuple:
+def infer_vo_duration(ep: Path, words: list, meta: dict) -> float:
+    if meta.get("vo_duration"):
+        return float(meta["vo_duration"])
+    audio_map_path = ep / "assets" / "audio" / "audio_map.json"
+    if audio_map_path.exists():
+        try:
+            am = json.loads(audio_map_path.read_text(encoding="utf-8"))
+            if am.get("trimmedDuration"):
+                return float(am["trimmedDuration"])
+        except Exception:
+            pass
+    if words:
+        return float(words[-1]["end"]) + 0.04
+    return 0.0
+
+
+def validate_shots_spec(shots: list, meta: dict, ep: Path, vo_dur: float, total_dur: float) -> dict:
+    """Enforce v8.1 visual pacing & anti-slop guardrails at compile time.
+
+    Returns dict mapping shot idx -> list of collage slot asset keys (if collage shot).
+    Raises ValueError on any guardrail violation.
+    """
+    errors = []
+    collage_assets = {}
+    plain_text_shots = []
+
+    for idx, s in enumerate(shots):
+        k = idx + 1
+        kind = s.get("kind", "")
+
+        # 1. Anti-aset kembar validation for collage / Polaroid scenes (including SHA-256 content check)
+        if kind in ("newspaper_collage", "gallery_strip"):
+            try:
+                slots = normalize_collage_slots(s, kind, expected_count=4 if kind == "newspaper_collage" else None)
+                keys = validate_unique_collage_slots(slots, kind, ep_dir=ep)
+                collage_assets[idx] = keys
+            except ValueError as exc:
+                errors.append(f"Shot #{k:02d} ({kind}): {exc}")
+
+        # 2. Max 1 plain-text slide per episode
+        if is_plain_text_shot(s):
+            plain_text_shots.append(f"S{k:02d}:{kind}")
+
+    if len(plain_text_shots) > MAX_PLAIN_TEXT_SLIDES:
+        errors.append(
+            f"Plain-text slide cap exceeded: found {len(plain_text_shots)} plain-text scenes ({', '.join(plain_text_shots)}), "
+            f"max allowed is {MAX_PLAIN_TEXT_SLIDES}. Replace extras with a visual object (`phone_desk`, `hands_metaphor`), "
+            f"chart/diagram (`cutting_mat_compare`, `diagram_board`), photo (`photo_subtitle`, `newspaper_collage`), "
+            f"or headline/document clipping (`headline_evidence`, `cutting_mat_dossier`), or add a visual prop to `spotlight_finale`."
+        )
+
+    # 3. Seamless loop check: no dead silent tail after VO finishes
+    seamless_loop = bool(meta.get("seamless_loop", True))
+    if seamless_loop and vo_dur > 0 and (total_dur - vo_dur) > MAX_SEAMLESS_TAIL_S:
+        errors.append(
+            f"Seamless-loop violation: duration ({total_dur:.2f}s) exceeds vo_duration ({vo_dur:.2f}s) by "
+            f"{total_dur - vo_dur:.2f}s (max allowed tail is {MAX_SEAMLESS_TAIL_S:.2f}s). "
+            f"Omit `duration` (or set `duration = vo_duration`) so render ends cleanly when VO finishes."
+        )
+
+    if errors:
+        raise ValueError("FACT v8.1 build guardrail failure:\n  - " + "\n  - ".join(errors))
+
+    return collage_assets
+
+
+def resolve_timeline(shots: list, words: list, meta: dict, ep: Path) -> tuple:
     resolved = []
     cursor_idx = 0
     for idx, s in enumerate(shots):
@@ -146,10 +228,9 @@ def resolve_timeline(shots: list, words: list, meta: dict) -> tuple:
                 raise ValueError(f"Shot #{idx + 1} ({s.get('kind')}): phrase {phrase!r} not found in words_trimmed.json (tip: pass at_t=seconds)")
         resolved.append({"idx": idx, "shot": s, "t": round(t_start, 3), "w_idx": w_idx})
 
-    vo_dur = float(meta.get("vo_duration", 0.0))
-    if not vo_dur and words:
-        vo_dur = words[-1]["end"] + 0.15
-    tail_hold = float(meta.get("tail_hold", 2.35))
+    vo_dur = infer_vo_duration(ep, words, meta)
+    # Seamless loop default: trim dead tail right at VO finish (tail_hold = 0.0s)
+    tail_hold = float(meta.get("tail_hold", 0.0))
     total_dur = round(float(meta.get("duration", vo_dur + tail_hold)), 2)
 
     for i, item in enumerate(resolved):
@@ -189,10 +270,12 @@ def space_sfx(raw_cues: list, min_gap: float = 0.35) -> list:
 
 
 def build_index_html(ep_name: str, meta: dict, scene_entries: list, vo_dur: float, total_dur: float, has_grain: bool) -> str:
-    tag = meta.get("tag", "FACT / 001")
     title = meta.get("title", ep_name)
     bgm_vol = meta.get("bgm_volume", 0.14)
     sfx_vol = meta.get("sfx_volume", 0.90)
+    seamless_loop = bool(meta.get("seamless_loop", True))
+    bgm_fade_in = 0.12 if seamless_loop else 0.30
+    bgm_fade_out = 0.12 if seamless_loop else 1.20
 
     hosts = []
     for entry in scene_entries:
@@ -263,8 +346,8 @@ def build_index_html(ep_name: str, meta: dict, scene_entries: list, vo_dur: floa
     >
 {chr(10).join(hosts)}{grain_host}
 
-      <audio id="vo-track" class="clip" src="assets/audio/vo_trimmed.wav" data-start="0" data-duration="{vo_dur:.2f}" data-volume="1" data-track-index="4"></audio>
-      <audio id="bgm-track" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="{total_dur:.2f}" data-volume="{bgm_vol}" data-fade-in="0.3" data-fade-out="1.6" data-track-index="5"></audio>
+      <audio id="vo-track" class="clip" src="assets/audio/vo_trimmed.wav" data-start="0" data-duration="{min(vo_dur, total_dur):.2f}" data-volume="1" data-track-index="4"></audio>
+      <audio id="bgm-track" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="{total_dur:.2f}" data-volume="{bgm_vol}" data-fade-in="{bgm_fade_in:.2f}" data-fade-out="{bgm_fade_out:.2f}" data-track-index="5"></audio>
       <audio id="sfx-track" class="clip" src="assets/audio/sfx_layer.wav" data-start="0" data-duration="{total_dur:.2f}" data-volume="{sfx_vol}" data-track-index="6"></audio>
     </div>
     <script>
@@ -302,7 +385,14 @@ def main():
 
     words_path = ep / meta.get("words_file", "words_trimmed.json")
     words = load_words(words_path)
-    resolved, vo_dur, total_dur = resolve_timeline(shots, words, meta)
+    resolved, vo_dur, total_dur = resolve_timeline(shots, words, meta, ep)
+
+    # Enforce v8.1 compile-time guardrails (anti-duplicate collage, max 1 plain-text slide, seamless loop)
+    try:
+        collage_assets = validate_shots_spec(shots, meta, ep, vo_dur, total_dur)
+    except ValueError as exc:
+        print(f"FAIL: {exc}")
+        sys.exit(1)
 
     comp_dir = ep / "compositions"
     comp_dir.mkdir(parents=True, exist_ok=True)
@@ -331,7 +421,9 @@ def main():
         (comp_dir / filename).write_text(html_doc, encoding="utf-8")
 
         for lt, skind, amp, note in local_sfx:
-            all_sfx.append((item["t"] + lt + 0.03, skind, amp, f"S{k:02d}: {note}"))
+            t_abs = item["t"] + lt + 0.03
+            if t_abs < total_dur - 0.08:
+                all_sfx.append((t_abs, skind, amp, f"S{k:02d}: {note}"))
 
         scene_entries.append({
             "k": f"{k:02d}",
@@ -343,7 +435,7 @@ def main():
             "d": item["d"],
             "z": k,
         })
-        shot_times.append({
+        st_entry = {
             "k": f"{k:02d}",
             "kind": kind,
             "t": item["t"],
@@ -351,7 +443,11 @@ def main():
             "d": item["d"],
             "at": s.get("at", ""),
             "spoken": item["spoken"],
-        })
+            "plain_text": is_plain_text_shot(s),
+        }
+        if item["idx"] in collage_assets:
+            st_entry["slot_assets"] = collage_assets[item["idx"]]
+        shot_times.append(st_entry)
 
     if enable_grain:
         (comp_dir / "film_grain.html").write_text(render_grain_overlay_html(total_dur, fps_grain=12), encoding="utf-8")
@@ -365,9 +461,15 @@ def main():
     sfx_payload = {"duration": total_dur, "cues": space_sfx(all_sfx, min_gap=0.35)}
     (ep / "sfx_cues.json").write_text(json.dumps(sfx_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    print(f"Built {len(scene_entries)} shots ({style}, grain={'on' if enable_grain else 'off'}) -> {ep.name}/ ({total_dur:.2f}s, {len(sfx_payload['cues'])} SFX cues)")
+    plain_cnt = sum(1 for st in shot_times if st["plain_text"])
+    print(
+        f"Built {len(scene_entries)} shots ({style}, grain={'on' if enable_grain else 'off'}, "
+        f"plain_text={plain_cnt}/{MAX_PLAIN_TEXT_SLIDES}, vo={vo_dur:.2f}s, loop_dur={total_dur:.2f}s) "
+        f"-> {ep.name}/ ({len(sfx_payload['cues'])} SFX cues)"
+    )
     for st in shot_times:
-        print(f"  [{st['k']}] {st['t']:5.2f}s - {st['e']:5.2f}s ({st['d']:4.2f}s)  {st['kind']:20s} | {st['spoken'][:56]}")
+        pt_tag = " [PLAIN]" if st["plain_text"] else ""
+        print(f"  [{st['k']}] {st['t']:5.2f}s - {st['e']:5.2f}s ({st['d']:4.2f}s)  {st['kind']:20s}{pt_tag} | {st['spoken'][:56]}")
     if warnings:
         print("\nWarnings:")
         for w in warnings:

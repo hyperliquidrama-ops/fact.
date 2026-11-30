@@ -14,7 +14,11 @@ Toolkit produksi video vertikal (`1080×1920 @ 30fps`) untuk FACT menggunakan **
 | **Tipografi** | `EB Garamond` tenang & tajam (subtitle miring 2–5 kata, *typewriter* di kertas kapas), `Space Mono` untuk metadata/angka/stempel |
 | **Audio & SFX** | Auto-trim jeda mati VO (`-16 LUFS`), BGM normalized, + foley asli di `sfx/<kind>.wav` (otomatis fallback ke micro-SFX sintetis organik) |
 
-### Daftar BANNED (Anti-Slop Wajib)
+### Daftar Guardrail v8.1 & BANNED (Anti-Slop Wajib)
+- **Detik 0–3**: Visual pembuka wajib *slow zoom-in* (`scale 1.0 → 1.12`) dan teks muncul bertahap mengikuti ritme VO (jangan tampil utuh di detik ke-0).
+- **Anti-Aset Kembar Kolase/Polaroid**: Tiap slot di `newspaper_collage` / `gallery_strip` wajib memakai foto, ikon, atau diagram berbeda (divalidasi path + SHA-256 di `build.py` & `verify_hf_episode.py`).
+- **Maksimal 1 Slide Teks Polos**: Maksimal 1 scene teks polos per episode; sisanya wajib memakai objek visual, grafik/diagram, foto 35mm, atau potongan headline/dokumen bukti.
+- **Seamless Loop**: Jeda hening akhir dipangkas tepat saat VO selesai (`tail_hold=0.0`, `duration == vo_duration`) agar video langsung loop mulus.
 - **DILARANG** menulis HTML/CSS kartu rounded (`border-radius`) bertumpuk ala PowerPoint / web dashboard.
 - **DILARANG** memasang header `FACT. | PILLAR / NUM` statis di setiap scene.
 - **DILARANG** memakai latar hex datar tanpa tekstur fisik nyata atau foto 35mm.

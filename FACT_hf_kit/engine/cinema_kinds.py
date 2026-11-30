@@ -1,14 +1,44 @@
-"""FACT v8 Cinema-Collage Editorial Shot Kinds (12 declarative kinds -> HyperFrames).
+"""FACT v8 Cinema-Collage Editorial Shot Kinds (14 declarative kinds -> HyperFrames).
 
 Built from boutique After Effects cinema-collage grammar:
   - ZERO rounded CSS UI cards, ZERO persistent dashboard headers, ZERO flat hex slides
   - Real physical surfaces (cotton paper, emerald cutting mat, vintage newspaper, museum spotlight)
   - Quiet editorial serif typography (EB Garamond) + archival typewriter + word-locked subtitles
+  - Opening 0-3s slow zoom-in + progressive VO-synced text reveal (never full static text at t=0)
+  - Collage/Polaroid anti-duplicate asset validation (distinct photo, icon, or diagram per slot)
+  - Max 1 plain-text slide per episode enforced at compile time; rich visual/evidence kinds included
+  - Seamless loop ending synchronized directly to VO completion (no dead silent tail)
   - Physical transitions between scenes (paper_wipe, zoom_in, veil, cut)
   - Global 12fps 35mm film grain overlay mounted automatically by build.py
 """
+import hashlib
 import html as H
-from typing import Callable, Dict, List, Tuple
+import re
+from pathlib import Path
+from typing import Callable, Dict, List, Optional, Tuple
+
+
+# Plain-text slide kinds (no primary photo, physical object, chart, diagram, or evidence clipping).
+# Note: `spotlight_finale` counts as plain-text ONLY when it carries no visual prop (`photo`/`icon`/`diagram`/`evidence`).
+PLAIN_TEXT_BASE_KINDS = {
+    "paper_intertitle",
+    "spotlight_intro",
+    "spotlight_contrast",
+    "words",
+    "quote_hl",
+    "verdict_split",
+    "finale",
+}
+
+
+def is_plain_text_shot(shot: dict) -> bool:
+    """Return True if this shot renders a plain-text slide without a visual object, chart, photo, or evidence document."""
+    kind = shot.get("kind", "")
+    if kind in PLAIN_TEXT_BASE_KINDS:
+        return not any(shot.get(k) for k in ("photo", "icon", "diagram", "evidence"))
+    if kind == "spotlight_finale":
+        return not any(shot.get(k) for k in ("photo", "icon", "diagram", "evidence"))
+    return False
 
 
 def _esc(text: str) -> str:
@@ -23,6 +53,14 @@ def _accent_span(text: str, accent_word: str, cls: str) -> str:
     if i0 < 0:
         return _esc(raw)
     return f'{_esc(raw[:i0])}<span class="{cls}">{_esc(raw[i0:i0+len(accent_word)])}</span>{_esc(raw[i0+len(accent_word):])}'
+
+
+def _split_words(text: str) -> List[str]:
+    return [w for w in str(text).strip().split() if w]
+
+
+def _word_clean(word: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", word.lower())
 
 
 def _transition_js(transition: str, root_wrap: str = "#tr-wrap") -> Tuple[List[str], List[str], List[tuple]]:
@@ -64,19 +102,445 @@ def _base_cinema_css(bg: str = "#0D0C0B") -> str:
     """
 
 
+# ---------------------------------------------------------------------------
+# Archival Editorial SVG Icons & Mini-Diagrams for Collage/Polaroid & Props
+# ---------------------------------------------------------------------------
+
+ARCHIVE_ICONS: Dict[str, str] = {
+    "phone": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#1E2421"/>'
+        '<rect x="116" y="20" width="108" height="170" rx="14" fill="#F2ECE0" stroke="#A62B17" stroke-width="4"/>'
+        '<rect x="128" y="38" width="84" height="122" fill="#1B3F36"/>'
+        '<path d="M150 98 L164 112 L192 80" fill="none" stroke="#9AE6D4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="170" cy="175" r="5" fill="#1A1816"/>'
+        '</svg>'
+    ),
+    "edc": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#231F1C"/>'
+        '<rect x="108" y="18" width="124" height="174" rx="10" fill="#D9D2C5" stroke="#1A1816" stroke-width="4"/>'
+        '<rect x="124" y="34" width="92" height="58" fill="#1C2C26" stroke="#1A1816" stroke-width="2"/>'
+        '<line x1="136" y1="54" x2="196" y2="54" stroke="#E87A48" stroke-width="4"/>'
+        '<line x1="136" y1="72" x2="176" y2="72" stroke="#F2ECE0" stroke-width="3"/>'
+        '<g fill="#3C352E">'
+        '<rect x="128" y="106" width="22" height="14" rx="2"/><rect x="159" y="106" width="22" height="14" rx="2"/><rect x="190" y="106" width="22" height="14" rx="2"/>'
+        '<rect x="128" y="128" width="22" height="14" rx="2"/><rect x="159" y="128" width="22" height="14" rx="2"/><rect x="190" y="128" width="22" height="14" rx="2"/>'
+        '<rect x="128" y="150" width="22" height="16" rx="2" fill="#A62B17"/><rect x="159" y="150" width="53" height="16" rx="2" fill="#1B5E4B"/>'
+        '</g></svg>'
+    ),
+    "qris": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#F4EFE4"/>'
+        '<rect x="95" y="25" width="150" height="160" fill="#FFFFFF" stroke="#1A1816" stroke-width="4"/>'
+        '<rect x="112" y="42" width="38" height="38" fill="none" stroke="#1A1816" stroke-width="7"/>'
+        '<rect x="123" y="53" width="16" height="16" fill="#1A1816"/>'
+        '<rect x="190" y="42" width="38" height="38" fill="none" stroke="#1A1816" stroke-width="7"/>'
+        '<rect x="201" y="53" width="16" height="16" fill="#1A1816"/>'
+        '<rect x="112" y="122" width="38" height="38" fill="none" stroke="#1A1816" stroke-width="7"/>'
+        '<rect x="123" y="133" width="16" height="16" fill="#1A1816"/>'
+        '<rect x="166" y="96" width="18" height="18" fill="#A62B17"/>'
+        '<rect x="192" y="102" width="16" height="16" fill="#1A1816"/>'
+        '<rect x="168" y="130" width="22" height="22" fill="#1A1816"/>'
+        '<rect x="204" y="134" width="22" height="22" fill="#A62B17"/>'
+        '</svg>'
+    ),
+    "receipt": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#1C2E26"/>'
+        '<path d="M106 20 H234 V188 L222 178 L210 188 L198 178 L186 188 L174 178 L162 188 L150 178 L138 188 L126 178 L114 188 L106 180 Z" fill="#F4EFE4" stroke="#1A1816" stroke-width="3"/>'
+        '<line x1="126" y1="50" x2="214" y2="50" stroke="#1A1816" stroke-width="5"/>'
+        '<line x1="126" y1="74" x2="196" y2="74" stroke="#5A5248" stroke-width="4"/>'
+        '<line x1="126" y1="96" x2="214" y2="96" stroke="#5A5248" stroke-width="4" stroke-dasharray="6 5"/>'
+        '<rect x="126" y="114" width="88" height="34" fill="none" stroke="#1B5E4B" stroke-width="4"/>'
+        '<path d="M150 131 L164 142 L192 121" fill="none" stroke="#1B5E4B" stroke-width="5" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "wifi": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#1A1D22"/>'
+        '<path d="M88 84 Q170 22 252 84" fill="none" stroke="#E87A48" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M114 114 Q170 68 226 114" fill="none" stroke="#F2ECE0" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M140 144 Q170 116 200 144" fill="none" stroke="#F2ECE0" stroke-width="10" stroke-linecap="round"/>'
+        '<circle cx="170" cy="168" r="11" fill="#E87A48"/>'
+        '</svg>'
+    ),
+    "router": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#212520"/>'
+        '<line x1="108" y1="42" x2="118" y2="116" stroke="#F2ECE0" stroke-width="8" stroke-linecap="round"/>'
+        '<line x1="232" y1="42" x2="222" y2="116" stroke="#F2ECE0" stroke-width="8" stroke-linecap="round"/>'
+        '<rect x="76" y="114" width="188" height="54" rx="8" fill="#F2ECE0" stroke="#1A1816" stroke-width="4"/>'
+        '<circle cx="110" cy="141" r="7" fill="#1B5E4B"/>'
+        '<circle cx="136" cy="141" r="7" fill="#1B5E4B"/>'
+        '<circle cx="162" cy="141" r="7" fill="#A62B17"/>'
+        '<rect x="200" y="134" width="44" height="14" rx="3" fill="#2B241E"/>'
+        '</svg>'
+    ),
+    "alert": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#2A1612"/>'
+        '<polygon points="170,26 258,176 82,176" fill="#F4EFE4" stroke="#A62B17" stroke-width="8" stroke-linejoin="round"/>'
+        '<line x1="170" y1="74" x2="170" y2="128" stroke="#A62B17" stroke-width="12" stroke-linecap="round"/>'
+        '<circle cx="170" cy="152" r="8" fill="#A62B17"/>'
+        '</svg>'
+    ),
+    "check": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#152B23"/>'
+        '<circle cx="170" cy="105" r="68" fill="#F4EFE4" stroke="#1B5E4B" stroke-width="8"/>'
+        '<path d="M134 106 L160 132 L210 78" fill="none" stroke="#1B5E4B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'
+        '</svg>'
+    ),
+    "clock": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#221E1A"/>'
+        '<circle cx="170" cy="105" r="68" fill="#F4EFE4" stroke="#A62B17" stroke-width="7"/>'
+        '<line x1="170" y1="105" x2="170" y2="58" stroke="#1A1816" stroke-width="8" stroke-linecap="round"/>'
+        '<line x1="170" y1="105" x2="210" y2="122" stroke="#A62B17" stroke-width="7" stroke-linecap="round"/>'
+        '<circle cx="170" cy="105" r="7" fill="#1A1816"/>'
+        '</svg>'
+    ),
+    "document": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#1D2220"/>'
+        '<path d="M104 22 H204 L236 54 V188 H104 Z" fill="#F4EFE4" stroke="#1A1816" stroke-width="4"/>'
+        '<path d="M204 22 V54 H236" fill="#DDD3BF" stroke="#1A1816" stroke-width="3"/>'
+        '<rect x="122" y="72" width="96" height="14" fill="#A62B17" opacity="0.28"/>'
+        '<line x1="124" y1="79" x2="214" y2="79" stroke="#1A1816" stroke-width="4"/>'
+        '<line x1="124" y1="108" x2="208" y2="108" stroke="#4A433B" stroke-width="4"/>'
+        '<line x1="124" y1="132" x2="188" y2="132" stroke="#4A433B" stroke-width="4"/>'
+        '<line x1="124" y1="156" x2="170" y2="156" stroke="#A62B17" stroke-width="5"/>'
+        '</svg>'
+    ),
+    "shield": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#1A2226"/>'
+        '<path d="M170 24 L238 50 V106 C238 148 206 172 170 188 C134 172 102 148 102 106 V50 Z" fill="#F4EFE4" stroke="#1B5E4B" stroke-width="7"/>'
+        '<path d="M144 106 L164 126 L202 82" fill="none" stroke="#1B5E4B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
+        '</svg>'
+    ),
+    "globe": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#192128"/>'
+        '<circle cx="170" cy="105" r="66" fill="none" stroke="#F4EFE4" stroke-width="6"/>'
+        '<ellipse cx="170" cy="105" rx="30" ry="66" fill="none" stroke="#E87A48" stroke-width="5"/>'
+        '<line x1="104" y1="105" x2="236" y2="105" stroke="#F4EFE4" stroke-width="5"/>'
+        '<line x1="116" y1="72" x2="224" y2="72" stroke="#F4EFE4" stroke-width="4"/>'
+        '<line x1="116" y1="138" x2="224" y2="138" stroke="#F4EFE4" stroke-width="4"/>'
+        '</svg>'
+    ),
+}
+
+
+ARCHIVE_DIAGRAMS: Dict[str, str] = {
+    "qris_sync": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#F4EFE4"/>'
+        '<rect x="24" y="54" width="92" height="102" fill="#1B3F36" stroke="#1A1816" stroke-width="3"/>'
+        '<path d="M52 106 L65 118 L88 90" fill="none" stroke="#9AE6D4" stroke-width="6" stroke-linecap="round"/>'
+        '<line x1="120" y1="105" x2="218" y2="105" stroke="#A62B17" stroke-width="5" stroke-dasharray="10 8"/>'
+        '<circle cx="170" cy="105" r="18" fill="#A62B17"/>'
+        '<text x="170" y="113" text-anchor="middle" fill="#FFFFFF" font-family="Space Mono, monospace" font-size="22" font-weight="700">!</text>'
+        '<rect x="224" y="54" width="92" height="102" fill="#2A2622" stroke="#A62B17" stroke-width="3"/>'
+        '<line x1="244" y1="90" x2="296" y2="90" stroke="#E87A48" stroke-width="5"/>'
+        '<line x1="244" y1="114" x2="282" y2="114" stroke="#F4EFE4" stroke-width="4"/>'
+        '</svg>'
+    ),
+    "status_check": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#1A2D25"/>'
+        '<rect x="34" y="32" width="272" height="44" fill="#F4EFE4" stroke="#1A1816" stroke-width="3"/>'
+        '<rect x="48" y="47" width="124" height="14" fill="#1A1816"/>'
+        '<rect x="246" y="42" width="44" height="24" fill="#A62B17"/>'
+        '<rect x="34" y="88" width="272" height="44" fill="#F4EFE4" stroke="#1B5E4B" stroke-width="4"/>'
+        '<rect x="48" y="103" width="150" height="14" fill="#1B5E4B"/>'
+        '<path d="M254 110 L264 120 L282 100" fill="none" stroke="#1B5E4B" stroke-width="6" stroke-linecap="round"/>'
+        '<rect x="34" y="144" width="272" height="36" fill="#2C2723" opacity="0.65"/>'
+        '</svg>'
+    ),
+    "receipt_print": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#231F1B"/>'
+        '<rect x="64" y="128" width="212" height="58" rx="6" fill="#46403A" stroke="#1A1816" stroke-width="4"/>'
+        '<rect x="92" y="142" width="156" height="10" fill="#141210"/>'
+        '<rect x="108" y="24" width="124" height="122" fill="#F4EFE4" stroke="#1A1816" stroke-width="3"/>'
+        '<line x1="126" y1="52" x2="214" y2="52" stroke="#1A1816" stroke-width="5"/>'
+        '<line x1="126" y1="74" x2="196" y2="74" stroke="#5A5248" stroke-width="4"/>'
+        '<rect x="126" y="92" width="88" height="34" fill="#1B5E4B"/>'
+        '<path d="M150 109 L164 120 L190 99" fill="none" stroke="#F4EFE4" stroke-width="5" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "signal_bars": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#18201E"/>'
+        '<rect x="58" y="138" width="34" height="40" fill="#1B8F6A"/>'
+        '<rect x="108" y="110" width="34" height="68" fill="#1B8F6A"/>'
+        '<rect x="158" y="78" width="34" height="100" fill="#1B8F6A"/>'
+        '<rect x="208" y="42" width="34" height="136" fill="#1B8F6A"/>'
+        '<circle cx="278" cy="64" r="24" fill="none" stroke="#E87A48" stroke-width="6" stroke-dasharray="14 8"/>'
+        '</svg>'
+    ),
+    "bottleneck": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#F4EFE4"/>'
+        '<rect x="22" y="70" width="76" height="70" fill="#1B5E4B"/>'
+        '<line x1="98" y1="105" x2="146" y2="105" stroke="#1B5E4B" stroke-width="10"/>'
+        '<rect x="146" y="70" width="56" height="70" fill="#1A1816"/>'
+        '<line x1="202" y1="105" x2="246" y2="105" stroke="#A62B17" stroke-width="6" stroke-dasharray="8 7"/>'
+        '<path d="M214 86 L234 124 M234 86 L214 124" stroke="#A62B17" stroke-width="7" stroke-linecap="round"/>'
+        '<rect x="246" y="70" width="72" height="70" fill="#A62B17" opacity="0.25" stroke="#A62B17" stroke-width="4"/>'
+        '</svg>'
+    ),
+    "bar_compare": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#F4EFE4"/>'
+        '<line x1="42" y1="170" x2="300" y2="170" stroke="#1A1816" stroke-width="4"/>'
+        '<rect x="74" y="42" width="74" height="128" fill="#A62B17"/>'
+        '<rect x="192" y="114" width="74" height="56" fill="#1A1816"/>'
+        '</svg>'
+    ),
+    "flow_steps": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#1E1C1A"/>'
+        '<rect x="24" y="76" width="72" height="58" fill="#F4EFE4"/>'
+        '<rect x="134" y="76" width="72" height="58" fill="#E87A48"/>'
+        '<rect x="244" y="76" width="72" height="58" fill="#1B5E4B"/>'
+        '<path d="M98 105 H128 M208 105 H238" stroke="#F4EFE4" stroke-width="6" stroke-linecap="round"/>'
+        '</svg>'
+    ),
+    "price_spike": (
+        '<svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">'
+        '<rect width="340" height="210" fill="#18191D"/>'
+        '<polyline points="32,162 96,154 148,130 198,64 246,42 304,142" fill="none" stroke="#E87A48" stroke-width="8" stroke-linejoin="round"/>'
+        '<circle cx="246" cy="42" r="9" fill="#A62B17" stroke="#F4EFE4" stroke-width="3"/>'
+        '</svg>'
+    ),
+}
+
+
+def _file_sha256(path: Path) -> Optional[str]:
+    if not path.exists() or not path.is_file():
+        return None
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def normalize_collage_slots(s: dict, kind_name: str, expected_count: Optional[int] = None) -> List[dict]:
+    """Normalize slot definitions for collage/Polaroid shots and forbid single shared `photo` reuse.
+
+    Supported formats:
+      - `slots=[{"label": ..., "photo": ...}, {"label": ..., "icon": ...}, {"label": ..., "diagram": ...}, ...]`
+      - `clippings=[{"label": ..., "photo"|"icon"|"diagram"|"svg": ...}, ...]`
+      - `clippings=["LBL1", "LBL2", ...]` + `photos=["assets/images/a.jpg", "icon:edc", "diagram:qris_sync", ...]`
+      - For `gallery_strip`: `top_items=[{"tag": ..., "photo"|"icon"|"diagram": ...}]` + `bot_items=[...]`
+        OR `photos=[...]` + `top_tags=[...]` + `bot_tags=[...]`
+    """
+    if kind_name == "gallery_strip":
+        if "top_items" in s or "bot_items" in s:
+            top_items = list(s.get("top_items", []))
+            bot_items = list(s.get("bot_items", []))
+            raw_slots = [dict(item, _row="top") for item in top_items] + [dict(item, _row="bot") for item in bot_items]
+        else:
+            top_tags = list(s.get("top_tags", ["#01", "#04", "#07", "#10"]))
+            bot_tags = list(s.get("bot_tags", ["#06", "#09", "#12", "#15"]))
+            all_tags = [(t, "top") for t in top_tags] + [(t, "bot") for t in bot_tags]
+            photos = s.get("photos") or s.get("assets")
+            if not photos:
+                if "photo" in s:
+                    raise ValueError(
+                        "gallery_strip: anti-aset kembar violation — single shared `photo` is forbidden across multiple frames. "
+                        "Provide distinct per-slot `top_items`/`bot_items` or `photos` list (photo path, `icon:<name>`, or `diagram:<name>`)."
+                    )
+                raise ValueError("gallery_strip requires `top_items`/`bot_items` or `photos` with unique visual assets per frame.")
+            if len(photos) < len(all_tags):
+                raise ValueError(
+                    f"gallery_strip: need {len(all_tags)} distinct assets in `photos`, got {len(photos)}."
+                )
+            raw_slots = []
+            for (tag, row), spec in zip(all_tags, photos):
+                slot = _parse_asset_spec(spec)
+                slot["tag"] = tag
+                slot["_row"] = row
+                raw_slots.append(slot)
+        return raw_slots
+
+    # newspaper_collage
+    if "slots" in s:
+        raw_slots = [dict(item) for item in s["slots"]]
+    elif "clippings" in s and s["clippings"] and isinstance(s["clippings"][0], dict):
+        raw_slots = [dict(item) for item in s["clippings"]]
+    else:
+        labels = list(s.get("clippings", ["ITEM 01", "ITEM 02", "ITEM 03", "ITEM 04"]))[:4]
+        photos = s.get("photos") or s.get("assets")
+        if not photos:
+            if "photo" in s:
+                raise ValueError(
+                    "newspaper_collage: anti-aset kembar violation — single shared `photo` is forbidden across Polaroid slots. "
+                    "Pass distinct assets per slot via `clippings=[{\"label\": ..., \"photo\"|\"icon\"|\"diagram\": ...}]` or `photos=[...]`."
+                )
+            raise ValueError("newspaper_collage requires distinct per-slot visual assets (`clippings` dicts, `slots`, or `photos` list).")
+        if len(photos) < len(labels):
+            raise ValueError(
+                f"newspaper_collage: need {len(labels)} distinct assets for {len(labels)} Polaroid slots, got {len(photos)}."
+            )
+        raw_slots = []
+        for lbl, spec in zip(labels, photos):
+            slot = _parse_asset_spec(spec)
+            slot["label"] = lbl
+            raw_slots.append(slot)
+
+    if expected_count is not None:
+        raw_slots = raw_slots[:expected_count]
+    return raw_slots
+
+
+def _parse_asset_spec(spec) -> dict:
+    if isinstance(spec, dict):
+        return dict(spec)
+    raw = str(spec).strip()
+    if raw.startswith("icon:"):
+        return {"icon": raw.split(":", 1)[1].strip()}
+    if raw.startswith("diagram:"):
+        return {"diagram": raw.split(":", 1)[1].strip()}
+    return {"photo": raw}
+
+
+def validate_unique_collage_slots(slots: List[dict], kind_name: str, ep_dir: Optional[Path] = None) -> List[str]:
+    """Validate every slot in a collage/Polaroid scene uses a unique photo, icon, or diagram.
+
+    Returns list of canonical asset keys if valid; raises ValueError on any duplicate or missing visual.
+    """
+    seen_keys: Dict[str, int] = {}
+    seen_hashes: Dict[str, Tuple[int, str]] = {}
+    asset_keys: List[str] = []
+
+    for i, slot in enumerate(slots):
+        if slot.get("photo"):
+            norm_path = str(slot["photo"]).strip().replace("\\", "/")
+            key = f"photo:{norm_path}"
+            if ep_dir is not None:
+                digest = _file_sha256((ep_dir / norm_path).resolve())
+                if digest:
+                    if digest in seen_hashes:
+                        prev_i, prev_path = seen_hashes[digest]
+                        raise ValueError(
+                            f"{kind_name}: anti-aset kembar violation — slot #{i + 1} ({norm_path}) has identical image bytes "
+                            f"to slot #{prev_i + 1} ({prev_path}). Every collage/Polaroid slot must use a different photo, icon, or diagram."
+                        )
+                    seen_hashes[digest] = (i, norm_path)
+        elif slot.get("icon"):
+            name = str(slot["icon"]).strip().lower()
+            if name not in ARCHIVE_ICONS:
+                raise ValueError(f"{kind_name}: unknown icon {name!r}. Valid icons: {sorted(ARCHIVE_ICONS)}")
+            key = f"icon:{name}"
+        elif slot.get("diagram"):
+            name = str(slot["diagram"]).strip().lower()
+            if name not in ARCHIVE_DIAGRAMS:
+                raise ValueError(f"{kind_name}: unknown diagram {name!r}. Valid diagrams: {sorted(ARCHIVE_DIAGRAMS)}")
+            key = f"diagram:{name}"
+        elif slot.get("svg"):
+            digest = hashlib.sha256(str(slot["svg"]).encode("utf-8")).hexdigest()[:16]
+            key = f"svg:{digest}"
+        else:
+            raise ValueError(
+                f"{kind_name}: slot #{i + 1} missing visual asset (`photo`, `icon`, `diagram`, or `svg`)."
+            )
+
+        if key in seen_keys:
+            prev_i = seen_keys[key]
+            raise ValueError(
+                f"{kind_name}: anti-aset kembar violation — slot #{i + 1} duplicates slot #{prev_i + 1} ({key}). "
+                f"Each Polaroid/collage slot MUST use a different photo, icon, or diagram."
+            )
+        seen_keys[key] = i
+        asset_keys.append(key)
+
+    return asset_keys
+
+
+def _render_slot_visual_html(slot: dict, css_cls: str, crop: str = "50% 50%") -> str:
+    if slot.get("photo"):
+        pos = slot.get("object_position", crop)
+        return f'<img class="{css_cls}" src="{_esc(slot["photo"])}" style="object-position:{_esc(pos)}" alt="" />'
+    if slot.get("icon"):
+        svg = ARCHIVE_ICONS[str(slot["icon"]).strip().lower()]
+        return f'<div class="{css_cls} slot-svg">{svg}</div>'
+    if slot.get("diagram"):
+        svg = ARCHIVE_DIAGRAMS[str(slot["diagram"]).strip().lower()]
+        return f'<div class="{css_cls} slot-svg">{svg}</div>'
+    return f'<div class="{css_cls} slot-svg">{slot["svg"]}</div>'
+
+
+# ---------------------------------------------------------------------------
+# Shot Kinds
+# ---------------------------------------------------------------------------
+
+
 def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
-    """Full-bleed 35mm documentary photo + instant Frame-0 italic serif title + swapping whisper subtitles."""
+    """Full-bleed 35mm photo with continuous slow zoom-in + progressive VO-rhythmic text reveal (never full at t=0)."""
     photo = s["photo"]
     pos = s.get("object_position", "50% 56%")
     whisper = s.get("whisper", "")
     hero = s["hero"]
     hero_color = s.get("hero_color", "#E35D36")
-    hero_size = s.get("hero_size", 112)
-    underline_at = W(s.get("underline_at"), min(d * 0.45, 2.1)) if s.get("underline_at") is not None else None
+    hero_size = s.get("hero_size", 102)
+    underline_at = W(s.get("underline_at"), min(d * 0.52, 2.2)) if s.get("underline_at") is not None else None
     subtitles = s.get("subtitles", [])
 
+    whisper_words = _split_words(whisper)
+    hero_words = _split_words(hero)
+
+    # Determine progressive VO-locked reveal times for whisper and hero words (strictly > 0.0s so text is NOT full at t=0)
+    whisper_start = max(0.08, W(s.get("whisper_at"), 0.10)) if whisper_words else 0.08
+
+    # Try locking hero start to explicit hero_at OR first meaningful word of hero in VO
+    hero_default = min(max(whisper_start + max(len(whisper_words), 1) * 0.24, 0.95), max(d - 1.55, 0.45)) if whisper_words else 0.14
+    if s.get("hero_at") is not None:
+        hero_start = W(s.get("hero_at"), hero_default)
+    else:
+        first_hw = next((w for w in hero_words if len(_word_clean(w)) >= 3), hero_words[0] if hero_words else None)
+        hero_start = W(first_hw, hero_default) if first_hw else hero_default
+    hero_start = max(0.12, min(hero_start, max(d - 1.45, 0.28)))
+
+    whisper_times: List[float] = []
+    if whisper_words:
+        max_w_end = max(hero_start - 0.14, whisper_start + 0.16)
+        step_w = (max_w_end - whisper_start) / max(len(whisper_words), 1)
+        prev_t = whisper_start - 0.12
+        for i, word in enumerate(whisper_words):
+            fallback_t = whisper_start + i * min(max(step_w, 0.12), 0.28)
+            wt = W(word, fallback_t) if len(_word_clean(word)) >= 3 else fallback_t
+            if wt <= prev_t + 0.05 or wt > max_w_end + 0.08:
+                wt = max(prev_t + 0.12, fallback_t)
+            wt = round(min(max(wt, 0.08), max_w_end), 3)
+            whisper_times.append(wt)
+            prev_t = wt
+        if hero_start <= whisper_times[-1] + 0.10:
+            hero_start = round(min(whisper_times[-1] + 0.18, max(d - 1.35, 0.35)), 3)
+
+    hero_times: List[float] = []
+    if hero_words:
+        # Finish all hero words early enough that full hero line has comfortable readability hold
+        max_h_end = max(hero_start + 0.18, min(d - 1.15, hero_start + max(len(hero_words) - 1, 1) * 0.26))
+        step_h = (max_h_end - hero_start) / max(len(hero_words), 1)
+        prev_t = hero_start - 0.12
+        for i, word in enumerate(hero_words):
+            fallback_t = hero_start + i * min(max(step_h, 0.12), 0.26)
+            ht = W(word, fallback_t) if (i > 0 and len(_word_clean(word)) >= 3) else fallback_t
+            if i == 0:
+                ht = hero_start
+            elif ht <= prev_t + 0.05 or ht > max_h_end + 0.10:
+                ht = max(prev_t + 0.12, fallback_t)
+            ht = round(min(max(ht, 0.12), max_h_end), 3)
+            hero_times.append(ht)
+            prev_t = ht
+
     css = f"""
-    .ch-photo {{ object-position: {pos}; }}
+    .ch-photo {{ object-position: {pos}; transform-origin: 50% 50%; }}
     .ch-scrim {{
       position: absolute; inset: 0;
       background:
@@ -90,68 +554,91 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
           rgba(12,10,9,0.97) 100%);
     }}
     .ch-head {{
-      position: absolute; top: 274px; left: 96px; width: 888px;
-      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      position: absolute; top: 310px; left: 96px; width: 820px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
     }}
     .ch-whisper {{
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 500;
-      font-size: 48px; color: #EFE7D8; text-shadow: 0 4px 20px rgba(0,0,0,0.90);
+      font-size: 48px; line-height: 1.15; color: #EFE7D8; text-shadow: 0 4px 20px rgba(0,0,0,0.90);
     }}
     .ch-hero {{
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
-      font-size: {hero_size}px; line-height: 0.98; letter-spacing: -0.02em;
+      font-size: {hero_size}px; line-height: 1.0; letter-spacing: -0.02em;
       color: {hero_color}; text-shadow: 0 8px 34px rgba(0,0,0,0.92);
     }}
-    .ch-ink {{ display: block; width: 500px; height: 22px; margin-top: 4px; overflow: visible; }}
+    .ch-tok {{ display: inline-block; }}
+    .ch-ink {{ display: block; width: 480px; height: 22px; margin-top: 4px; overflow: visible; }}
     .ch-sub-wrap {{
-      position: absolute; top: 1120px; left: 96px; width: 888px; text-align: center;
+      position: absolute; top: 1200px; left: 96px; width: 820px; text-align: center;
     }}
     .ch-sub {{
-      position: absolute; top: 0; left: 0; width: 888px; text-align: center;
+      position: absolute; top: 0; left: 0; width: 820px; text-align: center;
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 600;
-      font-size: 54px; line-height: 1.14; color: #FFFFFF;
+      font-size: 52px; line-height: 1.14; color: #FFFFFF;
       text-shadow: 0 4px 24px rgba(0,0,0,0.96), 0 1px 6px rgba(0,0,0,0.96);
     }}
     """
 
+    whisper_html = " ".join(f'<span id="ch-ww-{i}" class="ch-tok">{_esc(w)}</span>' for i, w in enumerate(whisper_words))
+    hero_html = " ".join(f'<span id="ch-hw-{i}" class="ch-tok">{_esc(w)}</span>' for i, w in enumerate(hero_words))
+
     ul_html = ""
     if underline_at is not None:
         ul_html = (
-            '<svg class="ch-ink" viewBox="0 0 500 22" data-layout-ignore>'
-            f'<path id="ch-ink-path" d="M 10 14 Q 165 5, 330 13 T 490 9" fill="none" stroke="{hero_color}" stroke-width="4.5" stroke-linecap="round" />'
+            '<svg class="ch-ink" viewBox="0 0 480 22" data-layout-ignore>'
+            f'<path id="ch-ink-path" d="M 10 14 Q 160 5, 320 13 T 470 9" fill="none" stroke="{hero_color}" stroke-width="4.5" stroke-linecap="round" />'
             "</svg>"
         )
 
     sub_divs = [f'<div id="ch-sub-{q}" class="ch-sub">{_esc(txt)}</div>' for q, (txt, _) in enumerate(subtitles)]
 
     body = f"""
-    <div id="tr-wrap" class="tr-wrap">
+    <div id="tr-wrap" class="tr-wrap" data-hook-progressive="true">
       <img id="ch-photo" class="full-img ch-photo" src="{_esc(photo)}" alt="" data-layout-ignore />
       <div class="ch-scrim" data-layout-ignore></div>
       <div class="ch-head">
-        {f'<div class="ch-whisper">{_esc(whisper)}</div>' if whisper else ''}
-        <div class="ch-hero">{_esc(hero)}</div>
+        {f'<div id="ch-whisper" class="ch-whisper">{whisper_html}</div>' if whisper_words else ''}
+        <div id="ch-hero" class="ch-hero">{hero_html}</div>
         {ul_html}
       </div>
       <div class="ch-sub-wrap">{"".join(sub_divs)}</div>
     </div>
     """
 
-    setup = ['gsap.set("#ch-photo", { scale: 1.11, y: 12 });']
-    tl = [f'tl.fromTo("#ch-photo", {{ scale: 1.11, y: 12 }}, {{ scale: 1.0, y: 0, duration: {max(d - 0.04, 0.5):.2f}, ease: "power1.out" }}, 0.0);']
+    # Continuous slow zoom-in on opening visual across seconds 0-3 and full hook duration
+    zoom_end = float(s.get("zoom_end", 1.12))
+    setup = ['gsap.set("#ch-photo", { scale: 1.0, y: 0 });']
+    tl = [
+        f'tl.fromTo("#ch-photo", {{ scale: 1.0, y: 0 }}, {{ scale: {zoom_end:.3f}, y: -14, duration: {max(d - 0.04, 0.5):.2f}, ease: "none" }}, 0.0);'
+    ]
     sfx = []
 
+    for i, wt in enumerate(whisper_times):
+        setup.append(f'gsap.set("#ch-ww-{i}", {{ opacity: 0, y: 14 }});')
+        tl.append(f'tl.fromTo("#ch-ww-{i}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }}, {wt:.3f});')
+    if whisper_times:
+        sfx.append((whisper_times[0], "click", 0.14, "hook whisper start"))
+
+    for i, ht in enumerate(hero_times):
+        setup.append(f'gsap.set("#ch-hw-{i}", {{ opacity: 0, y: 18 }});')
+        tl.append(f'tl.fromTo("#ch-hw-{i}", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {ht:.3f});')
+    if hero_times:
+        sfx.append((hero_times[0], "thud", 0.20, "hook hero punch"))
+
     if underline_at is not None:
-        setup.append('gsap.set("#ch-ink-path", { strokeDasharray: 500, strokeDashoffset: 500 });')
-        tl.append(f'tl.fromTo("#ch-ink-path", {{ strokeDashoffset: 500 }}, {{ strokeDashoffset: 0, duration: 0.42, ease: "power2.out" }}, {underline_at:.2f});')
-        sfx.append((underline_at, "brush", 0.20, "hook ink stroke"))
+        ul_t = max(underline_at, hero_times[-1] + 0.08) if hero_times else underline_at
+        ul_t = min(ul_t, max(d - 0.50, 0.20))
+        setup.append('gsap.set("#ch-ink-path", { strokeDasharray: 480, strokeDashoffset: 480 });')
+        tl.append(f'tl.fromTo("#ch-ink-path", {{ strokeDashoffset: 480 }}, {{ strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }}, {ul_t:.3f});')
+        sfx.append((ul_t, "brush", 0.20, "hook ink stroke"))
 
     for q, (_, cue) in enumerate(subtitles):
-        at = W(cue, 0.4 + q * 1.4)
+        at = W(cue, min(max((hero_times[-1] if hero_times else 1.2) + 0.65, 1.4 + q * 1.2), max(d - 1.50, 0.5)))
+        at = min(at, max(d - 1.35, 0.35))
         setup.append(f'gsap.set("#ch-sub-{q}", {{ opacity: 0, y: 16 }});')
         if q > 0:
-            tl.append(f'tl.to("#ch-sub-{q - 1}", {{ opacity: 0, y: -10, duration: 0.14, ease: "power2.in" }}, {max(at - 0.16, 0.05):.2f});')
-        tl.append(f'tl.fromTo("#ch-sub-{q}", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }}, {at:.2f});')
+            tl.append(f'tl.to("#ch-sub-{q - 1}", {{ opacity: 0, y: -10, duration: 0.14, ease: "power2.in" }}, {max(at - 0.16, 0.05):.3f});')
+        tl.append(f'tl.fromTo("#ch-sub-{q}", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, {at:.3f});')
         sfx.append((at, "click", 0.16, f"subtitle {q}"))
 
     return _base_cinema_css("#0D0C0B") + css, body, setup, tl, sfx
@@ -167,7 +654,7 @@ def kind_paper_intertitle(s: dict, d: float, W: Callable, idx: int):
 
     css = """
     .pi-center {
-      position: absolute; top: 610px; left: 100px; width: 880px;
+      position: absolute; top: 610px; left: 100px; width: 820px;
       text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
     }
     .pi-l1 {
@@ -177,7 +664,7 @@ def kind_paper_intertitle(s: dict, d: float, W: Callable, idx: int):
     .pi-l1 .ch { opacity: 0; }
     .pi-l2 {
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
-      font-size: 86px; line-height: 1.04; color: #A62B17;
+      font-size: 84px; line-height: 1.04; color: #A62B17;
     }
     .pi-stroke { display: block; width: 320px; height: 20px; overflow: visible; }
     """
@@ -185,7 +672,7 @@ def kind_paper_intertitle(s: dict, d: float, W: Callable, idx: int):
     l1_html = "".join(f'<span class="ch">{_esc(c)}</span>' for c in line1) if (typewriter and line1) else _esc(line1)
 
     body = f"""
-    <div id="tr-wrap" class="tr-wrap">
+    <div id="tr-wrap" class="tr-wrap" data-plain-text="true">
       <img id="pi-paper" class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
       <div class="pi-center">
         {f'<div id="pi-l1" class="pi-l1">{l1_html}</div>' if line1 else ''}
@@ -234,7 +721,7 @@ def kind_spotlight_intro(s: dict, d: float, W: Callable, idx: int):
       background: radial-gradient(ellipse 76% 52% at 50% 42%, rgba(12,10,8,0.58) 0%, rgba(12,10,8,0.22) 100%);
     }
     .si-center {
-      position: absolute; top: 570px; left: 100px; width: 880px;
+      position: absolute; top: 570px; left: 100px; width: 820px;
       text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;
     }
     .si-lead {
@@ -243,7 +730,7 @@ def kind_spotlight_intro(s: dict, d: float, W: Callable, idx: int):
     }
     .si-hero {
       font-family: "EB Garamond", serif; font-weight: 700;
-      font-size: 102px; line-height: 1.0; color: #FFFFFF;
+      font-size: 98px; line-height: 1.0; color: #FFFFFF;
       text-shadow: 0 8px 34px rgba(0,0,0,0.94);
     }
     .si-em { font-style: italic; color: #FF8E5E; }
@@ -255,7 +742,7 @@ def kind_spotlight_intro(s: dict, d: float, W: Callable, idx: int):
     """
 
     body = f"""
-    <div id="tr-wrap" class="tr-wrap">
+    <div id="tr-wrap" class="tr-wrap" data-plain-text="true">
       <img id="si-bg" class="full-img" src="assets/textures/dark-spotlight.jpg" alt="" data-layout-ignore />
       <div class="si-veil" data-layout-ignore></div>
       <div class="si-center">
@@ -291,7 +778,7 @@ def kind_phone_desk(s: dict, d: float, W: Callable, idx: int):
     parts = s.get("number_parts", [])
     note = s.get("note", "")
     stamp = s.get("stamp", "")
-    stamp_at = W(s.get("stamp_at"), d * 0.72) if stamp else None
+    stamp_at = W(s.get("stamp_at"), d * 0.65) if stamp else None
     transition = s.get("transition", "zoom_in")
 
     css = """
@@ -301,7 +788,7 @@ def kind_phone_desk(s: dict, d: float, W: Callable, idx: int):
       background: radial-gradient(ellipse 72% 58% at 50% 42%, rgba(16,13,10,0.22) 0%, rgba(10,9,8,0.78) 100%);
     }
     .pd-phone {
-      position: absolute; top: 274px; left: 160px; width: 760px; height: 840px;
+      position: absolute; top: 280px; left: 150px; width: 740px; height: 820px;
       border-radius: 44px; padding: 18px;
       background: linear-gradient(145deg, #2C2A28 0%, #151413 100%);
       box-shadow: 0 38px 76px rgba(0,0,0,0.72), 0 10px 24px rgba(0,0,0,0.48);
@@ -323,26 +810,26 @@ def kind_phone_desk(s: dict, d: float, W: Callable, idx: int):
       font-family: "EB Garamond", serif; font-weight: 700; font-size: 56px; line-height: 1.05; color: #FFFFFF;
     }
     .pd-body {
-      flex: 1; padding: 48px 38px;
-      display: flex; flex-direction: column; justify-content: center; gap: 26px;
+      flex: 1; padding: 44px 38px;
+      display: flex; flex-direction: column; justify-content: center; gap: 24px;
     }
     .pd-label {
       font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700;
       letter-spacing: 0.05em; color: #544C43;
     }
     .pd-num-row {
-      font-family: "Space Mono", monospace; font-size: 70px; font-weight: 700;
-      letter-spacing: -0.02em; line-height: 1.08; color: #1A1816; white-space: nowrap;
+      font-family: "Space Mono", monospace; font-size: 62px; font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.12; color: #1A1816;
     }
     .pd-note {
-      margin-top: 14px; padding-top: 22px; border-top: 2px dashed rgba(26,24,22,0.22);
-      font-family: "EB Garamond", serif; font-style: italic; font-size: 44px; color: #3C352E;
+      margin-top: 12px; padding-top: 20px; border-top: 2px dashed rgba(26,24,22,0.22);
+      font-family: "EB Garamond", serif; font-style: italic; font-size: 42px; color: #3C352E;
     }
     .pd-stamp {
-      position: absolute; top: 1146px; left: 260px;
-      padding: 16px 34px; border: 5px solid #C4380B; border-radius: 6px;
+      position: absolute; top: 1132px; left: 210px;
+      padding: 16px 32px; border: 5px solid #C4380B; border-radius: 6px;
       background: rgba(244, 239, 228, 0.94);
-      font-family: "Space Mono", monospace; font-size: 34px; font-weight: 700;
+      font-family: "Space Mono", monospace; font-size: 32px; font-weight: 700;
       letter-spacing: 0.05em; color: #9B1E11;
       box-shadow: 0 18px 36px rgba(0,0,0,0.48);
     }
@@ -383,15 +870,15 @@ def kind_phone_desk(s: dict, d: float, W: Callable, idx: int):
 
     last_t = 0.20
     for q, (_, cue) in enumerate(parts):
-        at = max(W(cue, last_t + 0.8), last_t + 0.15)
-        at = min(at, max(d - 0.50, 0.15))
+        at = max(W(cue, last_t + 0.65), last_t + 0.15)
+        at = min(at, max(d - 0.85, 0.15))
         last_t = at
         setup.append(f'gsap.set("#pd-p-{q}", {{ opacity: 0 }});')
         tl.append(f'tl.fromTo("#pd-p-{q}", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.18, ease: "steps(3)" }}, {at:.2f});')
         sfx.append((at, "click", 0.20, f"digit group {q}"))
 
     if stamp:
-        st_t = min(max(stamp_at, last_t + 0.20), max(d - 1.25, 0.40))
+        st_t = min(max(stamp_at, last_t + 0.20), max(d - 1.10, 0.40))
         setup.append('gsap.set("#pd-stamp", { opacity: 0, scale: 1.22, rotation: -5.0 });')
         tl.append(f'tl.fromTo("#pd-stamp", {{ opacity: 0, scale: 1.22, rotation: -5.0 }}, {{ opacity: 1, scale: 1.0, rotation: -1.8, duration: 0.26, ease: "steps(4)" }}, {st_t:.2f});')
         sfx.append((st_t, "stamp", 0.26, "desk stamp hit"))
@@ -401,43 +888,43 @@ def kind_phone_desk(s: dict, d: float, W: Callable, idx: int):
 
 def kind_cutting_mat_dossier(s: dict, d: float, W: Callable, idx: int):
     """Emerald cutting mat + deckle archival ledger sheet + crimson acetate band + 2.5D push-in + rubber stamp."""
-    hero_pct = s["hero"]          # e.g. "30%"
-    hero_label = s["hero_label"]  # e.g. "ASUMSI BOCOR"
+    hero_pct = s["hero"]
+    hero_label = s["hero_label"]
     base_line = s.get("base_line", "")
     stamp_num = s.get("stamp_num", "")
     stamp_sub = s.get("stamp_sub", "")
     sweep_at = W(s.get("sweep_at"), 0.26)
-    base_at = W(s.get("base_at"), min(sweep_at + 0.72, d * 0.40))
-    stamp_at = W(s.get("stamp_at"), min(d * 0.58, max(d - 1.6, 0.8))) if stamp_num else None
+    base_at = W(s.get("base_at"), min(sweep_at + 0.65, d * 0.38))
+    stamp_at = W(s.get("stamp_at"), min(d * 0.56, max(d - 1.4, 0.75))) if stamp_num else None
     transition = s.get("transition", "paper_wipe")
 
     css = """
     .cd-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
     .cd-sheet {
-      position: absolute; top: 256px; left: 192px; width: 696px; height: 922px;
+      position: absolute; top: 264px; left: 168px; width: 696px; height: 916px;
       box-shadow: 0 34px 68px rgba(0,0,0,0.62), 0 8px 20px rgba(0,0,0,0.38);
     }
-    .cd-sheet-img { position: absolute; inset: 0; width: 696px; height: 922px; object-fit: fill; display: block; }
+    .cd-sheet-img { position: absolute; inset: 0; width: 696px; height: 916px; object-fit: fill; display: block; }
     .cd-acetate {
       position: absolute; top: 146px; left: 0; width: 696px; height: 276px;
       background: linear-gradient(180deg, rgba(186,36,20,0.34) 0%, rgba(186,36,20,0.24) 100%);
       border-top: 3px solid rgba(186,36,20,0.85);
       border-bottom: 3px solid rgba(186,36,20,0.85);
     }
-    .cd-top { position: absolute; top: 176px; left: 62px; width: 572px; display: flex; flex-direction: column; gap: 6px; }
-    .cd-pct { font-family: "EB Garamond", serif; font-weight: 700; font-size: 112px; line-height: 0.94; color: #8E1B0E; }
+    .cd-top { position: absolute; top: 176px; left: 58px; width: 580px; display: flex; flex-direction: column; gap: 6px; }
+    .cd-pct { font-family: "EB Garamond", serif; font-weight: 700; font-size: 106px; line-height: 0.94; color: #8E1B0E; }
     .cd-lbl { font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #2B241E; }
     .cd-base {
-      position: absolute; top: 472px; left: 62px; width: 572px;
+      position: absolute; top: 468px; left: 58px; width: 580px;
       font-family: "EB Garamond", serif; font-style: italic; font-size: 42px; line-height: 1.2; color: #2D2722;
     }
     .cd-stamp {
-      position: absolute; top: 616px; left: 56px;
-      padding: 18px 30px; border: 5px solid #9B1E11; border-radius: 6px;
-      background: rgba(246,239,224,0.86);
+      position: absolute; top: 616px; left: 52px; max-width: 590px;
+      padding: 18px 28px; border: 5px solid #9B1E11; border-radius: 6px;
+      background: rgba(246,239,224,0.88);
     }
-    .cd-snum { font-family: "EB Garamond", serif; font-weight: 700; font-size: 74px; line-height: 0.98; color: #9B1E11; }
-    .cd-ssub { font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.05em; color: #9B1E11; margin-top: 6px; }
+    .cd-snum { font-family: "EB Garamond", serif; font-weight: 700; font-size: 68px; line-height: 0.98; color: #9B1E11; }
+    .cd-ssub { font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; letter-spacing: 0.04em; color: #9B1E11; margin-top: 6px; }
     """
 
     body = f"""
@@ -479,10 +966,10 @@ def kind_cutting_mat_dossier(s: dict, d: float, W: Callable, idx: int):
         tl.append(f'tl.fromTo("#cd-base", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }}, {base_at:.2f});')
 
     if stamp_num:
-        st_t = min(max(stamp_at, sweep_at + 0.8), max(d - 1.5, 0.8))
+        st_t = min(max(stamp_at, sweep_at + 0.65), max(d - 1.35, 0.70))
         setup.append('gsap.set("#cd-stamp", { opacity: 0, scale: 1.24, rotation: -5.5 });')
-        tl.append(f'tl.to("#cd-cam", {{ scale: 1.14, y: -96, rotation: 0.8, duration: {max(d - st_t + 0.2, 0.8):.2f}, ease: "power2.out" }}, {max(st_t - 0.30, 0.3):.2f});')
-        tl.append(f'tl.fromTo("#cd-stamp", {{ opacity: 0, scale: 1.24, rotation: -5.5 }}, {{ opacity: 1, scale: 1.0, rotation: -2.2, duration: 0.26, ease: "steps(4)" }}, {st_t:.2f});')
+        tl.append(f'tl.to("#cd-cam", {{ scale: 1.10, y: -64, rotation: 0.6, duration: {max(d - st_t + 0.15, 0.7):.2f}, ease: "power2.out" }}, {max(st_t - 0.25, 0.25):.2f});')
+        tl.append(f'tl.fromTo("#cd-stamp", {{ opacity: 0, scale: 1.24, rotation: -5.5 }}, {{ opacity: 1, scale: 1.0, rotation: -2.0, duration: 0.26, ease: "steps(4)" }}, {st_t:.2f});')
         sfx.append((st_t, "stamp", 0.28, "dossier rubber stamp"))
 
     return _base_cinema_css("#173428") + css, body, setup, tl, sfx
@@ -493,33 +980,33 @@ def kind_cutting_mat_compare(s: dict, d: float, W: Callable, idx: int):
     title = s.get("title", "PERTANYAAN / HARI")
     rows = s["rows"]
     stamp = s.get("stamp", "")
-    stamp_at = W(s.get("stamp_at"), d * 0.72) if stamp else None
+    stamp_at = W(s.get("stamp_at"), d * 0.68) if stamp else None
     source = s.get("source", "")
     transition = s.get("transition", "paper_wipe")
 
     css = """
     .cm-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
     .cm-sheet {
-      position: absolute; top: 236px; left: 162px; width: 756px; height: 970px;
+      position: absolute; top: 248px; left: 148px; width: 744px; height: 956px;
       box-shadow: 0 36px 72px rgba(0,0,0,0.64), 0 8px 22px rgba(0,0,0,0.40);
     }
-    .cm-sheet-img { position: absolute; inset: 0; width: 756px; height: 970px; object-fit: fill; display: block; }
+    .cm-sheet-img { position: absolute; inset: 0; width: 744px; height: 956px; object-fit: fill; display: block; }
     .cm-content {
-      position: absolute; top: 148px; left: 58px; width: 640px;
-      display: flex; flex-direction: column; gap: 28px;
+      position: absolute; top: 144px; left: 54px; width: 636px;
+      display: flex; flex-direction: column; gap: 26px;
     }
     .cm-head {
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
-      font-size: 52px; line-height: 1.08; color: #1E1B18;
+      font-size: 50px; line-height: 1.08; color: #1E1B18;
       padding-bottom: 12px; border-bottom: 2px solid rgba(30,27,24,0.22);
     }
     .cm-row { display: flex; flex-direction: column; gap: 10px; }
     .cm-row-top { display: flex; justify-content: space-between; align-items: baseline; }
     .cm-lbl { font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #3D362F; }
-    .cm-val { font-family: "EB Garamond", serif; font-weight: 700; font-size: 64px; line-height: 1; color: #1E1B18; }
+    .cm-val { font-family: "EB Garamond", serif; font-weight: 700; font-size: 62px; line-height: 1; color: #1E1B18; }
     .cm-val.red { color: #8E1B0E; }
     .cm-track {
-      position: relative; width: 640px; height: 92px;
+      position: relative; width: 636px; height: 88px;
       border: 2px solid rgba(30,27,24,0.24); background: rgba(30,27,24,0.05); overflow: hidden;
     }
     .cm-ticks {
@@ -527,19 +1014,19 @@ def kind_cutting_mat_compare(s: dict, d: float, W: Callable, idx: int):
       background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 62.5px, rgba(30,27,24,0.16) 62.5px, rgba(30,27,24,0.16) 64px);
     }
     .cm-bar-red {
-      position: absolute; top: 0; left: 0; height: 92px;
+      position: absolute; top: 0; left: 0; height: 88px;
       background: linear-gradient(180deg, rgba(186,36,20,0.52) 0%, rgba(160,28,16,0.42) 100%);
       border-right: 4px solid #8E1B0E;
     }
     .cm-bar-ink {
-      position: absolute; top: 0; left: 0; height: 92px;
+      position: absolute; top: 0; left: 0; height: 88px;
       background: rgba(26,24,22,0.78); border-right: 4px solid #1A1816;
     }
     .cm-stamp {
-      margin-top: 10px; align-self: flex-start;
-      padding: 16px 30px; border: 5px solid #9B1E11; border-radius: 6px;
+      margin-top: 8px; align-self: flex-start;
+      padding: 14px 28px; border: 5px solid #9B1E11; border-radius: 6px;
       background: rgba(246,239,224,0.88);
-      font-family: "Space Mono", monospace; font-size: 34px; font-weight: 700;
+      font-family: "Space Mono", monospace; font-size: 32px; font-weight: 700;
       letter-spacing: 0.04em; color: #9B1E11;
     }
     .cm-source { font-family: "Space Mono", monospace; font-size: 30px; color: #4A433B; }
@@ -553,7 +1040,7 @@ def kind_cutting_mat_compare(s: dict, d: float, W: Callable, idx: int):
 
     last_t = 0.20
     for q, (lbl, val, pct, cue, style) in enumerate(rows):
-        bar_w = max(int(round(640 * float(pct) / 100.0)), 28)
+        bar_w = max(int(round(636 * float(pct) / 100.0)), 28)
         bcls = "cm-bar-red" if style == "red" else "cm-bar-ink"
         vcls = "red" if style == "red" else ""
         row_divs.append(f"""
@@ -567,8 +1054,8 @@ def kind_cutting_mat_compare(s: dict, d: float, W: Callable, idx: int):
             <div id="cm-b-{q}" class="{bcls}" style="width:{bar_w}px" data-layout-ignore></div>
           </div>
         </div>""")
-        at = max(W(cue, last_t + 1.2), last_t + 0.25)
-        at = min(at, max(d - 1.35, 0.25))
+        at = max(W(cue, last_t + 1.0), last_t + 0.25)
+        at = min(at, max(d - 1.25, 0.25))
         last_t = at
         setup.append(f'gsap.set("#cm-b-{q}", {{ scaleX: 0, transformOrigin: "left center" }});')
         setup.append(f'gsap.set("#cm-v-{q}", {{ opacity: 0, y: 10 }});')
@@ -577,9 +1064,9 @@ def kind_cutting_mat_compare(s: dict, d: float, W: Callable, idx: int):
         sfx.append((at, "whoosh" if style == "red" else "click", 0.22, f"ledger bar {q}"))
 
     if stamp:
-        st_t = min(max(stamp_at, last_t + 0.35), max(d - 1.35, 0.60))
+        st_t = min(max(stamp_at, last_t + 0.35), max(d - 1.20, 0.60))
         setup.append('gsap.set("#cm-stamp", { opacity: 0, scale: 1.22, rotation: -5.0 });')
-        tl.append(f'tl.to("#cm-cam", {{ scale: 1.09, y: -56, rotation: 0.6, duration: {max(d - st_t, 0.8):.2f}, ease: "power2.out" }}, {max(st_t - 0.15, 0.2):.2f});')
+        tl.append(f'tl.to("#cm-cam", {{ scale: 1.08, y: -48, rotation: 0.5, duration: {max(d - st_t, 0.7):.2f}, ease: "power2.out" }}, {max(st_t - 0.15, 0.2):.2f});')
         tl.append(f'tl.fromTo("#cm-stamp", {{ opacity: 0, scale: 1.22, rotation: -5.0 }}, {{ opacity: 1, scale: 1.0, rotation: -1.8, duration: 0.26, ease: "steps(4)" }}, {st_t:.2f});')
         sfx.append((st_t, "stamp", 0.28, "dossier rubber stamp"))
 
@@ -608,7 +1095,7 @@ def kind_photo_subtitle(s: dict, d: float, W: Callable, idx: int):
     pos = s.get("object_position", "50% 50%")
     lead = s.get("lead", "")
     main = s["main"]
-    main_at = min(W(s.get("main_at"), 0.25), max(d - 1.35, 0.10))
+    main_at = min(W(s.get("main_at"), 0.25), max(d - 1.25, 0.10))
     transition = s.get("transition", "zoom_in")
 
     css = f"""
@@ -620,16 +1107,16 @@ def kind_photo_subtitle(s: dict, d: float, W: Callable, idx: int):
         linear-gradient(180deg, rgba(12,10,9,0.68) 0%, rgba(12,10,9,0.30) 44%, rgba(12,10,9,0.88) 100%);
     }}
     .ps-cap {{
-      position: absolute; top: 690px; left: 96px; width: 888px;
+      position: absolute; top: 690px; left: 96px; width: 820px;
       text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
     }}
     .ps-lead {{
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 500;
-      font-size: 50px; color: #EFE7D8; text-shadow: 0 4px 20px rgba(0,0,0,0.94);
+      font-size: 48px; color: #EFE7D8; text-shadow: 0 4px 20px rgba(0,0,0,0.94);
     }}
     .ps-main {{
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
-      font-size: 86px; line-height: 1.05; color: #FFFFFF; text-shadow: 0 6px 30px rgba(0,0,0,0.98);
+      font-size: 82px; line-height: 1.05; color: #FFFFFF; text-shadow: 0 6px 30px rgba(0,0,0,0.98);
     }}
     """
 
@@ -645,21 +1132,20 @@ def kind_photo_subtitle(s: dict, d: float, W: Callable, idx: int):
     """
 
     setup, tl, sfx = _transition_js(transition)
-    setup.append('gsap.set("#ps-photo", { scale: 1.10 });')
+    setup.append('gsap.set("#ps-photo", { scale: 1.0 });')
     setup.append('gsap.set("#ps-main", { opacity: 0, y: 18 });')
-    tl.append(f'tl.fromTo("#ps-photo", {{ scale: 1.10 }}, {{ scale: 1.0, duration: {max(d, 0.5):.2f}, ease: "power1.out" }}, 0.0);')
+    tl.append(f'tl.fromTo("#ps-photo", {{ scale: 1.0 }}, {{ scale: 1.09, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);')
     tl.append(f'tl.fromTo("#ps-main", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }}, {main_at:.2f});')
     sfx.append((main_at, "thud", 0.20, "photo subtitle reveal"))
     return _base_cinema_css("#0D0C0B") + css, body, setup, tl, sfx
 
 
 def kind_gallery_strip(s: dict, d: float, W: Callable, idx: int):
-    """Two opposing horizontal rows of framed walnut-wood archival photo prints gliding across cotton paper."""
-    photo = s["photo"]
+    """Two opposing horizontal rows of framed walnut-wood prints with UNIQUE photo/icon/diagram per slot."""
+    slots = normalize_collage_slots(s, "gallery_strip")
+    asset_keys = validate_unique_collage_slots(slots, "gallery_strip")
     title = s["title"]
     accent_word = s.get("accent", "")
-    top_tags = s.get("top_tags", ["#01", "#04", "#07", "#10"])
-    bot_tags = s.get("bot_tags", ["#06", "#09", "#12", "#15"])
     transition = s.get("transition", "paper_wipe")
 
     css = """
@@ -672,22 +1158,30 @@ def kind_gallery_strip(s: dict, d: float, W: Callable, idx: int):
       box-shadow: 0 22px 44px rgba(24,18,12,0.28), 0 4px 10px rgba(24,18,12,0.18);
       display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
     }
-    .gs-pic { width: 266px; height: 266px; object-fit: cover; display: block; }
+    .gs-pic { width: 266px; height: 266px; object-fit: cover; display: block; overflow: hidden; }
+    .gs-pic.slot-svg svg { width: 266px; height: 266px; display: block; }
     .gs-tag { margin-top: 8px; font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #8E1B0E; }
-    .gs-gutter { position: absolute; top: 684px; left: 100px; width: 880px; text-align: center; }
-    .gs-title { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; font-size: 82px; line-height: 1.05; color: #1A1816; }
+    .gs-gutter { position: absolute; top: 684px; left: 96px; width: 820px; text-align: center; }
+    .gs-title { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; font-size: 78px; line-height: 1.05; color: #1A1816; }
     .gs-em { color: #A62B17; }
     """
 
-    top_html = "".join(f'<div class="gs-frame"><img class="gs-pic" src="{_esc(photo)}" alt="" /><div class="gs-tag">{_esc(t)}</div></div>' for t in top_tags)
-    bot_html = "".join(f'<div class="gs-frame"><img class="gs-pic" src="{_esc(photo)}" alt="" /><div class="gs-tag">{_esc(t)}</div></div>' for t in bot_tags)
+    top_parts, bot_parts = [], []
+    for slot, key in zip(slots, asset_keys):
+        tag = slot.get("tag") or slot.get("label") or ""
+        vis_html = _render_slot_visual_html(slot, "gs-pic")
+        card = f'<div class="gs-frame" data-slot-asset="{_esc(key)}">{vis_html}<div class="gs-tag">{_esc(tag)}</div></div>'
+        if slot.get("_row", "top") == "top":
+            top_parts.append(card)
+        else:
+            bot_parts.append(card)
 
     body = f"""
-    <div id="tr-wrap" class="tr-wrap">
+    <div id="tr-wrap" class="tr-wrap" data-collage-unique="true">
       <img class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
-      <div id="gs-top" class="gs-row gs-top" data-layout-ignore>{top_html}</div>
+      <div id="gs-top" class="gs-row gs-top" data-layout-ignore>{"".join(top_parts)}</div>
       <div class="gs-gutter"><div id="gs-title" class="gs-title">{_accent_span(title, accent_word, "gs-em")}</div></div>
-      <div id="gs-bot" class="gs-row gs-bot" data-layout-ignore>{bot_html}</div>
+      <div id="gs-bot" class="gs-row gs-bot" data-layout-ignore>{"".join(bot_parts)}</div>
     </div>
     """
 
@@ -702,11 +1196,10 @@ def kind_gallery_strip(s: dict, d: float, W: Callable, idx: int):
 
 
 def kind_newspaper_collage(s: dict, d: float, W: Callable, idx: int):
-    """Scattered taped polaroid photo clippings landing on aged vintage newspaper desk + crimson dashed lines."""
-    photo = s["photo"]
-    # clippings: list of 4 labels, e.g. ["RS A · #01", "RS B · #05", "RS C · #11", "RS D · #15"]
-    clippings = s.get("clippings", ["ITEM 01", "ITEM 02", "ITEM 03", "ITEM 04"])[:4]
-    lines = s["lines"]  # 1-2 lines centered serif
+    """Scattered taped Polaroid clippings on vintage newspaper desk — STRICTLY unique photo/icon/diagram per slot."""
+    slots = normalize_collage_slots(s, "newspaper_collage", expected_count=4)
+    asset_keys = validate_unique_collage_slots(slots, "newspaper_collage")
+    lines = s["lines"]
     accent_word = s.get("accent", "")
     transition = s.get("transition", "zoom_in")
 
@@ -717,40 +1210,43 @@ def kind_newspaper_collage(s: dict, d: float, W: Callable, idx: int):
       position: absolute; width: 368px; padding: 14px 14px 44px 14px;
       background: #EFE7D8; box-shadow: 0 26px 52px rgba(0,0,0,0.64), 0 4px 12px rgba(0,0,0,0.42);
     }
-    .nc-clip img { width: 340px; height: 210px; object-fit: cover; display: block; }
+    .nc-vis { width: 340px; height: 210px; object-fit: cover; display: block; overflow: hidden; }
+    .nc-vis.slot-svg svg { width: 340px; height: 210px; display: block; }
     .nc-cap { margin-top: 10px; font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #2B241E; text-align: center; }
     .nc-tape { position: absolute; top: -16px; left: 126px; width: 116px; height: 32px; background: rgba(235,224,198,0.58); }
-    #nc-c0 { top: 244px; left: 94px; }
-    #nc-c1 { top: 274px; left: 586px; }
-    #nc-c2 { top: 826px; left: 102px; }
-    #nc-c3 { top: 846px; left: 578px; }
+    #nc-c0 { top: 244px; left: 86px; }
+    #nc-c1 { top: 274px; left: 548px; }
+    #nc-c2 { top: 826px; left: 94px; }
+    #nc-c3 { top: 846px; left: 540px; }
     .nc-lines { position: absolute; inset: 0; width: 1080px; height: 1920px; }
     .nc-band {
-      position: absolute; top: 604px; left: 96px; width: 888px; text-align: center; padding: 18px 20px;
-      background: radial-gradient(ellipse 92% 90% at 50% 50%, rgba(14,12,10,0.88) 0%, rgba(14,12,10,0.0) 100%);
+      position: absolute; top: 614px; left: 96px; width: 820px; text-align: center; padding: 14px 20px;
+      background: radial-gradient(ellipse 92% 90% at 50% 50%, rgba(14,12,10,0.90) 0%, rgba(14,12,10,0.0) 100%);
     }
-    .nc-sub { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; font-size: 62px; line-height: 1.08; color: #F4EFE4; text-shadow: 0 6px 26px rgba(0,0,0,0.96); }
+    .nc-sub { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; font-size: 54px; line-height: 1.10; color: #F4EFE4; text-shadow: 0 6px 26px rgba(0,0,0,0.96); }
     .nc-em { color: #FF8E5E; }
     """
 
-    crops = ["20% 45%", "80% 55%", "45% 35%", "65% 60%"]
+    crops = ["50% 50%", "50% 45%", "50% 50%", "50% 55%"]
     clip_html = []
-    for q, lbl in enumerate(clippings):
+    for q, (slot, key) in enumerate(zip(slots, asset_keys)):
+        lbl = slot.get("label") or f"ITEM 0{q + 1}"
+        vis_html = _render_slot_visual_html(slot, "nc-vis", crops[q % len(crops)])
         clip_html.append(
-            f'<div id="nc-c{q}" class="nc-clip" data-layout-ignore><div class="nc-tape"></div>'
-            f'<img src="{_esc(photo)}" style="object-position:{crops[q]}" alt="" />'
+            f'<div id="nc-c{q}" class="nc-clip" data-slot-asset="{_esc(key)}" data-layout-ignore><div class="nc-tape"></div>'
+            f'{vis_html}'
             f'<div class="nc-cap">{_esc(lbl)}</div></div>'
         )
     sub_html = "<br />".join(_accent_span(ln, accent_word, "nc-em") for ln in lines)
 
     body = f"""
-    <div id="tr-wrap" class="tr-wrap">
+    <div id="tr-wrap" class="tr-wrap" data-collage-unique="true">
       <div id="nc-cam" class="nc-cam">
         <img class="full-img" src="assets/textures/newspaper-bg.jpg" alt="" data-layout-ignore />
         <div class="nc-vig" data-layout-ignore></div>
         <svg class="nc-lines" viewBox="0 0 1080 1920" data-layout-ignore>
-          <line id="nc-l1" x1="462" y1="384" x2="586" y2="412" stroke="#D94A27" stroke-width="4" stroke-dasharray="12 10" />
-          <line id="nc-l2" x1="470" y1="970" x2="578" y2="990" stroke="#D94A27" stroke-width="4" stroke-dasharray="12 10" />
+          <line id="nc-l1" x1="454" y1="384" x2="548" y2="412" stroke="#D94A27" stroke-width="4" stroke-dasharray="12 10" />
+          <line id="nc-l2" x1="462" y1="970" x2="540" y2="990" stroke="#D94A27" stroke-width="4" stroke-dasharray="12 10" />
         </svg>
         {"".join(clip_html)}
       </div>
@@ -770,15 +1266,265 @@ def kind_newspaper_collage(s: dict, d: float, W: Callable, idx: int):
     ]
     tl += [
         f'tl.fromTo("#nc-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
-        'tl.fromTo("#nc-c0", { x: -42, y: -24, rotation: -6.2 }, { x: 0, y: 0, rotation: -4.0, duration: 0.36, ease: "expo.out" }, 0.0);',
-        'tl.fromTo("#nc-c1", { opacity: 0, x: 56, y: -18, rotation: 5.8 }, { opacity: 1, x: 0, y: 0, rotation: 3.4, duration: 0.34, ease: "expo.out" }, 0.34);',
+        'tl.fromTo("#nc-c0", { x: -42, y: -24, rotation: -6.2 }, { x: 0, y: 0, rotation: -3.6, duration: 0.36, ease: "expo.out" }, 0.0);',
+        'tl.fromTo("#nc-c1", { opacity: 0, x: 56, y: -18, rotation: 5.8 }, { opacity: 1, x: 0, y: 0, rotation: 3.0, duration: 0.34, ease: "expo.out" }, 0.34);',
         'tl.fromTo("#nc-l1", { opacity: 0 }, { opacity: 0.85, duration: 0.24 }, 0.56);',
-        'tl.fromTo("#nc-c2", { opacity: 0, x: -52, y: 40, rotation: -4.8 }, { opacity: 1, x: 0, y: 0, rotation: -2.8, duration: 0.34, ease: "expo.out" }, 0.72);',
-        'tl.fromTo("#nc-c3", { opacity: 0, x: 52, y: 40, rotation: 6.4 }, { opacity: 1, x: 0, y: 0, rotation: 4.2, duration: 0.34, ease: "expo.out" }, 1.02);',
+        'tl.fromTo("#nc-c2", { opacity: 0, x: -52, y: 40, rotation: -4.8 }, { opacity: 1, x: 0, y: 0, rotation: -2.4, duration: 0.34, ease: "expo.out" }, 0.72);',
+        'tl.fromTo("#nc-c3", { opacity: 0, x: 52, y: 40, rotation: 6.4 }, { opacity: 1, x: 0, y: 0, rotation: 3.6, duration: 0.34, ease: "expo.out" }, 1.02);',
         'tl.fromTo("#nc-l2", { opacity: 0 }, { opacity: 0.85, duration: 0.24 }, 1.24);',
     ]
     sfx += [(0.36, "click", 0.18, "collage clip 2"), (0.74, "click", 0.18, "collage clip 3")]
     return _base_cinema_css("#1B1815") + css, body, setup, tl, sfx
+
+
+def kind_headline_evidence(s: dict, d: float, W: Callable, idx: int):
+    """Torn/taped press headline or official document clipping on vintage newspaper desk + animated highlighter sweep."""
+    source = s.get("source", "DOKUMEN RESMI")
+    date = s.get("date", "")
+    headline = s["headline"]
+    highlight = s.get("highlight", "")
+    excerpt = s.get("excerpt", "")
+    stamp = s.get("stamp", "")
+    hl_at = W(s.get("hl_at"), min(0.45, d * 0.28))
+    stamp_at = W(s.get("stamp_at"), min(d * 0.62, max(d - 1.15, 0.70))) if stamp else None
+    surface = s.get("surface", "newspaper")
+    bg_tex = "assets/textures/cutting-mat.jpg" if surface == "cutting_mat" else "assets/textures/newspaper-bg.jpg"
+    transition = s.get("transition", "paper_wipe")
+
+    css = """
+    .he-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .he-vig {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 76% 62% at 50% 45%, rgba(14,12,10,0.22) 0%, rgba(10,9,8,0.82) 100%);
+    }
+    .he-clip {
+      position: absolute; top: 300px; left: 108px; width: 804px;
+      padding: 46px 46px 50px 46px;
+      background: #F4EFE4;
+      border-top: 6px solid #1A1816;
+      border-bottom: 4px dashed rgba(26,24,22,0.34);
+      box-shadow: 0 36px 76px rgba(0,0,0,0.68), 0 8px 20px rgba(0,0,0,0.44);
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .he-tape-l {
+      position: absolute; top: -20px; left: 76px; width: 148px; height: 38px;
+      background: rgba(235,224,198,0.68);
+    }
+    .he-tape-r {
+      position: absolute; top: -18px; right: 76px; width: 148px; height: 38px;
+      background: rgba(235,224,198,0.68);
+    }
+    .he-meta {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding-bottom: 14px; border-bottom: 2px solid rgba(26,24,22,0.24);
+      font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700;
+      letter-spacing: 0.04em; color: #544C43;
+    }
+    .he-head {
+      font-family: "EB Garamond", serif; font-weight: 700;
+      font-size: 62px; line-height: 1.12; color: #1A1816;
+    }
+    .he-hl-wrap { position: relative; display: inline-block; padding: 0 8px; }
+    .he-hl-bar {
+      position: absolute; left: 0; right: 0; bottom: 4px; height: 28px;
+      background: rgba(186, 36, 20, 0.26);
+    }
+    .he-hl-txt { position: relative; color: #8E1B0E; font-style: italic; }
+    .he-excerpt {
+      font-family: "EB Garamond", serif; font-style: italic;
+      font-size: 42px; line-height: 1.24; color: #363029;
+      padding-left: 22px; border-left: 5px solid #A62B17;
+    }
+    .he-stamp {
+      align-self: flex-start; margin-top: 8px;
+      padding: 14px 28px; border: 5px solid #9B1E11; border-radius: 4px;
+      background: rgba(244,239,228,0.96);
+      font-family: "Space Mono", monospace; font-size: 32px; font-weight: 700;
+      letter-spacing: 0.05em; color: #9B1E11;
+    }
+    """
+
+    raw_hl = str(headline)
+    if highlight and highlight.lower() in raw_hl.lower():
+        i0 = raw_hl.lower().find(highlight.lower())
+        head_html = (
+            f'{_esc(raw_hl[:i0])}'
+            f'<span class="he-hl-wrap"><span id="he-hl-bar" class="he-hl-bar" data-layout-ignore></span>'
+            f'<span class="he-hl-txt">{_esc(raw_hl[i0:i0+len(highlight)])}</span></span>'
+            f'{_esc(raw_hl[i0+len(highlight):])}'
+        )
+        has_hl = True
+    else:
+        head_html = _esc(raw_hl)
+        has_hl = False
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="he-cam" class="he-cam">
+        <img class="full-img" src="{bg_tex}" alt="" data-layout-ignore />
+        <div class="he-vig" data-layout-ignore></div>
+        <div id="he-clip" class="he-clip">
+          <div class="he-tape-l" data-layout-ignore></div>
+          <div class="he-tape-r" data-layout-ignore></div>
+          <div class="he-meta">
+            <span>{_esc(source)}</span>
+            {f'<span>{_esc(date)}</span>' if date else ''}
+          </div>
+          <div class="he-head">{head_html}</div>
+          {f'<div id="he-excerpt" class="he-excerpt">{_esc(excerpt)}</div>' if excerpt else ''}
+          {f'<div id="he-stamp" class="he-stamp">{_esc(stamp)}</div>' if stamp else ''}
+        </div>
+      </div>
+    </div>
+    """
+
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#he-cam", { scale: 1.0 });',
+        'gsap.set("#he-clip", { y: 48, rotation: -2.4 });',
+    ]
+    tl += [
+        f'tl.fromTo("#he-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#he-clip", { y: 48, rotation: -2.4 }, { y: 0, rotation: -0.9, duration: 0.40, ease: "expo.out" }, 0.0);',
+    ]
+
+    if has_hl:
+        setup.append('gsap.set("#he-hl-bar", { scaleX: 0, transformOrigin: "left center" });')
+        tl.append(f'tl.fromTo("#he-hl-bar", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.42, ease: "steps(6)" }}, {hl_at:.2f});')
+        sfx.append((hl_at, "brush", 0.22, "evidence highlighter sweep"))
+
+    if excerpt:
+        ex_t = min(0.32, max(d - 2.30, 0.20))
+        setup.append('gsap.set("#he-excerpt", { opacity: 0, y: 14 });')
+        tl.append(f'tl.fromTo("#he-excerpt", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }}, {ex_t:.2f});')
+
+    if stamp:
+        st_t = min(max(stamp_at, hl_at + 0.45), max(d - 1.05, 0.55))
+        setup.append('gsap.set("#he-stamp", { opacity: 0, scale: 1.24, rotation: -5.0 });')
+        tl.append(f'tl.fromTo("#he-stamp", {{ opacity: 0, scale: 1.24, rotation: -5.0 }}, {{ opacity: 1, scale: 1.0, rotation: -1.6, duration: 0.26, ease: "steps(4)" }}, {st_t:.2f});')
+        sfx.append((st_t, "stamp", 0.26, "evidence rubber stamp"))
+
+    return _base_cinema_css("#1B1815") + css, body, setup, tl, sfx
+
+
+def kind_diagram_board(s: dict, d: float, W: Callable, idx: int):
+    """Editorial archival cause-effect flow diagram on emerald cutting mat (nodes + animated connectors + verdict)."""
+    title = s["title"]
+    # nodes: list of 2-3 tuples (label, status_text, tone: "ok"|"warn"|"err"|"ink", cue_or_None)
+    nodes = s["nodes"][:3]
+    # edges: list of labels between consecutive nodes, e.g. [("KONEKSI OK", "ok"), ("TERTUNDA / MACET", "err")]
+    edges = s.get("edges", [])
+    note = s.get("note", "")
+    note_at = W(s.get("note_at"), min(d * 0.68, max(d - 1.15, 0.70))) if note else None
+    transition = s.get("transition", "paper_wipe")
+
+    css = """
+    .db-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .db-sheet {
+      position: absolute; top: 288px; left: 100px; width: 796px; height: 966px;
+      padding: 42px 42px;
+      background: #F4EFE4;
+      border: 3px solid #2B241E;
+      box-shadow: 0 36px 72px rgba(0,0,0,0.62), 0 8px 20px rgba(0,0,0,0.38);
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .db-head {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
+      font-size: 50px; line-height: 1.06; color: #1A1816;
+      padding-bottom: 14px; border-bottom: 2px solid rgba(26,24,22,0.22);
+    }
+    .db-flow {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    }
+    .db-node {
+      padding: 22px 28px; border: 3px solid #1A1816; background: #FAF6ED;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .db-node.ok { border-left: 12px solid #1B5E4B; }
+    .db-node.err { border-left: 12px solid #A62B17; background: rgba(186,36,20,0.08); }
+    .db-node.warn { border-left: 12px solid #C46B0B; background: rgba(196,107,11,0.08); }
+    .db-node.ink { border-left: 12px solid #1A1816; }
+    .db-n-lbl { font-family: "EB Garamond", serif; font-weight: 700; font-size: 46px; line-height: 1.06; color: #1A1816; }
+    .db-n-st { font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #2B241E; text-align: right; }
+    .db-node.ok .db-n-st { color: #15513F; }
+    .db-node.err .db-n-st { color: #8E1B0E; }
+    .db-edge {
+      display: flex; align-items: center; gap: 16px; padding-left: 24px;
+    }
+    .db-arrow { width: 32px; height: 42px; flex-shrink: 0; }
+    .db-e-lbl { font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #4A433B; }
+    .db-e-lbl.err { color: #8E1B0E; }
+    .db-e-lbl.ok { color: #15513F; }
+    .db-note {
+      padding: 16px 24px; border: 4px solid #9B1E11; background: rgba(246,239,224,0.92);
+      font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #9B1E11;
+    }
+    """
+
+    flow_parts = []
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#db-cam", { scale: 1.0 });',
+        'gsap.set("#db-sheet", { y: 42, rotation: -2.2 });',
+    ]
+    tl += [
+        f'tl.fromTo("#db-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#db-sheet", { y: 42, rotation: -2.2 }, { y: 0, rotation: -0.7, duration: 0.40, ease: "expo.out" }, 0.0);',
+    ]
+
+    last_t = 0.14
+    for q, node in enumerate(nodes):
+        lbl, st_txt, tone = node[0], node[1], node[2]
+        cue = node[3] if len(node) > 3 else None
+        flow_parts.append(
+            f'<div id="db-n-{q}" class="db-node {_esc(tone)}">'
+            f'<div class="db-n-lbl">{_esc(lbl)}</div>'
+            f'<div class="db-n-st">{_esc(st_txt)}</div>'
+            "</div>"
+        )
+        at = max(W(cue, last_t + 0.55), last_t + 0.16) if q > 0 else W(cue, 0.16)
+        at = min(at, max(d - 1.10, 0.16))
+        last_t = at
+        setup.append(f'gsap.set("#db-n-{q}", {{ opacity: 0, x: -24 }});')
+        tl.append(f'tl.fromTo("#db-n-{q}", {{ opacity: 0, x: -24 }}, {{ opacity: 1, x: 0, duration: 0.30, ease: "expo.out" }}, {at:.2f});')
+        sfx.append((at, "click" if tone != "err" else "thud", 0.20, f"diagram node {q}"))
+
+        if q < len(nodes) - 1:
+            e_lbl, e_state = edges[q] if q < len(edges) else ("", "ink")
+            stroke_c = "#8E1B0E" if e_state == "err" else ("#15513F" if e_state == "ok" else "#2B241E")
+            dash = ' stroke-dasharray="6 5"' if e_state == "err" else ""
+            flow_parts.append(
+                f'<div id="db-e-{q}" class="db-edge">'
+                f'<svg class="db-arrow" viewBox="0 0 32 42" data-layout-ignore>'
+                f'<line x1="16" y1="2" x2="16" y2="34" stroke="{stroke_c}" stroke-width="5"{dash}/>'
+                f'<polyline points="7,25 16,36 25,25" fill="none" stroke="{stroke_c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'</svg>'
+                f'<div class="db-e-lbl {_esc(e_state)}">{_esc(e_lbl)}</div>'
+                "</div>"
+            )
+            e_t = min(at + 0.22, max(d - 0.95, 0.25))
+            setup.append(f'gsap.set("#db-e-{q}", {{ opacity: 0, y: -10 }});')
+            tl.append(f'tl.fromTo("#db-e-{q}", {{ opacity: 0, y: -10 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {e_t:.2f});')
+
+    if note:
+        nt = min(max(note_at, last_t + 0.30), max(d - 0.95, 0.50))
+        setup.append('gsap.set("#db-note", { opacity: 0, scale: 1.18, rotation: -3.6 });')
+        tl.append(f'tl.fromTo("#db-note", {{ opacity: 0, scale: 1.18, rotation: -3.6 }}, {{ opacity: 1, scale: 1.0, rotation: -1.1, duration: 0.26, ease: "steps(4)" }}, {nt:.2f});')
+        sfx.append((nt, "stamp", 0.26, "diagram verdict stamp"))
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="db-cam" class="db-cam">
+        <img class="full-img" src="assets/textures/cutting-mat.jpg" alt="" data-layout-ignore />
+        <div id="db-sheet" class="db-sheet">
+          <div class="db-head">{_esc(title)}</div>
+          <div class="db-flow">{"".join(flow_parts)}</div>
+          {f'<div id="db-note" class="db-note">{_esc(note)}</div>' if note else ''}
+        </div>
+      </div>
+    </div>
+    """
+    return _base_cinema_css("#173428") + css, body, setup, tl, sfx
 
 
 def kind_hands_metaphor(s: dict, d: float, W: Callable, idx: int):
@@ -787,7 +1533,7 @@ def kind_hands_metaphor(s: dict, d: float, W: Callable, idx: int):
     cap_a = s["cap_a"]
     cap_b = s["cap_b"]
     symbol = s.get("symbol", "?")
-    swap_at = min(max(W(s.get("swap_at"), d * 0.50), 0.35), max(d - 1.25, 0.40))
+    swap_at = min(max(W(s.get("swap_at"), d * 0.50), 0.35), max(d - 1.15, 0.40))
     transition = s.get("transition", "paper_wipe")
 
     css = """
@@ -799,7 +1545,7 @@ def kind_hands_metaphor(s: dict, d: float, W: Callable, idx: int):
     }
     .hm-sym { font-family: "EB Garamond", serif; font-weight: 700; font-size: 164px; line-height: 1; color: #1A1816; }
     .hm-cap {
-      position: absolute; top: 1054px; left: 100px; width: 880px; text-align: center;
+      position: absolute; top: 1054px; left: 96px; width: 820px; text-align: center;
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 600;
       font-size: 52px; line-height: 1.12; color: #1A1816;
       text-shadow: 0 2px 16px rgba(241,236,225,0.95);
@@ -819,9 +1565,9 @@ def kind_hands_metaphor(s: dict, d: float, W: Callable, idx: int):
     """
 
     setup, tl, sfx = _transition_js(transition)
-    setup += ['gsap.set("#hm-cam", { scale: 1.07 });', 'gsap.set("#hm-disc", { opacity: 0, scale: 0.72 });', 'gsap.set("#hm-b", { opacity: 0, y: 12 });']
+    setup += ['gsap.set("#hm-cam", { scale: 1.0 });', 'gsap.set("#hm-disc", { opacity: 0, scale: 0.72 });', 'gsap.set("#hm-b", { opacity: 0, y: 12 });']
     tl += [
-        f'tl.fromTo("#hm-cam", {{ scale: 1.07 }}, {{ scale: 1.0, duration: {max(d, 0.5):.2f}, ease: "power1.out" }}, 0.0);',
+        f'tl.fromTo("#hm-cam", {{ scale: 1.0 }}, {{ scale: 1.07, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
         f'tl.to("#hm-a", {{ opacity: 0, y: -10, duration: 0.14, ease: "power2.in" }}, {max(swap_at - 0.14, 0.05):.2f});',
         f'tl.fromTo("#hm-disc", {{ opacity: 0, scale: 0.72 }}, {{ opacity: 1, scale: 1.0, duration: 0.30, ease: "back.out(1.6)" }}, {swap_at:.2f});',
         f'tl.fromTo("#hm-b", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, {swap_at + 0.02:.2f});',
@@ -834,23 +1580,23 @@ def kind_spotlight_contrast(s: dict, d: float, W: Callable, idx: int):
     """Two-beat contrast: quiet cotton paper Beat A -> warm gallery spotlight Beat B (zero overlap!)."""
     a_lead, a_word, a_sub = s["a"]
     b_lead, b_word, b_sub = s["b"]
-    swap_at = min(max(W(s.get("swap_at"), d * 0.50), 0.55), max(d - 1.45, 0.60))
+    swap_at = min(max(W(s.get("swap_at"), d * 0.50), 0.55), max(d - 1.25, 0.60))
     transition = s.get("transition", "paper_wipe")
 
     css = """
     .sc-layer { position: absolute; inset: 0; width: 1080px; height: 1920px; }
     .sc-veil { position: absolute; inset: 0; background: radial-gradient(ellipse 72% 48% at 50% 42%, rgba(12,10,8,0.56) 0%, rgba(12,10,8,0.22) 100%); }
-    .sc-center { position: absolute; top: 630px; left: 100px; width: 880px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .sc-center { position: absolute; top: 630px; left: 96px; width: 820px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .sc-la { font-family: "EB Garamond", serif; font-style: italic; font-size: 52px; color: #3C352E; }
-    .sc-wa { font-family: "EB Garamond", serif; font-weight: 700; font-size: 108px; line-height: 1.0; color: #1A1816; }
+    .sc-wa { font-family: "EB Garamond", serif; font-weight: 700; font-size: 102px; line-height: 1.0; color: #1A1816; }
     .sc-sa { margin-top: 12px; font-family: "Space Mono", monospace; font-size: 30px; color: #463E36; }
     .sc-lb { font-family: "EB Garamond", serif; font-style: italic; font-size: 52px; color: #F0E8DA; text-shadow: 0 4px 18px rgba(0,0,0,0.90); }
-    .sc-wb { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; font-size: 114px; line-height: 1.0; color: #FFFFFF; text-shadow: 0 8px 34px rgba(0,0,0,0.92); }
+    .sc-wb { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; font-size: 106px; line-height: 1.0; color: #FFFFFF; text-shadow: 0 8px 34px rgba(0,0,0,0.92); }
     .sc-sb { margin-top: 12px; font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #FF8E5E; text-shadow: 0 3px 16px rgba(0,0,0,0.95); }
     """
 
     body = f"""
-    <div id="tr-wrap" class="tr-wrap">
+    <div id="tr-wrap" class="tr-wrap" data-plain-text="true">
       <div id="sc-a" class="sc-layer">
         <img id="sc-bga" class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
         <div class="sc-center">
@@ -884,56 +1630,83 @@ def kind_spotlight_contrast(s: dict, d: float, W: Callable, idx: int):
 
 
 def kind_spotlight_finale(s: dict, d: float, W: Callable, idx: int):
-    """Museum-grade warm gallery spotlight finale with guaranteed dead-still data-hold >= 2.2s."""
+    """Gallery spotlight finale tuned for seamless loop at VO end; supports optional visual prop (photo/icon/diagram)."""
     lead = s.get("lead", "")
     lines = s["lines"]
     accent_word = s.get("accent", "")
     sub = s.get("sub", "")
-    q_at = min(W(s.get("q_at"), 0.70), max(d - 2.85, 0.15))
+    has_visual = any(s.get(k) for k in ("photo", "icon", "diagram", "evidence"))
+    q_at = min(W(s.get("q_at"), 0.28), max(d - 0.85, 0.10))
     transition = s.get("transition", "veil")
 
-    css = """
-    .sf-veil {
+    stage_top = "300px" if has_visual else "470px"
+    css = f"""
+    .sf-veil {{
       position: absolute; inset: 0;
       background: radial-gradient(ellipse 76% 52% at 50% 42%, rgba(12,10,8,0.58) 0%, rgba(12,10,8,0.22) 100%);
-    }
-    .sf-stage {
-      position: absolute; top: 470px; left: 96px; width: 888px;
-      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px;
-    }
-    .sf-lead {
+    }}
+    .sf-stage {{
+      position: absolute; top: {stage_top}; left: 96px; width: 820px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }}
+    .sf-prop {{
+      width: 340px; height: 210px; padding: 10px;
+      background: #F4EFE4; box-shadow: 0 22px 48px rgba(0,0,0,0.62);
+      margin-bottom: 10px; overflow: hidden;
+    }}
+    .sf-prop-vis {{ width: 320px; height: 190px; object-fit: cover; display: block; }}
+    .sf-prop-vis.slot-svg svg {{ width: 320px; height: 190px; display: block; }}
+    .sf-lead {{
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 500;
-      font-size: 50px; color: #F2ECE0; text-shadow: 0 4px 18px rgba(0,0,0,0.90);
-    }
-    .sf-q {
+      font-size: 48px; color: #F2ECE0; text-shadow: 0 4px 18px rgba(0,0,0,0.90);
+    }}
+    .sf-q {{
       font-family: "EB Garamond", serif; font-weight: 700;
-      font-size: 80px; line-height: 1.08; letter-spacing: -0.015em;
+      font-size: 76px; line-height: 1.08; letter-spacing: -0.015em;
       color: #FFFFFF; text-shadow: 0 8px 34px rgba(0,0,0,0.95);
-    }
-    .sf-em { font-style: italic; color: #FF8E5E; }
-    .sf-ul { display: block; width: 480px; height: 20px; margin-top: 2px; overflow: visible; }
-    .sf-sub {
-      margin-top: 12px; font-family: "Space Mono", monospace; font-size: 36px; font-weight: 700;
+    }}
+    .sf-em {{ font-style: italic; color: #FF8E5E; }}
+    .sf-ul {{ display: block; width: 460px; height: 20px; margin-top: 2px; overflow: visible; }}
+    .sf-sub {{
+      margin-top: 10px; font-family: "Space Mono", monospace; font-size: 32px; font-weight: 700;
       letter-spacing: 0.04em; color: #FF8E5E; text-shadow: 0 4px 18px rgba(0,0,0,0.95);
-    }
-    .sf-mark {
-      margin-top: 46px; font-family: "Inter", sans-serif; font-weight: 900;
+    }}
+    .sf-mark {{
+      margin-top: 30px; font-family: "Inter", sans-serif; font-weight: 900;
       font-size: 32px; letter-spacing: 0.14em; color: #F2ECE0;
-    }
-    .sf-dot { color: #FF8E5E; }
+    }}
+    .sf-dot {{ color: #FF8E5E; }}
     """
 
+    prop_html = ""
+    if has_visual:
+        if s.get("evidence"):
+            ev = s["evidence"]
+            ev_src = ev.get("source", "BUKTI") if isinstance(ev, dict) else "BUKTI"
+            ev_txt = ev.get("text", "") if isinstance(ev, dict) else str(ev)
+            prop_html = (
+                f'<div id="sf-prop" class="sf-prop" style="width:520px;height:auto;padding:18px 24px;text-align:left;border-top:5px solid #A62B17" data-layout-ignore>'
+                f'<div style="font-family:&quot;Space Mono&quot;,monospace;font-size:30px;font-weight:700;color:#8E1B0E;margin-bottom:6px">{_esc(ev_src)}</div>'
+                f'<div style="font-family:&quot;EB Garamond&quot;,serif;font-weight:700;font-size:34px;line-height:1.15;color:#1A1816">{_esc(ev_txt)}</div>'
+                f'</div>'
+            )
+        else:
+            vis_html = _render_slot_visual_html(s, "sf-prop-vis")
+            prop_html = f'<div id="sf-prop" class="sf-prop" data-layout-ignore>{vis_html}</div>'
+
     q_html = "<br />".join(_accent_span(ln, accent_word, "sf-em") for ln in lines)
+    plain_attr = '' if has_visual else ' data-plain-text="true"'
 
     body = f"""
-    <div id="tr-wrap" class="tr-wrap">
+    <div id="tr-wrap" class="tr-wrap"{plain_attr}>
       <img id="sf-bg" class="full-img" src="assets/textures/dark-spotlight.jpg" alt="" data-layout-ignore />
       <div class="sf-veil" data-layout-ignore></div>
       <div id="sf-hold" class="sf-stage" data-hold>
+        {prop_html}
         {f'<div class="sf-lead">{_esc(lead)}</div>' if lead else ''}
         <div id="sf-q" class="sf-q">{q_html}</div>
-        <svg class="sf-ul" viewBox="0 0 480 20" data-layout-ignore>
-          <path id="sf-ul-path" d="M 10 12 Q 150 4, 320 12 T 470 9" fill="none" stroke="#FF8E5E" stroke-width="4.5" stroke-linecap="round" />
+        <svg class="sf-ul" viewBox="0 0 460 20" data-layout-ignore>
+          <path id="sf-ul-path" d="M 10 12 Q 150 4, 310 12 T 450 9" fill="none" stroke="#FF8E5E" stroke-width="4.5" stroke-linecap="round" />
         </svg>
         {f'<div id="sf-sub" class="sf-sub">{_esc(sub)}</div>' if sub else ''}
         <div id="sf-mark" class="sf-mark">FACT<span class="sf-dot">.</span></div>
@@ -943,22 +1716,25 @@ def kind_spotlight_finale(s: dict, d: float, W: Callable, idx: int):
 
     setup, tl, sfx = _transition_js(transition)
     setup += [
-        'gsap.set("#sf-bg", { scale: 1.05 });',
-        'gsap.set("#sf-q", { opacity: 0, y: 20 });',
-        'gsap.set("#sf-ul-path", { strokeDasharray: 480, strokeDashoffset: 480 });',
+        'gsap.set("#sf-bg", { scale: 1.0 });',
+        'gsap.set("#sf-q", { opacity: 0, y: 18 });',
+        'gsap.set("#sf-ul-path", { strokeDasharray: 460, strokeDashoffset: 460 });',
         'gsap.set("#sf-mark", { opacity: 0 });',
     ]
 
-    settle_end = min(q_at + 0.50, max(d - 2.30, 0.55))
+    settle_end = min(q_at + 0.45, max(d - 0.15, 0.35))
     tl += [
-        f'tl.fromTo("#sf-bg", {{ scale: 1.05 }}, {{ scale: 1.0, duration: {settle_end:.2f}, ease: "power2.out" }}, 0.0);',
-        f'tl.fromTo("#sf-q", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }}, {q_at:.2f});',
-        f'tl.fromTo("#sf-ul-path", {{ strokeDashoffset: 480 }}, {{ strokeDashoffset: 0, duration: 0.36, ease: "power2.out" }}, {q_at + 0.12:.2f});',
+        f'tl.fromTo("#sf-bg", {{ scale: 1.0 }}, {{ scale: 1.05, duration: {settle_end:.2f}, ease: "power1.out" }}, 0.0);',
+        f'tl.fromTo("#sf-q", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }}, {q_at:.2f});',
+        f'tl.fromTo("#sf-ul-path", {{ strokeDashoffset: 460 }}, {{ strokeDashoffset: 0, duration: 0.32, ease: "power2.out" }}, {q_at + 0.10:.2f});',
     ]
+    if has_visual:
+        setup.append('gsap.set("#sf-prop", { opacity: 0, y: 18, rotation: -2.0 });')
+        tl.append('tl.fromTo("#sf-prop", { opacity: 0, y: 18, rotation: -2.0 }, { opacity: 1, y: 0, rotation: -0.8, duration: 0.32, ease: "expo.out" }, 0.06);')
     if sub:
         setup.append('gsap.set("#sf-sub", { opacity: 0, y: 12 });')
-        tl.append(f'tl.fromTo("#sf-sub", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, {q_at + 0.16:.2f});')
-    tl.append(f'tl.fromTo("#sf-mark", {{ opacity: 0 }}, {{ opacity: 1.0, duration: 0.28, ease: "power1.out" }}, {q_at + 0.18:.2f});')
+        tl.append(f'tl.fromTo("#sf-sub", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }}, {q_at + 0.14:.2f});')
+    tl.append(f'tl.fromTo("#sf-mark", {{ opacity: 0 }}, {{ opacity: 1.0, duration: 0.24, ease: "power1.out" }}, {q_at + 0.16:.2f});')
     sfx.append((q_at, "brush", 0.22, "finale spotlight underline"))
 
     return _base_cinema_css("#0F0D0B") + css, body, setup, tl, sfx
@@ -974,6 +1750,8 @@ CINEMA_REGISTRY: Dict[str, Callable] = {
     "photo_subtitle": kind_photo_subtitle,
     "gallery_strip": kind_gallery_strip,
     "newspaper_collage": kind_newspaper_collage,
+    "headline_evidence": kind_headline_evidence,
+    "diagram_board": kind_diagram_board,
     "hands_metaphor": kind_hands_metaphor,
     "spotlight_contrast": kind_spotlight_contrast,
     "spotlight_finale": kind_spotlight_finale,

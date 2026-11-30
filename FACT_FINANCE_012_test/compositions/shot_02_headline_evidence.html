@@ -1,0 +1,103 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #1B1815; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .he-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .he-vig {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 76% 62% at 50% 45%, rgba(14,12,10,0.22) 0%, rgba(10,9,8,0.82) 100%);
+    }
+    .he-clip {
+      position: absolute; top: 300px; left: 108px; width: 804px;
+      padding: 46px 46px 50px 46px;
+      background: #F4EFE4;
+      border-top: 6px solid #1A1816;
+      border-bottom: 4px dashed rgba(26,24,22,0.34);
+      box-shadow: 0 36px 76px rgba(0,0,0,0.68), 0 8px 20px rgba(0,0,0,0.44);
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .he-tape-l {
+      position: absolute; top: -20px; left: 76px; width: 148px; height: 38px;
+      background: rgba(235,224,198,0.68);
+    }
+    .he-tape-r {
+      position: absolute; top: -18px; right: 76px; width: 148px; height: 38px;
+      background: rgba(235,224,198,0.68);
+    }
+    .he-meta {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding-bottom: 14px; border-bottom: 2px solid rgba(26,24,22,0.24);
+      font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700;
+      letter-spacing: 0.04em; color: #544C43;
+    }
+    .he-head {
+      font-family: "EB Garamond", serif; font-weight: 700;
+      font-size: 62px; line-height: 1.12; color: #1A1816;
+    }
+    .he-hl-wrap { position: relative; display: inline-block; padding: 0 8px; }
+    .he-hl-bar {
+      position: absolute; left: 0; right: 0; bottom: 4px; height: 28px;
+      background: rgba(186, 36, 20, 0.26);
+    }
+    .he-hl-txt { position: relative; color: #8E1B0E; font-style: italic; }
+    .he-excerpt {
+      font-family: "EB Garamond", serif; font-style: italic;
+      font-size: 42px; line-height: 1.24; color: #363029;
+      padding-left: 22px; border-left: 5px solid #A62B17;
+    }
+    .he-stamp {
+      align-self: flex-start; margin-top: 8px;
+      padding: 14px 28px; border: 5px solid #9B1E11; border-radius: 4px;
+      background: rgba(244,239,228,0.96);
+      font-family: "Space Mono", monospace; font-size: 32px; font-weight: 700;
+      letter-spacing: 0.05em; color: #9B1E11;
+    }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-02-headline-evidence" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="he-cam" class="he-cam">
+        <img class="full-img" src="assets/textures/newspaper-bg.jpg" alt="" data-layout-ignore />
+        <div class="he-vig" data-layout-ignore></div>
+        <div id="he-clip" class="he-clip">
+          <div class="he-tape-l" data-layout-ignore></div>
+          <div class="he-tape-r" data-layout-ignore></div>
+          <div class="he-meta">
+            <span>PANDUAN MERCHANT BCA</span>
+            <span>EDC BCA</span>
+          </div>
+          <div class="he-head">Status QRIS bisa <span class="he-hl-wrap"><span id="he-hl-bar" class="he-hl-bar" data-layout-ignore></span><span class="he-hl-txt">belum muncul</span></span> di mesin EDC.</div>
+          <div id="he-excerpt" class="he-excerpt">Tunggu dulu — jangan langsung bayar ulang.</div>
+          <div id="he-stamp" class="he-stamp">TRANSAKSI TERTUNDA</div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#tr-wrap", { y: 150, opacity: 0.01 }); gsap.set("#he-cam", { scale: 1.0 }); gsap.set("#he-clip", { y: 48, rotation: -2.4 }); gsap.set("#he-hl-bar", { scaleX: 0, transformOrigin: "left center" }); gsap.set("#he-excerpt", { opacity: 0, y: 14 }); gsap.set("#he-stamp", { opacity: 0, scale: 1.24, rotation: -5.0 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tr-wrap", { y: 150, opacity: 0.01 }, { y: 0, opacity: 1, duration: 0.34, ease: "expo.out" }, 0.0);
+    tl.fromTo("#he-cam", { scale: 1.0 }, { scale: 1.045, duration: 3.54, ease: "none" }, 0.0);
+    tl.fromTo("#he-clip", { y: 48, rotation: -2.4 }, { y: 0, rotation: -0.9, duration: 0.40, ease: "expo.out" }, 0.0);
+    tl.fromTo("#he-hl-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "steps(6)" }, 2.00);
+    tl.fromTo("#he-excerpt", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 0.32);
+    tl.fromTo("#he-stamp", { opacity: 0, scale: 1.24, rotation: -5.0 }, { opacity: 1, scale: 1.0, rotation: -1.6, duration: 0.26, ease: "steps(4)" }, 2.45);
+    window.__timelines["shot-02-headline-evidence"] = tl;
+    tl.seek(0);
+  </script>
+</template>

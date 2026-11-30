@@ -59,10 +59,12 @@ def detect_silences(vo_path: Path, noise_db: float = -35.0, min_dur: float = 0.2
 def build_trim_segments(total_dur: float, silences: list, threshold: float, keep_pause: float):
     cuts = []
     for s in silences:
-        if s["end"] >= total_dur - 0.05 and s["duration"] > 0.20:
-            cuts.append((s["start"] + 0.14, total_dur))
-        elif s["start"] <= 0.05 and s["duration"] > 0.12:
-            cuts.append((0.0, s["end"] - 0.04))
+        # Trim trailing silence tightly down to 0.04s release tail for seamless loop
+        if s["end"] >= total_dur - 0.05 and s["duration"] > 0.06:
+            cuts.append((s["start"] + 0.04, total_dur))
+        # Trim leading dead air tightly so VO starts crisply on frame 0-3 pacing
+        elif s["start"] <= 0.05 and s["duration"] > 0.06:
+            cuts.append((0.0, max(0.0, s["end"] - 0.02)))
         elif s["duration"] > threshold:
             half_keep = keep_pause / 2.0
             c0 = s["start"] + half_keep
@@ -82,9 +84,11 @@ def build_trim_segments(total_dur: float, silences: list, threshold: float, keep
 
 
 def trim_and_normalize_vo(vo_path: Path, out_wav: Path, segments: list, xfade: float = 0.02):
+    # Post-loudnorm reverse silenceremove ensures any tiny trailing dead silence > 0.04s is shaved cleanly for seamless loop
+    tail_shave = "areverse,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.04,areverse"
     if len(segments) == 1:
         s0, s1 = segments[0]
-        fc = f"[0:a]atrim={s0}:{s1},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11[out]"
+        fc = f"[0:a]atrim={s0}:{s1},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,{tail_shave}[out]"
     else:
         parts = []
         for i, (s0, s1) in enumerate(segments):
@@ -94,7 +98,7 @@ def trim_and_normalize_vo(vo_path: Path, out_wav: Path, segments: list, xfade: f
             nxt = f"m{i}" if i < len(segments) - 1 else "merged"
             parts.append(f"[{prev}][a{i}]acrossfade=d={xfade}:c1=tri:c2=tri[{nxt}]")
             prev = nxt
-        parts.append("[merged]loudnorm=I=-16:TP=-1.5:LRA=11[out]")
+        parts.append(f"[merged]loudnorm=I=-16:TP=-1.5:LRA=11,{tail_shave}[out]")
         fc = ";".join(parts)
 
     subprocess.run(
@@ -258,7 +262,7 @@ def main():
     ap.add_argument("--out", required=True, help="Output audio folder, e.g. <EP>/assets/audio")
     ap.add_argument("--pause-threshold", type=float, default=0.38, help="Trim silences longer than this (sec)")
     ap.add_argument("--target-pause", type=float, default=0.24, help="Keep this much pause when trimming (sec)")
-    ap.add_argument("--tail-hold", type=float, default=1.8, help="Recommended hold seconds after VO ends")
+    ap.add_argument("--tail-hold", type=float, default=0.0, help="Hold seconds after VO ends (default 0.0 for seamless loop)")
     args = ap.parse_args()
 
     vo_path = Path(args.vo)
@@ -292,20 +296,22 @@ def main():
     audio_map = {
         "rawDuration": round(raw_dur, 3),
         "trimmedDuration": round(trimmed_dur, 3),
+        "tailHold": round(args.tail_hold, 3),
+        "seamlessLoop": args.tail_hold <= 0.15,
         "recommendedVideoDuration": rec_video_dur,
         "savedSeconds": round(raw_dur - trimmed_dur, 3),
         "silencesDetected": silences,
         "segments": mapped,
     }
     (out_dir / "audio_map.json").write_text(json.dumps(audio_map, indent=2), encoding="utf-8")
-    print(f"VO: {raw_dur:.2f}s -> {trimmed_dur:.2f}s (saved {raw_dur - trimmed_dur:.2f}s) | Recommended video duration: {rec_video_dur:.2f}s")
+    print(f"VO: {raw_dur:.2f}s -> {trimmed_dur:.2f}s (saved {raw_dur - trimmed_dur:.2f}s) | Seamless loop video duration: {rec_video_dur:.2f}s")
 
     if args.bgm and Path(args.bgm).exists():
         bgm_out = out_dir / "bgm.mp3"
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", str(args.bgm),
-                "-t", str(math.ceil(rec_video_dur + 1.0)),
+                "-t", f"{rec_video_dur:.2f}",
                 "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                 "-ar", "48000", "-ac", "2",
                 str(bgm_out),

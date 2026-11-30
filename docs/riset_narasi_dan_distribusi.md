@@ -8,9 +8,9 @@ Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master 
 
 **Bikin satu cerita yang cara kerjanya bisa diikuti lewat animasi.** Muse pilih satu pertanyaan untuk setiap episode. Kalau topiknya belum ditentukan, ikuti [seleksi topik](#cari-topik-sebelum-render) sebelum menulis. Pakai satu versi cerita itu sampai siap VO.
 
-1. **Mulai saat kejadiannya berlangsung.** Tunjukkan benda, orang, atau layar yang mengalami masalah atau menghasilkan sesuatu yang bikin penasaran. Biarkan aksi pertama memberi konteks untuk kalimat pembuka.
-2. **Ikuti apa yang berubah.** Bawa benda, informasi, atau keputusan tadi dari satu keadaan ke keadaan berikutnya. Perlihatkan titik yang mengubah hasilnya. Misalnya, kalau alur bercabang, perlihatkan ke mana tiap jalur menuju. Gunakan VO untuk menjelaskan kenapa perubahan itu terjadi.
-3. **Kembali ke kejadian pembuka.** Tunjukkan bagaimana proses tadi menjelaskan hasilnya. Kalau penonton perlu mengambil tindakan, tunjukkan tindakan itu di adegan yang sama.
+1. **Detik 0–3: Langsung tembak konflik, anomali, atau rasa rugi (hindari gaya berita TV).** Mulai tepat saat gesekan, kejanggalan, atau risiko rugi terjadi pada benda, layar, atau uang penonton — misalnya saldo sudah kepotong tapi kasir bilang belum masuk, atau Wi-Fi full bar tapi video macet. **Hindari pembuka bergaya berita TV / press release** (*"Kementerian X baru saja meluncurkan..."*, *"Bareskrim resmi menangkap..."*, *"Hari ini diumumkan..."*).
+2. **Detik 3–18: Bangun bukti & mekanisme tanpa membocorkan konklusi terlalu dini.** Bawa benda, informasi, grafik, atau potongan dokumen bukti dari satu keadaan ke keadaan berikutnya. Perlihatkan titik yang mengubah hasilnya dan gunakan VO untuk menjelaskan prosesnya langkah demi langkah.
+3. **Detik 18–20+: Tahan kesimpulan utama sampai detik 18–20, lalu tutup seamless loop.** Baru buka kesimpulan utama, jawaban final, atau aksi konkret penonton di rentang **detik 18–20** agar retensi terjaga sampai akhir video. Potong video tepat saat VO selesai tanpa jeda hening panjang agar otomatis menjadi seamless loop.
 
 **Untuk Tech yang menjelaskan cara kerja,** tampilkan objek utama dan kejadian yang memicu pertanyaan sekaligus sejak frame pertama. Saat QA visual, jeda di 0:00 dan cek apakah kejadiannya bisa dipahami tanpa suara. Setelah pembuka, langsung masuk ke bagian atau proses yang menjawab pertanyaan. Pakai detik 5–6 sebagai acuan untuk mulai memperlihatkan cara kerjanya, sesuai ritme VO. Pilih close-up, potongan bagian dalam, atau diagram sederhana sesuai prosesnya.
 

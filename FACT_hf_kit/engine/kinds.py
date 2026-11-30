@@ -90,7 +90,10 @@ def kind_photo_hook(s: dict, d: float, W: Callable, tag: str, idx: int):
     .ph-chip-dot {{ width: 14px; height: 14px; border-radius: 50%; background: {p["accent"]}; flex-shrink: 0; }}
     """
 
-    hl_html = "<br />".join(_accent_span(ln, accent_word) for ln in lines)
+    hl_lines_html = []
+    for li, ln in enumerate(lines):
+        hl_lines_html.append(f'<div id="ph-ln-{li}" class="ph-ln">{_accent_span(ln, accent_word)}</div>')
+    hl_html = "".join(hl_lines_html)
     ul_html = ""
     if underline_at is not None:
         ul_html = (
@@ -108,31 +111,48 @@ def kind_photo_hook(s: dict, d: float, W: Callable, tag: str, idx: int):
         )
 
     body = f"""
-    <div class="ph-wrap" data-layout-ignore>
+    <div class="ph-wrap" data-hook-progressive="true" data-layout-ignore>
       <img id="ph-img" class="ph-img" src="{_esc(photo)}" alt="" />
     </div>
     <div class="ph-scrim" data-layout-ignore></div>
     {top_bar_html(tag, show_header)}
     <div class="ph-hero">
-      {f'<div class="ph-source">{_esc(source)}</div>' if source else ''}
+      {f'<div id="ph-source" class="ph-source">{_esc(source)}</div>' if source else ''}
       <div id="ph-hl" class="ph-hl">{hl_html}</div>
       {ul_html}
     </div>
     {chip_html}
     """
 
-    setup = ['gsap.set("#ph-img", { scale: 1.09 });']
+    setup = ['gsap.set("#ph-img", { scale: 1.0, y: 0 });']
     tl = [
-        f'tl.fromTo("#ph-img", {{ scale: 1.09 }}, {{ scale: 1.0, duration: {max(d - 0.05, 0.5):.2f}, ease: "power1.out" }}, 0.0);'
+        f'tl.fromTo("#ph-img", {{ scale: 1.0, y: 0 }}, {{ scale: 1.12, y: -12, duration: {max(d - 0.05, 0.5):.2f}, ease: "none" }}, 0.0);'
     ]
     sfx = []
 
+    if source:
+        setup.append('gsap.set("#ph-source", { opacity: 0, y: 12 });')
+        tl.append('tl.fromTo("#ph-source", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.08);')
+
+    last_ln_t = 0.14
+    for li, ln in enumerate(lines):
+        first_tok = next((tok for tok in str(ln).split() if len(tok) >= 3), None)
+        fallback_t = min(0.14 + li * 0.65, max(d - 1.25, 0.20))
+        ln_t = W(first_tok, fallback_t) if first_tok else fallback_t
+        ln_t = max(0.12 if li == 0 else last_ln_t + 0.22, min(ln_t, max(d - 1.15, 0.25)))
+        last_ln_t = ln_t
+        setup.append(f'gsap.set("#ph-ln-{li}", {{ opacity: 0, y: 22 }});')
+        tl.append(f'tl.fromTo("#ph-ln-{li}", {{ opacity: 0, y: 22 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, {ln_t:.3f});')
+        sfx.append((ln_t, "thud" if li == 0 else "click", 0.18, f"hook line {li}"))
+
     if underline_at is not None:
+        ul_t = max(underline_at, last_ln_t + 0.12)
+        ul_t = min(ul_t, max(d - 0.50, 0.25))
         setup.append('gsap.set("#ph-ul-path", { strokeDasharray: 460, strokeDashoffset: 460 });')
         tl.append(
-            f'tl.fromTo("#ph-ul-path", {{ strokeDashoffset: 460 }}, {{ strokeDashoffset: 0, duration: 0.34, ease: "steps(5)" }}, {underline_at:.2f});'
+            f'tl.fromTo("#ph-ul-path", {{ strokeDashoffset: 460 }}, {{ strokeDashoffset: 0, duration: 0.34, ease: "steps(5)" }}, {ul_t:.2f});'
         )
-        sfx.append((underline_at, "brush", 0.22, "hook underline sweep"))
+        sfx.append((ul_t, "brush", 0.22, "hook underline sweep"))
 
     if chip:
         setup.append('gsap.set("#ph-chip", { opacity: 0, y: 34, scale: 0.92 });')
@@ -984,8 +1004,8 @@ def kind_finale(s: dict, d: float, W: Callable, tag: str, idx: int):
     lines = s["lines"]  # list of 1-3 short lines
     accent_word = s.get("accent", "")
     q_at = W(s.get("q_at"), 0.25)
-    # Guarantee dead-still hold >= 2.2s before scene end!
-    max_anim_start = max(d - 2.65, 0.05)
+    # Seamless loop pacing: settle before VO ends without requiring dead silence tail
+    max_anim_start = max(d - 0.85, 0.05)
     q_at = min(q_at, max_anim_start)
     show_header = s.get("header", True)
 

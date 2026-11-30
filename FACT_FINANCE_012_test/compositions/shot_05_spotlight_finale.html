@@ -1,0 +1,86 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #0F0D0B; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .sf-veil {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 76% 52% at 50% 42%, rgba(12,10,8,0.58) 0%, rgba(12,10,8,0.22) 100%);
+    }
+    .sf-stage {
+      position: absolute; top: 300px; left: 96px; width: 820px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .sf-prop {
+      width: 340px; height: 210px; padding: 10px;
+      background: #F4EFE4; box-shadow: 0 22px 48px rgba(0,0,0,0.62);
+      margin-bottom: 10px; overflow: hidden;
+    }
+    .sf-prop-vis { width: 320px; height: 190px; object-fit: cover; display: block; }
+    .sf-prop-vis.slot-svg svg { width: 320px; height: 190px; display: block; }
+    .sf-lead {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 500;
+      font-size: 48px; color: #F2ECE0; text-shadow: 0 4px 18px rgba(0,0,0,0.90);
+    }
+    .sf-q {
+      font-family: "EB Garamond", serif; font-weight: 700;
+      font-size: 76px; line-height: 1.08; letter-spacing: -0.015em;
+      color: #FFFFFF; text-shadow: 0 8px 34px rgba(0,0,0,0.95);
+    }
+    .sf-em { font-style: italic; color: #FF8E5E; }
+    .sf-ul { display: block; width: 460px; height: 20px; margin-top: 2px; overflow: visible; }
+    .sf-sub {
+      margin-top: 10px; font-family: "Space Mono", monospace; font-size: 32px; font-weight: 700;
+      letter-spacing: 0.04em; color: #FF8E5E; text-shadow: 0 4px 18px rgba(0,0,0,0.95);
+    }
+    .sf-mark {
+      margin-top: 30px; font-family: "Inter", sans-serif; font-weight: 900;
+      font-size: 32px; letter-spacing: 0.14em; color: #F2ECE0;
+    }
+    .sf-dot { color: #FF8E5E; }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-05-spotlight-finale" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <img id="sf-bg" class="full-img" src="assets/textures/dark-spotlight.jpg" alt="" data-layout-ignore />
+      <div class="sf-veil" data-layout-ignore></div>
+      <div id="sf-hold" class="sf-stage" data-hold>
+        <div id="sf-prop" class="sf-prop" data-layout-ignore><div class="sf-prop-vis slot-svg"><svg viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="210" fill="#231F1B"/><rect x="64" y="128" width="212" height="58" rx="6" fill="#46403A" stroke="#1A1816" stroke-width="4"/><rect x="92" y="142" width="156" height="10" fill="#141210"/><rect x="108" y="24" width="124" height="122" fill="#F4EFE4" stroke="#1A1816" stroke-width="3"/><line x1="126" y1="52" x2="214" y2="52" stroke="#1A1816" stroke-width="5"/><line x1="126" y1="74" x2="196" y2="74" stroke="#5A5248" stroke-width="4"/><rect x="126" y="92" width="88" height="34" fill="#1B5E4B"/><path d="M150 109 L164 120 L190 99" fill="none" stroke="#F4EFE4" stroke-width="5" stroke-linecap="round"/></svg></div></div>
+        <div class="sf-lead">Jadi sebelum scan lagi, bilang:</div>
+        <div id="sf-q" class="sf-q">“Kak, boleh <span class="sf-em">cek dulu</span><br />transaksi yang tadi?”</div>
+        <svg class="sf-ul" viewBox="0 0 460 20" data-layout-ignore>
+          <path id="sf-ul-path" d="M 10 12 Q 150 4, 310 12 T 450 9" fill="none" stroke="#FF8E5E" stroke-width="4.5" stroke-linecap="round" />
+        </svg>
+        <div id="sf-sub" class="sf-sub">BERLAKU UNTUK MESIN EDC BCA</div>
+        <div id="sf-mark" class="sf-mark">FACT<span class="sf-dot">.</span></div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#tr-wrap", { opacity: 0.01 }); gsap.set("#sf-bg", { scale: 1.0 }); gsap.set("#sf-q", { opacity: 0, y: 18 }); gsap.set("#sf-ul-path", { strokeDasharray: 460, strokeDashoffset: 460 }); gsap.set("#sf-mark", { opacity: 0 }); gsap.set("#sf-prop", { opacity: 0, y: 18, rotation: -2.0 }); gsap.set("#sf-sub", { opacity: 0, y: 12 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tr-wrap", { opacity: 0.01 }, { opacity: 1, duration: 0.26, ease: "power1.out" }, 0.0);
+    tl.fromTo("#sf-bg", { scale: 1.0 }, { scale: 1.05, duration: 1.93, ease: "power1.out" }, 0.0);
+    tl.fromTo("#sf-q", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 1.48);
+    tl.fromTo("#sf-ul-path", { strokeDashoffset: 460 }, { strokeDashoffset: 0, duration: 0.32, ease: "power2.out" }, 1.58);
+    tl.fromTo("#sf-prop", { opacity: 0, y: 18, rotation: -2.0 }, { opacity: 1, y: 0, rotation: -0.8, duration: 0.32, ease: "expo.out" }, 0.06);
+    tl.fromTo("#sf-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }, 1.62);
+    tl.fromTo("#sf-mark", { opacity: 0 }, { opacity: 1.0, duration: 0.24, ease: "power1.out" }, 1.64);
+    window.__timelines["shot-05-spotlight-finale"] = tl;
+    tl.seek(0);
+  </script>
+</template>

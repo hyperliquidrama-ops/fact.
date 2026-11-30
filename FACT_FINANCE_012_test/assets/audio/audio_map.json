@@ -1,0 +1,87 @@
+{
+  "rawDuration": 24.84,
+  "trimmedDuration": 23.211,
+  "tailHold": 0.0,
+  "seamlessLoop": true,
+  "recommendedVideoDuration": 23.21,
+  "savedSeconds": 1.629,
+  "silencesDetected": [
+    {
+      "start": 4.135125,
+      "end": 4.63475,
+      "duration": 0.499625
+    },
+    {
+      "start": 5.275917,
+      "end": 5.72,
+      "duration": 0.444083
+    },
+    {
+      "start": 6.364708,
+      "end": 6.661667,
+      "duration": 0.296958
+    },
+    {
+      "start": 13.689333,
+      "end": 14.413375,
+      "duration": 0.724042
+    },
+    {
+      "start": 20.098417,
+      "end": 20.676042,
+      "duration": 0.577625
+    },
+    {
+      "start": 22.610167,
+      "end": 22.859833,
+      "duration": 0.249667
+    },
+    {
+      "start": 22.958292,
+      "end": 23.189083,
+      "duration": 0.230792
+    },
+    {
+      "start": 24.540458,
+      "end": 24.84,
+      "duration": 0.299542
+    }
+  ],
+  "segments": [
+    {
+      "segment": 0,
+      "origStart": 0.0,
+      "origEnd": 4.2551,
+      "newStart": 0.0,
+      "newEnd": 4.255
+    },
+    {
+      "segment": 1,
+      "origStart": 4.5148,
+      "origEnd": 5.3959,
+      "newStart": 4.235,
+      "newEnd": 5.116
+    },
+    {
+      "segment": 2,
+      "origStart": 5.6,
+      "origEnd": 13.8093,
+      "newStart": 5.096,
+      "newEnd": 13.306
+    },
+    {
+      "segment": 3,
+      "origStart": 14.2934,
+      "origEnd": 20.2184,
+      "newStart": 13.286,
+      "newEnd": 19.211
+    },
+    {
+      "segment": 4,
+      "origStart": 20.556,
+      "origEnd": 24.5805,
+      "newStart": 19.191,
+      "newEnd": 23.215
+    }
+  ]
+}

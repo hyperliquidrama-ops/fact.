@@ -1,0 +1,58 @@
+[
+  {
+    "k": "01",
+    "kind": "cinema_hook",
+    "t": 0.0,
+    "e": 5.156,
+    "d": 5.156,
+    "at": "HP",
+    "spoken": "HP lu bilang pembaianan berhasil, kasirnya bilang belum hasuk kak, lu scan lagi.",
+    "plain_text": false
+  },
+  {
+    "k": "02",
+    "kind": "headline_evidence",
+    "t": 5.156,
+    "e": 8.696,
+    "d": 3.54,
+    "at": "Tunggu",
+    "spoken": "Tunggu dulu, kalau kasirnya pakai masin ADCBCHA,",
+    "plain_text": false
+  },
+  {
+    "k": "03",
+    "kind": "diagram_board",
+    "t": 8.696,
+    "e": 13.353,
+    "d": 4.657,
+    "at": "hasil",
+    "spoken": "hasil pembaianan bisa belum muncul dimensin, pada hal di HP lu da tertulis berhasil,",
+    "plain_text": false
+  },
+  {
+    "k": "04",
+    "kind": "newspaper_collage",
+    "t": 13.353,
+    "e": 19.275,
+    "d": 5.922,
+    "at": "kasir",
+    "spoken": "kasir bisa cek transaksi krisiang tadi dimensinya. Kalau statusnya berhasil, bukti bayarnya bisa dicetak.",
+    "plain_text": false,
+    "slot_assets": [
+      "photo:assets/images/edc-terminal.jpg",
+      "diagram:status_check",
+      "icon:check",
+      "photo:assets/images/printed-receipt.jpg"
+    ]
+  },
+  {
+    "k": "05",
+    "kind": "spotlight_finale",
+    "t": 19.275,
+    "e": 23.21,
+    "d": 3.935,
+    "at": "Jadi",
+    "spoken": "Jadi sebelum scan lagi, coba bilang, kak boleh cek dulu transaksi yang tadi?",
+    "plain_text": false
+  }
+]

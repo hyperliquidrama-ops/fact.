@@ -1,0 +1,83 @@
+{
+  "duration": 23.21,
+  "cues": [
+    {
+      "time": 0.13,
+      "kind": "click",
+      "amp": 0.14,
+      "note": "S01: hook whisper start"
+    },
+    {
+      "time": 2.71,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S01: hook hero punch"
+    },
+    {
+      "time": 3.48,
+      "kind": "click",
+      "amp": 0.16,
+      "note": "S01: subtitle 0"
+    },
+    {
+      "time": 5.206,
+      "kind": "paper_land",
+      "amp": 0.22,
+      "note": "S02: paper wipe transition"
+    },
+    {
+      "time": 7.186,
+      "kind": "brush",
+      "amp": 0.22,
+      "note": "S02: evidence highlighter sweep"
+    },
+    {
+      "time": 7.636,
+      "kind": "stamp",
+      "amp": 0.26,
+      "note": "S02: evidence rubber stamp"
+    },
+    {
+      "time": 8.746,
+      "kind": "paper_land",
+      "amp": 0.22,
+      "note": "S03: paper wipe transition"
+    },
+    {
+      "time": 9.906,
+      "kind": "click",
+      "amp": 0.2,
+      "note": "S03: diagram node 1"
+    },
+    {
+      "time": 10.426,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S03: diagram node 2"
+    },
+    {
+      "time": 11.766,
+      "kind": "stamp",
+      "amp": 0.26,
+      "note": "S03: diagram verdict stamp"
+    },
+    {
+      "time": 13.403,
+      "kind": "whoosh",
+      "amp": 0.18,
+      "note": "S04: camera zoom transition"
+    },
+    {
+      "time": 14.123,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S04: collage clip 3"
+    },
+    {
+      "time": 20.785,
+      "kind": "brush",
+      "amp": 0.22,
+      "note": "S05: finale spotlight underline"
+    }
+  ]
+}

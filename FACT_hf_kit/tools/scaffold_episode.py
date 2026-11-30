@@ -84,7 +84,7 @@ INDEX_TEMPLATE = """<!doctype html>
         class="clip"
         src="assets/audio/vo_trimmed.wav"
         data-start="0"
-        data-duration="22.0"
+        data-duration="{duration}"
         data-volume="1"
         data-track-index="4"
       ></audio>
@@ -96,8 +96,8 @@ INDEX_TEMPLATE = """<!doctype html>
         data-start="0"
         data-duration="{duration}"
         data-volume="0.13"
-        data-fade-in="0.3"
-        data-fade-out="1.5"
+        data-fade-in="0.12"
+        data-fade-out="0.12"
         data-track-index="5"
       ></audio>
 
@@ -197,25 +197,31 @@ SCENE1_TEMPLATE = """<template>
   </style>
 
   <div id="root" data-composition-id="scene1-hook" data-width="1080" data-height="1920">
-    <div class="bg-cream" data-layout-ignore></div>
+    <div id="s1-bg" class="bg-cream" data-hook-progressive="true" data-layout-ignore></div>
     <div class="header">
       <div class="brand">FACT<span class="brand-dot">.</span></div>
       <div class="tag">{tag}</div>
     </div>
     <div class="hero">
-      <div class="kicker">Judul pembuka konflik</div>
-      <div class="headline">Ganti dengan hook tajam 4–6 kata.</div>
+      <div id="s1-kicker" class="kicker">Judul pembuka konflik</div>
+      <div id="s1-headline" class="headline">Ganti dengan hook tajam 4–6 kata.</div>
       <div id="s1-stamp" class="stamp">AKSEN TACTILE 12FPS</div>
     </div>
   </div>
 
   <script>
-    // Tactile 12fps accent helper (use ONLY on stamps, paper clippings, underlines, highlighters)
+    // Opening 0-3s: slow zoom on visual + progressive VO-synced text reveal (never full static text at t=0)
+    gsap.set("#s1-bg", {{ scale: 1.0 }});
+    gsap.set("#s1-kicker", {{ opacity: 0, y: 16 }});
+    gsap.set("#s1-headline", {{ opacity: 0, y: 24 }});
     gsap.set("#s1-stamp", {{ opacity: 0, scale: 1.2, rotation: -3 }});
 
     const tl = gsap.timeline({{ paused: true }});
+    tl.fromTo("#s1-bg", {{ scale: 1.0 }}, {{ scale: 1.12, duration: 5.0, ease: "none" }}, 0.0);
+    tl.fromTo("#s1-kicker", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, 0.12);
+    tl.fromTo("#s1-headline", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }}, 0.65);
     // Example tactile stamp snap (steps(4) = crisp 12fps feel over 0.30s)
-    tl.to("#s1-stamp", {{ opacity: 1, scale: 1, rotation: -1.2, duration: 0.30, ease: "steps(4)" }}, 0.8);
+    tl.to("#s1-stamp", {{ opacity: 1, scale: 1, rotation: -1.2, duration: 0.30, ease: "steps(4)" }}, 1.45);
 
     window.__timelines["scene1-hook"] = tl;
     tl.seek(0);
