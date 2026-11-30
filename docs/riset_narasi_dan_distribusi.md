@@ -103,11 +103,13 @@ Delapan ide di atas mencatat pasangan yang direncanakan saat pilot. Perbedaan to
 
 ## Distribusi lima channel lewat Buffer
 
-Target harian FACT adalah tiga episode. Pakai MP4 final yang sama untuk YouTube Shorts, TikTok, Instagram Reels, X, dan Threads. Siapkan judul dan deskripsi YouTube serta caption per channel di `output/publish_kit.md`. LinkedIn digunakan untuk posting manual.
+Jumlah episode mengikuti batch yang diminta. Tiga episode adalah ritme harian biasa. Untuk batch lima episode, jadwalkan kelimanya pada hari yang diminta. Pakai MP4 final yang sama untuk YouTube Shorts, TikTok, Instagram Reels, X, dan Threads. Siapkan judul dan deskripsi YouTube serta caption per channel di `output/publish_kit.md`. LinkedIn digunakan untuk posting manual.
 
 1. Di **New Post → Channels**, pilih akun FACT untuk episode tersebut dan unggah MP4 final sekali. Pakai **Customize for each network** untuk mengisi judul YouTube dan menyesuaikan caption dari publish kit.
-2. Saat menyusun jadwal baru, pakai **11.00, 15.30, dan 19.30 WIB** sebagai slot awal. Ikuti jam yang sudah diminta atau tercatat di kit untuk episode yang sudah punya jadwal. Di Buffer, gunakan zona waktu Jakarta.
-3. Untuk penjadwalan lima channel, gunakan akun X dan Threads FACT yang sudah terhubung dan kuota Buffer yang mendukung tiga Shorts per hari. Pada Buffer Free, ikuti batas dua Shorts per 24 jam. Saat meneruskan episode yang sebagian sudah tayang atau masuk antrean, jadwalkan hanya channel yang masih kosong.
+2. Gunakan zona waktu Jakarta di Buffer dan ikuti jam yang sudah diminta atau tercatat di kit. Untuk batch baru yang belum punya jadwal, gunakan slot awal berikut.
+   - **Tiga episode:** 11.00, 15.30, dan 19.30 WIB.
+   - **Lima episode:** 09.00, 11.00, 15.30, 17.30, dan 19.30 WIB.
+3. Untuk penjadwalan lima channel, gunakan akun X dan Threads FACT yang sudah terhubung dan kuota Buffer yang cukup untuk jumlah Shorts yang diminta dalam 24 jam. Pada Buffer Free, ikuti batas dua Shorts per 24 jam. Saat meneruskan episode yang sebagian sudah tayang atau masuk antrean, jadwalkan hanya channel yang masih kosong.
 
 Panduan [penjadwalan Buffer](https://support.buffer.com/en-us/articles/scheduling-posts-4Qdld7giAZ) · [Threads](https://support.buffer.com/en-us/articles/using-threads-with-buffer-HN9ZUFnVZv) · [batas publikasi](https://support.buffer.com/en-us/articles/daily-posting-limits-kJ0JtpsdvD).
 
