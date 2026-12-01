@@ -169,6 +169,12 @@ def check_opening_hook(scenes: list) -> list:
     has_progressive = ('data-hook-progressive="true"' in txt) or bool(re.search(r'opacity\s*:\s*0', txt))
     if not has_progressive:
         errs.append(f"{shot1.name}: opening hook text must reveal progressively with VO (do not show full text at t=0)")
+    # Check v8.2 Frame-0 stop-scroll anchor for editorial_cover cinema_hook
+    if shot1.name == "shot_01_cinema_hook.html" and 'data-cover-style="whisper_serif"' not in txt:
+        if 'id="ch-anchor"' not in txt:
+            errs.append(
+                f"{shot1.name}: missing Frame-0 stop-scroll anchor (`anchor=...` in cinema_hook v8.2 editorial_cover)"
+            )
     return errs
 
 
@@ -334,7 +340,7 @@ def main():
                 elif len(caption.encode("utf-8")) > 500:
                     errors.append("Threads caption in output/publish_kit.md exceeds 500 UTF-8 bytes")
 
-    print(f"=== FACT v8.1 Verify [{args.stage}] — {ep.name} ===")
+    print(f"=== FACT v8.2 Verify [{args.stage}] — {ep.name} ===")
     print(f"Canvas: {width}x{height} | Duration: {dur:.2f}s (VO: {vo_dur if vo_dur is not None else 'n/a'}) | Scenes: {len(story_scenes)}")
     for w in warnings:
         print(f"WARN: {w}")
@@ -342,7 +348,7 @@ def main():
         for e in errors:
             print(f"FAIL: {e}")
         sys.exit(1)
-    print("PASS: All FACT v8.1 HyperFrames guardrails satisfied.")
+    print("PASS: All FACT v8.2 HyperFrames guardrails satisfied.")
 
 
 if __name__ == "__main__":

@@ -1,28 +1,44 @@
-# FACT Video Production — Project Rules & Pipeline (v8 Cinema-Collage Editorial)
+# FACT Video Production — Project Rules & Pipeline (v8.2 Editorial Cover + Cinema-Collage)
 
-> **v8 Upgrade (effective 28 Nov 2026+)**: Upgrade visual utama dari HTML kartu manual v7 ke **Cinema-Collage Shot Engine (`FACT_hf_kit/engine/` — deklaratif `shots.py` → HyperFrames MP4)** dengan permukaan fisik nyata (kertas kapas, cutting mat hijau, koran vintage, dinding spotlight galeri), global **12fps 35mm film grain**, transisi kamera/kertas antar-scene, dan tipografi serif tenang (`EB Garamond`). Baseline data & 3-episode validation plan tetap merujuk [docs/v6_growth_upgrade.md](docs/v6_growth_upgrade.md). Legacy `FACT_ec_kit/` disimpan sebagai arsip saja — jangan dipakai untuk episode baru kecuali diminta eksplisit.
+> **v8.2 Upgrade (effective 1 Des 2026+)**: Mempertahankan dunia fisik **Cinema-Collage Shot Engine (`FACT_hf_kit/engine/` — deklaratif `shots.py` → HyperFrames MP4)** di S02–S06 (kertas kapas, cutting mat hijau, koran vintage, dinding spotlight galeri, global 12fps 35mm film grain, transisi fisik), sekaligus merombak **S01 (`cinema_hook`) menjadi *Bold Editorial Cover*** agar Frame 0 langsung terbaca dalam `0,3 detik` tanpa suara dan menahan *swipe* di Shorts/Reels/TikTok. Legacy `FACT_ec_kit/` disimpan sebagai arsip saja — jangan dipakai untuk episode baru kecuali diminta eksplisit.
 
-Untuk episode berikutnya, Muse mengikuti [arah produksi FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru). Catatan episode Finance 012–013 ada di [pilot QRIS dan cashback](docs/pilot_finance_qris_dan_cashback.md).
+Untuk episode berikutnya, Muse mengikuti [arah produksi FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru) serta fokus **Beachhead 30 Hari** & **Ritme Kurasi Publikasi** di bawah ini. Catatan historis pilot awal ada di [pilot QRIS dan cashback](docs/pilot_finance_qris_dan_cashback.md).
+
+## Quickstart 2-Gate (Pure Muse & Opsional Worker CLI)
+- **Gate 1 — Pra-VO:** Siapkan 5 file (`script.md`, `review.md`, `vo-studio.md`, `vo_copypaste.txt`, `image-prompts.md`) dari topik lolos Filter 3/3 + naskah 4-Beat (`55–70 kata`, speaker `Orus`). Wajib lulus `python3 FACT_hf_kit/tools/check_script_v82.py --ep <EP>` sebelum menyerahkan `vo_copypaste.txt` ke user.
+- **Gate 2 — Pra-Render & Upload:** Tulis `shots.py` v8.2 (`anchor` + `kicker` wajib di S01, `<= 1` slide polos, `seamless_loop=True`), lalu wajib lulus `build.py` → `hyperframes check` → `storyboard.py` (inspeksi tile `F0`) → `verify_hf_episode.py`.
+- **Publikasi Buffer:** Maks **1 IG Reels/hari**, **1–2 YT Shorts & TikTok/hari** (jarak `>= 6 jam`), sisanya masuk Bank Konten.
+- **Opsional Worker CLI:** Workflow ini dirancang agar dapat dijalankan 100% oleh Muse sendiri mengikuti 2 gate di atas; bila Antigravity CLI tersedia, Muse boleh mendelegasikan riset/naskah/visual berat ke worker CLI.
+
+## 0. Beachhead Niche 30 Hari & Ritme Kurasi Publikasi (Data-Driven 18–30 Nov 2026)
+- **Beachhead Niche (80–100% episode 30 hari ke depan)**: **"Bongkar Angka, Duit, & Kebijakan Besar di Indonesia"** — topik saham/pasar RI, anggaran/kebijakan publik, angka ekonomi/perbankan, serta geopolitik/bisnis AI & Tech yang berdampak langsung ke Indonesia (berdasarkan data YT Shorts 18–30 Nov 2026 yang mencetak `48–60% stayed` & `111–148% APV`, seperti *Rp386T Bocor*, *AS Batasi Chip AI*, *Saham DSSA*, *Danantara*, *MSCI*, *BI Rate 6%*).
+- **Jeda Sementara Topik Filler/Harian**: Tunda dulu topik tips belanja/harian receh (*Wi-Fi kamar*, *cashback voucher*, *kasir QRIS*, *toilet AI*) yang hanya mencetak `17–24% stayed` dan membuat profil IG/algoritma bingung membentuk *regular viewers*. Topik Tech/AI tetap masuk jika membawa sudut duit besar, regulasi, atau dampak makro RI.
+- **Ritme Produksi vs Kurasi Publikasi**:
+  - **Boleh produksi 2–3 episode/hari** saat produktif, **tapi jangan blast semua 3 ke semua platform setiap hari**:
+    - **Instagram Reels**: maksimal **1 video/hari** (pilih 1 episode paling *shareable / DM-able* hari itu agar tidak saling memotong distribusi di akun baru).
+    - **YouTube Shorts & TikTok**: **1–2 video/hari** berjarak **`>= 6 jam`** (mis. `12.00` & `19.00 WIB`).
+    - Episode produksi ke-3 masuk **Bank Konten (Buffer)** untuk slot besok/lusa agar tidak pernah terpaksa membuat konten filler. **Dilarang** mengunggah ulang video yang sama ke platform yang sama.
 
 ## 1. Brand & Anti-Plagiarism Identity
-- **Channel Pillars**: Finance · AI · Crypto · Technology (`FACT.`).
+- **Channel Pillars**: Finance · AI · Crypto · Technology (`FACT.`), difokuskan lewat Beachhead **"Follow the Money & Big Tech/Policy RI"**.
 - **Physical Palette & Surfaces (`FACT_hf_kit/textures/`)**:
   - **Archival Cotton Paper** (`paper-cream.jpg`, ink `#1A1816`, muted `#4A433B`, archival crimson `#A62B17`)
   - **Museum Spotlight Darkroom** (`dark-spotlight.jpg`, ivory `#FFFFFF`/`#F2ECE0`, warm coral `#FF8E5E`/`#E87A48`)
   - **Emerald Cutting Mat + Deckle Dossier** (`cutting-mat.jpg` + `dossier-page.png`, red acetate `#BA2414`)
   - **Vintage Newspaper Flat-Lay Desk** (`newspaper-bg.jpg`, physical smartphone / taped polaroid clippings)
 - **Typography (Bundled HyperFrames — 0 font error)**:
-  - Utama (Editorial Cinema & Subtitles): `EB Garamond` (regular/bold/italic — tenang, tajam, bukan teks sans raksasa yang teriak)
-  - Metadata / Nomor / Stempel / Label: `Space Mono` (400/700)
-  - Brand Mark Finale (`FACT.`): `Inter` (900)
+  - Utama S02–S06 (Editorial Cinema & Subtitles): `EB Garamond` (regular/bold/italic — tenang, tajam, bukan teks sans raksasa yang teriak)
+  - Hook Pembuka S01 (`cinema_hook` v8.2 `editorial_cover`) & Brand Mark Finale (`FACT.`): `Inter` (900 — kontras tinggi, terbaca `0,3 dtk` di grid HP & feed scroll)
+  - Metadata / Kicker / Nomor / Stempel / Label: `Space Mono` (400/700)
 - **Originality Rule**: Take only *motion grammar & art direction* from references. **NEVER** reuse reference assets, scripts, or competitor color palettes.
 
-## 2. Visual Standard — v8 Cinema-Collage Editorial (`FACT_hf_kit/engine/`)
+## 2. Visual Standard — v8.2 Bold Editorial Cover + Cinema-Collage (`FACT_hf_kit/engine/`)
 Primary engine is **Declarative Cinema-Collage Shot Engine (`FACT_hf_kit/engine/build.py`)** rendered via **HyperFrames CLI (`npx --yes hyperframes`)** — lihat [FACT_hf_kit/README.md](FACT_hf_kit/README.md) dan katalog 14 jenis shot di [FACT_hf_kit/engine/KINDS.md](FACT_hf_kit/engine/KINDS.md).
 
-**Core v8.1 Shift (Anti-Slop + Visual Pacing — 0 Kartu CSS Manual)**:
+**Core v8.2 Shift (Stop-Scroll Frame 0 + Cinema-Collage S02–S06 — 0 Kartu CSS Manual)**:
 - **WAJIB Pakai `shots.py` → `build.py` (DILARANG Mengarang HTML Kartu dari Nol)**:
   - Muse bertindak sebagai **sutradara**, menulis 1 file `<EP>/shots.py` (~80–120 baris, `META = {"style": "cinema", "film_grain": True, "seamless_loop": True, ...}`) yang menyusun **5–10 shot fisik pendek** terkunci langsung ke kata di `words_trimmed.json`.
+  - **S01 (`cinema_hook` v8.2 `editorial_cover`)**: Gunakan `kicker` (`Space Mono`, mis. `"BI RATE 6% · NOV 2026"`) dan `anchor` (`Inter 900`, 2–4 kata subjek/angka kunci, mis. `"BI RATE NAIK 6%,"`) yang langsung terlihat di Frame 0 (`t = 0.00s`), disusul `hero` (`Inter 900`) yang masuk bertahap mengikuti ritme VO + foto 35mm *slow zoom-in*.
   - `build.py` otomatis memasang **global 12fps 35mm film grain**, menyalin tekstur permanen dari `FACT_hf_kit/textures/`, menyusun **transisi fisik antar-scene** (`paper_wipe`, `zoom_in`, `veil`), menjalankan **validasi visual pacing** (anti-aset kembar kolase, batas maks 1 slide teks polos, seamless loop tanpa jeda hening akhir), dan menghasilkan `sfx_cues.json` (`>= 0.35s` anti-tabrakan).
 - **Peran Nano Banana / Image Generator (2–4 Foto 35mm / Prop Fisik per Episode)**:
   - Tekstur dasar (`paper-cream.jpg`, `cutting-mat.jpg`, `newspaper-bg.jpg`, `dark-spotlight.jpg`, `dossier-page.png`, `grain/`) **sudah permanen** di `FACT_hf_kit/textures/` — tidak perlu generate ulang.
@@ -57,11 +73,15 @@ Primary engine is **Declarative Cinema-Collage Shot Engine (`FACT_hf_kit/engine/
 
 Muse memilih satu cerita dan mengerjakan satu versi episode sesuai [arah produksi FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru). Buka pada kejadian yang penonton kenal, ikuti prosesnya di layar sampai ke titik yang mengubah hasil, lalu tunjukkan akibatnya. Di catatan naskah episode, rangkum pertanyaan penonton, jawaban satu kalimat, bukti (tautan sumber asli atau hasil pengamatan), dan batas kesimpulannya.
 
-- **Hook detik ke-0 wajib menembak konflik, anomali, atau rasa rugi (anti-gaya berita TV).** Kalimat pertama (0–3 detik) harus langsung melempar gesekan, kejanggalan, atau risiko rugi yang langsung dirasakan penonton — misalnya *"HP lu bilang pembayaran berhasil. Kasirnya bilang belum masuk. Lu scan lagi?"* atau *"Wi-Fi full bar di sebelah router, tapi video tetap muter-muter?"*. **DILARANG** membuka dengan gaya pembawa berita TV/press release seperti *"Baru-baru ini Kementerian X meluncurkan..."*, *"Bareskrim resmi menangkap..."*, atau *"Perusahaan Y mengumumkan kebijakan baru..."*. Jika berita berasal dari laporan/instansi, taruh nama pelapor/sumbernya sesudah konflik utama memancing rasa ingin tahu (atau jadikan pembatas ringkas tanpa mengubah ritme hook menjadi pembacaan berita).
-- **Tahan kesimpulan utama sampai detik 18–20.** Jangan membocorkan jawaban inti atau keputusan final di detik ke-5 sampai ke-12. Susun eskalasi retensi:
-  - **0–3 detik**: Tembak konflik, anomali, atau rasa rugi.
-  - **3–18 detik**: Kupas mekanisme, bukti dokumen/grafik, dan petunjuk sebab-akibat langkah demi langkah yang membangun ketegangan tanpa membunuh rasa penasaran.
-  - **18–20+ detik**: Buka **kesimpulan utama / jawaban final / aksi konkret** tepat di detik 18–20, lalu tutup langsung saat VO selesai agar menyambung menjadi **seamless loop**.
+- **Hook detik ke-0 wajib menembak konflik, anomali, atau rasa rugi (anti-gaya berita TV).** Kalimat pertama (0–3 detik) harus langsung melempar gesekan, kejanggalan, atau risiko rugi yang langsung terasa — misalnya *"BI Rate udah naik 6 persen, tapi rupiah kok masih lemah?"* atau *"Prabowo sebut Rp386 triliun bocor. Itu duit beneran hilang, atau gimana?"*. **DILARANG** membuka dengan gaya pembawa berita TV/press release seperti *"Baru-baru ini Kementerian X meluncurkan..."*, *"Bareskrim resmi menangkap..."*, atau *"Perusahaan Y mengumumkan kebijakan baru..."*.
+- **Struktur 4-Beat Anti-Spoiler (tahan jawaban inti sampai detik 18–20):** Jangan membocorkan jawaban final di detik ke-4 sampai ke-12 (**DILARANG** membuka Blok 2 dengan *"Jawabannya: ..."* atau langsung menyimpulkan hook di awal seperti *"Itu hitungan 'kalau'..."*). Susun eskalasi retensi:
+  - **Blok 1 (`0–3 detik` — Hook Paradoks):** Tembak konflik, anomali, atau kontradiksi angka besar.
+  - **Blok 2 (`3–10 detik` — Bukti/Contoh Menggelitik):** Buka fakta/contoh paling mencolok yang mempertajam rasa penasaran tanpa membocorkan jawaban akhir.
+  - **Blok 3 (`10–18 detik` — Re-Hook Tengah + Mekanisme):** Pakai jembatan penasaran (*"Masalahnya..."*, *"Tapi di sinilah akalnya jalan..."*) untuk mengupas bukti dokumen/grafik dan sebab-akibat langkah demi langkah.
+  - **Blok 4 (`18–24 detik` — Jawaban Final + Mic-Drop Seamless Loop):** Buka **kesimpulan utama / plot twist / dampak ke dompet** tepat di detik 18–20, lalu tutup tegas langsung saat VO selesai agar menyambung menjadi **seamless loop**.
+- **Anti-Bahasa Rilis Pers / Legalistik:** Akurasi hukum tetap wajib, tetapi cukup pakai **1 atribusi natural** (mis. *"kata polisi, untung Rp10 triliunnya diduga hasil gorengan"*). **DILARANG** mengulang kata *"diduga"* berkali-kali atau memakai istilah birokratis kaku (*"transaksi palsu antar pihak terafiliasi"*, *"penyidikan masih berjalan"*) jika bisa dijelaskan dengan bahasa obrolan yang tajam dan akurat.
+- **Ending Mic-Drop / DM-able:** Hindari pertanyaan esai klise yang jarang dijawab di kolom komentar (*"Menurut lu apanya yang harus dibenerin dulu?"*, *"Lu pernah beli saham yang naik gila-gilaan?"*). Tutup dengan twist/ironi tajam, dampak konkret ke dompet penonton, atau pertanyaan super-pendek yang bisa dijawab 1–3 kata.
+- **Tempo & Delivery Google AI Studio TTS (`vo-studio.md`):** Target **`165–175 WPM`** (`55–70 kata` habis dalam `20–24 detik` bersih). Gunakan arahan *Style* yang investigatif, cepat, dan agak skeptis — **DILARANG** arahan *"ramah"*, *"santai"*, atau *"kalem"*. Gunakan speaker yang tegas (`Orus`, `Charon`, atau `Fenrir`) sebagai pembanding `Achird`, dan **hindari singkatan Inggris yang rawan salah baca** di TTS Indonesia (mis. `"COO"` terbaca `"CEO"` → ganti `"petinggi"`/`"bos"` di teks VO).
 - **Pilih sudut cerita sebelum menulis VO.** Baca sumber sampai menemukan detail yang mengubah jawaban untuk satu situasi nyata. Di catatan naskah yang sudah ada, tulis pertanyaan spesifik penonton dan jawab dengan detail itu. Misalnya, dari pengumuman diskon Nataru, ambil satu tanggal pulang lalu cek moda mana yang masih masuk periode insentif pada tanggal itu. Bedakan tanggal perjalanan dan tanggal pembelian. Untuk cerita penjelasan, cari detail yang menerangkan kenapa hasil yang terlihat bisa berbeda.
 - **Uji apakah isi VO menjawab hook (semua pilar).** Ambil kalimat persis dari VO yang menurut Muse menjawab hook. Tutup pembuka, lalu baca kalimat jawaban itu sendiri. Pertanyaan apa yang betul-betul terjawab? Bandingkan dengan pertanyaan pembuka dan bukti di catatan review. Misalnya, jawaban “jadwal PHK belum diputuskan” menjelaskan kapan, sementara “pekerjaannya diambil alih AI?” menanyakan siapa yang mengerjakan tugasnya. Jika sumber hanya membahas rencana perusahaan, jelaskan di VO sejauh mana peran AI sudah diketahui atau persempit hook ke hal yang bisa ditunjukkan. Lakukan revisi yang sama saat pertanyaan tentang penyebab malah dijawab dengan prosedur atau syarat. Pastikan jawaban utama tetap ditahan hingga detik 18–20 setelah konteks dan bukti dibangun.
 - Berikan petunjuk yang mengarah ke jawaban sejak bagian awal. Jika jawabannya hanya ada di catatan sumber, masukkan ke cerita. Jaga agar kesimpulan sesuai cakupan bukti (misalnya status program secara umum atau status satu penerima). Revisi sendiri sebelum menyalin ke blok Text/Style. Simpan catatan review terpisah dari VO.
@@ -76,30 +96,33 @@ Muse memilih satu cerita dan mengerjakan satu versi episode sesuai [arah produks
 - Sesudah jawaban pertama, dengarkan apa yang ditambahkan kalimat berikutnya. Di episode cashback, selisih lima ribu menjawab pilihan hari ini. Cara membandingkan batas cashback dengan diskon langsung membantu penonton memilih besok. Kalau kalimat terakhir cuma membacakan dua nominal tadi sekali lagi, ganti dengan keputusan seperti ini atau akhiri satu kalimat lebih cepat.
 - Muse langsung memperbaiki klaim yang terlalu luas lalu menyerahkan satu naskah final siap VO. Simpan catatan review di luar teks VO. Bahas dengan pemilik hanya jika penyelesaiannya mengubah topik yang sudah dipesan atau membutuhkan informasi yang hanya dia punya.
 
-### Uji fokus cerita untuk lima episode pertama v7
+### Uji fokus cerita & Beachhead batch berikutnya
 
-Uji apakah satu pertanyaan yang dijawab sampai tuntas membantu penonton bertahan. Sasaran rata-rata waktu tonton untuk batch ini 15–20 detik.
+Uji apakah satu pertanyaan yang dijawab sampai tuntas (dengan konklusi ditahan sampai detik 18–20) meningkatkan *Stayed to watch* (`>= 65%`) dan *Average percentage viewed* (`>= 90%`). Sasaran rata-rata waktu tonton `18–24 detik`.
 
-- **Pemilihan topik.** Pilih empat situasi sehari-hari dari pilar FACT dan satu berita korporat atau makro. Untuk berita, tentukan satu kejadian atau keputusan yang bisa dijelaskan lewat bukti. Contohnya, pilih satu selisih antara realisasi dan target yang definisi serta periodenya sebanding.
+- **Pemilihan topik (Beachhead 30 Hari + Filter 3 Syarat).** Prioritaskan berita/anomali **angka besar, uang publik, pasar saham/ekonomi RI, dan kebijakan/geopolitik AI & Tech yang berdampak ke Indonesia**. Tunda dulu topik tips harian ringan (*Wi-Fi kamar*, *cashback voucher*, *kasir QRIS*) selama fase penguncian audiens ini. Sebelum ditulis, setiap kandidat topik wajib lolos minimal **2 dari 3 syarat** (ideal **3/3**):
+  1. **Ada Paradoks / Kontradiksi Nyata** (*"A terjadi, kok malah B?"* — bukan sekadar pengumuman syarat/prosedur polos seperti cara cek bansos).
+  2. **Ada Entitas atau Angka High-Stakes yang Kebaca dalam 0,3 Detik** (Prabowo, Danantara, BI, Rupiah, IHSG, UMP, Pajak, bank besar, AS/China/Nvidia, saham viral + angka tajam seperti `Rp386T`, `Rp10T`, `42%`).
+  3. **Lolos Tes DM-able**: Penonton punya alasan mengirim videonya ke teman/grup WA/Story IG sambil bilang *"gila nih"* atau *"pantesan"*.
 - **Hook.** Detik ke-0 wajib langsung menembak konflik, anomali, atau rasa rugi yang dialami penonton — hindari pembuka datar bergaya berita TV/siaran pers. Di episode QRIS, HP bilang berhasil tapi kasir bilang belum masuk langsung memicu takut bayar dua kali.
 - **Isi.** Saat review sebelum VO, cocokkan tiap bagian dengan pertanyaan pembuka. Pertahankan detail yang memberi petunjuk, menjelaskan proses, atau menunjukkan akibatnya. Di episode pemerasan lewat foto, cara pelaku memakai foto masih satu cerita. Kasus CS palsu bisa jadi episode tersendiri. Beri petunjuk dan bukti secara bertahap di detik 3–18, lalu **tahan kesimpulan utama sampai detik 18–20** agar penonton bertahan sampai penutup.
 - **Batas Kognitif Maks 2–3 Angka Sederhana di VO**: Dilarang menjejali >3 angka besar/triliunan atau istilah pasar modal/akuntansi dalam video 25 detik. Pilih 1 perbandingan paling tajam untuk VO, dan taruh detail pendukung di visual berlabel.
 - **Ending.** Akhiri saat pertanyaan awal terjawab dan akibatnya jelas. Tambahkan ajakan komentar hanya jika penonton bisa menjawab dari pengalamannya sendiri.
 - **Evaluasi.** Sesudah lima episode tayang, bandingkan dengan episode terdahulu yang durasinya mirip pada platform dan umur posting yang sama. Utamakan rata-rata waktu tonton jika tersedia. Catat views secara terpisah. Untuk menilai dugaan penonton pergi pada kalimat tertentu, cocokkan waktunya dengan grafik retensi bila tersedia.
 
-## 3. Mandatory Production Workflow (VO-First · v8 Cinema-Collage Engine)
-Untuk episode baru yang masuk tahap VO, Muse menyerahkan `vo-studio.md` **dan** `image-prompts.md` bersama `script.md` setelah review naskah. Isi [template Text dan Style](FACT_template_v3/vo-studio.md) dari naskah final (cocokkan teks semua blok secara berurutan dengan `script.md` setiap kali direvisi), dan isi [template Prompt Foto Editorial v8](FACT_template_v3/image-prompts.md) berisi **2–4 prompt foto 35mm / prop kolase fisik** (atau langsung generate lewat image-generator Antigravity bila dikerjakan oleh Muse).
+## 3. Mandatory Production Workflow (VO-First · v8.2 Editorial Cover + Cinema-Collage Engine)
+Untuk episode baru yang masuk tahap VO, Muse menyerahkan `script.md`, `review.md`, `vo-studio.md`, **`vo_copypaste.txt`**, dan `image-prompts.md` setelah review naskah (contoh standar paket praproduksi v8.2: [FACT_FINANCE_027/](FACT_FINANCE_027/)). Isi [template Text dan Style](FACT_template_v3/vo-studio.md) dan [template teks polos siap copy](FACT_template_v3/vo_copypaste.txt) (Opsi A Full 1 Blok + Opsi B Per Blok) dari naskah final (cocokkan teks semua blok secara berurutan dengan `script.md` setiap kali direvisi), dan isi [template Prompt Foto Editorial v8](FACT_template_v3/image-prompts.md) berisi **2–4 prompt foto 35mm / prop kolase fisik** (atau langsung generate lewat image-generator Antigravity bila dikerjakan oleh Muse).
 
-1. **VO + Editorial Photos (+ Optional BGM) First**: Siapkan `assets/vo.wav` (Google AI Studio), 2–4 foto dokumenter/kolase di `assets/images/*.jpg`, `words_trimmed.json` (timestamp per kata dari `vo_trimmed.wav`), dan opsional `assets/bgm.mp3` (default pakai `"BG Music.mp3"` di root).
+1. **VO + Editorial Photos (+ Optional BGM) First**: Siapkan `assets/vo.wav` (Google AI Studio — default `Orus`, Opsi A Full 1 Blok), 2–4 foto dokumenter/kolase di `assets/images/*.jpg`, `words_trimmed.json` (timestamp per kata dari `vo_trimmed.wav`), dan opsional `assets/bgm.mp3` (default pakai `"BG Music.mp3"` di root).
 2. **Author Declarative `<EP>/shots.py` & Compile via `FACT_hf_kit/engine/build.py`**:
-   - Tulis **1 file `<EP>/shots.py`** (~80–120 baris, `META = {"style": "cinema", "film_grain": True, ...}`) memakai 12 shot kinds Cinema-Collage di [FACT_hf_kit/engine/KINDS.md](FACT_hf_kit/engine/KINDS.md) (contoh referensi: [FACT_TECH_016_cinema/shots.py](FACT_TECH_016_cinema/shots.py)).
+   - Tulis **1 file `<EP>/shots.py`** (~80–120 baris, `META = {"style": "cinema", "film_grain": True, "seamless_loop": True, ...}`) memakai **14 shot kinds** Cinema-Collage di [FACT_hf_kit/engine/KINDS.md](FACT_hf_kit/engine/KINDS.md). **Contoh standar visual v8.2:** [FACT_FINANCE_026_v82/shots.py](FACT_FINANCE_026_v82/shots.py) (S01 `cinema_hook` wajib `kicker` + `anchor` agar Frame 0 langsung terbaca).
    - Jalankan `python3 FACT_hf_kit/engine/build.py <EP>` → otomatis menghasilkan `compositions/shot_*.html`, `compositions/film_grain.html` (12fps 35mm grain), `index.html`, `shot_times.json`, `sfx_cues.json`, dan menyalin `FACT_hf_kit/textures/`.
 3. **Audio Prep (Auto-Trim Pacing + Real Foley / Tactile Micro-SFX)**:
    - Jalankan `python3 FACT_hf_kit/tools/prepare_audio.py --vo <EP>/assets/vo.wav --bgm "BG Music.mp3" --sfx-spec <EP>/sfx_cues.json --out <EP>/assets/audio` → menghasilkan `vo_trimmed.wav` (`-16 LUFS`), `bgm.mp3`, `sfx_layer.wav` (otomatis memakai foley asli di `FACT_hf_kit/sfx/` jika ada, fallback ke micro-SFX sintetis organik), dan `audio_map.json`.
-4. **Automated Check & Storyboard Visual Inspection Before Render**:
+4. **Automated Check & Storyboard Frame-0 Visual Inspection Before Render**:
    - Jalankan `npx --yes hyperframes check <EP> --json` (**0 lint/layout/contrast/craft/audio error**).
-   - Jalankan `python3 FACT_hf_kit/engine/storyboard.py <EP>` → menghasilkan `<EP>/storyboard/storyboard.jpg` (1 frame per shot + teks VO-nya).
-   - **Wajib inspeksi visual `storyboard/storyboard.jpg`**: pastikan Frame 0 langsung hidup, zero overlap/clipping, teks bersih dari objek/tangan, dan kontras tajam. Perbaiki di `shots.py` lalu rebuild jika ada defect.
+   - Jalankan `python3 FACT_hf_kit/engine/storyboard.py <EP>` → menghasilkan `<EP>/storyboard/storyboard.jpg` (tile **`F0 STOP-SCROLL (0.05s)`** + 1 frame puncak per shot `S01..SN` + teks VO-nya).
+   - **Wajib inspeksi visual `storyboard/storyboard.jpg`**: pastikan **`F0 (0.05s)`** langsung terbaca dalam 0,3 dtk (`kicker` + `anchor` kontras tajam di atas 1/3 atas foto), zero overlap/clipping, teks bersih dari objek/tangan, dan kuota slide teks polos `<= 1`. Perbaiki di `shots.py` lalu rebuild jika ada defect.
 5. **Delivery Render, Cover Extraction & Final Verification**:
    - Jalankan `HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome npx --yes hyperframes render <EP> --quality delivery -o <EP>/output/<EP>.mp4` (~2–3 menit).
    - Jalankan `python3 FACT_hf_kit/tools/make_thumbnail.py --video <EP>/output/<EP>.mp4 --at <hero_sec> --out <EP>/output` dan cek visual `output/thumbnail-preview.png`.

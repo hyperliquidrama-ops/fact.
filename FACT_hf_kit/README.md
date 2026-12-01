@@ -1,21 +1,21 @@
-# FACT HyperFrames Kit (`FACT_hf_kit` — v8 Cinema-Collage Editorial)
+# FACT HyperFrames Kit (`FACT_hf_kit` — v8.2 Editorial Cover + Cinema-Collage)
 
 Toolkit produksi video vertikal (`1080×1920 @ 30fps`) untuk FACT menggunakan **Declarative Cinema-Collage Engine (`engine/build.py`) → HyperFrames MP4**.
 
 ---
 
-## 1. Filosofi Visual v8 (Cinema-Collage Editorial — 0 Kartu CSS)
+## 1. Filosofi Visual v8.2 (Bold Editorial Cover S01 + Cinema-Collage S02–S06 — 0 Kartu CSS)
 
-| Aspek | Standar v8 |
+| Aspek | Standar v8.2 |
 | --- | --- |
 | **Permukaan Fisik (`textures/`)** | Kertas kapas berserat (`paper-cream.jpg`), cutting mat hijau zamrud (`cutting-mat.jpg`), meja koran vintage (`newspaper-bg.jpg`), dinding spotlight galeri (`dark-spotlight.jpg`), lembar dossier + klip kuningan (`dossier-page.png`) |
 | **Atmosfer Film** | Global **12fps 35mm analog film grain & dust** (`textures/grain/grain_0..5.png`) otomatis terpasang di seluruh video |
 | **Transisi Antar-Scene** | `paper_wipe`, `zoom_in`, `veil`, `cut` (bukan hard-cut kaku antar-slide) |
-| **Tipografi** | `EB Garamond` tenang & tajam (subtitle miring 2–5 kata, *typewriter* di kertas kapas), `Space Mono` untuk metadata/angka/stempel |
+| **Tipografi** | S01 (`cinema_hook` `editorial_cover`): `Inter` 900 + `Space Mono` (`kicker` + `anchor` tampil di `t=0.00s` agar terbaca `0,3 dtk`). S02–S06: `EB Garamond` tenang & tajam + `Space Mono` untuk metadata/angka/stempel |
 | **Audio & SFX** | Auto-trim jeda mati VO (`-16 LUFS`), BGM normalized, + foley asli di `sfx/<kind>.wav` (otomatis fallback ke micro-SFX sintetis organik) |
 
-### Daftar Guardrail v8.1 & BANNED (Anti-Slop Wajib)
-- **Detik 0–3**: Visual pembuka wajib *slow zoom-in* (`scale 1.0 → 1.12`) dan teks muncul bertahap mengikuti ritme VO (jangan tampil utuh di detik ke-0).
+### Daftar Guardrail v8.2 & BANNED (Anti-Slop Wajib)
+- **Detik 0–3 (`cinema_hook`)**: Visual pembuka wajib *slow zoom-in* (`scale 1.0 → 1.12`), **wajib membawa `anchor`** (2–4 kata subjek/angka tebal) + `kicker` yang langsung terlihat pada Frame 0 (`t=0.00s`), sementara baris `hero` muncul bertahap mengikuti ritme VO (dicek di `build.py` & `verify_hf_episode.py`, dan tampil di tile **`F0 STOP-SCROLL`** `storyboard.py`).
 - **Anti-Aset Kembar Kolase/Polaroid**: Tiap slot di `newspaper_collage` / `gallery_strip` wajib memakai foto, ikon, atau diagram berbeda (divalidasi path + SHA-256 di `build.py` & `verify_hf_episode.py`).
 - **Maksimal 1 Slide Teks Polos**: Maksimal 1 scene teks polos per episode; sisanya wajib memakai objek visual, grafik/diagram, foto 35mm, atau potongan headline/dokumen bukti.
 - **Seamless Loop**: Jeda hening akhir dipangkas tepat saat VO selesai (`tail_hold=0.0`, `duration == vo_duration`) agar video langsung loop mulus.
@@ -28,7 +28,7 @@ Toolkit produksi video vertikal (`1080×1920 @ 30fps`) untuk FACT menggunakan **
 
 ## 2. Alur Produksi Cepat (Muse Workflow)
 
-Lihat katalog lengkap 12 jenis shot di [engine/KINDS.md](engine/KINDS.md) dan contoh jadi di [FACT_TECH_016_cinema/shots.py](../FACT_TECH_016_cinema/shots.py).
+Lihat katalog lengkap **14 jenis shot** di [engine/KINDS.md](engine/KINDS.md) dan contoh standar v8.2 di [FACT_FINANCE_026_v82/shots.py](../FACT_FINANCE_026_v82/shots.py).
 
 ```bash
 # 1. Tulis <EP>/shots.py (META style="cinema", film_grain=True + SHOTS 6-10 shot)
@@ -58,7 +58,7 @@ python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final --require
 ---
 
 ## 3. Struktur Folder `FACT_hf_kit/`
-- `engine/` — `build.py`, `cinema_kinds.py` (12 shot Cinema-Collage), `storyboard.py`, `KINDS.md`, `theme.py`
+- `engine/` — `build.py`, `cinema_kinds.py` (14 shot v8.2 Editorial Cover + Cinema-Collage), `storyboard.py`, `KINDS.md`, `theme.py`
 - `textures/` — Permukaan fisik permanen & 6 frame *35mm film grain* 12fps
 - `sfx/` — Drop-in file foley asli (`.wav`/`.mp3`, lihat [sfx/README.md](sfx/README.md))
-- `tools/` — `prepare_audio.py`, `make_thumbnail.py`, `verify_hf_episode.py`, `scaffold_episode.py`
+- `tools/` — `check_script_v82.py` (Gate 1 Pra-VO), `prepare_audio.py`, `make_thumbnail.py`, `verify_hf_episode.py` (Gate 2 Pra-Render/Final), `scaffold_episode.py` (legacy v7)

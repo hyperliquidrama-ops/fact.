@@ -158,7 +158,7 @@ def infer_vo_duration(ep: Path, words: list, meta: dict) -> float:
 
 
 def validate_shots_spec(shots: list, meta: dict, ep: Path, vo_dur: float, total_dur: float) -> dict:
-    """Enforce v8.1 visual pacing & anti-slop guardrails at compile time.
+    """Enforce v8.2 visual pacing & anti-slop guardrails at compile time.
 
     Returns dict mapping shot idx -> list of collage slot asset keys (if collage shot).
     Raises ValueError on any guardrail violation.
@@ -170,6 +170,15 @@ def validate_shots_spec(shots: list, meta: dict, ep: Path, vo_dur: float, total_
     for idx, s in enumerate(shots):
         k = idx + 1
         kind = s.get("kind", "")
+
+        # 0. v8.2 Frame-0 stop-scroll anchor required for default editorial_cover cinema_hook
+        if idx == 0 and kind == "cinema_hook" and s.get("cover_style", "editorial_cover") != "whisper_serif":
+            if not str(s.get("anchor", "")).strip():
+                errors.append(
+                    "Shot #01 (cinema_hook): missing Frame-0 stop-scroll `anchor` (e.g. 'BI RATE NAIK 6%,'). "
+                    "Add `anchor` (2-4 bold Inter words) + `kicker` for 0.3s muted legibility, "
+                    "or explicitly set `cover_style='whisper_serif'`."
+                )
 
         # 1. Anti-aset kembar validation for collage / Polaroid scenes (including SHA-256 content check)
         if kind in ("newspaper_collage", "gallery_strip"):
@@ -202,7 +211,7 @@ def validate_shots_spec(shots: list, meta: dict, ep: Path, vo_dur: float, total_
         )
 
     if errors:
-        raise ValueError("FACT v8.1 build guardrail failure:\n  - " + "\n  - ".join(errors))
+        raise ValueError("FACT v8.2 build guardrail failure:\n  - " + "\n  - ".join(errors))
 
     return collage_assets
 

@@ -481,13 +481,20 @@ def _render_slot_visual_html(slot: dict, css_cls: str, crop: str = "50% 50%") ->
 
 
 def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
-    """Full-bleed 35mm photo with continuous slow zoom-in + progressive VO-rhythmic text reveal (never full at t=0)."""
+    """Full-bleed 35mm photo with continuous slow zoom-in + Frame-0 bold editorial cover + progressive VO-synced reveal."""
     photo = s["photo"]
     pos = s.get("object_position", "50% 56%")
+    cover_style = s.get("cover_style", "editorial_cover")
+    is_editorial = cover_style != "whisper_serif"
+    kicker = s.get("kicker", "")
+    kicker_tone = s.get("kicker_tone", "crimson")
+    anchor = s.get("anchor", "")
+    anchor_size = s.get("anchor_size", 94)
     whisper = s.get("whisper", "")
     hero = s["hero"]
-    hero_color = s.get("hero_color", "#E35D36")
-    hero_size = s.get("hero_size", 102)
+    hero_color = s.get("hero_color", "#FF7A45" if is_editorial else "#E35D36")
+    hero_size = s.get("hero_size", 92 if is_editorial else 102)
+    align = s.get("align", "left" if is_editorial else "center")
     underline_at = W(s.get("underline_at"), min(d * 0.52, 2.2)) if s.get("underline_at") is not None else None
     subtitles = s.get("subtitles", [])
 
@@ -495,7 +502,8 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
     hero_words = _split_words(hero)
 
     # Determine progressive VO-locked reveal times for whisper and hero words (strictly > 0.0s so text is NOT full at t=0)
-    whisper_start = max(0.08, W(s.get("whisper_at"), 0.10)) if whisper_words else 0.08
+    whisper_default_start = 0.04 if (is_editorial and not anchor) else 0.10
+    whisper_start = max(0.04, W(s.get("whisper_at"), whisper_default_start)) if whisper_words else whisper_default_start
 
     # Try locking hero start to explicit hero_at OR first meaningful word of hero in VO
     hero_default = min(max(whisper_start + max(len(whisper_words), 1) * 0.24, 0.95), max(d - 1.55, 0.45)) if whisper_words else 0.14
@@ -514,9 +522,11 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
         for i, word in enumerate(whisper_words):
             fallback_t = whisper_start + i * min(max(step_w, 0.12), 0.28)
             wt = W(word, fallback_t) if len(_word_clean(word)) >= 3 else fallback_t
-            if wt <= prev_t + 0.05 or wt > max_w_end + 0.08:
+            if i == 0 and is_editorial and not anchor:
+                wt = whisper_start
+            elif wt <= prev_t + 0.05 or wt > max_w_end + 0.08:
                 wt = max(prev_t + 0.12, fallback_t)
-            wt = round(min(max(wt, 0.08), max_w_end), 3)
+            wt = round(min(max(wt, 0.04), max_w_end), 3)
             whisper_times.append(wt)
             prev_t = wt
         if hero_start <= whisper_times[-1] + 0.10:
@@ -539,7 +549,68 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
             hero_times.append(ht)
             prev_t = ht
 
-    css = f"""
+    align_items = "flex-start" if align == "left" else "center"
+    text_align = "left" if align == "left" else "center"
+    kicker_bg = "#F4EFE4" if kicker_tone == "paper" else "#A62B17"
+    kicker_fg = "#1A1816" if kicker_tone == "paper" else "#FFFFFF"
+
+    if is_editorial:
+        css = f"""
+    .ch-photo {{ object-position: {pos}; transform-origin: 50% 50%; }}
+    .ch-scrim {{
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 72% 42% at 50% 56%, rgba(255,205,150,0.06) 0%, rgba(10,10,12,0.0) 65%),
+        linear-gradient(180deg,
+          rgba(10,10,12,0.92) 0%,
+          rgba(10,10,12,0.74) 32%,
+          rgba(10,10,12,0.12) 56%,
+          rgba(10,10,12,0.38) 74%,
+          rgba(10,10,12,0.94) 92%,
+          rgba(10,10,12,0.98) 100%);
+    }}
+    .ch-head {{
+      position: absolute; top: 224px; left: 88px; width: 880px;
+      text-align: {text_align}; display: flex; flex-direction: column; align-items: {align_items}; gap: 14px;
+    }}
+    .ch-kicker {{
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 10px 20px; display: inline-block;
+      background: {kicker_bg}; color: {kicker_fg};
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+    }}
+    .ch-anchor {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: {anchor_size}px;
+      line-height: 0.98; letter-spacing: -0.03em; color: #FFFFFF;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.94);
+    }}
+    .ch-whisper {{
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 600;
+      font-size: 48px; line-height: 1.14; color: #F5EFE3; text-shadow: 0 4px 20px rgba(0,0,0,0.92);
+    }}
+    .ch-hero {{
+      font-family: "Inter", sans-serif; font-weight: 900;
+      font-size: {hero_size}px; line-height: 1.02; letter-spacing: -0.03em;
+      color: {hero_color}; text-shadow: 0 8px 34px rgba(0,0,0,0.94);
+    }}
+    .ch-tok {{ display: inline-block; }}
+    .ch-ink {{ display: block; width: 520px; height: 22px; margin-top: 2px; overflow: visible; }}
+    .ch-sub-wrap {{
+      position: absolute; top: 1185px; left: 88px; width: 880px; text-align: center;
+    }}
+    .ch-sub {{
+      position: absolute; top: 0; left: 0; width: 880px; text-align: center;
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 600;
+      font-size: 54px; line-height: 1.14; color: #FFFFFF;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.98), 0 1px 6px rgba(0,0,0,0.98);
+    }}
+    """
+        ink_w = 520
+        ink_stroke = "6.0"
+        ink_path_d = "M 6 14 Q 175 5, 350 13 T 514 9"
+    else:
+        css = f"""
     .ch-photo {{ object-position: {pos}; transform-origin: 50% 50%; }}
     .ch-scrim {{
       position: absolute; inset: 0;
@@ -555,7 +626,17 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
     }}
     .ch-head {{
       position: absolute; top: 310px; left: 96px; width: 820px;
-      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
+      text-align: {text_align}; display: flex; flex-direction: column; align-items: {align_items}; gap: 12px;
+    }}
+    .ch-kicker {{
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 8px 18px; display: inline-block;
+      background: {kicker_bg}; color: {kicker_fg};
+    }}
+    .ch-anchor {{
+      font-family: "EB Garamond", serif; font-weight: 700; font-size: {anchor_size}px;
+      line-height: 1.02; color: #FFFFFF; text-shadow: 0 6px 28px rgba(0,0,0,0.92);
     }}
     .ch-whisper {{
       font-family: "EB Garamond", serif; font-style: italic; font-weight: 500;
@@ -578,6 +659,9 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
       text-shadow: 0 4px 24px rgba(0,0,0,0.96), 0 1px 6px rgba(0,0,0,0.96);
     }}
     """
+        ink_w = 480
+        ink_stroke = "4.5"
+        ink_path_d = "M 10 14 Q 160 5, 320 13 T 470 9"
 
     whisper_html = " ".join(f'<span id="ch-ww-{i}" class="ch-tok">{_esc(w)}</span>' for i, w in enumerate(whisper_words))
     hero_html = " ".join(f'<span id="ch-hw-{i}" class="ch-tok">{_esc(w)}</span>' for i, w in enumerate(hero_words))
@@ -585,18 +669,20 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
     ul_html = ""
     if underline_at is not None:
         ul_html = (
-            '<svg class="ch-ink" viewBox="0 0 480 22" data-layout-ignore>'
-            f'<path id="ch-ink-path" d="M 10 14 Q 160 5, 320 13 T 470 9" fill="none" stroke="{hero_color}" stroke-width="4.5" stroke-linecap="round" />'
+            f'<svg class="ch-ink" viewBox="0 0 {ink_w} 22" data-layout-ignore>'
+            f'<path id="ch-ink-path" d="{ink_path_d}" fill="none" stroke="{hero_color}" stroke-width="{ink_stroke}" stroke-linecap="round" />'
             "</svg>"
         )
 
     sub_divs = [f'<div id="ch-sub-{q}" class="ch-sub">{_esc(txt)}</div>' for q, (txt, _) in enumerate(subtitles)]
 
     body = f"""
-    <div id="tr-wrap" class="tr-wrap" data-hook-progressive="true">
+    <div id="tr-wrap" class="tr-wrap" data-hook-progressive="true" data-cover-style="{_esc(cover_style)}">
       <img id="ch-photo" class="full-img ch-photo" src="{_esc(photo)}" alt="" data-layout-ignore />
       <div class="ch-scrim" data-layout-ignore></div>
       <div class="ch-head">
+        {f'<div id="ch-kicker" class="ch-kicker">{_esc(kicker)}</div>' if kicker else ''}
+        {f'<div id="ch-anchor" class="ch-anchor">{_esc(anchor)}</div>' if anchor else ''}
         {f'<div id="ch-whisper" class="ch-whisper">{whisper_html}</div>' if whisper_words else ''}
         <div id="ch-hero" class="ch-hero">{hero_html}</div>
         {ul_html}
@@ -613,6 +699,13 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
     ]
     sfx = []
 
+    if kicker:
+        setup.append('gsap.set("#ch-kicker", { opacity: 1, scale: 1.04 });')
+        tl.append('tl.fromTo("#ch-kicker", { opacity: 1, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.16, ease: "power2.out" }, 0.0);')
+    if anchor:
+        setup.append('gsap.set("#ch-anchor", { opacity: 1, y: 10 });')
+        tl.append('tl.fromTo("#ch-anchor", { opacity: 1, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.0);')
+
     for i, wt in enumerate(whisper_times):
         setup.append(f'gsap.set("#ch-ww-{i}", {{ opacity: 0, y: 14 }});')
         tl.append(f'tl.fromTo("#ch-ww-{i}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }}, {wt:.3f});')
@@ -628,8 +721,8 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
     if underline_at is not None:
         ul_t = max(underline_at, hero_times[-1] + 0.08) if hero_times else underline_at
         ul_t = min(ul_t, max(d - 0.50, 0.20))
-        setup.append('gsap.set("#ch-ink-path", { strokeDasharray: 480, strokeDashoffset: 480 });')
-        tl.append(f'tl.fromTo("#ch-ink-path", {{ strokeDashoffset: 480 }}, {{ strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }}, {ul_t:.3f});')
+        setup.append(f'gsap.set("#ch-ink-path", {{ strokeDasharray: {ink_w}, strokeDashoffset: {ink_w} }});')
+        tl.append(f'tl.fromTo("#ch-ink-path", {{ strokeDashoffset: {ink_w} }}, {{ strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }}, {ul_t:.3f});')
         sfx.append((ul_t, "brush", 0.20, "hook ink stroke"))
 
     for q, (_, cue) in enumerate(subtitles):

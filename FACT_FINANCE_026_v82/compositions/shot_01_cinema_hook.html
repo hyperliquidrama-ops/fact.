@@ -1,0 +1,99 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #0D0C0B; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .ch-photo { object-position: 50% 58%; transform-origin: 50% 50%; }
+    .ch-scrim {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 72% 42% at 50% 56%, rgba(255,205,150,0.06) 0%, rgba(10,10,12,0.0) 65%),
+        linear-gradient(180deg,
+          rgba(10,10,12,0.92) 0%,
+          rgba(10,10,12,0.74) 32%,
+          rgba(10,10,12,0.12) 56%,
+          rgba(10,10,12,0.38) 74%,
+          rgba(10,10,12,0.94) 92%,
+          rgba(10,10,12,0.98) 100%);
+    }
+    .ch-head {
+      position: absolute; top: 224px; left: 88px; width: 880px;
+      text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+    }
+    .ch-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 10px 20px; display: inline-block;
+      background: #A62B17; color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+    }
+    .ch-anchor {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 94px;
+      line-height: 0.98; letter-spacing: -0.03em; color: #FFFFFF;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.94);
+    }
+    .ch-whisper {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 600;
+      font-size: 48px; line-height: 1.14; color: #F5EFE3; text-shadow: 0 4px 20px rgba(0,0,0,0.92);
+    }
+    .ch-hero {
+      font-family: "Inter", sans-serif; font-weight: 900;
+      font-size: 90px; line-height: 1.02; letter-spacing: -0.03em;
+      color: #FF7A45; text-shadow: 0 8px 34px rgba(0,0,0,0.94);
+    }
+    .ch-tok { display: inline-block; }
+    .ch-ink { display: block; width: 520px; height: 22px; margin-top: 2px; overflow: visible; }
+    .ch-sub-wrap {
+      position: absolute; top: 1185px; left: 88px; width: 880px; text-align: center;
+    }
+    .ch-sub {
+      position: absolute; top: 0; left: 0; width: 880px; text-align: center;
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 600;
+      font-size: 54px; line-height: 1.14; color: #FFFFFF;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.98), 0 1px 6px rgba(0,0,0,0.98);
+    }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-01-cinema-hook" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap" data-hook-progressive="true" data-cover-style="editorial_cover">
+      <img id="ch-photo" class="full-img ch-photo" src="assets/images/rate-board.jpg" alt="" data-layout-ignore />
+      <div class="ch-scrim" data-layout-ignore></div>
+      <div class="ch-head">
+        <div id="ch-kicker" class="ch-kicker">BI RATE 6% · NOV 2026</div>
+        <div id="ch-anchor" class="ch-anchor">BI RATE NAIK 6%,</div>
+        
+        <div id="ch-hero" class="ch-hero"><span id="ch-hw-0" class="ch-tok">RUPIAH</span> <span id="ch-hw-1" class="ch-tok">MASIH</span> <span id="ch-hw-2" class="ch-tok">LEMAH?</span></div>
+        <svg class="ch-ink" viewBox="0 0 520 22" data-layout-ignore><path id="ch-ink-path" d="M 6 14 Q 175 5, 350 13 T 514 9" fill="none" stroke="#FF7A45" stroke-width="6.0" stroke-linecap="round" /></svg>
+      </div>
+      <div class="ch-sub-wrap"><div id="ch-sub-0" class="ch-sub">Duit asingnya ke mana?</div></div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#ch-photo", { scale: 1.0, y: 0 }); gsap.set("#ch-kicker", { opacity: 1, scale: 1.04 }); gsap.set("#ch-anchor", { opacity: 1, y: 10 }); gsap.set("#ch-hw-0", { opacity: 0, y: 18 }); gsap.set("#ch-hw-1", { opacity: 0, y: 18 }); gsap.set("#ch-hw-2", { opacity: 0, y: 18 }); gsap.set("#ch-ink-path", { strokeDasharray: 520, strokeDashoffset: 520 }); gsap.set("#ch-sub-0", { opacity: 0, y: 16 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#ch-photo", { scale: 1.0, y: 0 }, { scale: 1.120, y: -14, duration: 4.58, ease: "none" }, 0.0);
+    tl.fromTo("#ch-kicker", { opacity: 1, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.16, ease: "power2.out" }, 0.0);
+    tl.fromTo("#ch-anchor", { opacity: 1, y: 10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.0);
+    tl.fromTo("#ch-hw-0", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 2.180);
+    tl.fromTo("#ch-hw-1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 2.560);
+    tl.fromTo("#ch-hw-2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 2.700);
+    tl.fromTo("#ch-ink-path", { strokeDashoffset: 520 }, { strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }, 2.780);
+    tl.fromTo("#ch-sub-0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.270);
+    window.__timelines["shot-01-cinema-hook"] = tl;
+    tl.seek(0);
+  </script>
+</template>

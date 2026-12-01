@@ -1,16 +1,25 @@
 # Riset narasi dan distribusi FACT
 
-Riset awal 19 November 2026. Arahan produksi diperbarui 25 November 2026.
+Riset awal 19 November 2026. Arahan produksi diperbarui 1 Desember 2026 (v8.2 Editorial Cover + Beachhead 30 Hari + 4-Beat Anti-Spoiler).
 
 Empat pilar FACT adalah AI, teknologi, finance, dan crypto. Gunakan satu master vertikal 9:16 untuk [distribusi ke lima channel](#distribusi-lima-channel-lewat-buffer).
 
 ## Review editorial untuk episode baru
 
-**Bikin satu cerita yang cara kerjanya bisa diikuti lewat animasi.** Muse pilih satu pertanyaan untuk setiap episode. Kalau topiknya belum ditentukan, ikuti [seleksi topik](#cari-topik-sebelum-render) sebelum menulis. Pakai satu versi cerita itu sampai siap VO.
+**Bikin satu cerita dengan paradoks tajam yang cara kerja atau kejanggalannya bisa diikuti lewat visual.** Muse pilih satu pertanyaan untuk setiap episode setelah kandidat lolos [filter 3 syarat topik](#cari-topik-sebelum-render). Pakai satu versi cerita itu sampai siap VO.
 
-1. **Detik 0–3: Langsung tembak konflik, anomali, atau rasa rugi (hindari gaya berita TV).** Mulai tepat saat gesekan, kejanggalan, atau risiko rugi terjadi pada benda, layar, atau uang penonton — misalnya saldo sudah kepotong tapi kasir bilang belum masuk, atau Wi-Fi full bar tapi video macet. **Hindari pembuka bergaya berita TV / press release** (*"Kementerian X baru saja meluncurkan..."*, *"Bareskrim resmi menangkap..."*, *"Hari ini diumumkan..."*).
-2. **Detik 3–18: Bangun bukti & mekanisme tanpa membocorkan konklusi terlalu dini.** Bawa benda, informasi, grafik, atau potongan dokumen bukti dari satu keadaan ke keadaan berikutnya. Perlihatkan titik yang mengubah hasilnya dan gunakan VO untuk menjelaskan prosesnya langkah demi langkah.
-3. **Detik 18–20+: Tahan kesimpulan utama sampai detik 18–20, lalu tutup seamless loop.** Baru buka kesimpulan utama, jawaban final, atau aksi konkret penonton di rentang **detik 18–20** agar retensi terjaga sampai akhir video. Potong video tepat saat VO selesai tanpa jeda hening panjang agar otomatis menjadi seamless loop.
+1. **Blok 1 (`0–3 detik` — Hook Paradoks):** Langsung tembak kontradiksi, anomali, atau rasa rugi yang kebaca dalam 0,3 detik. **Hindari pembuka bergaya berita TV / press release** (*"Bareskrim resmi menangkap..."*, *"Kementerian X baru saja meluncurkan..."*).
+2. **Blok 2 (`3–10 detik` — Bukti / Contoh Menggelitik, Tanpa Spoiler):** Lempar contoh paling konkret atau angka janggal yang bikin penonton geleng kepala **tanpa** membocorkan jawaban final (**DILARANG** membuka Blok 2 dengan *"Jawabannya: ..."* atau langsung membuka twist utama di detik ke-5).
+3. **Blok 3 (`10–18 detik` — Re-Hook Tengah + Mekanisme):** Pakai jembatan penasaran (*"Masalahnya..."*, *"Tapi di sinilah akalnya jalan..."*) lalu bawa benda, grafik, atau potongan dokumen bukti untuk menjelaskan mekanisme sebab-akibat langkah demi langkah dengan bahasa obrolan (cukup 1 atribusi natural, hindari mengulang kata legalistik kaku seperti *"diduga"* atau istilah birokratis).
+4. **Blok 4 (`18–24 detik` — Jawaban Final + Mic-Drop Seamless Loop):** Baru buka **kesimpulan utama / twist / dampak langsung ke dompet** di rentang detik **18–20**, lalu tutup menohok tanpa basa-basi tambahan agar audio/video dipangkas pas di akhir VO (`165–175 WPM`, `55–70 kata`) menjadi **seamless loop**.
+
+### Contoh Before vs After (Pelajaran Data Nov 2026)
+- **Kasus `Rp386T Bocor` (Hook `60,3% stayed`, tapi `APV` drop ke `59%` karena jawaban bocor di Blok 2):**
+  - *Before (bocor di detik 5 + ending klise):* `Blok 1` tanya *"beneran hilang, atau cuma hitungan?"* → `Blok 2` langsung jawab *"Itu hitungan 'kalau'..."* → `Blok 4` tanya *"apanya yang harus dibenerin?"*
+  - *After (4-Beat Anti-Spoiler + Mic-Drop):* `Blok 1` tembak kontradiksi (`"Prabowo sebut Rp386 triliun bocor di pengadaan. Duit segede itu beneran hilang?"`) → `Blok 2` lempar contoh gila dulu (`"Di rumah sakit pemerintah aja, satu jenis obat yang sama bisa punya 15 harga beda karena beli sendiri-sendiri."`) → `Blok 3` re-hook (`"Tapi tunggu — angka Rp386 triliun itu bukan duit yang udah ketangkep hilang."`) → `Blok 4` buka jawaban & mic-drop di detik 18 (`"Itu cuma simulasi 'kalau 30 persen anggaran bocor'. Masalah nyatanya bukan angkanya — tapi sistem belanjanya yang nggak nyambung."`).
+- **Kasus `Saham DSSA Rp10T` (Bersih dari gaya rilis pers):**
+  - *Before (gaya berita TV + "diduga" 3x):* `"Bareskrim tangkap tersangka penggorengan saham DSSA — untungnya diduga Rp10 triliun. Modusnya diduga: transaksi palsu antar pihak terafiliasi..."`
+  - *After (bahasa investigatif + 1 atribusi natural):* `"Sebuah saham di bursa naik gila-gilaan, dan kata polisi untung Rp10 triliunnya diduga hasil gorengan. Gimana mainnya?"` → jelaskan operan barang antar akun sendiri supaya masuk indeks global → jual saat investor ritel/institusi masuk.
 
 **Untuk Tech yang menjelaskan cara kerja,** tampilkan objek utama dan kejadian yang memicu pertanyaan sekaligus sejak frame pertama. Saat QA visual, jeda di 0:00 dan cek apakah kejadiannya bisa dipahami tanpa suara. Setelah pembuka, langsung masuk ke bagian atau proses yang menjawab pertanyaan. Pakai detik 5–6 sebagai acuan untuk mulai memperlihatkan cara kerjanya, sesuai ritme VO. Pilih close-up, potongan bagian dalam, atau diagram sederhana sesuai prosesnya.
 
@@ -30,7 +39,12 @@ Studi kualitatif Prasetyawati mendokumentasikan cara **Kok Bisa?** membakukan ri
 
 ## Cari topik sebelum render
 
-Untuk batch harian dengan topik bebas, pilih **tiga topik siap produksi**. Pilar yang sedang aktif adalah **Finance, Tech, dan AI**. Crypto dijeda sampai pemilik mengaktifkannya kembali. Jika brief menentukan topik atau jumlah episode, ikuti brief.
+Untuk 30 hari ke depan (evaluasi data 18–30 Nov 2026), FACT mengunci **Beachhead Niche**: **"Bongkar Angka, Duit, & Kebijakan Besar di Indonesia"** (keuangan publik, saham/ekonomi RI, kebijakan berdampak langsung, serta bisnis/geopolitik AI & Tech yang menyentuh Indonesia). Pilar aktif adalah **Finance, Tech, dan AI** yang memenuhi sudut dampak duit/kebijakan tersebut. Topik tips harian ringan (*Wi-Fi kamar*, *cashback voucher*, *kasir QRIS*, gadget tanpa dampak luas) dan pilar Crypto dijeda sementara sampai audiens inti terbentuk. Jika brief menentukan topik atau jumlah episode, ikuti brief.
+
+**Filter 3 Syarat Topik (Wajib lolos minimal 2/3, ideal 3/3 sebelum ditulis):**
+1. **Ada Paradoks / Kontradiksi Nyata:** Bisa dibingkai sebagai *"A terjadi, kok malah B?"* — bukan sekadar pengumuman prosedur/syarat polos.
+2. **Ada Entitas atau Angka High-Stakes yang Kebaca dalam 0,3 Detik:** Prabowo, Danantara, BI, Rupiah, IHSG, UMP, Pajak, bank besar, AS/China/Nvidia, saham viral + angka tajam (`Rp386T`, `Rp10T`, `42%`).
+3. **Lolos Tes DM-able:** Penonton punya dorongan mengirim video ini ke teman/grup WA/Story IG sambil berkomentar *"gila nih"* atau *"pantesan"*.
 
 1. Kalau perlu ide topik, cari frasa yang mungkin diketik penonton, misalnya `wifi penuh tapi lemot`. Di TikTok, lihat **Creator Search Insights → Content gap**. Di YouTube Studio, lihat bagian riset atau **Trends → Content gaps for Shorts** jika tersedia. Di Instagram, perlakukan pertanyaan yang berulang di komentar Reels sejenis sebagai petunjuk kualitatif. Catat pertanyaan yang relevan, asal petunjuk, tautan jika tersedia, dan tanggal cek. [TikTok Creator Search Insights][tiktok-search] · [YouTube Trends][youtube-trends]
 2. Tulis jawaban dalam satu kalimat dan catat bagian sumber yang langsung mendukungnya. Kalau pertanyaannya soal penyebab, cek apakah sumber menjelaskan penyebabnya. Jika bukti hanya mengonfirmasi kejadian atau gejalanya, persempit pertanyaan atau ganti kandidat. Untuk AI dan teknologi, sebut model atau perangkat jika klaimnya bergantung pada implementasi. Untuk Finance dan Crypto, sebut negara, sistem, jaringan, atau tanggal jika itu menentukan jawabannya.
@@ -45,16 +59,16 @@ Pakai `last30days` untuk mencari diskusi dan pertanyaan penonton dari pilar yang
 npx skills add mvanhorn/last30days-skill -a codex
 ```
 
-Contoh kueri Tech menggunakan kasus Google Foto dalam [catatan riset](bahan_google_foto.md).
+Contoh kueri **Finance / Kebijakan Publik (Beachhead RI)**:
 
 ```text
-$last30days Cari diskusi 30 hari terakhir tentang foto yang ikut hilang dari Google Foto di HP kedua setelah dihapus di HP pertama. Prioritaskan pertanyaan pengguna Android di Indonesia. Cari kebingungan soal Hapus dari perangkat dan Hapus. Cantumkan frasa pengguna, tanggal, dan tautan ke diskusi asli. Sebutkan konteks negara jika diketahui.
+$last30days Cari berita dan diskusi 30 hari terakhir tentang angka besar keuangan negara, BUMN, Danantara, APBN, saham viral di IHSG, atau kebijakan BI/OJK di Indonesia yang mengandung paradoks atau kejanggalan angka. Prioritaskan rilis resmi DPR, BI, OJK, Kemenkeu, atau laporan media ekonomi terverifikasi. Cantumkan angka persis, status angkanya, tanggal, dan tautan sumber asli.
 ```
 
-Untuk Finance, contoh pencariannya pakai kasus cashback yang hasilnya beda dari perkiraan.
+Contoh kueri **AI & Tech Berdampak ke Indonesia (Beachhead RI)**:
 
 ```text
-$last30days Cari diskusi 30 hari terakhir tentang cashback belanja di Indonesia yang diterima lebih kecil dari perkiraan. Cari pertanyaan yang berulang soal batas cashback, minimum belanja, dan cashback yang masuk sebagai poin. Cantumkan frasa pengguna, tanggal, tautan diskusi, dan nama promo jika disebut.
+$last30days Cari berita dan diskusi 30 hari terakhir tentang regulasi ekspor chip AI, investasi data center triliunan rupiah, aturan perbankan/keamanan AI, atau kebijakan platform besar yang berdampak langsung ke Indonesia. Cantumkan angka investasi/dampak, tanggal keputusan resmi, dan tautan sumber asli.
 ```
 
 1. Catat pertanyaan yang berulang, frasa penonton, dan tautan aslinya. Lihat cakupan sumber di hasil riset sebelum menilai pola yang muncul.
@@ -103,13 +117,19 @@ Delapan ide di atas mencatat pasangan yang direncanakan saat pilot. Perbedaan to
 
 ## Distribusi lima channel lewat Buffer
 
-Jumlah episode mengikuti batch yang diminta. Tiga episode adalah ritme harian biasa. Untuk batch lima episode, jadwalkan kelimanya pada hari yang diminta. Pakai MP4 final yang sama untuk YouTube Shorts, TikTok, Instagram Reels, X, dan Threads. Siapkan judul dan deskripsi YouTube serta caption per channel di `output/publish_kit.md`. LinkedIn digunakan untuk posting manual.
+Produksi boleh 2–3 episode/hari saat produktif, **tetapi publikasi dikurasi agar tidak saling kanibal di akun baru**:
+- **Instagram Reels:** maksimal **1 video/hari** (pilih 1 episode paling *shareable / DM-able* hari itu).
+- **YouTube Shorts & TikTok:** **1–2 video/hari** berjarak minimal **6 jam** (`12.00` dan `19.00 WIB`). Episode produksi ke-3 disimpan ke **Bank Konten (Buffer)** untuk besok/lusa.
+- **X & Threads:** ikuti batch terkurasi (1–2/hari) dengan konteks yang langsung kebaca sebelum memutar video.
+
+Pakai MP4 final yang sama untuk seluruh channel. Siapkan judul dan deskripsi YouTube serta caption per channel di `output/publish_kit.md`. LinkedIn digunakan untuk posting manual.
 
 1. Di **New Post → Channels**, pilih akun FACT untuk episode tersebut dan unggah MP4 final sekali. Pakai **Customize for each network** untuk mengisi judul YouTube dan menyesuaikan caption dari publish kit.
-2. Gunakan zona waktu Jakarta di Buffer dan ikuti jam yang sudah diminta atau tercatat di kit. Untuk batch baru yang belum punya jadwal, gunakan slot awal berikut.
-   - **Tiga episode:** 11.00, 15.30, dan 19.30 WIB.
-   - **Lima episode:** 11.00, 13.00, 15.30, 17.30, dan 19.30 WIB.
-3. Untuk penjadwalan lima channel, gunakan akun X dan Threads FACT yang sudah terhubung dan kuota Buffer yang cukup untuk jumlah Shorts yang diminta dalam 24 jam. Pada Buffer Free, ikuti batas dua Shorts per 24 jam. Saat meneruskan episode yang sebagian sudah tayang atau masuk antrean, jadwalkan hanya channel yang masih kosong.
+2. Gunakan zona waktu Jakarta di Buffer dan ikuti jam yang sudah diminta atau tercatat di kit. Untuk batch kurasi harian tanpa jam khusus, gunakan slot berikut:
+   - **1 video (IG Reels & batch 1/hari):** `19.00 WIB` (atau `12.00 WIB` untuk berita pagi/siang).
+   - **2 video (YT Shorts, TikTok, X, Threads):** `12.00` dan `19.00 WIB` (jarak `>= 6 jam`).
+   - **3+ video (hanya bila diminta eksplisit untuk batch khusus):** `11.00`, `15.30`, dan `19.30 WIB` (atau 5 slot `11.00, 13.00, 15.30, 17.30, 19.30 WIB`), sisanya tetap masuk bank konten.
+3. Untuk penjadwalan lima channel, gunakan akun X dan Threads FACT yang sudah terhubung dan kuota Buffer yang cukup untuk jumlah Shorts yang diminta dalam 24 jam. Pada Buffer Free, ikuti batas dua Shorts per 24 jam. Saat meneruskan episode yang sebagian sudah tayang atau masuk antrean, jadwalkan hanya channel yang masih kosong. **Dilarang** mengunggah ulang video yang sama ke channel yang sama.
 
 Panduan [penjadwalan Buffer](https://support.buffer.com/en-us/articles/scheduling-posts-4Qdld7giAZ) · [Threads](https://support.buffer.com/en-us/articles/using-threads-with-buffer-HN9ZUFnVZv) · [batas publikasi](https://support.buffer.com/en-us/articles/daily-posting-limits-kJ0JtpsdvD).
 

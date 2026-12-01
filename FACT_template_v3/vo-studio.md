@@ -1,22 +1,30 @@
-# Lembar VO untuk Google AI Studio
+# Lembar VO untuk Google AI Studio (v8.2 Investigative-Sharp)
 
-Salin lembar ini ke folder episode sebagai `vo-studio.md`. Pilih Gemini 3.8 Flash TTS dan satu speaker untuk narasi FACT. Gunakan suara FACT yang sudah dipakai jika namanya diketahui. Untuk episode tanpa pilihan sebelumnya, gunakan Achird dengan pembawaan ramah dan pitch sedang sebagai titik awal, Temperature 0.8. Tulis nama atau ID suara yang dipakai di lembar episode agar bisa dipilih lagi.
+Salin lembar ini ke folder episode sebagai `vo-studio.md`. Pilih **Gemini TTS di Google AI Studio** dan satu speaker untuk narasi FACT (`Temperature 0.8`).
+
+- **Pilihan Speaker (A/B Test):** Gunakan **`Orus`** (paling terbukti cepat & tegas di uji TTS Indonesia) atau uji pembanding **`Charon`** / **`Fenrir`** dibandingkan `Achird` yang terlalu lembut. Jika tetap memakai `Achird`, wajib gunakan arahan *Style* yang tajam, rapat, dan agak skeptis. **DILARANG** memakai arahan *"ramah"*, *"santai"*, *"kalem"*, *"pelankan lembut"*, atau nada pembawa berita TV.
+- **Anti-Salah Ucap Singkatan di TTS Indonesia:** Hindari singkatan Inggris yang rawan salah baca di Google AI Studio TTS (mis. `"COO"` sering terbaca `"CEO"`/`si-i-o`). Ganti di teks VO dengan kata Indonesia yang alami & akurat (mis. `"petinggi"`, `"bos"`, `"direksi"`), sementara istilah lengkap tetap dicatat di `review.md` atau label visual.
+- **Wajib Sertakan `vo_copypaste.txt`:** Selain `vo-studio.md`, selalu salin dan isi [vo_copypaste.txt](vo_copypaste.txt) ke `<EP>/vo_copypaste.txt` (Opsi A Full 1 Blok + Opsi B Per Blok tanpa tabel markdown) supaya user tinggal blok & copy ke Google AI Studio.
+- **Target Tempo (WPM):** **`165–175 WPM`** (`55–70 kata` selesai bersih dalam **`20–24 detik`** setelah trim — seperti `FACT_FINANCE_026` 18,99s yang mencetak `148% APV`, bukan tempo lambat `~128 WPM`). Tulis nama speaker + temperature yang dipakai di lembar episode agar konsisten dicatat di hasil tayang.
 
 Susun tabel dari naskah yang sudah menjalani [review sebelum VO](../AGENTS.md#review-naskah-sebelum-vo-semua-pilar-termasuk-berita). Setelah teks dipadatkan, lakukan pemeriksaan berikut pada versi yang akan dikirim, termasuk draf di chat.
 
-0. **Cek Struktur Pacing & Retensi (Wajib):**
-   - **Detik ke-0 (Hook)**: Kalimat pembuka langsung menembak **konflik, anomali, atau rasa rugi** (bukan pembuka datar bergaya berita TV / press release).
-   - **Detik 18–20 (Payoff)**: **Kesimpulan utama / jawaban final** ditahan sampai rentang detik **18–20**, sesudah petunjuk, bukti, dan mekanisme selesai dibangun di detik 3–18.
-   - **Akhir VO**: Kalimat terakhir langsung menutup tanpa basa-basi tambahan agar audio/video dapat dipangkas tepat di akhir VO menjadi **seamless loop**.
+0. **Cek Struktur 4-Beat Pacing, Retensi & Seamless Loop (Wajib):**
+   - **Blok 1 (`0–3s` Hook Paradoks):** Kalimat pembuka langsung menembak **kontradiksi, anomali, atau rasa rugi** (bukan pembuka datar bergaya berita TV / press release).
+   - **Blok 2 (`3–10s` Bukti / Contoh Menggelitik):** Buka detail konkret atau angka yang bikin penasaran **tanpa** membocorkan jawaban final (**DILARANG** membuka Blok 2 dengan `"Jawabannya: ..."` atau langsung menyimpulkan di detik 4–6).
+   - **Blok 3 (`10–18s` Re-Hook + Mekanisme):** Gunakan jembatan penasaran (*"Masalahnya..."*, *"Tapi di sinilah akalnya jalan..."*) lalu tunjukkan mekanisme sebab-akibat langkah demi langkah dengan bahasa obrolan yang tajam (bukan istilah birokratis kaku).
+   - **Blok 4 (`18–24s` Jawaban Final + Mic-Drop Seamless Loop):** Baru buka **kesimpulan inti / plot twist / dampak ke dompet** di rentang detik 18–20, lalu tutup tegas (*mic-drop*) tanpa nada menggantung/basa-basi tambahan agar audio/video dapat dipangkas tepat di akhir VO menjadi **seamless loop**.
 1. Ambil klaim utama dari kolom **Text** dan salin persis ke catatan review episode, berdampingan dengan kalimat sumbernya. Sertakan kalimat sebelumnya bila diperlukan untuk mengenali subjek. Dari sisi VO saja, sebut siapa atau apa yang dimaksud dan apa yang bisa disimpulkan pendengar. Untuk angka, cocokkan juga cakupan (per orang atau total kelompok), satuan, serta arti penandanya, seperti *hingga*, *sekitar*, *target*, atau *contoh*. Misalnya, hasil uji “hingga 12 jam pada mode hemat” kehilangan dua informasi jika VO menyebut “baterainya tahan 12 jam”.
 2. Baca kalimat yang menjawab hook dan kesimpulan akhir. Periksa dukungan sumber untuk setiap hubungan sebab-akibat di situ, termasuk jika VO menyingkirkan penyebab lain. Jika bukti hanya menjelaskan satu faktor, ceritakan faktor yang didukung itu. Pertahankan jawaban yang sudah jelas dan contoh yang enak didengar.
 3. Jika ada perbedaan makna, Muse langsung membetulkan frasa terkait di `script.md` dan kolom **Text**, lalu membandingkan ulang kalimat hasil edit dengan sumber sebelum mengirim. Setelah pemangkasan durasi, ulangi pemeriksaan pada baris yang berubah. Catatan perbandingan tetap di luar VO.
 
-**Suara episode** — Achird, Temperature 0.8
+**Suara episode** — Orus (alternatif uji: Charon / Fenrir), Temperature 0.8
 
 | Text | Style |
 | --- | --- |
-| [Salin bagian pembuka dari naskah final.] | [Satu arahan pendek sesuai maksud kalimat.] |
-| [Lanjutkan dari kata berikutnya.] | [Misalnya, pelankan saat menyebut angka atau membandingkan dua hal.] |
+| [Blok 1 (0–3s) — Hook paradoks / angka besar tanpa pembuka berita TV.] | Cepat, tajam, agak heran/skeptis seperti teman pintar membongkar kejanggalan; naikkan intonasi di kata konflik terakhir, tanpa jeda pembuka. |
+| [Blok 2 (3–10s) — Bukti / contoh konkret paling bikin geleng kepala, TANPA bocorin jawaban.] | Tempo rapat dan mantap, tekan 1 angka atau fakta kunci, jeda mikro 0,15 detik sebelum detail kontras. |
+| [Blok 3 (10–18s) — Re-hook tengah ("Masalahnya..." / "Tapi...") + mekanisme sebab-akibat.] | Tegas dan investigatif, pelankan sedikit di kata jembatan ("Masalahnya..."), lalu percepat lagi di alur mekanisme. |
+| [Blok 4 (18–24s) — Jawaban final / twist + mic-drop langsung ke dampak atau ironi.] | Tegas, menohok, selesai bersih di kata terakhir tanpa mengayun panjang (siap seamless loop). |
 
-Satu baris mewakili satu blok di Studio. Tambah baris saat pembawaan berubah. Kalimat yang dibaca dengan cara sama boleh digabung. Salin seluruh isi `script.md` berurutan ke kolom Text, termasuk kata pembatas seperti “bisa jadi”. Taruh arahan baca di Style. Setelah audio dibuat, simpan sebagai `assets/vo.wav` untuk sinkronisasi visual.
+Satu baris mewakili satu blok di Studio. Tambah baris hanya jika pembawaan berubah drastis. Salin seluruh isi `script.md` berurutan ke kolom **Text**, termasuk kata pembatas yang menjaga akurasi (cukup 1 atribusi natural, hindari mengulang kata legalistik kaku berkali-kali). Setelah audio dibuat, simpan sebagai `assets/vo.wav` untuk sinkronisasi visual.

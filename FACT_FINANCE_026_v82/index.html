@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>FACT_FINANCE_026_v82 — BI Rate 6%, Rupiah Kok Masih Lemah?</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0D0C0B;
+        font-family: "EB Garamond", serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .scene-host { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="18.99"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- Shot 01: cinema_hook (0.00 - 4.62s) -->
+      <div
+        id="shot-01-cinema-hook"
+        class="clip scene-host"
+        style="z-index: 1"
+        data-composition-id="shot-01-cinema-hook"
+        data-composition-src="compositions/shot_01_cinema_hook.html"
+        data-start="0.000"
+        data-duration="4.620"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 02: headline_evidence (4.62 - 6.92s) -->
+      <div
+        id="shot-02-headline-evidence"
+        class="clip scene-host"
+        style="z-index: 2"
+        data-composition-id="shot-02-headline-evidence"
+        data-composition-src="compositions/shot_02_headline_evidence.html"
+        data-start="4.620"
+        data-duration="2.300"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 03: diagram_board (6.92 - 10.36s) -->
+      <div
+        id="shot-03-diagram-board"
+        class="clip scene-host"
+        style="z-index: 3"
+        data-composition-id="shot-03-diagram-board"
+        data-composition-src="compositions/shot_03_diagram_board.html"
+        data-start="6.920"
+        data-duration="3.440"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 04: photo_subtitle (10.36 - 14.40s) -->
+      <div
+        id="shot-04-photo-subtitle"
+        class="clip scene-host"
+        style="z-index: 4"
+        data-composition-id="shot-04-photo-subtitle"
+        data-composition-src="compositions/shot_04_photo_subtitle.html"
+        data-start="10.360"
+        data-duration="4.040"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 05: cutting_mat_compare (14.40 - 17.12s) -->
+      <div
+        id="shot-05-cutting-mat-compare"
+        class="clip scene-host"
+        style="z-index: 5"
+        data-composition-id="shot-05-cutting-mat-compare"
+        data-composition-src="compositions/shot_05_cutting_mat_compare.html"
+        data-start="14.400"
+        data-duration="2.720"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Shot 06: spotlight_finale (17.12 - 18.99s) -->
+      <div
+        id="shot-06-spotlight-finale"
+        class="clip scene-host"
+        style="z-index: 6"
+        data-composition-id="shot-06-spotlight-finale"
+        data-composition-src="compositions/shot_06_spotlight_finale.html"
+        data-start="17.120"
+        data-duration="1.870"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+      <!-- Global 12fps 35mm analog film grain & dust overlay -->
+      <div
+        id="film-grain"
+        class="clip scene-host"
+        style="z-index: 99; pointer-events: none"
+        data-composition-id="film-grain"
+        data-composition-src="compositions/film_grain.html"
+        data-start="0"
+        data-duration="18.99"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        data-layout-ignore
+      ></div>
+
+      <audio id="vo-track" class="clip" src="assets/audio/vo_trimmed.wav" data-start="0" data-duration="18.99" data-volume="1" data-track-index="4"></audio>
+      <audio id="bgm-track" class="clip" src="assets/audio/bgm.mp3" data-start="0" data-duration="18.99" data-volume="0.14" data-fade-in="0.12" data-fade-out="0.12" data-track-index="5"></audio>
+      <audio id="sfx-track" class="clip" src="assets/audio/sfx_layer.wav" data-start="0" data-duration="18.99" data-volume="0.9" data-track-index="6"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
