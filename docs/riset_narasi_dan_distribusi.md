@@ -39,7 +39,10 @@ Studi kualitatif Prasetyawati mendokumentasikan cara **Kok Bisa?** membakukan ri
 
 ## Cari topik sebelum render
 
-Untuk 30 hari ke depan (evaluasi data 18–30 Nov 2026), FACT mengunci **Beachhead Niche**: **"Bongkar Angka, Duit, & Kebijakan Besar di Indonesia"** (keuangan publik, saham/ekonomi RI, kebijakan berdampak langsung, serta bisnis/geopolitik AI & Tech yang menyentuh Indonesia). Pilar aktif adalah **Finance, Tech, dan AI** yang memenuhi sudut dampak duit/kebijakan tersebut. Topik tips harian ringan (*Wi-Fi kamar*, *cashback voucher*, *kasir QRIS*, gadget tanpa dampak luas) dan pilar Crypto dijeda sementara sampai audiens inti terbentuk. Jika brief menentukan topik atau jumlah episode, ikuti brief.
+Untuk 30 hari ke depan (evaluasi data 18–30 Nov 2026), FACT mengunci **Beachhead Niche** dengan rasio pilar **`80/20`**:
+- **80% Finance (4 dari 5 episode):** **"Bongkar Angka, Duit, & Kebijakan Besar di Indonesia"** (keuangan publik, BUMN/Danantara, BI/OJK, BPS, saham/IHSG, pajak, subsidi).
+- **20% AI & Tech (maks 1 dari 5 episode):** Hanya jika membawa sudut bisnis triliunan, investasi infrastruktur, atau regulasi yang **berdampak langsung ke Indonesia**.
+- **Wajib Kaitan Indonesia & Anti-Shortcut:** Setiap topik **wajib** menyentuh Indonesia langsung (bukan berita korporat asing tanpa dampak nyata ke RI seperti *SAP* atau *Anthropic IPO*), dan **dilarang mendaur ulang draf lama `v6/v7` mentah-mentah** untuk episode baru. Topik tips harian ringan (*Wi-Fi kamar*, *cashback voucher*, *kasir QRIS*, gadget tanpa dampak luas) dan pilar Crypto dijeda 30 hari sampai audiens inti terbentuk. Jika brief menentukan topik atau jumlah episode, ikuti brief.
 
 **Filter 3 Syarat Topik (Wajib lolos minimal 2/3, ideal 3/3 sebelum ditulis):**
 1. **Ada Paradoks / Kontradiksi Nyata:** Bisa dibingkai sebagai *"A terjadi, kok malah B?"* — bukan sekadar pengumuman prosedur/syarat polos.

@@ -4,15 +4,19 @@
 
 Untuk episode berikutnya, Muse mengikuti [arah produksi FACT](docs/riset_narasi_dan_distribusi.md#review-editorial-untuk-episode-baru) serta fokus **Beachhead 30 Hari** & **Ritme Kurasi Publikasi** di bawah ini. Catatan historis pilot awal ada di [pilot QRIS dan cashback](docs/pilot_finance_qris_dan_cashback.md).
 
-## Quickstart 2-Gate (Pure Muse & Opsional Worker CLI)
-- **Gate 1 — Pra-VO:** Siapkan 5 file (`script.md`, `review.md`, `vo-studio.md`, `vo_copypaste.txt`, `image-prompts.md`) dari topik lolos Filter 3/3 + naskah 4-Beat (`55–70 kata`, speaker `Orus`). Wajib lulus `python3 FACT_hf_kit/tools/check_script_v82.py --ep <EP>` sebelum menyerahkan `vo_copypaste.txt` ke user.
+## Quickstart 2-Gate (Pure Muse di VM — Opsional Worker CLI)
+- **Mode Operasi Utama:** Workflow ini dirancang agar **Pure Muse di VM** bisa menjalankan seluruh alur dari awal sampai Buffer secara mandiri (riset → naskah → Gate 1 → `shots.py` → Gate 2 → render → jadwal Buffer). Bila Antigravity CLI tersedia, Muse boleh mendelegasikan riset/naskah/visual berat ke worker CLI sebagai opsi.
+- **Gate 1 — Pra-VO:** Riset topik segar sesuai rasio **80% Finance / 20% AI-Tech RI**, **wajib menyentuh Indonesia langsung**, dan **dilarang mendaur ulang draf v6/v7 mentah-mentah**. Siapkan 5 file (`script.md`, `review.md`, `vo-studio.md`, `vo_copypaste.txt`, `image-prompts.md`) dari topik lolos Filter 3/3 + naskah 4-Beat (`55–70 kata`, speaker `Orus`). Wajib lulus `python3 FACT_hf_kit/tools/check_script_v82.py --ep <EP>` sebelum menyerahkan `vo_copypaste.txt` ke user.
 - **Gate 2 — Pra-Render & Upload:** Tulis `shots.py` v8.2 (`anchor` + `kicker` wajib di S01, `<= 1` slide polos, `seamless_loop=True`), lalu wajib lulus `build.py` → `hyperframes check` → `storyboard.py` (inspeksi tile `F0`) → `verify_hf_episode.py`.
 - **Publikasi Buffer:** Maks **1 IG Reels/hari**, **1–2 YT Shorts & TikTok/hari** (jarak `>= 6 jam`), sisanya masuk Bank Konten.
-- **Opsional Worker CLI:** Workflow ini dirancang agar dapat dijalankan 100% oleh Muse sendiri mengikuti 2 gate di atas; bila Antigravity CLI tersedia, Muse boleh mendelegasikan riset/naskah/visual berat ke worker CLI.
 
 ## 0. Beachhead Niche 30 Hari & Ritme Kurasi Publikasi (Data-Driven 18–30 Nov 2026)
-- **Beachhead Niche (80–100% episode 30 hari ke depan)**: **"Bongkar Angka, Duit, & Kebijakan Besar di Indonesia"** — topik saham/pasar RI, anggaran/kebijakan publik, angka ekonomi/perbankan, serta geopolitik/bisnis AI & Tech yang berdampak langsung ke Indonesia (berdasarkan data YT Shorts 18–30 Nov 2026 yang mencetak `48–60% stayed` & `111–148% APV`, seperti *Rp386T Bocor*, *AS Batasi Chip AI*, *Saham DSSA*, *Danantara*, *MSCI*, *BI Rate 6%*).
-- **Jeda Sementara Topik Filler/Harian**: Tunda dulu topik tips belanja/harian receh (*Wi-Fi kamar*, *cashback voucher*, *kasir QRIS*, *toilet AI*) yang hanya mencetak `17–24% stayed` dan membuat profil IG/algoritma bingung membentuk *regular viewers*. Topik Tech/AI tetap masuk jika membawa sudut duit besar, regulasi, atau dampak makro RI.
+- **Rasio Pilar 30 Hari (`80/20`)**:
+  - **80% Finance (4 dari 5 episode):** *"Bongkar Angka, Duit, & Kebijakan Besar di Indonesia"* — saham/IHSG, anggaran/kebijakan publik, angka ekonomi/perbankan (BPS, BI Rate, Danantara/BUMN, APBN/subsidi, pajak, UMP).
+  - **20% AI / Tech (maks 1 dari 5 episode):** HANYA jika membawa sudut duit triliunan, investasi data center/infrastruktur, atau regulasi besar yang **berdampak langsung ke Indonesia** (seperti *AS Batasi Chip AI ke RI* atau *Investasi Data Center Batam*).
+  - **0% Crypto & Tips Harian (jeda 30 hari):** Tunda dulu Crypto serta tips belanja/harian receh (*Wi-Fi kamar*, *cashback voucher*, *kasir QRIS*, *toilet AI*) yang hanya mencetak `17–24% stayed` dan membuat profil IG bingung membentuk *regular viewers*.
+- **Wajib Kaitan / Entitas Indonesia (`0,3 detik`)**: Setiap topik (termasuk slot 20% AI/Tech) wajib menyentuh Indonesia langsung atau memakai entitas yang langsung kebaca audiens umum RI dalam 0,3 detik (`Indonesia`/`RI`, `Batam`, `Rupiah`, `BI`, `BPS`, `BUMN`, `Danantara`, bank RI, atau `Nvidia`/`AS`/`Google` yang berdampak langsung ke Indonesia). **DILARANG** mengambil berita korporat asing tanpa dampak nyata ke Indonesia (seperti *SAP* atau *Anthropic IPO* yang hanya mencetak `~20% stayed`).
+- **Anti-Shortcut Draf Lama (`v6/v7`)**: Untuk episode baru v8.2, **DILARANG** mendaur ulang atau menambal naskah/draf lama `v6/v7` mentah-mentah. Selalu riset topik segar yang lolos Filter 3/3 atau tulis ulang penuh dari nol sesuai **4-Beat Anti-Spoiler** & syarat kaitan Indonesia.
 - **Ritme Produksi vs Kurasi Publikasi**:
   - **Boleh produksi 2–3 episode/hari** saat produktif, **tapi jangan blast semua 3 ke semua platform setiap hari**:
     - **Instagram Reels**: maksimal **1 video/hari** (pilih 1 episode paling *shareable / DM-able* hari itu agar tidak saling memotong distribusi di akun baru).
