@@ -1,9 +1,9 @@
-<EP_ID> — GOOGLE AI STUDIO TTS (SIAP COPY-PASTE)
+<EP_ID> — GOOGLE AI STUDIO TTS (SINGLE-BLOCK READY TO COPY-PASTE)
 Speaker: Orus (uji juga Charon atau Fenrir) | Temperature: 0.8
 Target tempo: 165-175 WPM (55-70 kata selesai dalam ~20-23 detik)
 
 ================================================================
-OPSI A — FULL 1 BLOK (RECOMMENDED, 1x COPY-PASTE)
+OPSI A — FULL 1 BLOK (1x COPY-PASTE)
 ================================================================
 
 [STYLE INSTRUCTION]
@@ -11,36 +11,3 @@ Gaya investigatif cepat, tajam, dan agak skeptis seperti teman pintar membongkar
 
 [TEXT]
 [Tempel seluruh 4 kalimat naskah final di sini dalam 1 paragraf. Hindari singkatan Inggris yang rawan salah baca di TTS Indonesia seperti "COO" -> tulis kata Indonesia yang alami.]
-
-
-================================================================
-OPSI B — PER BLOK (4 BARIS DI GOOGLE AI STUDIO)
-================================================================
-
---- BLOK 1 (0-3s Hook Paradoks) ---
-[TEXT]
-[Kalimat hook paradoks / angka besar tanpa pembuka berita TV.]
-
-[STYLE]
-Cepat, tajam, agak heran/skeptis seperti teman pintar membongkar kejanggalan; naikkan intonasi di kata konflik terakhir, tanpa jeda pembuka.
-
---- BLOK 2 (3-10s Bukti Menggelitik, Tanpa Spoiler) ---
-[TEXT]
-[Detail/contoh konkret yang mempertajam rasa penasaran, TANPA membocorkan jawaban final.]
-
-[STYLE]
-Tempo rapat dan mantap, tekan 1 angka atau fakta kunci, jeda mikro 0,15 detik sebelum detail kontras.
-
---- BLOK 3 (10-18s Re-Hook Tengah + Mekanisme) ---
-[TEXT]
-[Kata jembatan ("Masalahnya..." / "Tapi...") + alur mekanisme sebab-akibat dengan bahasa obrolan.]
-
-[STYLE]
-Tegas dan investigatif, pelankan sedikit di kata jembatan, lalu percepat tajam di alur mekanisme.
-
---- BLOK 4 (18-24s Jawaban Final + Mic-Drop Seamless Loop) ---
-[TEXT]
-[Jawaban final / plot twist + penutup menohok langsung ke dampak atau ironi.]
-
-[STYLE]
-Tegas, menohok, selesai bersih di kata terakhir tanpa mengayun panjang (siap seamless loop).
