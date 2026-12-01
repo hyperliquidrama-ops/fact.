@@ -14,6 +14,7 @@ Engine deklaratif vertikal (`1080×1920 @ 30fps`) dengan estetika **Cinema-Colla
 3. **Batas Slide Teks Polos Maksimal 1 Scene per Episode**: Maksimal **1 scene** boleh memakai slide teks polos (`paper_intertitle`, `spotlight_intro`, `spotlight_contrast`, atau `spotlight_finale` tanpa prop visual). Selebihnya wajib memakai objek visual, foto 35mm, grafik/diagram (`cutting_mat_compare`, `diagram_board`), atau potongan headline/dokumen bukti (`headline_evidence`, `cutting_mat_dossier`).
 4. **Seamless Loop Akhir Render**: `prepare_audio.py` (`--tail-hold 0.0`) dan `build.py` (`seamless_loop=True`) memangkas jeda hening tepat saat VO selesai (`duration == vo_duration`, toleransi `<= 0.20s`) dengan fade BGM halus `0.12s`.
 5. **Storyboard Frame-0 Inspection**: `storyboard.py` selalu menyisipkan tile **`F0 STOP-SCROLL (0.05s)`** sebelum frame puncak tiap shot (`S01..SN`) untuk memverifikasi keterbacaan Frame 0 sebelum render final.
+6. **Anti-Spoiler Visual (`S01–S03`)**: Teks layar (`headline`, `excerpt`, `stamp`, `note`) di shot awal hanya boleh memuat angka/fakta yang sedang atau sudah dibahas VO pada shot itu (jangan membocorkan angka punchline Blok 3–4 lebih awal di `excerpt` S02).
 
 ---
 
