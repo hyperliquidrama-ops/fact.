@@ -68,11 +68,45 @@ Saat evaluasi (6 Des 2026 dan 15 Des 2026), bandingkan metrik batch `v8.2.1` vs 
 - **Sinyal Pivot Terukur (jika masih mentok setelah 10–15 episode `v8.2.1`):**
   - Jika `Stayed` YT Shorts tetap `< 35%` meski hook `0,50s` sudah bersih dan topik sudah 80/20 RI → **plafon ada di format *faceless + TTS***; langsung A/B test **2 episode pakai suara asli manusia** (dan/atau upgrade visual `v9` memakai B-roll bergerak / variasi layout S02–S06 berdasarkan referensi video pemenang yang disimpan user).
 
-### Prompt Siap Pakai di Laptop Pribadi (Hari Minggu)
-1. Jalankan `git pull` di folder repo `FACT`.
-2. Export `yt shorts.zip` + `tiktok.zip` terbaru ke folder repo, dan siapkan screenshot IG Reels Insights terbaru.
-3. Kirim prompt ini:
-   ```text
-   Baca docs/analytics_baseline_nov2026.md, lalu evaluasi data terbaru di yt shorts.zip, tiktok.zip, dan screenshot IG Reels ini.
-   Bandingkan langsung performa batch v8.2.1 (mulai FACT_FINANCE_027, FACT_AI_021, dst.) terhadap baseline 18–30 Nov 2026: apakah fix 0,50s berhasil menaikkan Stayed to watch, APV, TikTok AWT, dan IG skip rate/shares, serta apa langkah paling tajam untuk minggu ke-2?
-   ```
+---
+
+## 5. Update 2 Des 2026 (Sore) — Hasil Awal `v8.2.1`, Tes Penentu `FACT_AI_021`, & Hipotesis `v8.3`
+
+### Data YT Shorts Manual Upload (Per `2 Des 14:49 WIB`)
+- **`FACT_FINANCE_027`** (*600 Anak BUMN Danantara*, `v8.2.1` `0,50s` hook, `Orus`, upload manual pagi `10.00–11.00 WIB`): **`476 views`**, **`24,5% stayed`**, **`80% APV`**.
+- **`FACT_FINANCE_028`** (*Deflasi BPS*, `v8.2` pra-fix, upload manual `1 Des 19.00 WIB`): **`14 views`** *(seed feed test belum didorong)*, `44,4% stayed`, `146% APV` (sementara di IG Reels: `45,7% skip` / `54,3%` bertahan >3s, `10s AWT`; di TikTok: `4,83s AWT`).
+
+### Pola Kritis yang Terbaca (Perbandingan Langsung `v6/v7` vs `v8/v8.2.1`)
+Membandingkan pemenang `v6/v7` (`FACT_FINANCE_025` `60,3%`, `FACT_AI_016` `59,7%`, `FACT_FINANCE_024` `56,5%`, `FACT_FINANCE_017` `49,1%`, `FACT_FINANCE_018` `48,2%`) vs seluruh episode pembuka gelap `v8/v8.2.1` (`026` `27,4%`, `022` `32,5%`, `027` `24,5%`):
+1. **Layar Terang / Kontras Grafis Ekstrem (`48–60,3%`) vs Foto Malam Gelap-Redup (`24–32%`):** Semua episode v8/v8.2.1 memakai foto malam gelap di 50% atas layar (`cinema_hook`), sedangkan pemenang `v6/v7` dibuka dengan latar krem terang (`016`, `017`) atau *split-screen* angka kontras ekstrem (`018`) / headline raksasa + elemen bergerak aktif (`025`).
+2. **Kecepatan Beat Visual `0–4 detik`:** Di `FACT_FINANCE_027`, setelah `0,50s` selesai, layar diam statis tanpa elemen baru dari **`0,50s` sampai `5,50s`** (`5 detik` penuh), sedangkan `FACT_FINANCE_025` (`60,3%`) menyuntikkan elemen visual baru di `2,50s`, `3,28s`, dan `4,72s`.
+
+### Tes Penentu (`Litmus Test`): `FACT_AI_021` (Nvidia Batam Rp80T — `2 Des 19.00 WIB`)
+*(Catatan: di `FACT_AI_021.mp4` versi pertama `09:48 WIB`, kata terakhir `"Washington."` terpotong di `26,30s` dan S05 tertulis `"diminta"` → sudah diminta ke Muse untuk diperbaiki sebelum upload `19.00 WIB`.)*
+
+**Keputusan Langsung di Session Baru (Setelah Cek Angka `FACT_AI_021` & `027`):**
+- **Skenario A — Jika `FACT_AI_021` di YT Shorts juga mentok `20–30% stayed`:**
+  - **Terbukti 100%** bahwa `cinema_hook` foto malam gelap kalah di YT Shorts (karena topik Nvidia Batam `021` hampir identik dengan video #1 `FACT_AI_016` yang mencetak `59,7%`).
+  - **Aksi langsung (`v8.3`):** Tambahkan varian **S01 Bright Editorial Cover / Split-Screen** di `FACT_hf_kit/engine/` (terinspirasi `FACT_AI_016` `59,7%` & `FACT_FINANCE_018` `48,2%`: latar kertas terang atau split kontras tinggi + cutout/objek fokus + wajib ada beat visual baru di `< 2,5–3,0 detik` pertama), sambil tetap mempertahankan Cinema-Collage `S02–S06`.
+- **Skenario B — Jika `FACT_AI_021` melonjak ke `50%+ stayed`:**
+  - Masalah `027` hanya di diamnya S01 `5,5s` dan kalimat pembuka yang terlalu formal → cukup batasi S01 `<= 3,5–4,0s` atau wajibkan beat visual `< 2,5s` di S01 tanpa harus membuang foto gelap.
+
+### Status Platform & Demografi Saat Ini (Per `2 Des 2026`)
+- **Demografi audiens (semua platform):** mayoritas **laki-laki usia 24–35 tahun** (segmen bernilai sponsor tertinggi untuk Finance/Tech RI — pertahankan, jangan dilebarkan lagi).
+- **Instagram Reels:** Sudah pulih dari appeal; jadwal **1 video/hari** manual/Meta Business Suite (TIDAK pakai Buffer IG), off-niche lama sudah dirapikan pakai `Remove from profile grid`. *(Hari ini 2 Des sudah pakai slot pagi, jadi `FACT_AI_021` masuk IG besok.)*
+- **TikTok:** Warning sudah lewat 3–4 hari; boleh **1–2 video/hari** (jarak `>= 6 jam`, mis. `10.00–11.00` & `18.00–19.00 WIB`), schedule native TikTok + nyalakan toggle **`AI-generated content`**.
+- **YouTube Shorts:** **1–2 video/hari** (jarak `>= 6 jam`, manual upload OK).
+
+---
+
+## 6. Prompt Siap Copy ke Session Baru (Komputer Ini atau Laptop Pribadi)
+
+```text
+Baca docs/analytics_baseline_nov2026.md dan AGENTS.md terlebih dahulu.
+Ini lanjutan evaluasi batch v8.2.1 (per 2 Des 2026). Berikut data terbaru FACT_FINANCE_027, FACT_FINANCE_028, dan FACT_AI_021 di YT Shorts / TikTok / IG Reels:
+[Tempel angka Views, Stayed to watch %, APV %, IG Skip Rate/AWT, atau lampirkan yt shorts.zip & tiktok.zip terbaru]
+
+Tolong langsung:
+1. Evaluasi apakah FACT_AI_021 lolos ke 50%+ stayed atau masuk Skenario A (20–30% stayed).
+2. Jika masuk Skenario A, langsung eksekusi upgrade v8.3 (S01 Bright Editorial Cover / Split-Screen kontras tinggi + beat visual < 2,5s) di FACT_hf_kit/engine/ dan siapkan 1 episode uji sebelum diserahkan ke Pure Muse.
+```
