@@ -501,18 +501,24 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
     whisper_words = _split_words(whisper)
     hero_words = _split_words(hero)
 
-    # Determine progressive VO-locked reveal times for whisper and hero words (strictly > 0.0s so text is NOT full at t=0)
+    # Determine reveal times: in v8.2 editorial_cover without whisper, snap-cascade hero words within <= 0.42s
+    # so the full 2-line paradox is readable inside 0.50s (never delayed 2-3s while waiting for a late VO word).
+    snap_hero_fast = is_editorial and (not whisper_words) and (not bool(s.get("hero_delay_sync", False)))
+
     whisper_default_start = 0.04 if (is_editorial and not anchor) else 0.10
     whisper_start = max(0.04, W(s.get("whisper_at"), whisper_default_start)) if whisper_words else whisper_default_start
 
-    # Try locking hero start to explicit hero_at OR first meaningful word of hero in VO
-    hero_default = min(max(whisper_start + max(len(whisper_words), 1) * 0.24, 0.95), max(d - 1.55, 0.45)) if whisper_words else 0.14
-    if s.get("hero_at") is not None:
+    hero_default = min(max(whisper_start + max(len(whisper_words), 1) * 0.24, 0.95), max(d - 1.55, 0.45)) if whisper_words else 0.08
+    if snap_hero_fast:
+        raw_hero_at = s.get("hero_at")
+        hero_start = max(0.06, min(float(raw_hero_at), 0.22)) if isinstance(raw_hero_at, (int, float)) else 0.08
+    elif s.get("hero_at") is not None:
         hero_start = W(s.get("hero_at"), hero_default)
     else:
         first_hw = next((w for w in hero_words if len(_word_clean(w)) >= 3), hero_words[0] if hero_words else None)
         hero_start = W(first_hw, hero_default) if first_hw else hero_default
-    hero_start = max(0.12, min(hero_start, max(d - 1.45, 0.28)))
+    if not snap_hero_fast:
+        hero_start = max(0.12, min(hero_start, max(d - 1.45, 0.28)))
 
     whisper_times: List[float] = []
     if whisper_words:
@@ -534,20 +540,27 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
 
     hero_times: List[float] = []
     if hero_words:
-        # Finish all hero words early enough that full hero line has comfortable readability hold
-        max_h_end = max(hero_start + 0.18, min(d - 1.15, hero_start + max(len(hero_words) - 1, 1) * 0.26))
-        step_h = (max_h_end - hero_start) / max(len(hero_words), 1)
-        prev_t = hero_start - 0.12
-        for i, word in enumerate(hero_words):
-            fallback_t = hero_start + i * min(max(step_h, 0.12), 0.26)
-            ht = W(word, fallback_t) if (i > 0 and len(_word_clean(word)) >= 3) else fallback_t
-            if i == 0:
-                ht = hero_start
-            elif ht <= prev_t + 0.05 or ht > max_h_end + 0.10:
-                ht = max(prev_t + 0.12, fallback_t)
-            ht = round(min(max(ht, 0.12), max_h_end), 3)
-            hero_times.append(ht)
-            prev_t = ht
+        if snap_hero_fast:
+            n_hw = max(len(hero_words) - 1, 1)
+            max_h_end = min(0.32, hero_start + n_hw * 0.075)
+            step_h = (max_h_end - hero_start) / n_hw
+            for i in range(len(hero_words)):
+                hero_times.append(round(hero_start + i * step_h, 3))
+        else:
+            # Finish all hero words early enough that full hero line has comfortable readability hold
+            max_h_end = max(hero_start + 0.18, min(d - 1.15, hero_start + max(len(hero_words) - 1, 1) * 0.26))
+            step_h = (max_h_end - hero_start) / max(len(hero_words), 1)
+            prev_t = hero_start - 0.12
+            for i, word in enumerate(hero_words):
+                fallback_t = hero_start + i * min(max(step_h, 0.12), 0.26)
+                ht = W(word, fallback_t) if (i > 0 and len(_word_clean(word)) >= 3) else fallback_t
+                if i == 0:
+                    ht = hero_start
+                elif ht <= prev_t + 0.05 or ht > max_h_end + 0.10:
+                    ht = max(prev_t + 0.12, fallback_t)
+                ht = round(min(max(ht, 0.12), max_h_end), 3)
+                hero_times.append(ht)
+                prev_t = ht
 
     align_items = "flex-start" if align == "left" else "center"
     text_align = "left" if align == "left" else "center"
@@ -712,9 +725,10 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
     if whisper_times:
         sfx.append((whisper_times[0], "click", 0.14, "hook whisper start"))
 
+    hero_anim_dur = 0.16 if snap_hero_fast else 0.24
     for i, ht in enumerate(hero_times):
         setup.append(f'gsap.set("#ch-hw-{i}", {{ opacity: 0, y: 18 }});')
-        tl.append(f'tl.fromTo("#ch-hw-{i}", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {ht:.3f});')
+        tl.append(f'tl.fromTo("#ch-hw-{i}", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: {hero_anim_dur:.2f}, ease: "power2.out" }}, {ht:.3f});')
     if hero_times:
         sfx.append((hero_times[0], "thud", 0.20, "hook hero punch"))
 

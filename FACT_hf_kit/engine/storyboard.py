@@ -44,11 +44,11 @@ def main():
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
 
-    # Prepend Frame-0 stop-scroll check (0.05s) before each shot's settled peak (~80% through)
-    ats = [0.05]
+    # Prepend 0.50s stop-scroll check before each shot's settled peak (~80% through)
+    ats = [0.50]
     tiles = [{
-        "label": "F0 STOP-SCROLL (0.05s)",
-        "line1": "Frame 0 legibility & hook check",
+        "label": "F0 STOP-SCROLL (0.50s)",
+        "line1": "0.5s full paradox & hook check",
         "line2": "",
     }]
     for s in shots:
