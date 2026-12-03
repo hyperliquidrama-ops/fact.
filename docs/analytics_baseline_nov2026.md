@@ -99,14 +99,23 @@ Membandingkan pemenang `v6/v7` (`FACT_FINANCE_025` `60,3%`, `FACT_AI_016` `59,7%
 
 ---
 
-## 6. Prompt Siap Copy ke Session Baru (Komputer Ini atau Laptop Pribadi)
+## 6. Evaluasi `3 Des 2026` & Keputusan Resmi Skenario A → Upgrade `v8.3`
 
-```text
-Baca docs/analytics_baseline_nov2026.md dan AGENTS.md terlebih dahulu.
-Ini lanjutan evaluasi batch v8.2.1 (per 2 Des 2026). Berikut data terbaru FACT_FINANCE_027, FACT_FINANCE_028, dan FACT_AI_021 di YT Shorts / TikTok / IG Reels:
-[Tempel angka Views, Stayed to watch %, APV %, IG Skip Rate/AWT, atau lampirkan yt shorts.zip & tiktok.zip terbaru]
+### Data Terbaru (`yt-shorts-terbaru.zip`, `tiktok-terbaru.zip`, & IG Reels per `3 Des 2026`)
+- **YouTube Shorts:**
+  - **`FACT_FINANCE_028`** (*Harga Turun 0,04%, Kok Belanjaan Tetap Mahal?*, `v8.2` pra-fix): dari `14 views` seed (`44,4% stayed`) kini masuk dorongan feed menjadi **`490 views`**, **`25,21% stayed`**, **`77,75% APV`** (`119 engaged views`).
+  - **`FACT_FINANCE_027`** (*600 Anak BUMN Mau Dipangkas*, `v8.2.1` `0,50s` dark hook, data realtime 2 Des): **`476 views`**, **`24,5% stayed`**, **`80% APV`**.
+  - **`FACT_AI_021`** (*Nvidia Mau Tanam Rp80T di Batam, Padahal Chip Dibatasi?*, `v8.2.1` `0,50s` dark hook): masih berada di fase seed awal **`14 views`** (`4 engaged views`), **`40,0% stayed`**, **`146,94% APV`** — pola pre-push yang persis sama dengan `028` sebelum jatuh ke `25,21%` saat didorong ke audiens luas.
+  - **Kesimpulan YT Shorts (4/4 Sampel Pembuka Gelap `>= 450 views`):** `026` (`27,74%`), `019` (`24,71%`), `027` (`24,5%`), dan `028` (`25,21%`) semuanya mentok di **`24–28% stayed`**, sedangkan pemenang berlatar kertas terang / *split* / *fast-beat* (`016` `62,0%`, `025` `61,17%`, `024` `55,92%`, `016-B` `55,48%`, `017` `49,15%`, `018` `48,35%` & `110,58% APV`) mencetak **`48–62% stayed`**.
+- **Instagram Reels (per `3 Des 2026`):**
+  - `FACT_FINANCE_027`: `105 viewers`, `10s AWT`, `45,7% skip rate`.
+  - `FACT_FINANCE_028`: `51 viewers`, `8s AWT`, `44,4% skip rate`.
+  - `FACT_AI_021`: `107 viewers`, `11s AWT`, `44,9% skip rate`.
+  - *(Ketiganya stabil di `~55%` lolos 3 detik pertama di IG Reels.)*
+- **TikTok (`tiktok-terbaru.zip`):** `Nov 30`: `706 views` (`14 likes`, `1 share`, `3 profile views`); `Dec 1`: `212 views` (`6 likes`).
 
-Tolong langsung:
-1. Evaluasi apakah FACT_AI_021 lolos ke 50%+ stayed atau masuk Skenario A (20–30% stayed).
-2. Jika masuk Skenario A, langsung eksekusi upgrade v8.3 (S01 Bright Editorial Cover / Split-Screen kontras tinggi + beat visual < 2,5s) di FACT_hf_kit/engine/ dan siapkan 1 episode uji sebelum diserahkan ke Pure Muse.
-```
+### Keputusan Resmi: Masuk Skenario A → Eksekusi Engine `v8.3`
+Karena `FACT_AI_021` belum menembus `50%+ stayed` dan seluruh sampel `v8/v8.2.1` dengan S01 gelap mentok di `24–28% stayed` di YT Shorts, **Skenario A resmi dieksekusi (`v8.3`)**:
+1. **Default S01 beralih ke `bright_cover` atau `split_cover`** di `FACT_hf_kit/engine/cinema_kinds.py` (memakai kertas kapas terang `paper-cream.jpg` / belah kontras tinggi + bingkai foto 35mm atau dua slip angka kontras, tetap 100% dunia fisik Cinema-Collage tanpa CSS card `v6`).
+2. **Wajib Fast-Beat S01 `< 2,5s`**: Beat visual pasca-hero pertama (`beat_text` / slip kanan `split_cover` / `beat_badge`) dipaksa mendarat `<= 2,35s`, dan `storyboard.py` kini menampilkan **`F0 STOP-SCROLL (0.50s)`** + **`F1 BEAT CHECK (<= 2.35s)`**.
+3. **Episode Uji Siap Produksi:** `FACT_FINANCE_029` (*86% Dana Investasi Danantara di Luar Negeri*) disiapkan dengan `split_cover` untuk langsung menguji apakah `v8.3` mengangkat `Stayed to watch` kembali ke `>= 50%+`.

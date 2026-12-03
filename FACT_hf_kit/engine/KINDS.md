@@ -1,19 +1,21 @@
-# FACT v8.2 Cinema-Collage Shot Engine (`FACT_hf_kit/engine/`)
+# FACT v8.3 Bright Cover + Cinema-Collage Shot Engine (`FACT_hf_kit/engine/`)
 
-Engine deklaratif vertikal (`1080×1920 @ 30fps`) dengan estetika **Cinema-Collage Editorial** (0 kartu CSS rounded, 0 header dashboard, permukaan fisik nyata, pembuka *Bold Editorial Cover* v8.2 di detik 0–3, tipografi serif tenang `EB Garamond` untuk isi/subtitles, transisi fisik antar-scene, dan overlay global 12fps *35mm film grain*).
+Engine deklaratif vertikal (`1080×1920 @ 30fps`) dengan estetika **Cinema-Collage Editorial** (0 kartu CSS rounded, 0 header dashboard, permukaan fisik nyata, pembuka *Bright Editorial Cover* / *Split Cover* v8.3 dengan beat visual `< 2,5 detik`, tipografi serif tenang `EB Garamond` untuk S02–S06, transisi fisik antar-scene, dan overlay global 12fps *35mm film grain*).
 
 **Aturan Utama untuk Muse:**
 **JANGAN tulis HTML/CSS scene mentah dari nol.** Tulis **1 file `<EP>/shots.py` (~80–120 baris)** yang mengunci setiap beat ke kata di `words_trimmed.json`, lalu kompilasi dengan `build.py`.
 
 ---
 
-## Guardrail Pacing Visual v8.2 (Divalidasi Otomatis oleh `build.py` & `verify_hf_episode.py`)
+## Guardrail Pacing Visual v8.3 (Divalidasi Otomatis oleh `build.py` & `verify_hf_episode.py`)
 
-1. **Detik 0–3 (`cinema_hook` v8.2 `editorial_cover` / `photo_hook`)**: Visual pembuka otomatis melakukan **slow zoom-in** kontinu (`scale 1.0 → 1.12`) dan wajib langsung terbaca dalam 0,3 detik tanpa suara lewat `kicker` (`Space Mono`) + `anchor` (`Inter 900`) yang langsung tampil pada Frame 0 (`t = 0.00s`), sementara `hero` (`Inter 900`) tetap muncul **bertahap per kata mengikuti ritme VO** (gunakan `cover_style="whisper_serif"` hanya bila sengaja butuh gaya serif puitis klasik).
+1. **Detik 0–3 (`bright_cover` / `split_cover` / `cinema_hook` v8.3)**:
+   - **Default S01 untuk episode baru adalah `bright_cover` atau `split_cover`** (latar kertas terang `paper-cream.jpg` / belah kontras tinggi, terbukti di data `016`/`017`/`018` mencetak `48–62% stayed`).
+   - `kicker` + `anchor` langsung tampil di `t = 0.00s`, baris `hero` *snap-cascade* selesai dalam `<= 0,45s`, visual melakukan **slow zoom-in** kontinu (`scale 1.0 → 1.12`), dan **wajib ada beat visual baru pasca-hero di `<= 2,50s`** (`beat_at <= 2.35s`, tersimpan di `data-s01-beat-at`).
 2. **Anti-Aset Kembar di Scene Kolase/Polaroid (`newspaper_collage`, `gallery_strip`)**: Dilarang memakai satu `photo` yang sama untuk beberapa slot. Tiap slot **wajib** memakai foto berbeda (dicek path + SHA-256), `icon:<nama>`, atau `diagram:<nama>` yang unik.
 3. **Batas Slide Teks Polos Maksimal 1 Scene per Episode**: Maksimal **1 scene** boleh memakai slide teks polos (`paper_intertitle`, `spotlight_intro`, `spotlight_contrast`, atau `spotlight_finale` tanpa prop visual). Selebihnya wajib memakai objek visual, foto 35mm, grafik/diagram (`cutting_mat_compare`, `diagram_board`), atau potongan headline/dokumen bukti (`headline_evidence`, `cutting_mat_dossier`).
 4. **Seamless Loop Akhir Render**: `prepare_audio.py` (`--tail-hold 0.0`) dan `build.py` (`seamless_loop=True`) memangkas jeda hening tepat saat VO selesai (`duration == vo_duration`, toleransi `<= 0.20s`) dengan fade BGM halus `0.12s`.
-5. **Storyboard Frame-0 Inspection**: `storyboard.py` selalu menyisipkan tile **`F0 STOP-SCROLL (0.05s)`** sebelum frame puncak tiap shot (`S01..SN`) untuk memverifikasi keterbacaan Frame 0 sebelum render final.
+5. **Storyboard Frame-0 & Beat-1 Inspection**: `storyboard.py` selalu menyisipkan tile **`F0 STOP-SCROLL (0.50s)`** dan **`F1 BEAT CHECK (<= 2.35s)`** sebelum frame puncak tiap shot (`S01..SN`) untuk memverifikasi keterbacaan Frame 0 + beat `< 2,5s` sebelum render final.
 6. **Anti-Spoiler Visual (`S01–S03`)**: Teks layar (`headline`, `excerpt`, `stamp`, `note`) di shot awal hanya boleh memuat angka/fakta yang sedang atau sudah dibahas VO pada shot itu (jangan membocorkan angka punchline Blok 3–4 lebih awal di `excerpt` S02).
 
 ---
@@ -71,12 +73,14 @@ HYPERFRAMES_BROWSER_PATH=/opt/meta-chromium/chrome \
 
 ---
 
-## Katalog 14 Shot Kinds (`META = {"style": "cinema", "film_grain": True, "seamless_loop": True}`)
+## Katalog 16 Shot Kinds (`META = {"style": "cinema", "film_grain": True, "seamless_loop": True}`)
 
 ### A. Visual, Objek, Grafik & Dokumen Bukti (Prioritas Utama)
 | Kind | Dunia Fisik & Kegunaan | Parameter Kunci |
 | --- | --- | --- |
-| `cinema_hook` | Pembuka 0–3s foto 35mm full-bleed **slow zoom-in** + *Bold Editorial Cover* v8.2 (`kicker` + `anchor` tampil di `t=0`, `hero` muncul bertahap sinkron VO) + subtitle | `photo`, `kicker`, `kicker_tone`, `anchor`, `anchor_size`, `align`, `cover_style` (`"editorial_cover"`\|`"whisper_serif"`), `whisper`, `whisper_at`, `hero`, `hero_at`, `hero_color`, `hero_size`, `underline_at`, `subtitles=[(txt, cue)]` |
+| `bright_cover` | **Default S01 v8.3:** Kertas kapas terang + tipografi kontras tinggi (`#141312` + crimson `#B52612`) + oval/underline tinta + bingkai foto 35mm slow zoom + beat strip `< 2,5s` | `kicker`, `anchor`, `hero`, `accent_style` (`"oval"`\|`"underline"`), `sub_banner`, `photo` (atau `icon`/`diagram`), `beat_text`, `beat_at` (`<= 2.35s`), `circle_at`, `subtitles` |
+| `split_cover` | **S01 v8.3 Kontras 2 Angka:** Belah vertikal kertas terang vs darkroom + top slab gelap + 2 slip data kiri/kanan + badge `VS` + beat kanan `< 2,5s` | `kicker`, `anchor`, `hero`, `left=(lbl, val, sub)`, `right=(lbl, val, sub)`, `divider_label`, `beat_at` (`<= 2.30s`), `beat_note`, opsional `photo` |
+| `cinema_hook` | Pembuka 0–3s foto 35mm full-bleed **slow zoom-in** + *Editorial Cover* (`kicker` + `anchor` tampil di `t=0`, `hero` *snap-cascade* `<= 0,5s`) + opsional `beat_badge` `< 2,5s` | `photo`, `kicker`, `kicker_tone`, `anchor`, `anchor_size`, `align`, `cover_style` (`"editorial_cover"`\|`"whisper_serif"`), `hero`, `hero_at`, `hero_color`, `hero_size`, `underline_at`, `beat_badge`, `beat_at`, `subtitles=[(txt, cue)]` |
 | `photo_subtitle` | Foto 35mm dokumenter full-bleed (slow zoom-in) + subtitle serif miring tenang | `transition`, `photo`, `lead`, `main`, `main_at` |
 | `phone_desk` | HP fisik miring di atas meja koran vintage (nomor/pesan muncul bertahap + stempel) | `transition`, `contact_name`, `contact_sub`, `label`, `number_parts=[(txt, cue)]`, `note`, `stamp`, `stamp_at` |
 | `cutting_mat_dossier` | *Cutting mat* hijau + lembar dossier + pita asetat merah + 2.5D push-in + stempel | `transition`, `hero`, `hero_label`, `base_line`, `sweep_at`, `stamp_num`, `stamp_sub`, `stamp_at` |

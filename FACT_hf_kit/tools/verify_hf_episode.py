@@ -154,7 +154,15 @@ def check_collage_duplicates(ep: Path, scenes: list) -> list:
 
 def check_opening_hook(scenes: list) -> list:
     errs = []
-    shot1 = next((s for s in scenes if s.name.startswith("shot_01_") or s.name == "scene1_hook.html"), None)
+    shot1 = next(
+        (
+            s
+            for s in scenes
+            if s.name in ("shot_01_bright_cover.html", "shot_01_split_cover.html", "shot_01_cinema_hook.html", "scene1_hook.html")
+            or s.name.startswith("shot_01_")
+        ),
+        None,
+    )
     if not shot1:
         return errs
     txt = shot1.read_text(encoding="utf-8")
@@ -169,12 +177,21 @@ def check_opening_hook(scenes: list) -> list:
     has_progressive = ('data-hook-progressive="true"' in txt) or bool(re.search(r'opacity\s*:\s*0', txt))
     if not has_progressive:
         errs.append(f"{shot1.name}: opening hook text must reveal progressively with VO (do not show full text at t=0)")
-    # Check v8.2 Frame-0 stop-scroll anchor for editorial_cover cinema_hook
-    if shot1.name == "shot_01_cinema_hook.html" and 'data-cover-style="whisper_serif"' not in txt:
-        if 'id="ch-anchor"' not in txt:
+    # Check v8.2/v8.3 Frame-0 stop-scroll anchor
+    if shot1.name in ("shot_01_cinema_hook.html", "shot_01_bright_cover.html", "shot_01_split_cover.html") and 'data-cover-style="whisper_serif"' not in txt:
+        if not any(aid in txt for aid in ('id="bc-anchor"', 'id="sc-anchor"', 'id="ch-anchor"')):
             errs.append(
-                f"{shot1.name}: missing Frame-0 stop-scroll anchor (`anchor=...` in cinema_hook v8.2 editorial_cover)"
+                f"{shot1.name}: missing Frame-0 stop-scroll anchor (`anchor=...` in v8.3 opening cover)"
             )
+    # Check v8.3 <2.5s visual beat timing on S01
+    m_beat = re.search(r'data-s01-beat-at="([0-9.]+)"', txt)
+    if shot1.name in ("shot_01_bright_cover.html", "shot_01_split_cover.html"):
+        if not m_beat:
+            errs.append(f"{shot1.name}: missing `data-s01-beat-at` timing metadata for v8.3 <2.5s visual beat")
+        elif float(m_beat.group(1)) > 2.50:
+            errs.append(f"{shot1.name}: S01 visual beat ({float(m_beat.group(1)):.2f}s) exceeds 2.50s v8.3 limit")
+    elif m_beat and float(m_beat.group(1)) > 2.50:
+        errs.append(f"{shot1.name}: S01 visual beat ({float(m_beat.group(1)):.2f}s) exceeds 2.50s v8.3 limit")
     return errs
 
 
@@ -340,7 +357,7 @@ def main():
                 elif len(caption.encode("utf-8")) > 500:
                     errors.append("Threads caption in output/publish_kit.md exceeds 500 UTF-8 bytes")
 
-    print(f"=== FACT v8.2 Verify [{args.stage}] — {ep.name} ===")
+    print(f"=== FACT v8.3 Verify [{args.stage}] — {ep.name} ===")
     print(f"Canvas: {width}x{height} | Duration: {dur:.2f}s (VO: {vo_dur if vo_dur is not None else 'n/a'}) | Scenes: {len(story_scenes)}")
     for w in warnings:
         print(f"WARN: {w}")

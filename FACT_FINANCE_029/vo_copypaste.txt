@@ -1,0 +1,46 @@
+FACT_FINANCE_029 — GOOGLE AI STUDIO TTS (SIAP COPY-PASTE)
+Speaker: Orus (uji juga Charon atau Fenrir) | Temperature: 0.8
+Target tempo: 165-175 WPM (68 kata selesai dalam ~21-23 detik)
+
+================================================================
+OPSI A — FULL 1 BLOK (PALING CEPAT, 1x COPY-PASTE)
+================================================================
+
+[STYLE INSTRUCTION]
+Gaya investigatif cepat, tajam, dan agak skeptis seperti teman pintar membongkar kejanggalan. Tempo rapat (165-175 WPM) tanpa jeda pembuka. Naikkan intonasi penasaran di "dalam negeri?", tekan kontras angka "Rp52,5 triliun" dan "13 persen", pelankan sedikit di "Manajemen beralasan", lalu tegas menohok di "DPR mengkritik" dan tutup bersih tajam di "resmi mundur." tanpa nada menggantung (siap seamless loop).
+
+[TEXT]
+86 persen dana investasi unit Danantara ternyata diparkir di luar negeri. Kenapa nggak ditaruh di dalam negeri? Data ke DPR mencatat sekitar Rp52,5 triliun masuk aset global seperti Amerika, sementara porsi Indonesia cuma sekitar 13 persen. Manajemen beralasan langkah ini buat sebar risiko dan ngejar imbal hasil saat pasar lokal lagi tertekan. Tapi DPR mengkritik langkah itu karena rupiah lagi tertekan—dan akhir November bos investasinya pun resmi mundur.
+
+
+================================================================
+OPSI B — PER BLOK (ARSIP 4 BARIS)
+================================================================
+
+--- BLOK 1 (0-3s Hook) ---
+[TEXT]
+86 persen dana investasi unit Danantara ternyata diparkir di luar negeri. Kenapa nggak ditaruh di dalam negeri?
+
+[STYLE]
+Cepat, tajam, agak heran/skeptis; naikkan intonasi di "dalam negeri?", tanpa jeda pembuka.
+
+--- BLOK 2 (3-9s Bukti) ---
+[TEXT]
+Data ke DPR mencatat sekitar Rp52,5 triliun masuk aset global seperti Amerika, sementara porsi Indonesia cuma sekitar 13 persen.
+
+[STYLE]
+Tempo rapat dan mantap, tekan kontras "Rp52,5 triliun" dan "13 persen".
+
+--- BLOK 3 (9-16s Mekanisme) ---
+[TEXT]
+Manajemen beralasan langkah ini buat sebar risiko dan ngejar imbal hasil saat pasar lokal lagi tertekan.
+
+[STYLE]
+Tegas dan investigatif, pelankan sedikit di "Manajemen beralasan".
+
+--- BLOK 4 (16-22s Mic-Drop) ---
+[TEXT]
+Tapi DPR mengkritik langkah itu karena rupiah lagi tertekan—dan akhir November bos investasinya pun resmi mundur.
+
+[STYLE]
+Tegas menohok, selesai bersih di "resmi mundur." tanpa nada menggantung.

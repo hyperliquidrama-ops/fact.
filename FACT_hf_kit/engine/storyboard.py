@@ -44,13 +44,21 @@ def main():
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
 
-    # Prepend 0.50s stop-scroll check before each shot's settled peak (~80% through)
+    # Prepend 0.50s stop-scroll check + <=2.35s beat check before each shot's settled peak (~80% through)
     ats = [0.50]
     tiles = [{
         "label": "F0 STOP-SCROLL (0.50s)",
         "line1": "0.5s full paradox & hook check",
         "line2": "",
     }]
+    if shots and shots[0]["d"] >= 2.5:
+        f1_t = round(min(2.45, max(shots[0]["e"] - 0.25, 1.40)), 2)
+        ats.append(f1_t)
+        tiles.append({
+            "label": f"F1 BEAT CHECK ({f1_t:.2f}s)",
+            "line1": "v8.3 <2.5s visual beat check",
+            "line2": "",
+        })
     for s in shots:
         sample_t = min(s["e"] - 0.16, max(s["t"] + s["d"] * 0.80, s["t"] + 0.65))
         sample_t = max(sample_t, s["t"] + 0.08)

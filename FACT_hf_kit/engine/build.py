@@ -171,13 +171,40 @@ def validate_shots_spec(shots: list, meta: dict, ep: Path, vo_dur: float, total_
         k = idx + 1
         kind = s.get("kind", "")
 
-        # 0. v8.2 Frame-0 stop-scroll anchor required for default editorial_cover cinema_hook
+        # 0. v8.3 Frame-0 stop-scroll & <2.5s opening beat validation
         if idx == 0 and kind == "cinema_hook" and s.get("cover_style", "editorial_cover") != "whisper_serif":
             if not str(s.get("anchor", "")).strip():
                 errors.append(
                     "Shot #01 (cinema_hook): missing Frame-0 stop-scroll `anchor` (e.g. 'BI RATE NAIK 6%,'). "
                     "Add `anchor` (2-4 bold Inter words) + `kicker` for 0.3s muted legibility, "
                     "or explicitly set `cover_style='whisper_serif'`."
+                )
+        elif idx == 0 and kind == "bright_cover":
+            if not str(s.get("anchor", "")).strip() or not str(s.get("hero", "")).strip():
+                errors.append(
+                    "Shot #01 (bright_cover): requires non-empty `anchor` and `hero` for Frame-0 stop-scroll legibility."
+                )
+            if not any(s.get(k_opt) for k_opt in ("photo", "icon", "diagram")):
+                errors.append(
+                    "Shot #01 (bright_cover): requires one primary visual (`photo`, `icon`, or `diagram`)."
+                )
+        elif idx == 0 and kind == "split_cover":
+            if not str(s.get("anchor", "")).strip() or not str(s.get("hero", "")).strip():
+                errors.append(
+                    "Shot #01 (split_cover): requires non-empty `anchor` and `hero`."
+                )
+            for side in ("left", "right"):
+                spec_side = s.get(side)
+                if not isinstance(spec_side, (tuple, list)) or len(spec_side) < 2 or not str(spec_side[0]).strip() or not str(spec_side[1]).strip():
+                    errors.append(
+                        f"Shot #01 (split_cover): `{side}` must be a 2-3 item tuple/list `(label, value, sub)`."
+                    )
+
+        if idx == 0 and kind in ("bright_cover", "split_cover", "cinema_hook"):
+            raw_beat_at = s.get("beat_at")
+            if isinstance(raw_beat_at, (int, float)) and float(raw_beat_at) > 2.50:
+                errors.append(
+                    f"Shot #01 ({kind}): `beat_at` ({float(raw_beat_at):.2f}s) exceeds 2.50s v8.3 fast-beat limit."
                 )
 
         # 1. Anti-aset kembar validation for collage / Polaroid scenes (including SHA-256 content check)
@@ -454,6 +481,14 @@ def main():
             "spoken": item["spoken"],
             "plain_text": is_plain_text_shot(s),
         }
+        if item["idx"] == 0:
+            m_beat = re.search(r'data-s01-beat-at="([0-9.]+)"', html_doc)
+            if m_beat:
+                st_entry["s01_beat_at"] = float(m_beat.group(1))
+            if item["d"] > 4.8:
+                warnings.append(
+                    f"Shot #01 ({kind}) lasts {item['d']:.2f}s (> 4.8s) — consider moving Shot #02 earlier or adding a second visual beat."
+                )
         if item["idx"] in collage_assets:
             st_entry["slot_assets"] = collage_assets[item["idx"]]
         shot_times.append(st_entry)
@@ -472,7 +507,7 @@ def main():
 
     plain_cnt = sum(1 for st in shot_times if st["plain_text"])
     print(
-        f"Built {len(scene_entries)} shots ({style}, grain={'on' if enable_grain else 'off'}, "
+        f"Built {len(scene_entries)} shots (v8.3 {style}, grain={'on' if enable_grain else 'off'}, "
         f"plain_text={plain_cnt}/{MAX_PLAIN_TEXT_SLIDES}, vo={vo_dur:.2f}s, loop_dur={total_dur:.2f}s) "
         f"-> {ep.name}/ ({len(sfx_payload['cues'])} SFX cues)"
     )

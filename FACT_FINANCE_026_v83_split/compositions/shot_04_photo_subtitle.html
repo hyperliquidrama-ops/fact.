@@ -1,0 +1,60 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #0D0C0B; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .ps-photo { object-position: 50% 45%; }
+    .ps-scrim {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 76% 52% at 50% 52%, rgba(12,10,9,0.28) 0%, rgba(12,10,9,0.82) 100%),
+        linear-gradient(180deg, rgba(12,10,9,0.68) 0%, rgba(12,10,9,0.30) 44%, rgba(12,10,9,0.88) 100%);
+    }
+    .ps-cap {
+      position: absolute; top: 690px; left: 96px; width: 820px;
+      text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .ps-lead {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 500;
+      font-size: 48px; color: #EFE7D8; text-shadow: 0 4px 20px rgba(0,0,0,0.94);
+    }
+    .ps-main {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
+      font-size: 82px; line-height: 1.05; color: #FFFFFF; text-shadow: 0 6px 30px rgba(0,0,0,0.98);
+    }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-04-photo-subtitle" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <img id="ps-photo" class="full-img ps-photo" src="assets/images/trading-screen.jpg" alt="" data-layout-ignore />
+      <div class="ps-scrim" data-layout-ignore></div>
+      <div class="ps-cap">
+        <div class="ps-lead">Tapi cuma mampir di surat utang.</div>
+        <div id="ps-main" class="ps-main">Di pasar saham, asing masih jualan.</div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#tr-wrap", { scale: 1.09, opacity: 0.01 }); gsap.set("#ps-photo", { scale: 1.0 }); gsap.set("#ps-main", { opacity: 0, y: 18 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tr-wrap", { scale: 1.09, opacity: 0.01 }, { scale: 1.0, opacity: 1, duration: 0.28, ease: "power2.out" }, 0.0);
+    tl.fromTo("#ps-photo", { scale: 1.0 }, { scale: 1.09, duration: 4.04, ease: "none" }, 0.0);
+    tl.fromTo("#ps-main", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.30, ease: "power2.out" }, 1.82);
+    window.__timelines["shot-04-photo-subtitle"] = tl;
+    tl.seek(0);
+  </script>
+</template>

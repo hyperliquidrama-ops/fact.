@@ -1,0 +1,89 @@
+{
+  "duration": 18.99,
+  "cues": [
+    {
+      "time": 0.11,
+      "kind": "thud",
+      "amp": 0.18,
+      "note": "S01: split cover hero punch"
+    },
+    {
+      "time": 1.63,
+      "kind": "thud",
+      "amp": 0.24,
+      "note": "S01: split cover right contrast beat"
+    },
+    {
+      "time": 2.18,
+      "kind": "click",
+      "amp": 0.16,
+      "note": "S01: split cover note"
+    },
+    {
+      "time": 4.67,
+      "kind": "paper_land",
+      "amp": 0.22,
+      "note": "S02: paper wipe transition"
+    },
+    {
+      "time": 5.83,
+      "kind": "brush",
+      "amp": 0.22,
+      "note": "S02: evidence highlighter sweep"
+    },
+    {
+      "time": 6.97,
+      "kind": "paper_land",
+      "amp": 0.22,
+      "note": "S03: paper wipe transition"
+    },
+    {
+      "time": 7.41,
+      "kind": "click",
+      "amp": 0.2,
+      "note": "S03: diagram node 1"
+    },
+    {
+      "time": 9.29,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S03: diagram node 2"
+    },
+    {
+      "time": 10.41,
+      "kind": "whoosh",
+      "amp": 0.18,
+      "note": "S04: camera zoom transition"
+    },
+    {
+      "time": 12.21,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S04: photo subtitle reveal"
+    },
+    {
+      "time": 14.45,
+      "kind": "paper_land",
+      "amp": 0.22,
+      "note": "S05: paper wipe transition"
+    },
+    {
+      "time": 14.88,
+      "kind": "click",
+      "amp": 0.22,
+      "note": "S05: ledger bar 0"
+    },
+    {
+      "time": 15.9,
+      "kind": "whoosh",
+      "amp": 0.22,
+      "note": "S05: ledger bar 1"
+    },
+    {
+      "time": 17.23,
+      "kind": "brush",
+      "amp": 0.22,
+      "note": "S06: finale spotlight underline"
+    }
+  ]
+}

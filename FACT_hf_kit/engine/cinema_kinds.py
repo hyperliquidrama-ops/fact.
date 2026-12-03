@@ -495,8 +495,15 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
     hero_color = s.get("hero_color", "#FF7A45" if is_editorial else "#E35D36")
     hero_size = s.get("hero_size", 92 if is_editorial else 102)
     align = s.get("align", "left" if is_editorial else "center")
-    underline_at = W(s.get("underline_at"), min(d * 0.52, 2.2)) if s.get("underline_at") is not None else None
+    beat_badge = str(s.get("beat_badge", "") or "").strip()
     subtitles = s.get("subtitles", [])
+    has_underline = (s.get("underline_at") is not None) or (is_editorial and d > 2.8 and not beat_badge and not subtitles)
+    if s.get("underline_at") is not None:
+        underline_at = W(s.get("underline_at"), min(d * 0.45, 1.85))
+    elif has_underline:
+        underline_at = min(d * 0.45, 1.85)
+    else:
+        underline_at = None
 
     whisper_words = _split_words(whisper)
     hero_words = _split_words(hero)
@@ -689,8 +696,49 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
 
     sub_divs = [f'<div id="ch-sub-{q}" class="ch-sub">{_esc(txt)}</div>' for q, (txt, _) in enumerate(subtitles)]
 
+    # Pre-compute beat timing (v8.3: first post-hero visual beat clamped <= 2.35s when d > 2.8s)
+    beat_candidates: List[float] = []
+    badge_t: Optional[float] = None
+    if beat_badge:
+        raw_bt = W(s.get("beat_at"), min(1.80, max(d * 0.42, 0.90)))
+        badge_t = round(min(max(raw_bt, 0.85), min(2.20, max(d - 0.50, 0.90))), 3)
+        beat_candidates.append(badge_t)
+
+    ul_t: Optional[float] = None
+    if underline_at is not None:
+        ul_t = max(underline_at, hero_times[-1] + 0.08) if hero_times else underline_at
+        if d > 2.8 and is_editorial and not beat_candidates:
+            ul_t = min(ul_t, 2.20)
+        ul_t = round(min(ul_t, max(d - 0.50, 0.20)), 3)
+        beat_candidates.append(ul_t)
+
+    sub_times: List[float] = []
+    for q, (_, cue) in enumerate(subtitles):
+        at = W(cue, min(max((hero_times[-1] if hero_times else 1.2) + 0.65, 1.4 + q * 1.2), max(d - 1.50, 0.5)))
+        if q == 0 and d > 2.8 and is_editorial and not beat_candidates:
+            at = min(at, 2.20)
+        at = round(min(at, max(d - 1.35, 0.35)), 3)
+        sub_times.append(at)
+        if q == 0:
+            beat_candidates.append(at)
+
+    s01_beat_at = min(beat_candidates) if beat_candidates else round(min(1.85, max(d * 0.45, 0.50)), 3)
+    badge_css = (
+        """
+    .ch-beat-badge {
+      display: inline-block; margin-top: 10px; padding: 10px 22px;
+      background: #A62B17; color: #FFFFFF;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.65);
+    }
+    """
+        if beat_badge
+        else ""
+    )
+
     body = f"""
-    <div id="tr-wrap" class="tr-wrap" data-hook-progressive="true" data-cover-style="{_esc(cover_style)}">
+    <div id="tr-wrap" class="tr-wrap" data-hook-progressive="true" data-cover-style="{_esc(cover_style)}" data-s01-beat-at="{s01_beat_at:.3f}">
       <img id="ch-photo" class="full-img ch-photo" src="{_esc(photo)}" alt="" data-layout-ignore />
       <div class="ch-scrim" data-layout-ignore></div>
       <div class="ch-head">
@@ -699,6 +747,7 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
         {f'<div id="ch-whisper" class="ch-whisper">{whisper_html}</div>' if whisper_words else ''}
         <div id="ch-hero" class="ch-hero">{hero_html}</div>
         {ul_html}
+        {f'<div id="ch-beat-badge" class="ch-beat-badge">{_esc(beat_badge)}</div>' if beat_badge else ''}
       </div>
       <div class="ch-sub-wrap">{"".join(sub_divs)}</div>
     </div>
@@ -732,23 +781,486 @@ def kind_cinema_hook(s: dict, d: float, W: Callable, idx: int):
     if hero_times:
         sfx.append((hero_times[0], "thud", 0.20, "hook hero punch"))
 
-    if underline_at is not None:
-        ul_t = max(underline_at, hero_times[-1] + 0.08) if hero_times else underline_at
-        ul_t = min(ul_t, max(d - 0.50, 0.20))
+    if underline_at is not None and ul_t is not None:
         setup.append(f'gsap.set("#ch-ink-path", {{ strokeDasharray: {ink_w}, strokeDashoffset: {ink_w} }});')
-        tl.append(f'tl.fromTo("#ch-ink-path", {{ strokeDashoffset: {ink_w} }}, {{ strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }}, {ul_t:.3f});')
+        tl.append(f'tl.fromTo("#ch-ink-path", {{ strokeDashoffset: {ink_w} }}, {{ strokeDashoffset: 0, duration: 0.36, ease: "power2.out" }}, {ul_t:.3f});')
         sfx.append((ul_t, "brush", 0.20, "hook ink stroke"))
 
-    for q, (_, cue) in enumerate(subtitles):
-        at = W(cue, min(max((hero_times[-1] if hero_times else 1.2) + 0.65, 1.4 + q * 1.2), max(d - 1.50, 0.5)))
-        at = min(at, max(d - 1.35, 0.35))
+    if beat_badge and badge_t is not None:
+        setup.append('gsap.set("#ch-beat-badge", { opacity: 0, scale: 1.08, y: 10 });')
+        tl.append(f'tl.fromTo("#ch-beat-badge", {{ opacity: 0, scale: 1.08, y: 10 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.24, ease: "power2.out" }}, {badge_t:.3f});')
+        sfx.append((badge_t, "stamp", 0.24, "hook beat badge"))
+
+    for q, (_, _) in enumerate(subtitles):
+        at = sub_times[q]
         setup.append(f'gsap.set("#ch-sub-{q}", {{ opacity: 0, y: 16 }});')
         if q > 0:
             tl.append(f'tl.to("#ch-sub-{q - 1}", {{ opacity: 0, y: -10, duration: 0.14, ease: "power2.in" }}, {max(at - 0.16, 0.05):.3f});')
         tl.append(f'tl.fromTo("#ch-sub-{q}", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, {at:.3f});')
         sfx.append((at, "click", 0.16, f"subtitle {q}"))
 
-    return _base_cinema_css("#0D0C0B") + css, body, setup, tl, sfx
+    return _base_cinema_css("#0D0C0B") + css + badge_css, body, setup, tl, sfx
+
+
+def kind_bright_cover(s: dict, d: float, W: Callable, idx: int):
+    """v8.3 Bright Editorial Cover on cotton paper + high-contrast ink/crimson typography + framed 35mm visual + <2.5s beat."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    anchor = str(s.get("anchor", "") or "").strip()
+    hero = str(s.get("hero", "") or "").strip()
+    sub_banner = str(s.get("sub_banner", "") or "").strip()
+    align = s.get("align", "center")
+    anchor_size = int(s.get("anchor_size", 88))
+    hero_size = int(s.get("hero_size", 82))
+    hero_color = s.get("hero_color", "#B52612")
+    accent_style = s.get("accent_style", "oval")
+    photo = s.get("photo")
+    icon = s.get("icon")
+    diagram = s.get("diagram")
+    pos = s.get("object_position", "50% 50%")
+    subtitles = list(s.get("subtitles", []))
+
+    hero_words = _split_words(hero)
+    hero_times: List[float] = []
+    if hero_words:
+        n_hw = max(len(hero_words) - 1, 1)
+        hero_start = 0.08
+        max_h_end = min(0.36, hero_start + n_hw * 0.08)
+        step_h = (max_h_end - hero_start) / n_hw
+        for i in range(len(hero_words)):
+            hero_times.append(round(hero_start + i * step_h, 3))
+
+    circle_t = W(s.get("circle_at"), 0.44)
+    circle_t = round(min(max(circle_t, 0.36), 0.72), 3)
+
+    # Mandatory visual beat < 2.50s
+    raw_beat_text = str(s.get("beat_text") or "").strip()
+    extra_subtitles = list(subtitles)
+    if not raw_beat_text and extra_subtitles:
+        raw_beat_text = str(extra_subtitles[0][0]).strip()
+        beat_cue = extra_subtitles[0][1]
+        extra_subtitles = extra_subtitles[1:]
+    else:
+        beat_cue = s.get("beat_at")
+        if not raw_beat_text:
+            raw_beat_text = str(s.get("stamp") or "CEK FAKTANYA →").strip()
+
+    raw_bt = W(beat_cue, min(1.75, max(d * 0.42, 1.15)))
+    beat_t = round(min(max(raw_bt, 1.05), min(2.20, max(d - 0.55, 1.10))), 3)
+
+    align_items = "flex-start" if align == "left" else "center"
+    text_align = "left" if align == "left" else "center"
+
+    css = f"""
+    .bc-paper {{ transform-origin: 50% 50%; }}
+    .bc-head {{
+      position: absolute; top: 196px; left: 88px; width: 880px;
+      display: flex; flex-direction: column; align-items: {align_items}; text-align: {text_align}; gap: 12px;
+    }}
+    .bc-kicker {{
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 10px 22px; background: #141312; color: #FFFFFF; display: inline-block;
+      box-shadow: 0 6px 18px rgba(20,16,12,0.18);
+    }}
+    .bc-anchor {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: {anchor_size}px;
+      line-height: 0.99; letter-spacing: -0.03em; color: #141312;
+    }}
+    .bc-hero-wrap {{
+      position: relative; display: inline-block; padding: 20px 40px;
+    }}
+    .bc-hero {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: {hero_size}px;
+      line-height: 1.04; letter-spacing: -0.03em; color: {hero_color};
+    }}
+    .bc-tok {{ display: inline-block; }}
+    .bc-oval {{
+      position: absolute; inset: -6px -14px; width: calc(100% + 28px); height: calc(100% + 12px);
+      overflow: visible; pointer-events: none;
+    }}
+    .bc-underline {{
+      display: block; width: 460px; height: 20px; margin-top: 4px; overflow: visible;
+    }}
+    .bc-sub-banner {{
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 34px;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      padding: 10px 24px; background: #141312; color: #FFFFFF; display: inline-block;
+      box-shadow: 0 8px 20px rgba(20,16,12,0.22);
+    }}
+    .bc-frame {{
+      position: absolute; top: 702px; left: 118px; width: 820px; height: 446px;
+      background: #FAF7F0; padding: 16px;
+      border: 2px solid #D5CCBC;
+      box-shadow: 0 22px 48px rgba(20,16,12,0.28);
+      transform: rotate(-0.9deg);
+    }}
+    .bc-tape-l {{
+      position: absolute; top: -18px; left: 90px; width: 130px; height: 34px;
+      background: rgba(219, 198, 152, 0.78); border: 1px solid rgba(150,130,90,0.35);
+      transform: rotate(-6deg); pointer-events: none;
+    }}
+    .bc-tape-r {{
+      position: absolute; top: -18px; right: 90px; width: 130px; height: 34px;
+      background: rgba(219, 198, 152, 0.78); border: 1px solid rgba(150,130,90,0.35);
+      transform: rotate(5deg); pointer-events: none;
+    }}
+    .bc-media-box {{
+      position: relative; width: 100%; height: 100%; overflow: hidden; background: #1E1C1A;
+    }}
+    .bc-photo {{
+      width: 100%; height: 100%; object-fit: cover; object-position: {pos}; display: block;
+      transform-origin: 50% 50%;
+    }}
+    .bc-media-box svg {{ width: 100%; height: 100%; display: block; }}
+    .bc-beat-wrap {{
+      position: absolute; top: 1178px; left: 88px; width: 880px; text-align: center;
+    }}
+    .bc-beat {{
+      display: inline-block; padding: 14px 28px;
+      background: #A62B17; color: #FFFFFF;
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 38px;
+      line-height: 1.15; letter-spacing: -0.01em;
+      box-shadow: 0 12px 26px rgba(20,16,12,0.28);
+    }}
+    .bc-sub {{
+      position: absolute; top: 0; left: 0; width: 880px; text-align: center;
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
+      font-size: 48px; line-height: 1.15; color: #141312;
+      background: rgba(250, 247, 240, 0.94); padding: 10px 24px;
+      border-bottom: 4px solid #A62B17;
+    }}
+    """
+
+    hero_html = " ".join(f'<span id="bc-hw-{i}" class="bc-tok">{_esc(w)}</span>' for i, w in enumerate(hero_words))
+    if accent_style == "underline":
+        accent_svg = (
+            '<svg class="bc-underline" viewBox="0 0 460 20" data-layout-ignore>'
+            '<path id="bc-accent-path" d="M 8 13 Q 150 4, 300 12 T 452 8" '
+            'fill="none" stroke="#D9441A" stroke-width="7" stroke-linecap="round" />'
+            "</svg>"
+        )
+        accent_len = 460
+        hero_block = f'<div id="bc-hero" class="bc-hero">{hero_html}</div>{accent_svg}'
+    else:
+        accent_svg = (
+            '<svg class="bc-oval" viewBox="0 0 840 160" preserveAspectRatio="none" data-layout-ignore>'
+            '<path id="bc-accent-path" d="M 22 80 C 22 14, 118 8, 420 8 C 722 8, 818 14, 818 80 C 818 146, 722 152, 420 152 C 118 152, 22 146, 22 80" '
+            'fill="none" stroke="#D9441A" stroke-width="6.5" stroke-linecap="round" />'
+            "</svg>"
+        )
+        accent_len = 2050
+        hero_block = f'<div class="bc-hero-wrap"><div id="bc-hero" class="bc-hero">{hero_html}</div>{accent_svg}</div>'
+
+    if photo:
+        media_html = f'<img id="bc-photo" class="bc-photo" src="{_esc(photo)}" alt="" data-layout-ignore />'
+    elif icon and str(icon).strip().lower() in ARCHIVE_ICONS:
+        media_html = f'<div id="bc-photo" class="bc-photo">{ARCHIVE_ICONS[str(icon).strip().lower()]}</div>'
+    elif diagram and str(diagram).strip().lower() in ARCHIVE_DIAGRAMS:
+        media_html = f'<div id="bc-photo" class="bc-photo">{ARCHIVE_DIAGRAMS[str(diagram).strip().lower()]}</div>'
+    else:
+        media_html = f'<div id="bc-photo" class="bc-photo">{ARCHIVE_DIAGRAMS["price_spike"]}</div>'
+
+    extra_sub_divs = [f'<div id="bc-sub-{q}" class="bc-sub">{_esc(txt)}</div>' for q, (txt, _) in enumerate(extra_subtitles)]
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap" data-hook-progressive="true" data-cover-style="bright_cover" data-s01-beat-at="{beat_t:.3f}">
+      <img id="bc-paper" class="full-img bc-paper" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
+      <div class="bc-head">
+        {f'<div id="bc-kicker" class="bc-kicker">{_esc(kicker)}</div>' if kicker else ''}
+        {f'<div id="bc-anchor" class="bc-anchor">{_esc(anchor)}</div>' if anchor else ''}
+        {hero_block}
+        {f'<div id="bc-sub-banner" class="bc-sub-banner">{_esc(sub_banner)}</div>' if sub_banner else ''}
+      </div>
+      <div id="bc-frame" class="bc-frame">
+        <div class="bc-tape-l" data-layout-ignore></div>
+        <div class="bc-tape-r" data-layout-ignore></div>
+        <div class="bc-media-box">{media_html}</div>
+      </div>
+      <div class="bc-beat-wrap">
+        <div id="bc-beat" class="bc-beat">{_esc(raw_beat_text)}</div>
+        {"".join(extra_sub_divs)}
+      </div>
+    </div>
+    """
+
+    zoom_end = float(s.get("zoom_end", 1.12))
+    setup = [
+        'gsap.set("#bc-paper", { scale: 1.0 });',
+        'gsap.set("#bc-photo", { scale: 1.0, y: 0 });',
+        'gsap.set("#bc-frame", { opacity: 1, y: 12, rotation: -0.9 });',
+        f'gsap.set("#bc-accent-path", {{ strokeDasharray: {accent_len}, strokeDashoffset: {accent_len} }});',
+        'gsap.set("#bc-beat", { opacity: 0, scale: 1.08, y: 12 });',
+    ]
+    tl = [
+        f'tl.fromTo("#bc-paper", {{ scale: 1.0 }}, {{ scale: 1.05, duration: {max(d - 0.04, 0.5):.2f}, ease: "none" }}, 0.0);',
+        f'tl.fromTo("#bc-photo", {{ scale: 1.0, y: 0 }}, {{ scale: {zoom_end:.3f}, y: -10, duration: {max(d - 0.04, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#bc-frame", { y: 12, rotation: -1.4 }, { y: 0, rotation: -0.9, duration: 0.30, ease: "power2.out" }, 0.0);',
+        f'tl.fromTo("#bc-accent-path", {{ strokeDashoffset: {accent_len} }}, {{ strokeDashoffset: 0, duration: 0.36, ease: "power2.out" }}, {circle_t:.3f});',
+        f'tl.fromTo("#bc-beat", {{ opacity: 0, scale: 1.08, y: 12 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.24, ease: "power2.out" }}, {beat_t:.3f});',
+    ]
+    sfx = [
+        (circle_t, "brush", 0.20, "bright cover accent stroke"),
+        (beat_t, "stamp", 0.24, "bright cover fast beat"),
+    ]
+
+    if kicker:
+        setup.append('gsap.set("#bc-kicker", { opacity: 1, scale: 1.04 });')
+        tl.append('tl.fromTo("#bc-kicker", { opacity: 1, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.16, ease: "power2.out" }, 0.0);')
+    if anchor:
+        setup.append('gsap.set("#bc-anchor", { opacity: 1, y: 8 });')
+        tl.append('tl.fromTo("#bc-anchor", { opacity: 1, y: 8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.0);')
+    for i, ht in enumerate(hero_times):
+        setup.append(f'gsap.set("#bc-hw-{i}", {{ opacity: 0, y: 14 }});')
+        tl.append(f'tl.fromTo("#bc-hw-{i}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, {ht:.3f});')
+    if hero_times:
+        sfx.append((hero_times[0], "thud", 0.18, "bright cover hero punch"))
+
+    if sub_banner:
+        setup.append('gsap.set("#bc-sub-banner", { opacity: 0, y: 10 });')
+        tl.append('tl.fromTo("#bc-sub-banner", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.56);')
+
+    for q, (_, cue) in enumerate(extra_subtitles):
+        at = W(cue, min(beat_t + 1.2 + q * 1.1, max(d - 1.20, beat_t + 0.7)))
+        at = round(max(beat_t + 0.85, min(at, max(d - 1.0, beat_t + 0.85))), 3)
+        setup.append(f'gsap.set("#bc-sub-{q}", {{ opacity: 0, y: 12 }});')
+        if q == 0:
+            tl.append(f'tl.to("#bc-beat", {{ opacity: 0, y: -10, duration: 0.14, ease: "power2.in" }}, {max(at - 0.16, 0.1):.3f});')
+        else:
+            tl.append(f'tl.to("#bc-sub-{q - 1}", {{ opacity: 0, y: -10, duration: 0.14, ease: "power2.in" }}, {max(at - 0.16, 0.1):.3f});')
+        tl.append(f'tl.fromTo("#bc-sub-{q}", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {at:.3f});')
+        sfx.append((at, "click", 0.16, f"bright cover subtitle {q}"))
+
+    return _base_cinema_css("#EDE6D8") + css, body, setup, tl, sfx
+
+
+def kind_split_cover(s: dict, d: float, W: Callable, idx: int):
+    """v8.3 High-Contrast Split-Screen Cover (cream paper vs darkroom) + 2 contrast slips + <2.5s visual beat."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    anchor = str(s.get("anchor", "") or "").strip()
+    hero = str(s.get("hero", "") or "").strip()
+    anchor_size = int(s.get("anchor_size", 76))
+    hero_size = int(s.get("hero_size", 74))
+    hero_color = s.get("hero_color", "#FF7A45")
+    left_spec = s.get("left", ("SISI A", "DATA A", ""))
+    right_spec = s.get("right", ("SISI B", "DATA B", ""))
+    divider_label = str(s.get("divider_label", "VS") or "VS").strip()
+    beat_note = str(s.get("beat_note", "") or "").strip()
+    photo = s.get("photo")
+    pos = s.get("object_position", "50% 50%")
+
+    l_lbl = str(left_spec[0]) if len(left_spec) > 0 else "SISI A"
+    l_val = str(left_spec[1]) if len(left_spec) > 1 else ""
+    l_sub = str(left_spec[2]) if len(left_spec) > 2 else ""
+    r_lbl = str(right_spec[0]) if len(right_spec) > 0 else "SISI B"
+    r_val = str(right_spec[1]) if len(right_spec) > 1 else ""
+    r_sub = str(right_spec[2]) if len(right_spec) > 2 else ""
+
+    hero_words = _split_words(hero)
+    hero_times: List[float] = []
+    if hero_words:
+        n_hw = max(len(hero_words) - 1, 1)
+        hero_start = 0.08
+        max_h_end = min(0.36, hero_start + n_hw * 0.08)
+        step_h = (max_h_end - hero_start) / n_hw
+        for i in range(len(hero_words)):
+            hero_times.append(round(hero_start + i * step_h, 3))
+
+    raw_bt = W(s.get("beat_at"), min(1.55, max(d * 0.38, 1.05)))
+    beat_t = round(min(max(raw_bt, 0.95), min(2.20, max(d - 0.55, 1.00))), 3)
+    note_t = round(min(beat_t + 0.55, max(d - 0.45, beat_t + 0.25)), 3)
+
+    css = f"""
+    .sc-left {{
+      position: absolute; top: 0; left: 0; width: 537px; height: 1920px;
+      overflow: hidden; background: #EDE6D8;
+    }}
+    .sc-right {{
+      position: absolute; top: 0; left: 543px; width: 537px; height: 1920px;
+      overflow: hidden; background: #141210;
+    }}
+    .sc-bg-img {{
+      width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: 50% 50%;
+    }}
+    .sc-divider {{
+      position: absolute; top: 0; left: 537px; width: 6px; height: 1920px;
+      background: #D9441A; z-index: 2;
+    }}
+    .sc-top-slab {{
+      position: absolute; top: 192px; left: 88px; width: 880px; z-index: 3;
+      background: #141312; padding: 26px 32px; border-radius: 2px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.44);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+    }}
+    .sc-kicker {{
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 20px; background: #B82914; color: #FFFFFF; display: inline-block;
+    }}
+    .sc-anchor {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: {anchor_size}px;
+      line-height: 1.0; letter-spacing: -0.03em; color: #FFFFFF;
+    }}
+    .sc-hero {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: {hero_size}px;
+      line-height: 1.02; letter-spacing: -0.03em; color: {hero_color};
+    }}
+    .sc-tok {{ display: inline-block; }}
+    .sc-card-l {{
+      position: absolute; top: 610px; left: 88px; width: 396px; min-height: 416px; z-index: 3;
+      background: #FAF7F0; border: 4px solid #141312;
+      box-shadow: 0 18px 38px rgba(0,0,0,0.24);
+      display: flex; flex-direction: column;
+    }}
+    .sc-card-r {{
+      position: absolute; top: 610px; left: 572px; width: 396px; min-height: 416px; z-index: 3;
+      background: #1A1715; border: 4px solid #E86234;
+      box-shadow: 0 18px 38px rgba(0,0,0,0.46);
+      display: flex; flex-direction: column;
+    }}
+    .sc-bar-l {{
+      background: #1B5E4B; color: #FFFFFF;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      padding: 16px 18px; text-align: center; text-transform: uppercase;
+    }}
+    .sc-bar-r {{
+      background: #B82914; color: #FFFFFF;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      padding: 16px 18px; text-align: center; text-transform: uppercase;
+    }}
+    .sc-card-body {{
+      padding: 26px 24px; flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 14px;
+    }}
+    .sc-val-l {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 60px;
+      line-height: 1.02; letter-spacing: -0.03em; color: #141312;
+    }}
+    .sc-val-r {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 60px;
+      line-height: 1.02; letter-spacing: -0.03em; color: #FFFFFF;
+    }}
+    .sc-sub-l {{
+      font-family: "EB Garamond", serif; font-weight: 600; font-size: 34px;
+      line-height: 1.15; color: #3A342E;
+    }}
+    .sc-sub-r {{
+      font-family: "EB Garamond", serif; font-weight: 600; font-size: 34px;
+      line-height: 1.15; color: #F2ECE0;
+    }}
+    .sc-vs {{
+      position: absolute; top: 780px; left: 488px; width: 80px; height: 76px; z-index: 4;
+      background: #D9441A; color: #FFFFFF;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 36px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }}
+    .sc-note-wrap {{
+      position: absolute; top: 1082px; left: 88px; width: 880px; text-align: center; z-index: 3;
+    }}
+    .sc-note {{
+      display: inline-block; padding: 14px 30px;
+      background: #141312; color: #F4EFE4;
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; font-size: 44px;
+      line-height: 1.15; box-shadow: 0 12px 26px rgba(0,0,0,0.38);
+    }}
+    .sc-photo-strip {{
+      position: absolute; top: 1200px; left: 160px; width: 736px; height: 240px; z-index: 2;
+      padding: 12px; background: #FAF7F0; box-shadow: 0 18px 40px rgba(0,0,0,0.42);
+      overflow: hidden;
+    }}
+    .sc-photo-img {{
+      width: 100%; height: 100%; object-fit: cover; object-position: {pos}; display: block;
+    }}
+    """
+
+    hero_html = " ".join(f'<span id="sc-hw-{i}" class="sc-tok">{_esc(w)}</span>' for i, w in enumerate(hero_words))
+    photo_strip_html = (
+        f'<div class="sc-photo-strip" data-layout-ignore><img id="sc-strip-photo" class="sc-photo-img" src="{_esc(photo)}" alt="" data-layout-ignore /></div>'
+        if photo
+        else ""
+    )
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap" data-hook-progressive="true" data-cover-style="split_cover" data-s01-beat-at="{beat_t:.3f}">
+      <div class="sc-left" data-layout-ignore>
+        <img id="sc-bg-l" class="sc-bg-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
+      </div>
+      <div class="sc-right" data-layout-ignore>
+        <img id="sc-bg-r" class="sc-bg-img" src="assets/textures/dark-spotlight.jpg" alt="" data-layout-ignore />
+      </div>
+      <div class="sc-divider" data-layout-ignore></div>
+
+      <div class="sc-top-slab">
+        {f'<div id="sc-kicker" class="sc-kicker">{_esc(kicker)}</div>' if kicker else ''}
+        {f'<div id="sc-anchor" class="sc-anchor">{_esc(anchor)}</div>' if anchor else ''}
+        <div id="sc-hero" class="sc-hero">{hero_html}</div>
+      </div>
+
+      <div id="sc-card-l" class="sc-card-l">
+        <div class="sc-bar-l">{_esc(l_lbl)}</div>
+        <div class="sc-card-body">
+          <div class="sc-val-l">{_esc(l_val)}</div>
+          {f'<div class="sc-sub-l">{_esc(l_sub)}</div>' if l_sub else ''}
+        </div>
+      </div>
+
+      <div id="sc-vs" class="sc-vs">{_esc(divider_label)}</div>
+
+      <div id="sc-card-r" class="sc-card-r">
+        <div class="sc-bar-r">{_esc(r_lbl)}</div>
+        <div class="sc-card-body">
+          <div class="sc-val-r">{_esc(r_val)}</div>
+          {f'<div class="sc-sub-r">{_esc(r_sub)}</div>' if r_sub else ''}
+        </div>
+      </div>
+
+      {f'<div class="sc-note-wrap"><div id="sc-note" class="sc-note">{_esc(beat_note)}</div></div>' if beat_note else ''}
+      {photo_strip_html}
+    </div>
+    """
+
+    setup = [
+        'gsap.set("#sc-bg-l", { scale: 1.0 });',
+        'gsap.set("#sc-bg-r", { scale: 1.0 });',
+        'gsap.set("#sc-card-l", { opacity: 0, x: -24 });',
+        'gsap.set("#sc-card-r", { opacity: 0, x: 24 });',
+        'gsap.set("#sc-vs", { opacity: 0, scale: 1.18 });',
+    ]
+    tl = [
+        f'tl.fromTo("#sc-bg-l", {{ scale: 1.0 }}, {{ scale: 1.08, duration: {max(d - 0.04, 0.5):.2f}, ease: "none" }}, 0.0);',
+        f'tl.fromTo("#sc-bg-r", {{ scale: 1.0 }}, {{ scale: 1.12, duration: {max(d - 0.04, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#sc-card-l", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.24, ease: "power2.out" }, 0.18);',
+        f'tl.fromTo("#sc-card-r", {{ opacity: 0, x: 24 }}, {{ opacity: 1, x: 0, duration: 0.26, ease: "power2.out" }}, {beat_t:.3f});',
+        f'tl.fromTo("#sc-vs", {{ opacity: 0, scale: 1.18 }}, {{ opacity: 1, scale: 1.0, duration: 0.22, ease: "power2.out" }}, {max(beat_t - 0.06, 0.45):.3f});',
+    ]
+    sfx = [
+        (0.20, "paper_land", 0.20, "split cover left slip"),
+        (beat_t, "thud", 0.24, "split cover right contrast beat"),
+    ]
+
+    if kicker:
+        setup.append('gsap.set("#sc-kicker", { opacity: 1, scale: 1.04 });')
+        tl.append('tl.fromTo("#sc-kicker", { opacity: 1, scale: 1.04 }, { opacity: 1, scale: 1.0, duration: 0.16, ease: "power2.out" }, 0.0);')
+    if anchor:
+        setup.append('gsap.set("#sc-anchor", { opacity: 1, y: 8 });')
+        tl.append('tl.fromTo("#sc-anchor", { opacity: 1, y: 8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.0);')
+    for i, ht in enumerate(hero_times):
+        setup.append(f'gsap.set("#sc-hw-{i}", {{ opacity: 0, y: 12 }});')
+        tl.append(f'tl.fromTo("#sc-hw-{i}", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, {ht:.3f});')
+    if hero_times:
+        sfx.append((hero_times[0], "thud", 0.18, "split cover hero punch"))
+
+    if beat_note:
+        setup.append('gsap.set("#sc-note", { opacity: 0, y: 14 });')
+        tl.append(f'tl.fromTo("#sc-note", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {note_t:.3f});')
+        sfx.append((note_t, "click", 0.16, "split cover note"))
+
+    if photo:
+        setup.append('gsap.set("#sc-strip-photo", { scale: 1.0 });')
+        tl.append(f'tl.fromTo("#sc-strip-photo", {{ scale: 1.0 }}, {{ scale: 1.12, duration: {max(d - 0.04, 0.5):.2f}, ease: "none" }}, 0.0);')
+
+    return _base_cinema_css("#141312") + css, body, setup, tl, sfx
 
 
 def kind_paper_intertitle(s: dict, d: float, W: Callable, idx: int):
@@ -1849,6 +2361,8 @@ def kind_spotlight_finale(s: dict, d: float, W: Callable, idx: int):
 
 CINEMA_REGISTRY: Dict[str, Callable] = {
     "cinema_hook": kind_cinema_hook,
+    "bright_cover": kind_bright_cover,
+    "split_cover": kind_split_cover,
     "paper_intertitle": kind_paper_intertitle,
     "spotlight_intro": kind_spotlight_intro,
     "phone_desk": kind_phone_desk,

@@ -1,21 +1,21 @@
-# FACT HyperFrames Kit (`FACT_hf_kit` — v8.2 Editorial Cover + Cinema-Collage)
+# FACT HyperFrames Kit (`FACT_hf_kit` — v8.3 Bright Cover + Cinema-Collage)
 
 Toolkit produksi video vertikal (`1080×1920 @ 30fps`) untuk FACT menggunakan **Declarative Cinema-Collage Engine (`engine/build.py`) → HyperFrames MP4**.
 
 ---
 
-## 1. Filosofi Visual v8.2 (Bold Editorial Cover S01 + Cinema-Collage S02–S06 — 0 Kartu CSS)
+## 1. Filosofi Visual v8.3 (Bright/Split Editorial Cover S01 + Cinema-Collage S02–S06 — 0 Kartu CSS)
 
-| Aspek | Standar v8.2 |
+| Aspek | Standar v8.3 |
 | --- | --- |
 | **Permukaan Fisik (`textures/`)** | Kertas kapas berserat (`paper-cream.jpg`), cutting mat hijau zamrud (`cutting-mat.jpg`), meja koran vintage (`newspaper-bg.jpg`), dinding spotlight galeri (`dark-spotlight.jpg`), lembar dossier + klip kuningan (`dossier-page.png`) |
 | **Atmosfer Film** | Global **12fps 35mm analog film grain & dust** (`textures/grain/grain_0..5.png`) otomatis terpasang di seluruh video |
 | **Transisi Antar-Scene** | `paper_wipe`, `zoom_in`, `veil`, `cut` (bukan hard-cut kaku antar-slide) |
-| **Tipografi** | S01 (`cinema_hook` `editorial_cover`): `Inter` 900 + `Space Mono` (`kicker` + `anchor` tampil di `t=0.00s` agar terbaca `0,3 dtk`). S02–S06: `EB Garamond` tenang & tajam + `Space Mono` untuk metadata/angka/stempel |
+| **Tipografi** | S01 (`bright_cover` / `split_cover` v8.3): `Inter` 900 + `Space Mono` (`kicker` + `anchor` tampil di `t=0.00s`, `hero` *snap-cascade* `<= 0,45s`, plus beat visual wajib `<= 2,50s`). S02–S06: `EB Garamond` tenang & tajam + `Space Mono` untuk metadata/angka/stempel |
 | **Audio & SFX** | Auto-trim jeda mati VO (`-16 LUFS`), BGM normalized, + foley asli di `sfx/<kind>.wav` (otomatis fallback ke micro-SFX sintetis organik) |
 
-### Daftar Guardrail v8.2 & BANNED (Anti-Slop Wajib)
-- **Detik 0–3 (`cinema_hook`)**: Visual pembuka wajib *slow zoom-in* (`scale 1.0 → 1.12`), **wajib membawa `anchor`** (2–4 kata subjek/angka tebal) + `kicker` yang langsung terlihat pada Frame 0 (`t=0.00s`), sementara baris `hero` muncul bertahap mengikuti ritme VO (dicek di `build.py` & `verify_hf_episode.py`, dan tampil di tile **`F0 STOP-SCROLL`** `storyboard.py`).
+### Daftar Guardrail v8.3 & BANNED (Anti-Slop Wajib)
+- **Detik 0–3 (`bright_cover` / `split_cover` / `cinema_hook`)**: Gunakan `bright_cover` (latar kertas terang + oval/underline crimson + bingkai foto 35mm) atau `split_cover` (belah kontras kertas terang vs darkroom + 2 slip data) sebagai default S01. Visual pembuka wajib *slow zoom-in* (`scale 1.0 → 1.12`), membawa `anchor` + `kicker` pada `t=0.00s`, dan **wajib punya beat visual baru di `<= 2,50s`** (`F0` + `F1` dicek otomatis di `storyboard.py` & `verify_hf_episode.py`).
 - **Anti-Aset Kembar Kolase/Polaroid**: Tiap slot di `newspaper_collage` / `gallery_strip` wajib memakai foto, ikon, atau diagram berbeda (divalidasi path + SHA-256 di `build.py` & `verify_hf_episode.py`).
 - **Maksimal 1 Slide Teks Polos**: Maksimal 1 scene teks polos per episode; sisanya wajib memakai objek visual, grafik/diagram, foto 35mm, atau potongan headline/dokumen bukti.
 - **Seamless Loop**: Jeda hening akhir dipangkas tepat saat VO selesai (`tail_hold=0.0`, `duration == vo_duration`) agar video langsung loop mulus.

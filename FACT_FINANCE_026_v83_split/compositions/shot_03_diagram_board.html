@@ -1,0 +1,89 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #173428; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .db-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .db-sheet {
+      position: absolute; top: 288px; left: 100px; width: 796px; height: 966px;
+      padding: 42px 42px;
+      background: #F4EFE4;
+      border: 3px solid #2B241E;
+      box-shadow: 0 36px 72px rgba(0,0,0,0.62), 0 8px 20px rgba(0,0,0,0.38);
+      display: flex; flex-direction: column; gap: 22px;
+    }
+    .db-head {
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
+      font-size: 50px; line-height: 1.06; color: #1A1816;
+      padding-bottom: 14px; border-bottom: 2px solid rgba(26,24,22,0.22);
+    }
+    .db-flow {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+    }
+    .db-node {
+      padding: 22px 28px; border: 3px solid #1A1816; background: #FAF6ED;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .db-node.ok { border-left: 12px solid #1B5E4B; }
+    .db-node.err { border-left: 12px solid #A62B17; background: rgba(186,36,20,0.08); }
+    .db-node.warn { border-left: 12px solid #C46B0B; background: rgba(196,107,11,0.08); }
+    .db-node.ink { border-left: 12px solid #1A1816; }
+    .db-n-lbl { font-family: "EB Garamond", serif; font-weight: 700; font-size: 46px; line-height: 1.06; color: #1A1816; }
+    .db-n-st { font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #2B241E; text-align: right; }
+    .db-node.ok .db-n-st { color: #15513F; }
+    .db-node.err .db-n-st { color: #8E1B0E; }
+    .db-edge {
+      display: flex; align-items: center; gap: 16px; padding-left: 24px;
+    }
+    .db-arrow { width: 32px; height: 42px; flex-shrink: 0; }
+    .db-e-lbl { font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #4A433B; }
+    .db-e-lbl.err { color: #8E1B0E; }
+    .db-e-lbl.ok { color: #15513F; }
+    .db-note {
+      padding: 16px 24px; border: 4px solid #9B1E11; background: rgba(246,239,224,0.92);
+      font-family: "Space Mono", monospace; font-size: 30px; font-weight: 700; color: #9B1E11;
+    }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-03-diagram-board" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="db-cam" class="db-cam">
+        <img class="full-img" src="assets/textures/cutting-mat.jpg" alt="" data-layout-ignore />
+        <div id="db-sheet" class="db-sheet">
+          <div class="db-head">Ke mana larinya Rp23 triliun?</div>
+          <div class="db-flow"><div id="db-n-0" class="db-node ok"><div class="db-n-lbl">BI Rate 6%</div><div class="db-n-st">BUNGA NAIK</div></div><div id="db-e-0" class="db-edge"><svg class="db-arrow" viewBox="0 0 32 42" data-layout-ignore><line x1="16" y1="2" x2="16" y2="34" stroke="#15513F" stroke-width="5"/><polyline points="7,25 16,36 25,25" fill="none" stroke="#15513F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="db-e-lbl ok">DANA ASING MASUK Rp23T</div></div><div id="db-n-1" class="db-node warn"><div class="db-n-lbl">Surat Utang BI</div><div class="db-n-st">SRBI · JANGKA PENDEK</div></div><div id="db-e-1" class="db-edge"><svg class="db-arrow" viewBox="0 0 32 42" data-layout-ignore><line x1="16" y1="2" x2="16" y2="34" stroke="#2B241E" stroke-width="5"/><polyline points="7,25 16,36 25,25" fill="none" stroke="#2B241E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="db-e-lbl warn">TERTAHAN DI SURAT UTANG</div></div><div id="db-n-2" class="db-node err"><div class="db-n-lbl">Pasar Saham RI</div><div class="db-n-st">BELUM MASUK</div></div></div>
+          <div id="db-note" class="db-note">MASUK LEWAT SRBI JANGKA PENDEK</div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#tr-wrap", { y: 150, opacity: 0.01 }); gsap.set("#db-cam", { scale: 1.0 }); gsap.set("#db-sheet", { y: 42, rotation: -2.2 }); gsap.set("#db-n-0", { opacity: 0, x: -24 }); gsap.set("#db-e-0", { opacity: 0, y: -10 }); gsap.set("#db-n-1", { opacity: 0, x: -24 }); gsap.set("#db-e-1", { opacity: 0, y: -10 }); gsap.set("#db-n-2", { opacity: 0, x: -24 }); gsap.set("#db-note", { opacity: 0, scale: 1.18, rotation: -3.6 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#tr-wrap", { y: 150, opacity: 0.01 }, { y: 0, opacity: 1, duration: 0.34, ease: "expo.out" }, 0.0);
+    tl.fromTo("#db-cam", { scale: 1.0 }, { scale: 1.045, duration: 3.44, ease: "none" }, 0.0);
+    tl.fromTo("#db-sheet", { y: 42, rotation: -2.2 }, { y: 0, rotation: -0.7, duration: 0.40, ease: "expo.out" }, 0.0);
+    tl.fromTo("#db-n-0", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.30, ease: "expo.out" }, 0.15);
+    tl.fromTo("#db-e-0", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.37);
+    tl.fromTo("#db-n-1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.30, ease: "expo.out" }, 0.46);
+    tl.fromTo("#db-e-1", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.68);
+    tl.fromTo("#db-n-2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.30, ease: "expo.out" }, 2.34);
+    tl.fromTo("#db-note", { opacity: 0, scale: 1.18, rotation: -3.6 }, { opacity: 1, scale: 1.0, rotation: -1.1, duration: 0.26, ease: "steps(4)" }, 2.49);
+    window.__timelines["shot-03-diagram-board"] = tl;
+    tl.seek(0);
+  </script>
+</template>
