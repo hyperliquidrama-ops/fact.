@@ -1,0 +1,46 @@
+FACT_FINANCE_030 — ELEVENLABS / GOOGLE AI STUDIO TTS (SIAP COPY-PASTE)
+Format: Serial 35-45s | Speaker: Custom Voice Clone / ElevenLabs (pembanding: Orus)
+Target tempo: 165-175 WPM (120 kata selesai dalam ~41-44 detik, batas keras <= 48s)
+
+================================================================
+OPSI A — FULL 1 BLOK (PALING CEPAT, 1x COPY-PASTE / INPUT SCRIPT)
+================================================================
+
+[STYLE INSTRUCTION]
+Gaya investigatif cepat, tajam, dan agak skeptis seperti teman pintar membongkar jebakan keuangan sehari-hari. Tempo rapat (165-175 WPM) tanpa jeda pembuka. Tekan "episode satu" dan naikkan intonasi heran di "makin berat?", tajamkan kontras "6,17 persen" vs "cuma 3 persen", jaga artikulasi angka "847 barang", "4,5 persen", "10 persen", dan "Rp18.400" tetap rapat jelas, lalu menohok di "cuma numpang lewat" dan "9,48 juta". Tutup tegas mengajak aksi di "Simpan ringkasan hitungannya" dan selesai bersih di "gaji 8 juta." tanpa nada menggantung (siap seamless loop).
+
+[TEXT]
+Jebakan duit kelas menengah episode satu: gaji naik 6 persen, tapi kenapa hidup lu tetap makin berat? Di atas kertas, UMP Jakarta 2026 naik 6,17 persen, sementara inflasi resmi BPS November cuma 3 persen. Harusnya sisa gaji lu nambah, kan? Masalahnya, angka 3 persen itu rata-rata 847 barang, termasuk yang jarang lu beli. Padahal kelompok makanan, minuman, dan tembakau naik 4,5 persen, dan sepanjang 2026 dolar naik sekitar 10 persen ke Rp18.400, ikut mendorong harga barang berbasis impor. Artinya, tambahan Rp333 ribu dari UMP Jakarta itu cuma numpang lewat sebelum digerus biaya riil. Di data BPS 2019 sampai 2024, tercatat 9,48 juta kelas menengah RI turun kelas. Simpan ringkasan hitungannya, episode dua kita bedah potongan tersembunyi dari gaji 8 juta.
+
+
+================================================================
+OPSI B — PER BLOK (ARSIP 4 BARIS)
+================================================================
+
+--- BLOK 1 (0-4s Hook Serial) ---
+[TEXT]
+Jebakan duit kelas menengah episode satu: gaji naik 6 persen, tapi kenapa hidup lu tetap makin berat?
+
+[STYLE]
+Cepat, tajam, investigatif; tekan "episode satu", naikkan intonasi di "makin berat?", tanpa jeda pembuka.
+
+--- BLOK 2 (4-12s Kontras Resmi) ---
+[TEXT]
+Di atas kertas, UMP Jakarta 2026 naik 6,17 persen, sementara inflasi resmi BPS November cuma 3 persen. Harusnya sisa gaji lu nambah, kan?
+
+[STYLE]
+Tempo rapat dan kontras; tekan "6,17 persen" dan "cuma 3 persen", nada retoris di "nambah, kan?".
+
+--- BLOK 3 (12-28s Mekanisme & Cheat-Sheet) ---
+[TEXT]
+Masalahnya, angka 3 persen itu rata-rata 847 barang, termasuk yang jarang lu beli. Padahal kelompok makanan, minuman, dan tembakau naik 4,5 persen, dan sepanjang 2026 dolar naik sekitar 10 persen ke Rp18.400, ikut mendorong harga barang berbasis impor.
+
+[STYLE]
+Tegas di "Masalahnya,", artikulasi angka rapat dan jelas tanpa jeda panjang.
+
+--- BLOK 4 (28-42s Jawaban + Save CTA + Cliffhanger) ---
+[TEXT]
+Artinya, tambahan Rp333 ribu dari UMP Jakarta itu cuma numpang lewat sebelum digerus biaya riil. Di data BPS 2019 sampai 2024, tercatat 9,48 juta kelas menengah RI turun kelas. Simpan ringkasan hitungannya, episode dua kita bedah potongan tersembunyi dari gaji 8 juta.
+
+[STYLE]
+Menohok di "cuma numpang lewat" dan "9,48 juta", ajak aksi di "Simpan ringkasan hitungannya", selesai bersih di "gaji 8 juta.".

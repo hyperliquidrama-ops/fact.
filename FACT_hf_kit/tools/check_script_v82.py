@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Automated FACT v8.2 Script & Pre-VO Gate (Gate 1 before Google AI Studio TTS).
+"""Automated FACT v8.3 Script & Pre-VO Gate (Gate 1 before ElevenLabs / Google AI Studio TTS).
 
 Enforces:
   - All 5 pre-production files exist (`script.md`, `review.md`, `vo-studio.md`, `vo_copypaste.txt`, `image-prompts.md`)
-  - OPSI A VO text word count fits 165-175 WPM / 20-24s sweet spot (`45-75` hard bounds, `55-70` target)
+  - OPSI A VO text word count fits either:
+      * Serial format (`35-45s`, hard cap `<= 48s`): `85-135` hard bounds, `90-130` sweet spot
+      * Short format (`20-26s`, hard cap `<= 28s`): `45-75` hard bounds, `55-70` sweet spot
+      * Auto (`auto`, default): accepts both Serial (`90-130`) and Short (`55-70`) sweet spots
   - Zero TV-news / press-release openers
   - Zero Block-2 early answer spoilers (`Jawabannya:`)
   - Max 1 `"diduga"` legal attribution in VO text
@@ -77,8 +80,9 @@ def validate_vo_content(
     vo_text: str,
     style_text: str,
     allow_off_beachhead: bool = False,
-) -> Tuple[List[str], List[str], int]:
-    """Validate VO text and Style directives; returns (errors, warnings, word_count)."""
+    fmt: str = "auto",
+) -> Tuple[List[str], List[str], int, str]:
+    """Validate VO text and Style directives; returns (errors, warnings, word_count, resolved_fmt)."""
     errors: List[str] = []
     warnings: List[str] = []
 
@@ -86,12 +90,37 @@ def validate_vo_content(
     wc = len(words)
     if wc == 0:
         errors.append("Missing OPSI A [TEXT] content in vo_copypaste.txt")
-        return errors, warnings, 0
+        return errors, warnings, 0, fmt
 
-    if wc < 45 or wc > 75:
-        errors.append(f"VO word count {wc} outside hard bounds (45-75 words for 20-26s @ 165-175 WPM)")
-    elif wc < 55 or wc > 70:
-        warnings.append(f"VO word count {wc} is slightly outside 55-70 word sweet spot")
+    resolved_fmt = fmt
+    if fmt == "short":
+        if wc < 45 or wc > 75:
+            errors.append(f"VO word count {wc} outside short hard bounds (45-75 words for 20-26s @ 165-175 WPM)")
+        elif wc < 55 or wc > 70:
+            warnings.append(f"VO word count {wc} is slightly outside short 55-70 word sweet spot")
+    elif fmt == "serial":
+        if wc < 85 or wc > 135:
+            errors.append(f"VO word count {wc} outside serial hard bounds (85-135 words for 35-45s <=48s @ 160-175 WPM)")
+        elif wc < 90 or wc > 130:
+            warnings.append(f"VO word count {wc} is slightly outside serial 90-130 word sweet spot")
+    else:
+        if wc < 45 or wc > 135:
+            errors.append(
+                f"VO word count {wc} outside hard bounds (45-75 words for short, 90-130 target / 85-135 bounds for serial)"
+            )
+        elif wc <= 75:
+            resolved_fmt = "short"
+            if wc < 55 or wc > 70:
+                warnings.append(f"VO word count {wc} is slightly outside short 55-70 word sweet spot")
+        elif wc < 90:
+            resolved_fmt = "serial"
+            warnings.append(
+                f"VO word count {wc} falls in the gap between short (55-70) and serial (90-130) sweet spots"
+            )
+        else:
+            resolved_fmt = "serial"
+            if wc > 130:
+                warnings.append(f"VO word count {wc} is slightly above serial 90-130 word sweet spot")
 
     first_sentence = re.split(r"[.!?]+", vo_text.strip(), maxsplit=1)[0].strip()
     if TV_OPENER_RE.search(first_sentence):
@@ -123,12 +152,18 @@ def validate_vo_content(
         if re.search(pat, style_text, re.I):
             errors.append(msg)
 
-    return errors, warnings, wc
+    return errors, warnings, wc, resolved_fmt
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Gate 1: Verify FACT v8.2 pre-VO script, VO style, and handoff files.")
+    ap = argparse.ArgumentParser(description="Gate 1: Verify FACT v8.3 pre-VO script, VO style, and handoff files.")
     ap.add_argument("--ep", required=True, help="Episode directory path")
+    ap.add_argument(
+        "--format",
+        choices=["auto", "serial", "short"],
+        default="auto",
+        help="Format target: serial (90-130 words, 35-45s), short (55-70 words, 22-26s), or auto (default)",
+    )
     ap.add_argument("--allow-off-beachhead", action="store_true", help="Allow paused daily-tip topics")
     args = ap.parse_args()
 
@@ -143,28 +178,31 @@ def main():
     vo_text = ""
     style_text = ""
     wc = 0
+    resolved_fmt = args.format
     if (ep / "vo_copypaste.txt").exists():
         cp_txt = (ep / "vo_copypaste.txt").read_text(encoding="utf-8")
         vo_text = extract_opsi_a_text(cp_txt)
         vs_txt = (ep / "vo-studio.md").read_text(encoding="utf-8") if (ep / "vo-studio.md").exists() else ""
         style_text = extract_style_blocks(vs_txt, cp_txt)
-        v_errs, v_warns, wc = validate_vo_content(
+        v_errs, v_warns, wc, resolved_fmt = validate_vo_content(
             vo_text,
             style_text,
             allow_off_beachhead=args.allow_off_beachhead,
+            fmt=args.format,
         )
         errors.extend(v_errs)
         warnings.extend(v_warns)
 
-    print(f"=== FACT v8.2 Script Gate [pre-vo] — {ep.name} ===")
-    print(f"Words: {wc} (target 55-70 @ 165-175 WPM) | Beachhead guard: {'off' if args.allow_off_beachhead else 'on'}")
+    target_desc = "90-130 @ 35-45s (<=48s)" if resolved_fmt == "serial" else "55-70 @ 20-26s (<=28s)"
+    print(f"=== FACT v8.3 Script Gate [pre-vo] — {ep.name} ===")
+    print(f"Format: {resolved_fmt} | Words: {wc} (target {target_desc}) | Beachhead guard: {'off' if args.allow_off_beachhead else 'on'}")
     for w in warnings:
         print(f"WARN: {w}")
     if errors:
         for e in errors:
             print(f"FAIL: {e}")
         sys.exit(1)
-    print("PASS: All FACT v8.2 pre-VO script & TTS guardrails satisfied.")
+    print("PASS: All FACT v8.3 pre-VO script & TTS guardrails satisfied.")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Automated FACT v8.1 HyperFrames Guardrail Gate (pre-render & final).
+"""Automated FACT v8.3 HyperFrames Guardrail Gate (pre-render & final).
 
 Enforces:
-  - 1080x1920 vertical canvas, duration <= 28.0s (unless --allow-long)
+  - 1080x1920 vertical canvas, duration <= 48.0s for Serial (35-45s) or <= 28.0s for `--format short` (unless --allow-long)
   - >= 3 scene sub-compositions under compositions/
   - Visual Pacing v8.1 Guardrails:
       1. Opening 0-3s has slow zoom animation + progressive VO-rhythmic text reveal (never full static text at t=0)
@@ -219,10 +219,16 @@ def check_plain_text_cap(ep: Path, scenes: list) -> list:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Verify FACT v8.1 HyperFrames episode guardrails.")
+    ap = argparse.ArgumentParser(description="Verify FACT v8.3 HyperFrames episode guardrails.")
     ap.add_argument("--ep", required=True, help="Episode directory path")
     ap.add_argument("--stage", choices=["pre-render", "final"], required=True)
-    ap.add_argument("--allow-long", action="store_true", help="Allow duration > 28s")
+    ap.add_argument(
+        "--format",
+        choices=["auto", "serial", "short"],
+        default="auto",
+        help="Format target: serial/auto (35-45s, hard cap 48.0s) or short (22-26s, hard cap 28.0s)",
+    )
+    ap.add_argument("--allow-long", action="store_true", help="Allow duration > 48s (serial/auto) or > 28s (short)")
     ap.add_argument("--allow-tail", action="store_true", help="Allow trailing silence > 0.25s after VO ends")
     ap.add_argument(
         "--require-threads",
@@ -249,12 +255,17 @@ def main():
 
     if (width, height) != (1080, 1920):
         errors.append(f"Canvas must be 1080x1920 (got {width}x{height})")
+    max_dur = 28.0 if args.format == "short" else 48.0
     if dur <= 0:
         errors.append("Missing or invalid root data-duration")
-    elif dur > 28.0 and not args.allow_long:
-        errors.append(f"Duration {dur:.2f}s exceeds 28.0s hard cap (pass --allow-long only if justified)")
-    elif dur > 26.5:
-        warnings.append(f"Duration {dur:.2f}s is slightly above 22-26s sweet spot")
+    elif dur > max_dur and not args.allow_long:
+        errors.append(
+            f"Duration {dur:.2f}s exceeds {max_dur:.1f}s hard cap for {args.format} format (pass --allow-long only if justified)"
+        )
+    elif args.format == "short" and dur > 26.5:
+        warnings.append(f"Duration {dur:.2f}s is slightly above 22-26s short sweet spot")
+    elif args.format in ("auto", "serial") and dur > 45.5:
+        warnings.append(f"Duration {dur:.2f}s is slightly above 35-45s serial sweet spot")
 
     if vo_dur is not None and not args.allow_tail and (dur - vo_dur) > MAX_SEAMLESS_TAIL_S:
         errors.append(
@@ -365,7 +376,7 @@ def main():
         for e in errors:
             print(f"FAIL: {e}")
         sys.exit(1)
-    print("PASS: All FACT v8.2 HyperFrames guardrails satisfied.")
+    print("PASS: All FACT v8.3 HyperFrames guardrails satisfied.")
 
 
 if __name__ == "__main__":

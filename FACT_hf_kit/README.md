@@ -64,4 +64,4 @@ python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final --require
 - `engine/` — `build.py`, `cinema_kinds.py` (14 shot v8.2 Editorial Cover + Cinema-Collage), `storyboard.py`, `KINDS.md`, `theme.py`
 - `textures/` — Permukaan fisik permanen & 6 frame *35mm film grain* 12fps
 - `sfx/` — Drop-in file foley asli (`.wav`/`.mp3`, lihat [sfx/README.md](sfx/README.md))
-- `tools/` — `check_script_v82.py` (Gate 1 Pra-VO), `fetch_stock_photo.py` (foto nyata non-AI Unsplash/Wikimedia), `prepare_audio.py`, `make_thumbnail.py`, `verify_hf_episode.py` (Gate 2 Pra-Render/Final), `scaffold_episode.py` (legacy v7)
+- `tools/` — `check_script_v82.py` (Gate 1 Pra-VO, mendukung Format Serial `90–130 kata` / `35–45s` & Short `55–70 kata`), `generate_vo_elevenlabs.py` (VO + `words_trimmed.json` via ElevenLabs API), `fetch_stock_photo.py` (foto nyata non-AI Unsplash/Wikimedia), `prepare_audio.py`, `make_thumbnail.py`, `verify_hf_episode.py` (Gate 2 Pra-Render/Final, cap `<= 48s` serial / `<= 28s` short), `scaffold_episode.py` (legacy v7)
