@@ -1,3 +1,7 @@
+# Secrets & local environment
+.env
+.env.local
+
 # Dependencies & OS / Editor junk
 node_modules/
 .DS_Store

@@ -21,5 +21,5 @@
 2. **S02 `headline_evidence`** — `"LAPORAN PORTOFOLIO DIM · OKT–NOV 2026"`, highlight `"Rp52,54 triliun dari Rp60,6 triliun di luar negeri"`, stamp `"MAYORITAS KE AS"`
 3. **S03 `cutting_mat_compare`** — `"Alokasi Portofolio Investasi Publik DIM"` (`Luar Negeri: Rp52,54 T (86,7%)` vs `Domestik RI: Rp8,06 T (13,3%)`, stamp `"13% DI INDONESIA"`)
 4. **S04 `diagram_board`** — `"Kenapa Ditaruh di Luar Negeri?"` (`Pasar Lokal Tertekan` → `Sebar Risiko Global` → `Instrumen Likuid AS [US TREASURY]`)
-5. **S05 `photo_subtitle`** — `photo="assets/images/jakarta-financial-dusk.jpg"`, `"Tapi DPR mengkritik langkah itu karena rupiah lagi tertekan."`
+5. **S05 `photo_subtitle`** — `photo="assets/images/jakarta-financial-dusk.jpg"` *(foto nyata Sudirman Jakarta non-AI dari Unsplash)*, `"Tapi DPR mengkritik langkah itu karena rupiah lagi tertekan."`
 6. **S06 `spotlight_finale` + `diagram="flow_steps"`** — `"Akhir November bos investasinya resmi mundur."`, `sub="DANANTARA · DESEMBER 2026"`

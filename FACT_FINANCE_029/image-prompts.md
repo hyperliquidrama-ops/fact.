@@ -1,8 +1,12 @@
-# Prompt Foto Editorial v8.3 — FACT_FINANCE_029
+# Sumber Foto Nyata Non-AI (Zero-AI Visuals) — FACT_FINANCE_029
 
-> Untuk S01 `split_cover`, latar kertas terang & darkroom sudah otomatis disediakan oleh `FACT_hf_kit/textures/`. Foto di bawah dipakai untuk visual pendukung S05 (`photo_subtitle`) dan opsional strip foto S01 (`split_cover`) / kolase.
+> **v8.3.1 Zero-AI Visual:** Episode ini **TIDAK** memakai foto AI generatif. Foto nyata di bawah sudah diambil langsung lewat `FACT_hf_kit/tools/fetch_stock_photo.py` dan kredit fotografer tercatat di `photo_credits.md`.
 
-| # | File Target | Tipe & Rasio | Shot di `shots.py` | Prompt |
-| --- | --- | --- | --- | --- |
-| 1 | `assets/images/jakarta-financial-dusk.jpg` | Foto 35mm · `9:16` | S05 `photo_subtitle` (opsional strip S01) | `Atmospheric 35mm editorial documentary photograph of Jakarta financial district glass skyscrapers at dusk with warm amber window lights and quiet street traffic below, deep moody twilight sky, subtle 35mm analog film grain, Leica 35mm f/2 look. Strictly NO legible text, NO brand logos, NO watermarks. Aspect ratio 9:16.` |
-| 2 | `assets/images/trading-ledger-desk.jpg` *(opsional)* | Foto 35mm · `4:3` | S02/S03 bukti visual tambahan bila diperlukan | `Editorial 35mm documentary photograph of an empty wooden financial briefing desk with closed leather-bound folders, brass pen, and soft afternoon window shadow, muted warm archival film palette, subtle 35mm film grain. Strictly NO legible text, NO signs, NO brand logos, NO watermarks. Aspect ratio 4:3.` |
+| # | File Tersimpan | Sumber & Lisensi | Shot di `shots.py` |
+| --- | --- | --- | --- |
+| 1 | `assets/images/jakarta-financial-dusk.jpg` | **Unsplash** (Gints Gailis — Unsplash License, `1080×1920`) | S05 `photo_subtitle` |
+| 2 | `assets/images/jakarta-scbd-real.jpg` | **Wikimedia Commons** (Muhammad Rasyid Prabowo — CC BY-SA 2.0, `1080×1920`) | Opsional strip S01 `split_cover` atau S02/kolase |
+
+## Catatan untuk Pure Muse
+- Gunakan `S01 split_cover` (`86% LUAR NEGERI` vs `13% DOMESTIK`), lalu `headline_evidence`, `cutting_mat_compare`, `diagram_board`, `photo_subtitle` (`assets/images/jakarta-financial-dusk.jpg`), dan `spotlight_finale` + `diagram="flow_steps"`.
+- Jangan generate foto AI baru dan pastikan `"BG Music.mp3"` memakai BGM non-AI.

@@ -28,9 +28,12 @@ Toolkit produksi video vertikal (`1080×1920 @ 30fps`) untuk FACT menggunakan **
 
 ## 2. Alur Produksi Cepat (Muse Workflow)
 
-Lihat katalog lengkap **14 jenis shot** di [engine/KINDS.md](engine/KINDS.md) dan contoh standar v8.2 di [FACT_FINANCE_026_v82/shots.py](../FACT_FINANCE_026_v82/shots.py).
+Lihat katalog lengkap **16 jenis shot** di [engine/KINDS.md](engine/KINDS.md) dan contoh standar v8.3 di [FACT_FINANCE_026_v83/shots.py](../FACT_FINANCE_026_v83/shots.py) (`bright_cover`) & [FACT_FINANCE_026_v83_split/shots.py](../FACT_FINANCE_026_v83_split/shots.py) (`split_cover`).
 
 ```bash
+# 0. (Opsional jika butuh foto nyata non-AI) Ambil foto dari Unsplash / Wikimedia Commons:
+python3 FACT_hf_kit/tools/fetch_stock_photo.py --query "Jakarta financial district dusk" --ratio 9:16 --out <EP>/assets/images/hook.jpg
+
 # 1. Tulis <EP>/shots.py (META style="cinema", film_grain=True + SHOTS 6-10 shot)
 # 2. Kompilasi shots.py + words_trimmed.json -> compositions/ + index.html + sfx_cues.json + textures/
 python3 FACT_hf_kit/engine/build.py <EP>
@@ -61,4 +64,4 @@ python3 FACT_hf_kit/tools/verify_hf_episode.py --ep <EP> --stage final --require
 - `engine/` — `build.py`, `cinema_kinds.py` (14 shot v8.2 Editorial Cover + Cinema-Collage), `storyboard.py`, `KINDS.md`, `theme.py`
 - `textures/` — Permukaan fisik permanen & 6 frame *35mm film grain* 12fps
 - `sfx/` — Drop-in file foley asli (`.wav`/`.mp3`, lihat [sfx/README.md](sfx/README.md))
-- `tools/` — `check_script_v82.py` (Gate 1 Pra-VO), `prepare_audio.py`, `make_thumbnail.py`, `verify_hf_episode.py` (Gate 2 Pra-Render/Final), `scaffold_episode.py` (legacy v7)
+- `tools/` — `check_script_v82.py` (Gate 1 Pra-VO), `fetch_stock_photo.py` (foto nyata non-AI Unsplash/Wikimedia), `prepare_audio.py`, `make_thumbnail.py`, `verify_hf_episode.py` (Gate 2 Pra-Render/Final), `scaffold_episode.py` (legacy v7)
