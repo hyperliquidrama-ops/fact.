@@ -1,0 +1,83 @@
+[
+  {
+    "k": "01",
+    "kind": "swiss_hook",
+    "t": 0.0,
+    "e": 2.386,
+    "d": 2.386,
+    "at": "gaji",
+    "spoken": "gaji naik 6 persen, tapi kenapa hidup lu tetap makin berat?",
+    "plain_text": false,
+    "s01_beat_at": 1.05
+  },
+  {
+    "k": "02",
+    "kind": "swiss_polarity_numbers",
+    "t": 2.386,
+    "e": 10.884,
+    "d": 8.498,
+    "at": "Di atas kertas",
+    "spoken": "Di atas kertas, UMP Jakarta 2026 naik 6,17 persen, sementara inflasi resmi BPS November cuma 3 persen. Harusnya sisa gaji lu nambah, kan?",
+    "plain_text": false
+  },
+  {
+    "k": "03",
+    "kind": "swiss_dot_field",
+    "t": 10.884,
+    "e": 15.953,
+    "d": 5.069,
+    "at": "Masalahnya",
+    "spoken": "Masalahnya, angka 3 persen itu rata-rata 847 barang, termasuk yang jarang lu beli.",
+    "plain_text": false
+  },
+  {
+    "k": "04",
+    "kind": "swiss_bars",
+    "t": 15.953,
+    "e": 19.927,
+    "d": 3.974,
+    "at": "Padahal",
+    "spoken": "Padahal kelompok makanan, minuman, dan tembakau naik 4,5 persen, dan",
+    "plain_text": false
+  },
+  {
+    "k": "05",
+    "kind": "swiss_line_dark",
+    "t": 19.927,
+    "e": 26.347,
+    "d": 6.42,
+    "at": "sepanjang",
+    "spoken": "dan sepanjang 2026 dolar naik sekitar 10 persen ke Rp18.400, ikut mendorong harga barang berbasis impor.",
+    "plain_text": false
+  },
+  {
+    "k": "06",
+    "kind": "swiss_slash_drain",
+    "t": 26.347,
+    "e": 32.089,
+    "d": 5.742,
+    "at": "Artinya",
+    "spoken": "Artinya, tambahan Rp333 ribu dari UMP Jakarta itu cuma numpang lewat sebelum digerus biaya riil.",
+    "plain_text": false
+  },
+  {
+    "k": "07",
+    "kind": "swiss_drop_dark",
+    "t": 32.089,
+    "e": 38.154,
+    "d": 6.065,
+    "at": "Di data",
+    "spoken": "Di data BPS 2019 sampai 2024, tercatat 9,48 juta kelas menengah RI turun kelas.",
+    "plain_text": false
+  },
+  {
+    "k": "08",
+    "kind": "swiss_finale_clean",
+    "t": 38.154,
+    "e": 42.24,
+    "d": 4.086,
+    "at": "Simpan",
+    "spoken": "Simpan ringkasan hitungannya, episode dua kita bedah potongan tersembunyi dari gaji 8 juta.",
+    "plain_text": false
+  }
+]

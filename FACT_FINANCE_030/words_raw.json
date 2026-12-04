@@ -1,0 +1,572 @@
+[
+ {
+  "word": " gaji",
+  "start": 0.06,
+  "end": 0.3
+ },
+ {
+  "word": " naik",
+  "start": 0.38,
+  "end": 0.54
+ },
+ {
+  "word": " 6",
+  "start": 0.58,
+  "end": 0.7
+ },
+ {
+  "word": " persen,",
+  "start": 0.78,
+  "end": 1.5
+ },
+ {
+  "word": " tapi",
+  "start": 1.54,
+  "end": 1.74
+ },
+ {
+  "word": " kenapa",
+  "start": 1.82,
+  "end": 2.06
+ },
+ {
+  "word": " hidup",
+  "start": 2.14,
+  "end": 2.3
+ },
+ {
+  "word": " lu",
+  "start": 2.34,
+  "end": 2.38
+ },
+ {
+  "word": " tetap",
+  "start": 2.46,
+  "end": 2.62
+ },
+ {
+  "word": " makin",
+  "start": 2.66,
+  "end": 2.94
+ },
+ {
+  "word": " berat?",
+  "start": 3.06,
+  "end": 3.74
+ },
+ {
+  "word": " Di",
+  "start": 3.78,
+  "end": 3.82
+ },
+ {
+  "word": " atas",
+  "start": 3.94,
+  "end": 4.06
+ },
+ {
+  "word": " kertas,",
+  "start": 4.1,
+  "end": 4.78
+ },
+ {
+  "word": " UMP",
+  "start": 4.86,
+  "end": 5.18
+ },
+ {
+  "word": " Jakarta",
+  "start": 5.3,
+  "end": 5.66
+ },
+ {
+  "word": " 2026",
+  "start": 5.7,
+  "end": 6.02
+ },
+ {
+  "word": " naik",
+  "start": 6.06,
+  "end": 7.1
+ },
+ {
+  "word": " 6,17",
+  "start": 7.22,
+  "end": 7.42
+ },
+ {
+  "word": " persen,",
+  "start": 7.58,
+  "end": 9.06
+ },
+ {
+  "word": " sementara",
+  "start": 9.1,
+  "end": 9.58
+ },
+ {
+  "word": " inflasi",
+  "start": 9.74,
+  "end": 10.14
+ },
+ {
+  "word": " resmi",
+  "start": 10.22,
+  "end": 10.46
+ },
+ {
+  "word": " BPS",
+  "start": 10.54,
+  "end": 10.94
+ },
+ {
+  "word": " November",
+  "start": 11.22,
+  "end": 11.5
+ },
+ {
+  "word": " cuma",
+  "start": 11.66,
+  "end": 11.9
+ },
+ {
+  "word": " 3",
+  "start": 11.98,
+  "end": 12.22
+ },
+ {
+  "word": " persen.",
+  "start": 12.38,
+  "end": 12.86
+ },
+ {
+  "word": " Harusnya",
+  "start": 13.26,
+  "end": 13.74
+ },
+ {
+  "word": " sisa",
+  "start": 13.9,
+  "end": 14.14
+ },
+ {
+  "word": " gaji",
+  "start": 14.18,
+  "end": 14.38
+ },
+ {
+  "word": " lu",
+  "start": 14.46,
+  "end": 14.54
+ },
+ {
+  "word": " nambah,",
+  "start": 14.58,
+  "end": 14.9
+ },
+ {
+  "word": " kan?",
+  "start": 14.94,
+  "end": 15.66
+ },
+ {
+  "word": " Masalahnya,",
+  "start": 15.74,
+  "end": 16.7
+ },
+ {
+  "word": " angka",
+  "start": 16.78,
+  "end": 17.02
+ },
+ {
+  "word": " 3",
+  "start": 17.1,
+  "end": 17.26
+ },
+ {
+  "word": " persen",
+  "start": 17.34,
+  "end": 17.58
+ },
+ {
+  "word": " itu",
+  "start": 17.66,
+  "end": 17.98
+ },
+ {
+  "word": " rata-rata",
+  "start": 18.02,
+  "end": 18.54
+ },
+ {
+  "word": " 847",
+  "start": 18.62,
+  "end": 18.94
+ },
+ {
+  "word": " barang,",
+  "start": 19.02,
+  "end": 20.94
+ },
+ {
+  "word": " termasuk",
+  "start": 21.02,
+  "end": 21.34
+ },
+ {
+  "word": " yang",
+  "start": 21.42,
+  "end": 21.58
+ },
+ {
+  "word": " jarang",
+  "start": 21.66,
+  "end": 21.98
+ },
+ {
+  "word": " lu",
+  "start": 22.06,
+  "end": 22.14
+ },
+ {
+  "word": " beli.",
+  "start": 22.22,
+  "end": 22.86
+ },
+ {
+  "word": " Padahal",
+  "start": 22.94,
+  "end": 23.42
+ },
+ {
+  "word": " kelompok",
+  "start": 23.5,
+  "end": 23.9
+ },
+ {
+  "word": " makanan,",
+  "start": 23.94,
+  "end": 24.62
+ },
+ {
+  "word": " minuman,",
+  "start": 24.7,
+  "end": 25.153
+ },
+ {
+  "word": " dan",
+  "start": 25.207,
+  "end": 25.26
+ },
+ {
+  "word": " tembakau",
+  "start": 25.34,
+  "end": 25.98
+ },
+ {
+  "word": " naik",
+  "start": 26.06,
+  "end": 26.38
+ },
+ {
+  "word": " 4,5",
+  "start": 26.5,
+  "end": 26.7
+ },
+ {
+  "word": " persen,",
+  "start": 26.86,
+  "end": 28.06
+ },
+ {
+  "word": " dan",
+  "start": 28.14,
+  "end": 28.22
+ },
+ {
+  "word": " sepanjang",
+  "start": 28.3,
+  "end": 28.62
+ },
+ {
+  "word": " 2026",
+  "start": 28.66,
+  "end": 28.98
+ },
+ {
+  "word": " dolar",
+  "start": 29.02,
+  "end": 30.22
+ },
+ {
+  "word": " naik",
+  "start": 30.3,
+  "end": 30.54
+ },
+ {
+  "word": " sekitar",
+  "start": 30.58,
+  "end": 30.86
+ },
+ {
+  "word": " 10",
+  "start": 30.94,
+  "end": 31.34
+ },
+ {
+  "word": " persen",
+  "start": 31.5,
+  "end": 31.74
+ },
+ {
+  "word": " ke",
+  "start": 31.9,
+  "end": 31.98
+ },
+ {
+  "word": " Rp18.400,",
+  "start": 32.06,
+  "end": 34.38
+ },
+ {
+  "word": " ikut",
+  "start": 34.5,
+  "end": 34.62
+ },
+ {
+  "word": " mendorong",
+  "start": 34.66,
+  "end": 35.02
+ },
+ {
+  "word": " harga",
+  "start": 35.1,
+  "end": 35.34
+ },
+ {
+  "word": " barang",
+  "start": 35.42,
+  "end": 35.66
+ },
+ {
+  "word": " berbasis",
+  "start": 35.74,
+  "end": 36.06
+ },
+ {
+  "word": " impor.",
+  "start": 36.14,
+  "end": 37.02
+ },
+ {
+  "word": " Artinya,",
+  "start": 37.1,
+  "end": 37.74
+ },
+ {
+  "word": " tambahan",
+  "start": 37.78,
+  "end": 38.14
+ },
+ {
+  "word": " Rp333",
+  "start": 38.3,
+  "end": 39.22
+ },
+ {
+  "word": " ribu",
+  "start": 39.26,
+  "end": 39.7
+ },
+ {
+  "word": " dari",
+  "start": 39.74,
+  "end": 40.3
+ },
+ {
+  "word": " UMP",
+  "start": 40.38,
+  "end": 40.78
+ },
+ {
+  "word": " Jakarta",
+  "start": 40.86,
+  "end": 41.18
+ },
+ {
+  "word": " itu",
+  "start": 41.26,
+  "end": 41.58
+ },
+ {
+  "word": " cuma",
+  "start": 41.74,
+  "end": 41.9
+ },
+ {
+  "word": " numpang",
+  "start": 41.98,
+  "end": 42.3
+ },
+ {
+  "word": " lewat",
+  "start": 42.42,
+  "end": 42.78
+ },
+ {
+  "word": " sebelum",
+  "start": 42.86,
+  "end": 43.18
+ },
+ {
+  "word": " digerus",
+  "start": 43.22,
+  "end": 43.74
+ },
+ {
+  "word": " biaya",
+  "start": 43.78,
+  "end": 44.06
+ },
+ {
+  "word": " riil.",
+  "start": 44.14,
+  "end": 44.66
+ },
+ {
+  "word": " Di",
+  "start": 44.94,
+  "end": 45.02
+ },
+ {
+  "word": " data",
+  "start": 45.14,
+  "end": 45.26
+ },
+ {
+  "word": " BPS",
+  "start": 45.34,
+  "end": 45.74
+ },
+ {
+  "word": " 2019",
+  "start": 45.82,
+  "end": 46.1
+ },
+ {
+  "word": " sampai",
+  "start": 46.14,
+  "end": 46.94
+ },
+ {
+  "word": " 2024,",
+  "start": 47.02,
+  "end": 48.18
+ },
+ {
+  "word": " tercatat",
+  "start": 48.38,
+  "end": 48.94
+ },
+ {
+  "word": " 9,48",
+  "start": 49.06,
+  "end": 49.42
+ },
+ {
+  "word": " juta",
+  "start": 49.58,
+  "end": 50.86
+ },
+ {
+  "word": " kelas",
+  "start": 50.94,
+  "end": 51.1
+ },
+ {
+  "word": " menengah",
+  "start": 51.18,
+  "end": 51.5
+ },
+ {
+  "word": " RI",
+  "start": 51.58,
+  "end": 51.9
+ },
+ {
+  "word": " turun",
+  "start": 52.06,
+  "end": 52.38
+ },
+ {
+  "word": " kelas.",
+  "start": 52.46,
+  "end": 53.14
+ },
+ {
+  "word": " Simpan",
+  "start": 53.42,
+  "end": 53.66
+ },
+ {
+  "word": " ringkasan",
+  "start": 53.74,
+  "end": 54.06
+ },
+ {
+  "word": " hitungannya,",
+  "start": 54.14,
+  "end": 54.86
+ },
+ {
+  "word": " episode",
+  "start": 55.06,
+  "end": 55.26
+ },
+ {
+  "word": " dua",
+  "start": 55.34,
+  "end": 55.58
+ },
+ {
+  "word": " kita",
+  "start": 55.74,
+  "end": 55.9
+ },
+ {
+  "word": " bedah",
+  "start": 56.06,
+  "end": 56.38
+ },
+ {
+  "word": " potongan",
+  "start": 56.46,
+  "end": 56.78
+ },
+ {
+  "word": " tersembunyi",
+  "start": 56.86,
+  "end": 57.34
+ },
+ {
+  "word": " dari",
+  "start": 57.42,
+  "end": 57.58
+ },
+ {
+  "word": " gaji",
+  "start": 57.74,
+  "end": 57.98
+ },
+ {
+  "word": " 8",
+  "start": 58.06,
+  "end": 58.3
+ },
+ {
+  "word": " juta.",
+  "start": 58.38,
+  "end": 59.02
+ }
+]

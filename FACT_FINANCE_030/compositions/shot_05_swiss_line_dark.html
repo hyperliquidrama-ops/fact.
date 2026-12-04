@@ -1,0 +1,106 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #060607; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .sw-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sw-bg-dark {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 72% 44% at 62% 48%, rgba(255,69,58,0.14) 0%, rgba(6,6,7,0) 70%),
+        #060607;
+    }
+    .sw-grid { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    .sld-stage {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 26px;
+    }
+    .sld-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #B5B0A6;
+    }
+    .sld-title {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 54px;
+      line-height: 1.04; letter-spacing: -0.03em; color: #FFFFFF;
+    }
+    .sld-kpi { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+    .sld-start { font-family: "Inter", sans-serif; font-weight: 700; font-size: 46px; color: #B5B0A6; }
+    .sld-end { font-family: "Inter", sans-serif; font-weight: 900; font-size: 84px; line-height: 0.94; letter-spacing: -0.03em; color: #FFFFFF; }
+    .sld-delta { font-family: "Space Mono", monospace; font-weight: 700; font-size: 40px; color: #FF453A; }
+    .sld-svg { width: 840px; height: 400px; display: block; overflow: visible; }
+    .sld-xaxis {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; color: #B5B0A6;
+    }
+    .sld-note {
+      padding-left: 20px; border-left: 7px solid #FF453A;
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 38px;
+      line-height: 1.15; color: #FFFFFF;
+    }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-05-swiss-line-dark" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-dark" data-layout-ignore></div>
+        <svg class="sw-grid" viewBox="0 0 1080 1920" data-layout-ignore><defs><radialGradient id="swg_4" cx="50%" cy="46%" r="54%"><stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="72%" stop-color="#fff" stop-opacity="0.55"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="swm_4"><rect width="1080" height="1920" fill="url(#swg_4)"/></mask></defs><g mask="url(#swm_4)"><line x1="108" y1="0" x2="108" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="180" y1="0" x2="180" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="252" y1="0" x2="252" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="324" y1="0" x2="324" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="396" y1="0" x2="396" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="468" y1="0" x2="468" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="540" y1="0" x2="540" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="612" y1="0" x2="612" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="684" y1="0" x2="684" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="756" y1="0" x2="756" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="828" y1="0" x2="828" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="900" y1="0" x2="900" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="972" y1="0" x2="972" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="1044" y1="0" x2="1044" y2="1920" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="144" x2="1080" y2="144" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="216" x2="1080" y2="216" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="288" x2="1080" y2="288" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="360" x2="1080" y2="360" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="432" x2="1080" y2="432" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="504" x2="1080" y2="504" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="576" x2="1080" y2="576" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="648" x2="1080" y2="648" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="720" x2="1080" y2="720" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="792" x2="1080" y2="792" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="864" x2="1080" y2="864" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="936" x2="1080" y2="936" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1008" x2="1080" y2="1008" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1080" x2="1080" y2="1080" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1152" x2="1080" y2="1152" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1224" x2="1080" y2="1224" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1296" x2="1080" y2="1296" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1368" x2="1080" y2="1368" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1440" x2="1080" y2="1440" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1512" x2="1080" y2="1512" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1584" x2="1080" y2="1584" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1656" x2="1080" y2="1656" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1728" x2="1080" y2="1728" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1800" x2="1080" y2="1800" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><line x1="0" y1="1872" x2="1080" y2="1872" stroke="rgba(255,255,255,0.065)" stroke-width="1.5" /><circle cx="180" cy="288" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="180" cy="432" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="180" cy="576" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="180" cy="720" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="180" cy="864" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="180" cy="1008" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="180" cy="1152" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="180" cy="1296" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="180" cy="1440" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="180" cy="1584" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="288" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="432" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="576" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="720" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="864" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="1008" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="1152" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="1296" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="1440" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="324" cy="1584" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="288" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="432" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="576" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="720" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="864" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="1008" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="1152" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="1296" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="1440" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="468" cy="1584" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="288" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="432" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="576" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="720" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="864" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="1008" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="1152" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="1296" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="1440" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="612" cy="1584" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="288" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="432" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="576" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="720" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="864" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="1008" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="1152" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="1296" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="1440" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="756" cy="1584" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="288" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="432" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="576" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="720" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="864" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="1008" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="1152" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="1296" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="1440" r="2.6" fill="rgba(255,255,255,0.14)" /><circle cx="900" cy="1584" r="2.6" fill="rgba(255,255,255,0.14)" /></g></svg>
+        <div class="sld-stage">
+          <div class="sld-kicker">KURS JISDOR BANK INDONESIA</div>
+          <div class="sld-title">DOLAR NAIK SEPANJANG 2026.</div>
+          <div class="sld-kpi">
+            <div class="sld-start">Rp16.725</div>
+            <div id="sld-end" class="sld-end">Rp18.431</div>
+            <div id="sld-delta" class="sld-delta">+10,2%</div>
+          </div>
+          <svg class="sld-svg" viewBox="0 0 840 360" data-layout-ignore>
+            <defs>
+              <linearGradient id="slg_4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF453A" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#FF453A" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="84" x2="840" y2="84" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="8 8" />
+            <line x1="0" y1="204" x2="840" y2="204" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="8 8" />
+            <line x1="0" y1="324" x2="840" y2="324" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
+            <polygon id="sld-area" points="32.0,324 32.0,288.1 226.0,236.1 420.0,174.2 614.0,113.6 808.0,63.4 808.0,324" fill="url(#slg_4)" />
+            <polyline id="sld-glow" points="32.0,288.1 226.0,236.1 420.0,174.2 614.0,113.6 808.0,63.4" fill="none" stroke="rgba(255,69,58,0.35)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline id="sld-line" points="32.0,288.1 226.0,236.1 420.0,174.2 614.0,113.6 808.0,63.4" fill="none" stroke="#FF453A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="32.0" cy="288.1" r="11" fill="#FFFFFF" />
+            <circle id="sld-dot-e" cx="808.0" cy="63.4" r="15" fill="#FF453A" stroke="#FFFFFF" stroke-width="5" />
+          </svg>
+          <div class="sld-xaxis"><span>JAN &#x27;26</span><span>APR</span><span>JUL</span><span>OKT</span><span>DES &#x27;26</span></div>
+          <div id="sld-note" class="sld-note">Ikut mendorong harga barang berbasis impor.</div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#sw-cam", { scale: 1.0 }); gsap.set("#sld-line", { strokeDasharray: 848, strokeDashoffset: 848 }); gsap.set("#sld-glow", { strokeDasharray: 848, strokeDashoffset: 848 }); gsap.set("#sld-area", { opacity: 0 }); gsap.set("#sld-dot-e", { opacity: 0, scale: 0.4, transformOrigin: "center center" }); gsap.set("#sld-end", { opacity: 0, y: 10 }); const _el_sld_end = document.getElementById("sld-end"); const _cu_sld_end = { v: 16725.0 }; if (_el_sld_end) _el_sld_end.textContent = "Rp16.725"; gsap.set("#sld-delta", { opacity: 0, scale: 1.15 }); gsap.set("#sld-note", { opacity: 0, x: -16 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#sw-cam", { scale: 1.0 }, { scale: 1.045, duration: 6.42, ease: "none" }, 0.0);
+    tl.fromTo("#sld-line", { strokeDashoffset: 848 }, { strokeDashoffset: 0, duration: 1.50, ease: "power2.inOut" }, 0.64);
+    tl.fromTo("#sld-glow", { strokeDashoffset: 848 }, { strokeDashoffset: 0, duration: 1.50, ease: "power2.inOut" }, 0.64);
+    tl.to("#sld-area", { opacity: 1, duration: 0.35, ease: "power1.out" }, 1.32);
+    tl.fromTo("#sld-dot-e", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.0, duration: 0.24, ease: "back.out(1.8)" }, 2.14);
+    tl.fromTo("#sld-end", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.64);
+    tl.to(_cu_sld_end, { v: 18431.0, duration: 1.50, ease: "power2.inOut", onUpdate: () => { if (!_el_sld_end) return; const parts = [String(Math.round(_cu_sld_end.v))]; parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); _el_sld_end.textContent = "Rp" + parts[0] + ""; } }, 0.64);
+    tl.fromTo("#sld-delta", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1.0, duration: 0.22, ease: "power2.out" }, 2.18);
+    tl.fromTo("#sld-note", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.24, ease: "power2.out" }, 3.02);
+    window.__timelines["shot-05-swiss-line-dark"] = tl;
+    tl.seek(0);
+  </script>
+</template>

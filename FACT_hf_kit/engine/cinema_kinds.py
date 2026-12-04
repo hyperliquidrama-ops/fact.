@@ -13,6 +13,7 @@ Built from boutique After Effects cinema-collage grammar:
 """
 import hashlib
 import html as H
+import json
 import re
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
@@ -2359,10 +2360,2003 @@ def kind_spotlight_finale(s: dict, d: float, W: Callable, idx: int):
     return _base_cinema_css("#0F0D0B") + css, body, setup, tl, sfx
 
 
+def kind_editorial_ledger_split(s: dict, d: float, W: Callable, idx: int):
+    """Bright cotton-paper dual-ledger comparison (top positive vs bottom counter-metric + punchline banner)."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    title = str(s.get("title", "") or "").strip()
+    top_card = s.get("top_card", ("METRIK A", "+6,17%", "", ""))
+    bot_card = s.get("bot_card", ("METRIK B", "3,01%", "", ""))
+    vs_label = str(s.get("vs_label", "VS") or "VS").strip()
+    punch = str(s.get("punch", "") or "").strip()
+    bot_at = min(max(W(s.get("bot_at"), d * 0.42), 0.35), max(d - 1.40, 0.40))
+    punch_at = min(max(W(s.get("punch_at"), d * 0.72), bot_at + 0.45), max(d - 0.85, 0.75)) if punch else None
+    transition = s.get("transition", "paper_wipe")
+
+    t_badge = str(top_card[0]) if len(top_card) > 0 else ""
+    t_val = str(top_card[1]) if len(top_card) > 1 else ""
+    t_det = str(top_card[2]) if len(top_card) > 2 else ""
+    t_sub = str(top_card[3]) if len(top_card) > 3 else ""
+
+    b_badge = str(bot_card[0]) if len(bot_card) > 0 else ""
+    b_val = str(bot_card[1]) if len(bot_card) > 1 else ""
+    b_det = str(bot_card[2]) if len(bot_card) > 2 else ""
+    b_sub = str(bot_card[3]) if len(bot_card) > 3 else ""
+
+    css = """
+    .els-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .els-stage {
+      position: absolute; top: 292px; left: 88px; width: 880px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .els-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .els-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 20px; background: #141312; color: #FFFFFF; display: inline-block;
+    }
+    .els-title {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 50px;
+      line-height: 1.06; letter-spacing: -0.025em; color: #141312;
+    }
+    .els-card {
+      background: #FAF7F0; border: 4px solid #141312;
+      box-shadow: 0 18px 38px rgba(20,16,12,0.16);
+      display: flex; flex-direction: column;
+    }
+    .els-bar-top {
+      background: #15513F; color: #FFFFFF; padding: 12px 26px;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .els-bar-bot {
+      background: #A62B17; color: #FFFFFF; padding: 12px 26px;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .els-body {
+      padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .els-val-g {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 74px;
+      line-height: 0.98; letter-spacing: -0.03em; color: #15513F; white-space: nowrap;
+    }
+    .els-val-r {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 74px;
+      line-height: 0.98; letter-spacing: -0.03em; color: #A62B17; white-space: nowrap;
+    }
+    .els-meta { flex: 1; display: flex; flex-direction: column; gap: 6px; text-align: right; }
+    .els-det {
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 34px;
+      line-height: 1.15; color: #141312;
+    }
+    .els-sub {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      line-height: 1.15; color: #4A433B;
+    }
+    .els-vs-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .els-line { flex: 1; height: 3px; background: rgba(20,19,18,0.25); }
+    .els-vs {
+      padding: 8px 24px; background: #B52612; color: #FFFFFF;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px;
+      letter-spacing: 0.05em; box-shadow: 0 8px 20px rgba(181,38,18,0.28);
+    }
+    .els-punch {
+      margin-top: 4px; padding: 20px 28px; background: #141312; color: #FFFFFF;
+      border-left: 10px solid #D9441A;
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
+      font-size: 46px; line-height: 1.12; text-align: center;
+      box-shadow: 0 18px 36px rgba(20,16,12,0.26);
+    }
+    """
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="els-cam" class="els-cam">
+        <img class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
+        <div class="els-stage">
+          <div class="els-head">
+            {f'<div class="els-kicker">{_esc(kicker)}</div>' if kicker else ''}
+            {f'<div class="els-title">{_esc(title)}</div>' if title else ''}
+          </div>
+          <div id="els-top" class="els-card">
+            <div class="els-bar-top">{_esc(t_badge)}</div>
+            <div class="els-body">
+              <div class="els-val-g">{_esc(t_val)}</div>
+              <div class="els-meta">
+                {f'<div class="els-det">{_esc(t_det)}</div>' if t_det else ''}
+                {f'<div class="els-sub">{_esc(t_sub)}</div>' if t_sub else ''}
+              </div>
+            </div>
+          </div>
+          <div id="els-vs-row" class="els-vs-row">
+            <div class="els-line" data-layout-ignore></div>
+            <div class="els-vs">{_esc(vs_label)}</div>
+            <div class="els-line" data-layout-ignore></div>
+          </div>
+          <div id="els-bot" class="els-card">
+            <div class="els-bar-bot">{_esc(b_badge)}</div>
+            <div class="els-body">
+              <div class="els-val-r">{_esc(b_val)}</div>
+              <div class="els-meta">
+                {f'<div class="els-det">{_esc(b_det)}</div>' if b_det else ''}
+                {f'<div class="els-sub">{_esc(b_sub)}</div>' if b_sub else ''}
+              </div>
+            </div>
+          </div>
+          {f'<div id="els-punch" class="els-punch">{_esc(punch)}</div>' if punch else ''}
+        </div>
+      </div>
+    </div>
+    """
+
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#els-cam", { scale: 1.0 });',
+        'gsap.set("#els-top", { opacity: 0, y: 20 });',
+        'gsap.set("#els-vs-row", { opacity: 0, scale: 0.90 });',
+        'gsap.set("#els-bot", { opacity: 0, y: 20 });',
+    ]
+    tl += [
+        f'tl.fromTo("#els-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#els-top", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.30, ease: "expo.out" }, 0.14);',
+        f'tl.fromTo("#els-vs-row", {{ opacity: 0, scale: 0.90 }}, {{ opacity: 1, scale: 1.0, duration: 0.22, ease: "power2.out" }}, {max(bot_at - 0.22, 0.25):.2f});',
+        f'tl.fromTo("#els-bot", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.30, ease: "expo.out" }}, {bot_at:.2f});',
+    ]
+    sfx.append((0.16, "paper_land", 0.20, "top ledger card"))
+    sfx.append((bot_at, "click", 0.22, "bottom contrast card"))
+
+    if punch and punch_at is not None:
+        setup.append('gsap.set("#els-punch", { opacity: 0, y: 18 });')
+        tl.append(f'tl.fromTo("#els-punch", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }}, {punch_at:.2f});')
+        sfx.append((punch_at, "thud", 0.24, "ledger punchline"))
+
+    return _base_cinema_css("#EDE6D8") + css, body, setup, tl, sfx
+
+
+def kind_commodity_grid(s: dict, d: float, W: Callable, idx: int):
+    """Bright cotton-paper 10x10 matrix visualization that filters down to the highlighted share (e.g., 38% food basket)."""
+    kicker = str(s.get("kicker", "KERANJANG INFLASI") or "").strip()
+    title = str(s.get("title", "RATA-RATA 847 BARANG") or "").strip()
+    total_label = str(s.get("total_label", "847 PAKET KOMODITAS BPS") or "").strip()
+    hl_count = max(1, min(100, int(s.get("highlight_count", 38))))
+    callout_num = str(s.get("callout_num", f"{hl_count}%") or "").strip()
+    callout_text = str(s.get("callout_text", "PORSI BELANJA HARIAN") or "").strip()
+    verdict = str(s.get("verdict", "") or "").strip()
+    hl_at = min(max(W(s.get("highlight_at"), d * 0.42), 0.45), max(d - 1.25, 0.50))
+    verdict_at = min(max(W(s.get("verdict_at"), d * 0.72), hl_at + 0.40), max(d - 0.75, 0.80)) if verdict else None
+    transition = s.get("transition", "zoom_in")
+
+    css = """
+    .cg-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .cg-stage {
+      position: absolute; top: 292px; left: 88px; width: 880px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .cg-kicker {
+      align-self: flex-start; font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 20px; background: #141312; color: #FFFFFF;
+    }
+    .cg-title {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 50px;
+      line-height: 1.06; letter-spacing: -0.025em; color: #141312;
+    }
+    .cg-card {
+      background: #FAF7F0; border: 4px solid #141312; padding: 24px 28px;
+      box-shadow: 0 20px 44px rgba(20,16,12,0.18);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .cg-sub {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      color: #4A433B; padding-bottom: 10px; border-bottom: 2px solid rgba(20,19,18,0.18);
+    }
+    .cg-grid {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px;
+      width: 100%;
+    }
+    .cg-cell {
+      height: 32px; background: #3A342E; border-radius: 3px;
+    }
+    .cg-callout {
+      display: flex; align-items: center; gap: 22px; padding-top: 10px;
+      border-top: 2px solid rgba(20,19,18,0.18);
+    }
+    .cg-num {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 78px;
+      line-height: 0.95; letter-spacing: -0.03em; color: #B52612; white-space: nowrap;
+    }
+    .cg-ctxt {
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 34px;
+      line-height: 1.15; color: #141312;
+    }
+    .cg-verdict {
+      padding: 18px 26px; background: #141312; color: #FFFFFF;
+      border-left: 10px solid #B52612;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      line-height: 1.18; text-align: center;
+      box-shadow: 0 16px 34px rgba(20,16,12,0.24);
+    }
+    """
+
+    cells_html = "".join(
+        f'<div id="cg-c-{i}" class="cg-cell {"cg-hot" if i < hl_count else "cg-dim"}" data-layout-ignore></div>'
+        for i in range(100)
+    )
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="cg-cam" class="cg-cam">
+        <img class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
+        <div class="cg-stage">
+          {f'<div class="cg-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div class="cg-title">{_esc(title)}</div>
+          <div id="cg-card" class="cg-card">
+            <div class="cg-sub">{_esc(total_label)}</div>
+            <div class="cg-grid" data-layout-ignore>{cells_html}</div>
+            <div id="cg-callout" class="cg-callout">
+              <div class="cg-num">{_esc(callout_num)}</div>
+              <div class="cg-ctxt">{_esc(callout_text)}</div>
+            </div>
+          </div>
+          {f'<div id="cg-verdict" class="cg-verdict">{_esc(verdict)}</div>' if verdict else ''}
+        </div>
+      </div>
+    </div>
+    """
+
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#cg-cam", { scale: 1.0 });',
+        'gsap.set("#cg-card", { opacity: 0, y: 20 });',
+        'gsap.set("#cg-callout", { opacity: 0, y: 12 });',
+    ]
+    tl += [
+        f'tl.fromTo("#cg-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#cg-card", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.30, ease: "expo.out" }, 0.10);',
+        f'tl.to(".cg-dim", {{ backgroundColor: "#DDD5C6", opacity: 0.45, duration: 0.32, ease: "power2.out" }}, {hl_at:.2f});',
+        f'tl.to(".cg-hot", {{ backgroundColor: "#B52612", scale: 1.06, duration: 0.28, stagger: 0.005, ease: "power2.out" }}, {hl_at:.2f});',
+        f'tl.fromTo("#cg-callout", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }}, {hl_at + 0.14:.2f});',
+    ]
+    sfx.append((hl_at, "whoosh", 0.22, "commodity grid filter"))
+
+    if verdict and verdict_at is not None:
+        setup.append('gsap.set("#cg-verdict", { opacity: 0, y: 16 });')
+        tl.append(f'tl.fromTo("#cg-verdict", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {verdict_at:.2f});')
+        sfx.append((verdict_at, "stamp", 0.24, "commodity grid verdict"))
+
+    return _base_cinema_css("#EDE6D8") + css, body, setup, tl, sfx
+
+
+def kind_data_bars_bright(s: dict, d: float, W: Callable, idx: int):
+    """Bright cotton-paper editorial comparison bar chart (Vox / Big Alpha style, 2-3 generous rows + badge)."""
+    kicker = str(s.get("kicker", "DATA PERBANDINGAN") or "").strip()
+    title = str(s.get("title", "PERBANDINGAN ANGKA") or "").strip()
+    rows = s["rows"]
+    badge = str(s.get("badge", "") or "").strip()
+    badge_at = W(s.get("badge_at"), min(d * 0.72, max(d - 0.85, 0.75))) if badge else None
+    source = str(s.get("source", "") or "").strip()
+    transition = s.get("transition", "paper_wipe")
+
+    css = """
+    .dbb-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .dbb-stage {
+      position: absolute; top: 292px; left: 88px; width: 880px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .dbb-kicker {
+      align-self: flex-start; font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 20px; background: #141312; color: #FFFFFF;
+    }
+    .dbb-title {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 50px;
+      line-height: 1.06; letter-spacing: -0.025em; color: #141312;
+    }
+    .dbb-card {
+      background: #FAF7F0; border: 4px solid #141312; padding: 32px 34px;
+      box-shadow: 0 22px 48px rgba(20,16,12,0.18);
+      display: flex; flex-direction: column; gap: 26px;
+    }
+    .dbb-row { display: flex; flex-direction: column; gap: 10px; }
+    .dbb-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .dbb-lbl { font-family: "Inter", sans-serif; font-weight: 800; font-size: 34px; color: #141312; }
+    .dbb-val { font-family: "Inter", sans-serif; font-weight: 900; font-size: 62px; line-height: 0.98; color: #141312; white-space: nowrap; }
+    .dbb-val.red { color: #B52612; }
+    .dbb-val.green { color: #15513F; }
+    .dbb-track {
+      position: relative; width: 100%; height: 74px;
+      border: 3px solid #141312; background: rgba(20,19,18,0.06); overflow: hidden;
+    }
+    .dbb-ticks {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 78px, rgba(20,19,18,0.14) 78px, rgba(20,19,18,0.14) 80px);
+    }
+    .dbb-bar-ink { position: absolute; top: 0; left: 0; height: 74px; background: #141312; }
+    .dbb-bar-red { position: absolute; top: 0; left: 0; height: 74px; background: #B52612; }
+    .dbb-bar-green { position: absolute; top: 0; left: 0; height: 74px; background: #15513F; }
+    .dbb-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding-top: 8px; flex-wrap: wrap;
+    }
+    .dbb-badge {
+      padding: 12px 24px; background: #B52612; color: #FFFFFF;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      letter-spacing: 0.04em; box-shadow: 0 10px 22px rgba(181,38,18,0.26);
+    }
+    .dbb-source { font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; color: #4A433B; }
+    """
+
+    row_divs = []
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#dbb-cam", { scale: 1.0 });',
+        'gsap.set("#dbb-card", { opacity: 0, y: 18 });',
+    ]
+    tl += [
+        f'tl.fromTo("#dbb-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#dbb-card", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 0.08);',
+    ]
+
+    last_t = 0.16
+    for q, (lbl, val, pct, cue, style) in enumerate(rows):
+        bar_w = max(int(round(804 * float(pct) / 100.0)), 36)
+        bcls = "dbb-bar-red" if style == "red" else ("dbb-bar-green" if style == "green" else "dbb-bar-ink")
+        vcls = "red" if style == "red" else ("green" if style == "green" else "")
+        row_divs.append(f"""
+        <div class="dbb-row">
+          <div class="dbb-row-top">
+            <div class="dbb-lbl">{_esc(lbl)}</div>
+            <div id="dbb-v-{q}" class="dbb-val {vcls}">{_esc(val)}</div>
+          </div>
+          <div class="dbb-track" data-layout-ignore>
+            <div class="dbb-ticks" data-layout-ignore></div>
+            <div id="dbb-b-{q}" class="{bcls}" style="width:{bar_w}px" data-layout-ignore></div>
+          </div>
+        </div>""")
+        at = max(W(cue, last_t + 0.70), last_t + 0.20)
+        at = min(at, max(d - 0.90, 0.22))
+        last_t = at
+        setup.append(f'gsap.set("#dbb-b-{q}", {{ scaleX: 0, transformOrigin: "left center" }});')
+        setup.append(f'gsap.set("#dbb-v-{q}", {{ opacity: 0, y: 10 }});')
+        tl.append(f'tl.fromTo("#dbb-b-{q}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.52, ease: "expo.out" }}, {at:.2f});')
+        tl.append(f'tl.fromTo("#dbb-v-{q}", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }}, {at:.2f});')
+        sfx.append((at, "whoosh" if style == "red" else "click", 0.20, f"bright bar {q}"))
+
+    if badge and badge_at is not None:
+        bt = min(max(badge_at, last_t + 0.25), max(d - 0.70, 0.45))
+        setup.append('gsap.set("#dbb-badge", { opacity: 0, scale: 1.14, y: 8 });')
+        tl.append(f'tl.fromTo("#dbb-badge", {{ opacity: 0, scale: 1.14, y: 8 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.24, ease: "power2.out" }}, {bt:.2f});')
+        sfx.append((bt, "stamp", 0.24, "bright bar badge"))
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="dbb-cam" class="dbb-cam">
+        <img class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
+        <div class="dbb-stage">
+          {f'<div class="dbb-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div class="dbb-title">{_esc(title)}</div>
+          <div id="dbb-card" class="dbb-card">
+            {"".join(row_divs)}
+            <div class="dbb-foot">
+              {f'<div id="dbb-badge" class="dbb-badge">{_esc(badge)}</div>' if badge else ''}
+              {f'<div class="dbb-source">{_esc(source)}</div>' if source else ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+    return _base_cinema_css("#EDE6D8") + css, body, setup, tl, sfx
+
+
+def kind_line_chart_card(s: dict, d: float, W: Callable, idx: int):
+    """Bright cotton-paper editorial trend line chart (SVG animated stroke draw + end dot + delta badge)."""
+    kicker = str(s.get("kicker", "TREN KURS 2026") or "").strip()
+    title = str(s.get("title", "PERGERAKAN ANGKA") or "").strip()
+    points = s.get("points", [("JAN", 16725), ("APR", 17120), ("JUL", 17590), ("OKT", 18050), ("DES", 18431)])
+    start_label = str(s.get("start_label", "") or "").strip()
+    end_label = str(s.get("end_label", "") or "").strip()
+    delta_badge = str(s.get("delta_badge", "") or "").strip()
+    note = str(s.get("note", "") or "").strip()
+    draw_at = min(max(W(s.get("draw_at"), 0.45), 0.20), max(d - 1.60, 0.30))
+    end_at = min(max(W(s.get("end_at"), draw_at + 1.45), draw_at + 0.55), max(d - 0.90, 0.70))
+    note_at = min(max(W(s.get("note_at"), d * 0.75), end_at + 0.20), max(d - 0.65, 0.85)) if note else None
+    transition = s.get("transition", "zoom_in")
+
+    vals = [float(p[1]) for p in points]
+    vmin = min(vals)
+    vmax = max(vals)
+    vspan = max(vmax - vmin, 1e-6)
+    pad_low = vmin - vspan * 0.16
+    pad_high = vmax + vspan * 0.14
+    span_total = max(pad_high - pad_low, 1e-6)
+
+    svg_w, svg_h = 800, 320
+    left_x, right_x = 46, 754
+    top_y, bot_y = 34, 286
+    coords = []
+    n_pts = max(len(points) - 1, 1)
+    for q, (_, val) in enumerate(points):
+        px = round(left_x + (right_x - left_x) * (q / n_pts), 1)
+        py = round(bot_y - ((float(val) - pad_low) / span_total) * (bot_y - top_y), 1)
+        coords.append((px, py))
+
+    line_pts_str = " ".join(f"{x},{y}" for x, y in coords)
+    area_pts_str = f"{coords[0][0]},{bot_y} " + line_pts_str + f" {coords[-1][0]},{bot_y}"
+    path_len = 0.0
+    for q in range(1, len(coords)):
+        dx = coords[q][0] - coords[q - 1][0]
+        dy = coords[q][1] - coords[q - 1][1]
+        path_len += (dx * dx + dy * dy) ** 0.5
+    path_len = max(int(round(path_len + 40)), 200)
+
+    x_labels_html = "".join(f'<span>{_esc(p[0])}</span>' for p in points)
+
+    css = """
+    .lc-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .lc-stage {
+      position: absolute; top: 292px; left: 88px; width: 880px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .lc-kicker {
+      align-self: flex-start; font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 20px; background: #141312; color: #FFFFFF;
+    }
+    .lc-title {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 50px;
+      line-height: 1.06; letter-spacing: -0.025em; color: #141312;
+    }
+    .lc-card {
+      background: #FAF7F0; border: 4px solid #141312; padding: 28px 32px;
+      box-shadow: 0 22px 48px rgba(20,16,12,0.18);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .lc-top-stats {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding-bottom: 14px; border-bottom: 2px solid rgba(20,19,18,0.18);
+    }
+    .lc-stat-start {
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 42px; color: #3A342E;
+    }
+    .lc-stat-end {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 56px; color: #B52612;
+    }
+    .lc-delta {
+      padding: 10px 20px; background: #B52612; color: #FFFFFF;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      white-space: nowrap;
+    }
+    .lc-svg { width: 100%; height: 320px; display: block; overflow: visible; }
+    .lc-xaxis {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; color: #4A433B;
+    }
+    .lc-note {
+      padding: 18px 26px; background: #141312; color: #FFFFFF;
+      border-left: 10px solid #B52612;
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 34px;
+      line-height: 1.18; text-align: center;
+      box-shadow: 0 16px 34px rgba(20,16,12,0.24);
+    }
+    """
+
+    sx, sy = coords[0]
+    ex, ey = coords[-1]
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="lc-cam" class="lc-cam">
+        <img class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
+        <div class="lc-stage">
+          {f'<div class="lc-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div class="lc-title">{_esc(title)}</div>
+          <div id="lc-card" class="lc-card">
+            <div class="lc-top-stats">
+              <div class="lc-stat-start">{_esc(start_label)}</div>
+              <div id="lc-end" class="lc-stat-end">{_esc(end_label)}</div>
+              {f'<div id="lc-delta" class="lc-delta">{_esc(delta_badge)}</div>' if delta_badge else ''}
+            </div>
+            <svg class="lc-svg" viewBox="0 0 {svg_w} {svg_h}" data-layout-ignore>
+              <line x1="20" y1="70" x2="780" y2="70" stroke="rgba(20,19,18,0.14)" stroke-width="2" stroke-dasharray="8 8" />
+              <line x1="20" y1="178" x2="780" y2="178" stroke="rgba(20,19,18,0.14)" stroke-width="2" stroke-dasharray="8 8" />
+              <line x1="20" y1="{bot_y}" x2="780" y2="{bot_y}" stroke="rgba(20,19,18,0.35)" stroke-width="3" />
+              <polygon id="lc-area" points="{area_pts_str}" fill="rgba(181,38,18,0.12)" />
+              <polyline id="lc-line" points="{line_pts_str}" fill="none" stroke="#B52612" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <circle id="lc-dot-s" cx="{sx}" cy="{sy}" r="12" fill="#141312" />
+              <circle id="lc-dot-e" cx="{ex}" cy="{ey}" r="15" fill="#B52612" stroke="#FAF7F0" stroke-width="5" />
+            </svg>
+            <div class="lc-xaxis">{x_labels_html}</div>
+          </div>
+          {f'<div id="lc-note" class="lc-note">{_esc(note)}</div>' if note else ''}
+        </div>
+      </div>
+    </div>
+    """
+
+    draw_dur = max(round(end_at - draw_at, 2), 0.55)
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#lc-cam", { scale: 1.0 });',
+        'gsap.set("#lc-card", { opacity: 0, y: 18 });',
+        f'gsap.set("#lc-line", {{ strokeDasharray: {path_len}, strokeDashoffset: {path_len} }});',
+        'gsap.set("#lc-area", { opacity: 0 });',
+        'gsap.set("#lc-dot-e", { opacity: 0, scale: 0.4, transformOrigin: "center center" });',
+        'gsap.set("#lc-end", { opacity: 0, y: 10 });',
+    ]
+    tl += [
+        f'tl.fromTo("#lc-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#lc-card", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 0.08);',
+        f'tl.fromTo("#lc-line", {{ strokeDashoffset: {path_len} }}, {{ strokeDashoffset: 0, duration: {draw_dur:.2f}, ease: "power2.inOut" }}, {draw_at:.2f});',
+        f'tl.to("#lc-area", {{ opacity: 1, duration: 0.35, ease: "power1.out" }}, {draw_at + draw_dur * 0.45:.2f});',
+        f'tl.fromTo("#lc-dot-e", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1.0, duration: 0.24, ease: "back.out(1.8)" }}, {end_at:.2f});',
+        f'tl.fromTo("#lc-end", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {end_at:.2f});',
+    ]
+    sfx.append((draw_at, "whoosh", 0.20, "line chart draw"))
+
+    if delta_badge:
+        setup.append('gsap.set("#lc-delta", { opacity: 0, scale: 1.15 });')
+        tl.append(f'tl.fromTo("#lc-delta", {{ opacity: 0, scale: 1.15 }}, {{ opacity: 1, scale: 1.0, duration: 0.22, ease: "power2.out" }}, {end_at + 0.06:.2f});')
+        sfx.append((end_at, "stamp", 0.22, "line chart peak delta"))
+
+    if note and note_at is not None:
+        setup.append('gsap.set("#lc-note", { opacity: 0, y: 14 });')
+        tl.append(f'tl.fromTo("#lc-note", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {note_at:.2f});')
+
+    return _base_cinema_css("#EDE6D8") + css, body, setup, tl, sfx
+
+
+def kind_salary_drain_card(s: dict, d: float, W: Callable, idx: int):
+    """Bright cotton-paper modern Indonesian payslip showing nominal raise crossed out by real-cost drains."""
+    kicker = str(s.get("kicker", "SLIP GAJI RIIL") or "").strip()
+    title = str(s.get("title", "KENAIKAN NOMINAL VS BIAYA RIIL") or "").strip()
+    slip_header = str(s.get("slip_header", "TAMBAHAN UMP JAKARTA 2026") or "").strip()
+    hero_amount = str(s.get("hero_amount", "+Rp333.115") or "").strip()
+    hero_sub = str(s.get("hero_sub", "Kenaikan bruto +6,17% / bulan") or "").strip()
+    drains = s.get("drains", [])
+    stamp = str(s.get("stamp", "NUMPANG LEWAT") or "").strip()
+    strike_at = min(max(W(s.get("strike_at"), d * 0.42), 0.45), max(d - 1.35, 0.50))
+    stamp_at = min(max(W(s.get("stamp_at"), d * 0.72), strike_at + 0.45), max(d - 0.80, 0.85)) if stamp else None
+    transition = s.get("transition", "paper_wipe")
+
+    css = """
+    .sd-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sd-stage {
+      position: absolute; top: 292px; left: 88px; width: 880px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .sd-kicker {
+      align-self: flex-start; font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 20px; background: #141312; color: #FFFFFF;
+    }
+    .sd-title {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 48px;
+      line-height: 1.06; letter-spacing: -0.025em; color: #141312;
+    }
+    .sd-slip {
+      background: #FAF7F0; border: 4px solid #141312;
+      box-shadow: 0 22px 48px rgba(20,16,12,0.18);
+      display: flex; flex-direction: column;
+    }
+    .sd-slip-top {
+      background: #141312; color: #FFFFFF; padding: 14px 28px;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .sd-slip-body { padding: 26px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .sd-gain-box {
+      position: relative; padding: 22px 24px;
+      background: rgba(21,81,63,0.09); border-left: 10px solid #15513F;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sd-gain-val-wrap { position: relative; display: inline-block; align-self: flex-start; }
+    .sd-gain-val {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 76px;
+      line-height: 0.98; letter-spacing: -0.03em; color: #15513F;
+    }
+    .sd-strike {
+      position: absolute; left: -6px; right: -6px; top: 50%; height: 10px;
+      background: #B52612;
+    }
+    .sd-gain-sub {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; color: #3A342E;
+    }
+    .sd-drains { display: flex; flex-direction: column; gap: 12px; }
+    .sd-drain-row {
+      padding: 16px 22px; background: #FFF2F0; border-left: 8px solid #B52612;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .sd-d-lbl { font-family: "Inter", sans-serif; font-weight: 800; font-size: 32px; color: #141312; }
+    .sd-d-val { font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px; color: #B52612; white-space: nowrap; }
+    .sd-stamp {
+      align-self: center; margin-top: 6px; padding: 14px 32px;
+      border: 5px solid #B52612; background: #FAF7F0; color: #B52612;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 34px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(181,38,18,0.20);
+    }
+    """
+
+    drain_html = []
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#sd-cam", { scale: 1.0 });',
+        'gsap.set("#sd-slip", { opacity: 0, y: 20 });',
+        'gsap.set("#sd-strike", { scaleX: 0, transformOrigin: "left center" });',
+    ]
+    tl += [
+        f'tl.fromTo("#sd-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#sd-slip", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 0.08);',
+        f'tl.fromTo("#sd-strike", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.34, ease: "power2.out" }}, {strike_at:.2f});',
+    ]
+    sfx.append((0.12, "paper_land", 0.20, "payslip enter"))
+    sfx.append((strike_at, "brush", 0.22, "payslip strikethrough"))
+
+    for q, (lbl, val, cue) in enumerate(drains):
+        drain_html.append(
+            f'<div id="sd-dr-{q}" class="sd-drain-row">'
+            f'<div class="sd-d-lbl">{_esc(lbl)}</div>'
+            f'<div class="sd-d-val">{_esc(val)}</div>'
+            "</div>"
+        )
+        at = min(max(W(cue, strike_at + 0.16 + q * 0.45), strike_at + 0.08), max(d - 0.90, 0.35))
+        setup.append(f'gsap.set("#sd-dr-{q}", {{ opacity: 0, x: -24 }});')
+        tl.append(f'tl.fromTo("#sd-dr-{q}", {{ opacity: 0, x: -24 }}, {{ opacity: 1, x: 0, duration: 0.26, ease: "expo.out" }}, {at:.2f});')
+        sfx.append((at, "click", 0.18, f"payslip drain {q}"))
+
+    if stamp and stamp_at is not None:
+        setup.append('gsap.set("#sd-stamp", { opacity: 0, scale: 1.20, rotation: -4.5 });')
+        tl.append(f'tl.fromTo("#sd-stamp", {{ opacity: 0, scale: 1.20, rotation: -4.5 }}, {{ opacity: 1, scale: 1.0, rotation: -1.5, duration: 0.24, ease: "steps(4)" }}, {stamp_at:.2f});')
+        sfx.append((stamp_at, "stamp", 0.26, "payslip drain stamp"))
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sd-cam" class="sd-cam">
+        <img class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
+        <div class="sd-stage">
+          {f'<div class="sd-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div class="sd-title">{_esc(title)}</div>
+          <div id="sd-slip" class="sd-slip">
+            <div class="sd-slip-top">{_esc(slip_header)}</div>
+            <div class="sd-slip-body">
+              <div class="sd-gain-box">
+                <div class="sd-gain-val-wrap">
+                  <div class="sd-gain-val">{_esc(hero_amount)}</div>
+                  <div id="sd-strike" class="sd-strike" data-layout-ignore></div>
+                </div>
+                <div class="sd-gain-sub">{_esc(hero_sub)}</div>
+              </div>
+              <div class="sd-drains">{"".join(drain_html)}</div>
+              {f'<div id="sd-stamp" class="sd-stamp">{_esc(stamp)}</div>' if stamp else ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    """
+    return _base_cinema_css("#EDE6D8") + css, body, setup, tl, sfx
+
+
+def kind_stat_drop_card(s: dict, d: float, W: Callable, idx: int):
+    """High-contrast dark spotlight column-drop chart (e.g. 2019 -> 2024 middle-class shrinkage)."""
+    kicker = str(s.get("kicker", "DATA RESMI BPS") or "").strip()
+    title = str(s.get("title", "PENYUSUTAN KELAS MENENGAH") or "").strip()
+    left_col = s.get("left_col", ("2019", "57,33 Jt", 88))
+    right_col = s.get("right_col", ("2024", "47,85 Jt", 64))
+    delta_num = str(s.get("delta_num", "-9,48 JUTA") or "").strip()
+    delta_sub = str(s.get("delta_sub", "KELAS MENENGAH RI TURUN KELAS") or "").strip()
+    source = str(s.get("source", "BPS 2019–2024") or "").strip()
+    drop_at = min(max(W(s.get("drop_at"), d * 0.38), 0.35), max(d - 1.35, 0.45))
+    callout_at = min(max(W(s.get("callout_at"), drop_at + 0.45), drop_at + 0.25), max(d - 0.85, 0.70))
+    transition = s.get("transition", "veil")
+
+    l_yr, l_val, l_pct = str(left_col[0]), str(left_col[1]), int(left_col[2])
+    r_yr, r_val, r_pct = str(right_col[0]), str(right_col[1]), int(right_col[2])
+    l_h = max(int(round(290 * l_pct / 100.0)), 80)
+    r_h = max(int(round(290 * r_pct / 100.0)), 80)
+
+    css = f"""
+    .sdc-cam {{ position: absolute; inset: 0; width: 1080px; height: 1920px; }}
+    .sdc-veil {{
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 58% at 50% 42%, rgba(12,10,8,0.52) 0%, rgba(10,9,8,0.88) 100%);
+    }}
+    .sdc-stage {{
+      position: absolute; top: 292px; left: 88px; width: 880px;
+      display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center;
+    }}
+    .sdc-kicker {{
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 22px; background: #B52612; color: #FFFFFF;
+    }}
+    .sdc-title {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 48px;
+      line-height: 1.08; letter-spacing: -0.025em; color: #FFFFFF;
+    }}
+    .sdc-chart {{
+      width: 100%; height: 420px; padding: 24px 48px 20px 48px;
+      background: rgba(20,18,16,0.86); border: 3px solid rgba(244,239,228,0.28);
+      display: flex; justify-content: space-around; align-items: flex-end; gap: 24px;
+    }}
+    .sdc-col-wrap {{
+      display: flex; flex-direction: column; align-items: center; gap: 10px; width: 240px;
+    }}
+    .sdc-col-val {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 48px; color: #FFFFFF;
+    }}
+    .sdc-col-val.coral {{ color: #FF8E5E; }}
+    .sdc-bar-l {{
+      width: 170px; height: {l_h}px; background: #F4EFE4;
+    }}
+    .sdc-bar-r {{
+      width: 170px; height: {r_h}px; background: #FF7A45;
+    }}
+    .sdc-col-yr {{
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px; color: #F2ECE0;
+    }}
+    .sdc-arrow-box {{
+      align-self: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding-bottom: 64px;
+    }}
+    .sdc-callout {{
+      width: 100%; padding: 22px 28px;
+      background: rgba(181,38,18,0.22); border: 4px solid #FF7A45;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }}
+    .sdc-dnum {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 80px;
+      line-height: 0.98; letter-spacing: -0.03em; color: #FF8E5E;
+    }}
+    .sdc-dsub {{
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 34px;
+      line-height: 1.15; color: #FFFFFF;
+    }}
+    .sdc-src {{
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; color: #F2ECE0;
+    }}
+    """
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sdc-cam" class="sdc-cam">
+        <img class="full-img" src="assets/textures/dark-spotlight.jpg" alt="" data-layout-ignore />
+        <div class="sdc-veil" data-layout-ignore></div>
+        <div class="sdc-stage">
+          {f'<div class="sdc-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div class="sdc-title">{_esc(title)}</div>
+          <div class="sdc-chart">
+            <div class="sdc-col-wrap">
+              <div id="sdc-vl" class="sdc-col-val">{_esc(l_val)}</div>
+              <div id="sdc-bl" class="sdc-bar-l" data-layout-ignore></div>
+              <div class="sdc-col-yr">{_esc(l_yr)}</div>
+            </div>
+            <div id="sdc-arr" class="sdc-arrow-box" data-layout-ignore>
+              <svg width="88" height="120" viewBox="0 0 88 120" data-layout-ignore>
+                <line x1="22" y1="16" x2="66" y2="90" stroke="#FF7A45" stroke-width="10" stroke-linecap="round" />
+                <polyline points="40,94 68,94 68,66" fill="none" stroke="#FF7A45" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="sdc-col-wrap">
+              <div id="sdc-vr" class="sdc-col-val coral">{_esc(r_val)}</div>
+              <div id="sdc-br" class="sdc-bar-r" data-layout-ignore></div>
+              <div class="sdc-col-yr">{_esc(r_yr)}</div>
+            </div>
+          </div>
+          <div id="sdc-callout" class="sdc-callout">
+            <div class="sdc-dnum">{_esc(delta_num)}</div>
+            <div class="sdc-dsub">{_esc(delta_sub)}</div>
+          </div>
+          {f'<div class="sdc-src">{_esc(source)}</div>' if source else ''}
+        </div>
+      </div>
+    </div>
+    """
+
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#sdc-cam", { scale: 1.0 });',
+        'gsap.set("#sdc-bl", { scaleY: 0, transformOrigin: "bottom center" });',
+        'gsap.set("#sdc-vl", { opacity: 0, y: 10 });',
+        'gsap.set("#sdc-arr", { opacity: 0, y: -12 });',
+        'gsap.set("#sdc-br", { scaleY: 0, transformOrigin: "bottom center" });',
+        'gsap.set("#sdc-vr", { opacity: 0, y: 10 });',
+        'gsap.set("#sdc-callout", { opacity: 0, scale: 0.94, y: 16 });',
+    ]
+    tl += [
+        f'tl.fromTo("#sdc-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#sdc-bl", { scaleY: 0 }, { scaleY: 1, duration: 0.42, ease: "expo.out" }, 0.14);',
+        'tl.fromTo("#sdc-vl", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, 0.22);',
+        f'tl.fromTo("#sdc-arr", {{ opacity: 0, y: -12 }}, {{ opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }}, {max(drop_at - 0.12, 0.25):.2f});',
+        f'tl.fromTo("#sdc-br", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.42, ease: "expo.out" }}, {drop_at:.2f});',
+        f'tl.fromTo("#sdc-vr", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {drop_at + 0.08:.2f});',
+        f'tl.fromTo("#sdc-callout", {{ opacity: 0, scale: 0.94, y: 16 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.28, ease: "power2.out" }}, {callout_at:.2f});',
+    ]
+    sfx.append((drop_at, "whoosh", 0.20, "stat drop second column"))
+    sfx.append((callout_at, "thud", 0.26, "stat drop callout"))
+
+    return _base_cinema_css("#0F0D0B") + css, body, setup, tl, sfx
+
+
+def kind_cheatsheet_finale(s: dict, d: float, W: Callable, idx: int):
+    """Bright cotton-paper Save-able 3-row Cheat-Sheet summary + dark serial Episode-02 teaser + FACT. mark."""
+    kicker = str(s.get("kicker", "SIMPAN RINGKASANNYA") or "").strip()
+    title = str(s.get("title", "RINGKASAN HITUNGAN") or "").strip()
+    rows = s.get("rows", [])
+    teaser_tag = str(s.get("teaser_tag", "EPISODE 02") or "").strip()
+    teaser_text = str(s.get("teaser_text", "") or "").strip()
+    teaser_at = min(max(W(s.get("teaser_at"), min(d * 0.36, 1.10)), 0.35), max(d - 0.80, 0.40)) if teaser_text else None
+    transition = s.get("transition", "paper_wipe")
+
+    css = """
+    .cf-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .cf-stage {
+      position: absolute; top: 292px; left: 88px; width: 880px;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .cf-kicker {
+      align-self: flex-start; font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 8px 22px; background: #15513F; color: #FFFFFF;
+    }
+    .cf-title {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 48px;
+      line-height: 1.06; letter-spacing: -0.025em; color: #141312;
+    }
+    .cf-card {
+      background: #FAF7F0; border: 4px solid #141312; padding: 24px 28px;
+      box-shadow: 0 22px 48px rgba(20,16,12,0.18);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .cf-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 16px 20px; background: #FFFFFF; border: 2px solid rgba(20,19,18,0.18);
+    }
+    .cf-lbl { font-family: "Inter", sans-serif; font-weight: 800; font-size: 32px; color: #141312; }
+    .cf-pill-g {
+      padding: 8px 18px; background: #15513F; color: #FFFFFF;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; white-space: nowrap;
+    }
+    .cf-pill-r {
+      padding: 8px 18px; background: #B52612; color: #FFFFFF;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; white-space: nowrap;
+    }
+    .cf-pill-k {
+      padding: 8px 18px; background: #141312; color: #FFFFFF;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; white-space: nowrap;
+    }
+    .cf-teaser {
+      padding: 22px 28px; background: #141312; color: #FFFFFF;
+      border-left: 10px solid #B52612;
+      display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 18px 36px rgba(20,16,12,0.26);
+    }
+    .cf-ttag {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.06em; color: #FF8E5E; text-transform: uppercase;
+    }
+    .cf-ttxt {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px;
+      line-height: 1.12; color: #FFFFFF;
+    }
+    .cf-mark {
+      align-self: center; margin-top: 6px;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 34px;
+      letter-spacing: 0.14em; color: #141312;
+    }
+    .cf-dot { color: #B52612; }
+    """
+
+    row_divs = []
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#cf-cam", { scale: 1.0 });',
+        'gsap.set("#cf-card", { opacity: 0, y: 16 });',
+        'gsap.set("#cf-mark", { opacity: 0 });',
+    ]
+    tl += [
+        f'tl.fromTo("#cf-cam", {{ scale: 1.0 }}, {{ scale: 1.04, duration: {max(d - 0.10, 0.4):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#cf-card", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.26, ease: "expo.out" }, 0.08);',
+    ]
+
+    for q, (lbl, val, tone) in enumerate(rows):
+        pcls = "cf-pill-g" if tone == "green" else ("cf-pill-r" if tone == "red" else "cf-pill-k")
+        row_divs.append(
+            f'<div id="cf-r-{q}" class="cf-row">'
+            f'<div class="cf-lbl">{_esc(lbl)}</div>'
+            f'<div class="{pcls}">{_esc(val)}</div>'
+            "</div>"
+        )
+        rt = round(0.16 + q * 0.14, 2)
+        setup.append(f'gsap.set("#cf-r-{q}", {{ opacity: 0, x: -18 }});')
+        tl.append(f'tl.fromTo("#cf-r-{q}", {{ opacity: 0, x: -18 }}, {{ opacity: 1, x: 0, duration: 0.22, ease: "power2.out" }}, {rt:.2f});')
+
+    if teaser_text and teaser_at is not None:
+        setup.append('gsap.set("#cf-teaser", { opacity: 0, y: 18 });')
+        tl.append(f'tl.fromTo("#cf-teaser", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }}, {teaser_at:.2f});')
+        tl.append(f'tl.fromTo("#cf-mark", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.20, ease: "power1.out" }}, {min(teaser_at + 0.16, max(d - 0.30, 0.20)):.2f});')
+        sfx.append((teaser_at, "thud", 0.24, "cheatsheet episode 2 teaser"))
+    else:
+        tl.append('tl.fromTo("#cf-mark", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power1.out" }, 0.55);')
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="cf-cam" class="cf-cam">
+        <img class="full-img" src="assets/textures/paper-cream.jpg" alt="" data-layout-ignore />
+        <div class="cf-stage">
+          {f'<div class="cf-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div class="cf-title">{_esc(title)}</div>
+          <div id="cf-card" class="cf-card">{"".join(row_divs)}</div>
+          {f'<div id="cf-teaser" class="cf-teaser"><div class="cf-ttag">{_esc(teaser_tag)}</div><div class="cf-ttxt">{_esc(teaser_text)}</div></div>' if teaser_text else ''}
+          <div id="cf-mark" class="cf-mark">FACT<span class="cf-dot">.</span></div>
+        </div>
+      </div>
+    </div>
+    """
+    return _base_cinema_css("#EDE6D8") + css, body, setup, tl, sfx
+
+
+def _parse_id_number(txt: str):
+    """Parse Indonesian formatted number string into (prefix, value, decimals, use_dots, suffix) or None."""
+    m = re.match(r'^([+-]?\s*(?:Rp\s*)?)([0-9]+(?:\.[0-9]{3})*(?:,[0-9]+)?)(.*)$', str(txt).strip())
+    if not m:
+        return None
+    prefix, num_raw, suffix = m.group(1), m.group(2), m.group(3)
+    use_dots = "." in num_raw
+    clean_num = num_raw.replace(".", "")
+    decimals = len(clean_num.split(",", 1)[1]) if "," in clean_num else 0
+    try:
+        val = float(clean_num.replace(",", "."))
+    except ValueError:
+        return None
+    return prefix, val, decimals, use_dots, suffix
+
+
+def _format_id_number(val: float, prefix: str, decimals: int, use_dots: bool, suffix: str) -> str:
+    if decimals > 0:
+        fixed = f"{val:.{decimals}f}"
+        int_part, dec_part = fixed.split(".", 1)
+    else:
+        int_part = str(int(round(val)))
+        dec_part = ""
+    if use_dots:
+        digits = int_part.lstrip("-")
+        sign = "-" if int_part.startswith("-") else ""
+        parts = []
+        while len(digits) > 3:
+            parts.append(digits[-3:])
+            digits = digits[:-3]
+        parts.append(digits)
+        int_part = sign + ".".join(reversed(parts))
+    num_str = f"{int_part},{dec_part}" if decimals > 0 else int_part
+    return f"{prefix}{num_str}{suffix}"
+
+
+def _countup_tween_js(
+    el_id: str,
+    start_val: float,
+    end_val: float,
+    prefix: str,
+    suffix: str,
+    decimals: int,
+    use_dots: bool,
+    at_s: float,
+    dur_s: float = 0.42,
+    ease: str = "power2.out",
+) -> Tuple[str, str]:
+    """Return (setup_line, tl_line) for deterministic GSAP number count-up (no Date.now/Math.random)."""
+    var_el = f"_el_{el_id.replace('-', '_')}"
+    var_obj = f"_cu_{el_id.replace('-', '_')}"
+    init_str = _format_id_number(start_val, prefix, decimals, use_dots, suffix)
+    p_js = json.dumps(prefix)
+    s_js = json.dumps(suffix)
+    if decimals > 0:
+        fmt_expr = f"({var_obj}.v).toFixed({decimals}).split('.')"
+    else:
+        fmt_expr = f"[String(Math.round({var_obj}.v))]"
+    if use_dots:
+        dot_expr = r"parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');"
+    else:
+        dot_expr = ""
+    join_expr = "parts.join(',')" if decimals > 0 else "parts[0]"
+    setup_line = (
+        f'const {var_el} = document.getElementById("{el_id}"); '
+        f'const {var_obj} = {{ v: {start_val} }}; '
+        f'if ({var_el}) {var_el}.textContent = {json.dumps(init_str)};'
+    )
+    tl_line = (
+        f'tl.to({var_obj}, {{ v: {end_val}, duration: {dur_s:.2f}, ease: "{ease}", '
+        f'onUpdate: () => {{ if (!{var_el}) return; const parts = {fmt_expr}; {dot_expr} '
+        f'{var_el}.textContent = {p_js} + {join_expr} + {s_js}; }} }}, {at_s:.2f});'
+    )
+    return setup_line, tl_line
+
+
+def _swiss_grid_svg(idx: int, dark: bool = False) -> str:
+    """Subtle architectural 72px Swiss grid + intersection dots with soft radial fade (data-layout-ignore)."""
+    gid = f"swg_{idx}"
+    mid = f"swm_{idx}"
+    line_c = "rgba(255,255,255,0.065)" if dark else "rgba(20,20,20,0.055)"
+    dot_c = "rgba(255,255,255,0.14)" if dark else "rgba(20,20,20,0.12)"
+    lines = []
+    for x in range(108, 1080, 72):
+        lines.append(f'<line x1="{x}" y1="0" x2="{x}" y2="1920" stroke="{line_c}" stroke-width="1.5" />')
+    for y in range(144, 1920, 72):
+        lines.append(f'<line x1="0" y1="{y}" x2="1080" y2="{y}" stroke="{line_c}" stroke-width="1.5" />')
+    dots = []
+    for x in range(180, 972, 144):
+        for y in range(288, 1656, 144):
+            dots.append(f'<circle cx="{x}" cy="{y}" r="2.6" fill="{dot_c}" />')
+    return (
+        f'<svg class="sw-grid" viewBox="0 0 1080 1920" data-layout-ignore>'
+        f'<defs><radialGradient id="{gid}" cx="50%" cy="46%" r="54%">'
+        f'<stop offset="0%" stop-color="#fff" stop-opacity="1"/>'
+        f'<stop offset="72%" stop-color="#fff" stop-opacity="0.55"/>'
+        f'<stop offset="100%" stop-color="#fff" stop-opacity="0"/>'
+        f'</radialGradient><mask id="{mid}"><rect width="1080" height="1920" fill="url(#{gid})"/></mask></defs>'
+        f'<g mask="url(#{mid})">{"".join(lines)}{"".join(dots)}</g>'
+        f'</svg>'
+    )
+
+
+def kind_swiss_hook(s: dict, d: float, W: Callable, idx: int):
+    """Borderless Swiss luminous opening hook: word-by-word kinetic type + full-bleed soft-edge 35mm photo + <2s beat."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    anchor = str(s.get("anchor", "") or "").strip()
+    hero = str(s.get("hero", "") or "").strip()
+    photo = s["photo"]
+    pos = s.get("object_position", "50% 48%")
+    beat_text = str(s.get("beat_text", "") or "").strip()
+    raw_bt = W(s.get("beat_at"), min(1.35, max(d * 0.52, 0.90)))
+    beat_t = round(min(max(raw_bt, 0.70), min(2.05, max(d - 0.55, 0.75))), 3)
+
+    anchor_words = _split_words(anchor)
+    hero_words = _split_words(hero)
+
+    a_times: List[float] = []
+    for i in range(len(anchor_words)):
+        a_times.append(round(0.02 + i * 0.05, 3))
+    h_start = round((a_times[-1] + 0.07) if a_times else 0.06, 3)
+    h_times: List[float] = []
+    for i in range(len(hero_words)):
+        h_times.append(round(min(h_start + i * 0.06, 0.34), 3))
+    ul_t = round(min((h_times[-1] + 0.08) if h_times else 0.38, 0.44), 3)
+
+    css = f"""
+    .sw-cam {{ position: absolute; inset: 0; width: 1080px; height: 1920px; }}
+    .sw-bg-light {{
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 86% 62% at 50% 40%, #FFFDF8 0%, #FAF7F2 56%, #EFE9DF 100%);
+    }}
+    .sw-grid {{ position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }}
+    .sh-head {{
+      position: absolute; top: 306px; left: 96px; width: 840px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+    }}
+    .sh-kicker {{
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #524D47;
+    }}
+    .sh-anchor {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 90px;
+      line-height: 0.98; letter-spacing: -0.035em; color: #141414;
+    }}
+    .sh-hero {{
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 94px;
+      line-height: 0.98; letter-spacing: -0.035em; color: #CC1A21;
+    }}
+    .sh-tok {{ display: inline-block; }}
+    .sh-ul {{ display: block; width: 460px; height: 18px; margin-top: 2px; overflow: visible; }}
+    .sh-photo-wrap {{
+      position: absolute; top: 726px; left: 96px; width: 888px; height: 550px;
+      overflow: hidden; box-shadow: 0 28px 64px rgba(20,16,12,0.22);
+    }}
+    .sh-photo {{
+      width: 100%; height: 100%; object-fit: cover; object-position: {pos}; display: block;
+      transform-origin: 50% 50%;
+    }}
+    .sh-beat {{
+      position: absolute; top: 1246px; left: 120px;
+      padding: 14px 28px; background: #141414; color: #FFFFFF;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      letter-spacing: 0.03em; box-shadow: 0 14px 32px rgba(0,0,0,0.28);
+    }}
+    """
+
+    anchor_html = " ".join(f'<span id="sh-aw-{i}" class="sh-tok">{_esc(w)}</span>' for i, w in enumerate(anchor_words))
+    hero_html = " ".join(f'<span id="sh-hw-{i}" class="sh-tok">{_esc(w)}</span>' for i, w in enumerate(hero_words))
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap" data-hook-progressive="true" data-cover-style="swiss_hook" data-s01-beat-at="{beat_t:.3f}">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-light" data-layout-ignore></div>
+        {_swiss_grid_svg(idx, dark=False)}
+        <div class="sh-head">
+          {f'<div id="sh-kicker" class="sh-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div id="sh-anchor" class="sh-anchor">{anchor_html}</div>
+          <div id="sh-hero" class="sh-hero">{hero_html}</div>
+          <svg class="sh-ul" viewBox="0 0 460 18" data-layout-ignore>
+            <path id="sh-ul-path" d="M 4 11 Q 180 4, 456 9" fill="none" stroke="#CC1A21" stroke-width="7" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div id="sh-photo-wrap" class="sh-photo-wrap">
+          <img id="sh-photo" class="sh-photo" src="{_esc(photo)}" alt="" data-layout-ignore />
+        </div>
+        {f'<div id="sh-beat" class="sh-beat">{_esc(beat_text)}</div>' if beat_text else ''}
+      </div>
+    </div>
+    """
+
+    setup = [
+        'gsap.set("#sw-cam", { scale: 1.0 });',
+        'gsap.set("#sh-photo", { scale: 1.0, y: 0 });',
+        'gsap.set("#sh-ul-path", { strokeDasharray: 460, strokeDashoffset: 460 });',
+    ]
+    tl = [
+        f'tl.fromTo("#sh-photo", {{ scale: 1.0, y: 0 }}, {{ scale: 1.12, y: -12, duration: {max(d - 0.04, 0.5):.2f}, ease: "none" }}, 0.0);',
+        f'tl.fromTo("#sh-ul-path", {{ strokeDashoffset: 460 }}, {{ strokeDashoffset: 0, duration: 0.30, ease: "power2.out" }}, {ul_t:.3f});',
+    ]
+    sfx = [(ul_t, "brush", 0.18, "swiss hook underline")]
+
+    for i, wt in enumerate(a_times):
+        setup.append(f'gsap.set("#sh-aw-{i}", {{ opacity: 0.08, y: 14 }});')
+        tl.append(f'tl.fromTo("#sh-aw-{i}", {{ opacity: 0.08, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, {wt:.3f});')
+    for i, wt in enumerate(h_times):
+        setup.append(f'gsap.set("#sh-hw-{i}", {{ opacity: 0, y: 18 }});')
+        tl.append(f'tl.fromTo("#sh-hw-{i}", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }}, {wt:.3f});')
+    if h_times:
+        sfx.append((h_times[0], "thud", 0.20, "swiss hook hero hit"))
+
+    if beat_text:
+        setup.append('gsap.set("#sh-beat", { opacity: 0, y: 16 });')
+        tl.append(f'tl.fromTo("#sh-beat", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.22, ease: "expo.out" }}, {beat_t:.3f});')
+        sfx.append((beat_t, "click", 0.18, "swiss hook beat"))
+
+    return _base_cinema_css("#FAF7F2") + css, body, setup, tl, sfx
+
+
+def kind_swiss_polarity_numbers(s: dict, d: float, W: Callable, idx: int):
+    """Deep obsidian borderless kinetic number showdown -> dims background as center punchline slams in."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    top_num = str(s.get("top_num", "+6,17%") or "").strip()
+    top_sub = str(s.get("top_sub", "") or "").strip()
+    bot_num = str(s.get("bot_num", "3,01%") or "").strip()
+    bot_sub = str(s.get("bot_sub", "") or "").strip()
+    punch_top = str(s.get("punch_top", "") or "").strip()
+    punch_main = str(s.get("punch_main", "") or "").strip()
+    bot_at = min(max(W(s.get("bot_at"), d * 0.42), 0.35), max(d - 2.20, 0.45))
+    punch_at = min(max(W(s.get("punch_at"), d * 0.72), bot_at + 0.50), max(d - 1.55, 0.80))
+    transition = s.get("transition", "cut")
+
+    css = """
+    .sw-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sw-bg-dark {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 68% 42% at 50% 42%, rgba(255,69,58,0.10) 0%, rgba(6,6,7,0) 70%),
+        #060607;
+    }
+    .sw-grid { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    .spn-stack {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 36px;
+    }
+    .spn-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #B5B0A6;
+    }
+    .spn-block { display: flex; flex-direction: column; gap: 6px; }
+    .spn-num-g {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 168px;
+      line-height: 0.94; letter-spacing: -0.04em; color: #2EE59D;
+    }
+    .spn-num-w {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 154px;
+      line-height: 0.94; letter-spacing: -0.04em; color: #FFFFFF;
+    }
+    .spn-sub {
+      font-family: "Inter", sans-serif; font-weight: 700; font-size: 34px;
+      line-height: 1.18; color: #E2DDD3;
+    }
+    .spn-rule { width: 840px; height: 2px; background: rgba(255,255,255,0.22); }
+    .spn-punch {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .spn-ptop {
+      font-family: "Inter", sans-serif; font-weight: 700; font-size: 58px;
+      line-height: 1.08; color: #FFFFFF; text-shadow: 0 8px 30px rgba(0,0,0,0.95);
+    }
+    .spn-pmain {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 98px;
+      line-height: 0.98; letter-spacing: -0.03em; color: #FF453A;
+      text-shadow: 0 10px 36px rgba(255,69,58,0.35), 0 4px 20px rgba(0,0,0,0.95);
+    }
+    """
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-dark" data-layout-ignore></div>
+        {_swiss_grid_svg(idx, dark=True)}
+        <div id="spn-stack" class="spn-stack">
+          {f'<div class="spn-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div id="spn-top" class="spn-block">
+            <div id="spn-top-num" class="spn-num-g">{_esc(top_num)}</div>
+            {f'<div class="spn-sub">{_esc(top_sub)}</div>' if top_sub else ''}
+          </div>
+          <div id="spn-rule" class="spn-rule" data-layout-ignore></div>
+          <div id="spn-bot" class="spn-block">
+            <div id="spn-bot-num" class="spn-num-w">{_esc(bot_num)}</div>
+            {f'<div class="spn-sub">{_esc(bot_sub)}</div>' if bot_sub else ''}
+          </div>
+        </div>
+        <div id="spn-punch" class="spn-punch">
+          {f'<div class="spn-ptop">{_esc(punch_top)}</div>' if punch_top else ''}
+          {f'<div class="spn-pmain">{_esc(punch_main)}</div>' if punch_main else ''}
+        </div>
+      </div>
+    </div>
+    """
+
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#sw-cam", { scale: 1.0 });',
+        'gsap.set("#spn-top", { opacity: 0, y: 24 });',
+        'gsap.set("#spn-rule", { scaleX: 0, transformOrigin: "left center" });',
+        'gsap.set("#spn-bot", { opacity: 0, y: 24 });',
+        'gsap.set("#spn-punch", { opacity: 0, scale: 0.92, y: 22 });',
+    ]
+    tl += [
+        f'tl.fromTo("#sw-cam", {{ scale: 1.0 }}, {{ scale: 1.05, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#spn-top", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.30, ease: "expo.out" }, 0.12);',
+        f'tl.fromTo("#spn-rule", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.32, ease: "power2.out" }}, {max(bot_at - 0.25, 0.30):.2f});',
+        f'tl.fromTo("#spn-bot", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.30, ease: "expo.out" }}, {bot_at:.2f});',
+        f'tl.to("#spn-stack", {{ opacity: 0.14, scale: 0.94, duration: 0.24, ease: "power2.out" }}, {punch_at:.2f});',
+        f'tl.fromTo("#spn-punch", {{ opacity: 0, scale: 0.92, y: 22 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.26, ease: "back.out(1.4)" }}, {punch_at + 0.04:.2f});',
+    ]
+    sfx.append((0.14, "thud", 0.20, "polarity top number"))
+    sfx.append((bot_at, "click", 0.20, "polarity bottom number"))
+    sfx.append((punch_at, "thud", 0.26, "polarity punchline slam"))
+    p_top = _parse_id_number(top_num)
+    if p_top:
+        s_cu, t_cu = _countup_tween_js("spn-top-num", 0.0, p_top[1], p_top[0], p_top[4], p_top[2], p_top[3], 0.14, 0.55)
+        setup.append(s_cu)
+        tl.append(t_cu)
+    p_bot = _parse_id_number(bot_num)
+    if p_bot:
+        s_cu2, t_cu2 = _countup_tween_js("spn-bot-num", 0.0, p_bot[1], p_bot[0], p_bot[4], p_bot[2], p_bot[3], bot_at, 0.50)
+        setup.append(s_cu2)
+        tl.append(t_cu2)
+    return _base_cinema_css("#060607") + css, body, setup, tl, sfx
+
+
+def kind_swiss_dot_field(s: dict, d: float, W: Callable, idx: int):
+    """Borderless luminous Swiss 10x10 dot field transforming from massive total count into highlighted share."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    big_num = str(s.get("big_num", "847") or "").strip()
+    big_sub = str(s.get("big_sub", "paket komoditas BPS") or "").strip()
+    hl_count = max(1, min(100, int(s.get("highlight_count", 38))))
+    callout_num = str(s.get("callout_num", f"{hl_count}%") or "").strip()
+    callout_sub = str(s.get("callout_sub", "belanja harian = makanan") or "").strip()
+    takeaway = str(s.get("takeaway", "") or "").strip()
+    hl_at = min(max(W(s.get("highlight_at"), d * 0.36), 0.40), max(d - 1.90, 0.45))
+    take_at = min(max(W(s.get("takeaway_at"), d * 0.62), hl_at + 0.35), max(d - 1.55, 0.75)) if takeaway else None
+    transition = s.get("transition", "cut")
+
+    css = """
+    .sw-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sw-bg-light {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 86% 62% at 50% 42%, #FFFDF8 0%, #FAF7F2 56%, #EFE9DF 100%);
+    }
+    .sw-grid { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    .sdf-stage {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 28px;
+    }
+    .sdf-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #524D47;
+    }
+    .sdf-hero-row { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; }
+    .sdf-bignum {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 146px;
+      line-height: 0.90; letter-spacing: -0.04em; color: #141414;
+    }
+    .sdf-bigsub {
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 38px;
+      line-height: 1.12; color: #524D47;
+    }
+    .sdf-dots {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 20px 22px;
+      width: 840px; padding: 14px 0;
+    }
+    .sdf-dot { width: 34px; height: 34px; border-radius: 50%; background: #262422; }
+    .sdf-callout { display: flex; align-items: baseline; gap: 20px; }
+    .sdf-cnum {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 118px;
+      line-height: 0.92; letter-spacing: -0.04em; color: #CC1A21;
+    }
+    .sdf-csub {
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 38px;
+      line-height: 1.12; color: #141414;
+    }
+    .sdf-take {
+      padding-left: 20px; border-left: 7px solid #CC1A21;
+      font-family: "EB Garamond", serif; font-style: italic; font-weight: 700;
+      font-size: 46px; line-height: 1.14; color: #141414;
+    }
+    """
+
+    dots_html = "".join(
+        f'<div class="sdf-dot {"sdf-hot" if i < hl_count else "sdf-dim"}" data-layout-ignore></div>'
+        for i in range(100)
+    )
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-light" data-layout-ignore></div>
+        {_swiss_grid_svg(idx, dark=False)}
+        <div class="sdf-stage">
+          {f'<div class="sdf-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div id="sdf-top" class="sdf-hero-row">
+            <div id="sdf-bignum" class="sdf-bignum">{_esc(big_num)}</div>
+            <div class="sdf-bigsub">{_esc(big_sub)}</div>
+          </div>
+          <div class="sdf-dots" data-layout-ignore>{dots_html}</div>
+          <div id="sdf-callout" class="sdf-callout">
+            <div id="sdf-cnum" class="sdf-cnum">{_esc(callout_num)}</div>
+            <div class="sdf-csub">{_esc(callout_sub)}</div>
+          </div>
+          {f'<div id="sdf-take" class="sdf-take">{_esc(takeaway)}</div>' if takeaway else ''}
+        </div>
+      </div>
+    </div>
+    """
+
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#sw-cam", { scale: 1.0 });',
+        'gsap.set("#sdf-top", { opacity: 0, y: 18 });',
+        'gsap.set("#sdf-callout", { opacity: 0, y: 16 });',
+    ]
+    tl += [
+        f'tl.fromTo("#sw-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#sdf-top", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 0.08);',
+        f'tl.to(".sdf-dim", {{ backgroundColor: "#DDD8CE", opacity: 0.45, scale: 0.82, duration: 0.30, ease: "power2.out" }}, {hl_at:.2f});',
+        f'tl.to(".sdf-hot", {{ backgroundColor: "#CC1A21", scale: 1.18, duration: 0.28, stagger: 0.005, ease: "power2.out" }}, {hl_at:.2f});',
+        f'tl.fromTo("#sdf-callout", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }}, {hl_at + 0.12:.2f});',
+    ]
+    sfx.append((hl_at, "whoosh", 0.22, "dot field filter"))
+
+    if takeaway and take_at is not None:
+        setup.append('gsap.set("#sdf-take", { opacity: 0, x: -18 });')
+        tl.append(f'tl.fromTo("#sdf-take", {{ opacity: 0, x: -18 }}, {{ opacity: 1, x: 0, duration: 0.26, ease: "power2.out" }}, {take_at:.2f});')
+        sfx.append((take_at, "click", 0.18, "dot field takeaway"))
+
+    p_big = _parse_id_number(big_num)
+    if p_big:
+        s_cu, t_cu = _countup_tween_js("sdf-bignum", 0.0, p_big[1], p_big[0], p_big[4], p_big[2], p_big[3], 0.08, 0.55)
+        setup.append(s_cu)
+        tl.append(t_cu)
+    p_call = _parse_id_number(callout_num)
+    if p_call:
+        s_cu2, t_cu2 = _countup_tween_js("sdf-cnum", 0.0, p_call[1], p_call[0], p_call[4], p_call[2], p_call[3], hl_at + 0.12, 0.48)
+        setup.append(s_cu2)
+        tl.append(t_cu2)
+
+    return _base_cinema_css("#FAF7F2") + css, body, setup, tl, sfx
+
+
+def kind_swiss_bars(s: dict, d: float, W: Callable, idx: int):
+    """Borderless architectural comparison bars directly on luminous Swiss grid (zero box/track borders)."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    title = str(s.get("title", "") or "").strip()
+    rows = s["rows"]
+    callout = str(s.get("callout", "") or "").strip()
+    callout_at = min(max(W(s.get("callout_at"), d * 0.56), 0.50), max(d - 1.55, 0.70)) if callout else None
+    transition = s.get("transition", "cut")
+
+    css = """
+    .sw-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sw-bg-light {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 86% 62% at 50% 42%, #FFFDF8 0%, #FAF7F2 56%, #EFE9DF 100%);
+    }
+    .sw-grid { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    .sb-stage {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 36px;
+    }
+    .sb-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #524D47;
+    }
+    .sb-title {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 56px;
+      line-height: 1.04; letter-spacing: -0.03em; color: #141414;
+    }
+    .sb-row { display: flex; flex-direction: column; gap: 10px; }
+    .sb-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .sb-lbl { font-family: "Inter", sans-serif; font-weight: 800; font-size: 36px; color: #3D3934; }
+    .sb-lbl.red { color: #CC1A21; }
+    .sb-val {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 108px;
+      line-height: 0.92; letter-spacing: -0.04em; color: #141414;
+    }
+    .sb-val.red { font-size: 128px; color: #CC1A21; }
+    .sb-bar-ink { height: 40px; background: #141414; }
+    .sb-bar-red { height: 54px; background: #CC1A21; }
+    .sb-rule { width: 840px; height: 2px; background: rgba(20,20,20,0.20); }
+    .sb-call {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 40px;
+      letter-spacing: 0.03em; color: #CC1A21;
+    }
+    """
+
+    row_html = []
+    setup, tl, sfx = _transition_js(transition)
+    setup.append('gsap.set("#sw-cam", { scale: 1.0 });')
+    tl.append(f'tl.fromTo("#sw-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);')
+
+    last_t = 0.14
+    for q, (lbl, val, pct, cue, tone) in enumerate(rows):
+        bar_w = max(int(round(840 * float(pct) / 100.0)), 60)
+        is_red = (tone == "red")
+        row_html.append(
+            f'<div class="sb-row">'
+            f'<div class="sb-row-top"><div class="sb-lbl {"red" if is_red else ""}">{_esc(lbl)}</div></div>'
+            f'<div id="sb-v-{q}" class="sb-val {"red" if is_red else ""}">{_esc(val)}</div>'
+            f'<div id="sb-b-{q}" class="{"sb-bar-red" if is_red else "sb-bar-ink"}" style="width:{bar_w}px" data-layout-ignore></div>'
+            f'</div>'
+        )
+        at = max(W(cue, last_t + 0.65), last_t + 0.18)
+        at = min(at, max(d - 1.35, 0.22))
+        last_t = at
+        setup.append(f'gsap.set("#sb-b-{q}", {{ scaleX: 0, transformOrigin: "left center" }});')
+        setup.append(f'gsap.set("#sb-v-{q}", {{ opacity: 0, y: 12 }});')
+        tl.append(f'tl.fromTo("#sb-b-{q}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.50, ease: "expo.out" }}, {at:.2f});')
+        tl.append(f'tl.fromTo("#sb-v-{q}", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }}, {at:.2f});')
+        p_rv = _parse_id_number(val)
+        if p_rv:
+            s_cu, t_cu = _countup_tween_js(f"sb-v-{q}", 0.0, p_rv[1], p_rv[0], p_rv[4], p_rv[2], p_rv[3], at, 0.50)
+            setup.append(s_cu)
+            tl.append(t_cu)
+        sfx.append((at, "whoosh" if is_red else "click", 0.20, f"swiss bar {q}"))
+
+    if callout and callout_at is not None:
+        ct = min(max(callout_at, last_t + 0.25), max(d - 1.25, 0.50))
+        setup.append('gsap.set("#sb-rule", { scaleX: 0, transformOrigin: "left center" });')
+        setup.append('gsap.set("#sb-call", { opacity: 0, y: 12 });')
+        tl.append(f'tl.fromTo("#sb-rule", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.26, ease: "power2.out" }}, {ct:.2f});')
+        tl.append(f'tl.fromTo("#sb-call", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {ct + 0.04:.2f});')
+        sfx.append((ct, "stamp", 0.22, "swiss bar callout"))
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-light" data-layout-ignore></div>
+        {_swiss_grid_svg(idx, dark=False)}
+        <div class="sb-stage">
+          {f'<div class="sb-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          {f'<div class="sb-title">{_esc(title)}</div>' if title else ''}
+          {"".join(row_html)}
+          {f'<div id="sb-rule" class="sb-rule" data-layout-ignore></div><div id="sb-call" class="sb-call">{_esc(callout)}</div>' if callout else ''}
+        </div>
+      </div>
+    </div>
+    """
+    return _base_cinema_css("#FAF7F2") + css, body, setup, tl, sfx
+
+
+def kind_swiss_line_dark(s: dict, d: float, W: Callable, idx: int):
+    """Deep obsidian borderless full-width glowing line chart (Bloomberg/Vox style, zero card box)."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    title = str(s.get("title", "") or "").strip()
+    points = s.get("points", [("JAN '26", 16725), ("APR", 17120), ("JUL", 17590), ("OKT", 18050), ("DES '26", 18431)])
+    start_label = str(s.get("start_label", "") or "").strip()
+    end_label = str(s.get("end_label", "") or "").strip()
+    delta_badge = str(s.get("delta_badge", "") or "").strip()
+    note = str(s.get("note", "") or "").strip()
+    draw_at = min(max(W(s.get("draw_at"), 0.40), 0.18), max(d - 2.10, 0.25))
+    end_at = min(max(W(s.get("end_at"), draw_at + 1.35), draw_at + 0.55), max(d - 1.65, 0.70))
+    note_at = min(max(W(s.get("note_at"), d * 0.68), end_at + 0.15), max(d - 1.55, 0.85)) if note else None
+    transition = s.get("transition", "cut")
+
+    vals = [float(p[1]) for p in points]
+    vmin, vmax = min(vals), max(vals)
+    vspan = max(vmax - vmin, 1e-6)
+    pad_low, pad_high = vmin - vspan * 0.16, vmax + vspan * 0.14
+    span_total = max(pad_high - pad_low, 1e-6)
+
+    svg_w, svg_h = 840, 360
+    left_x, right_x = 32, 808
+    top_y, bot_y = 32, 324
+    coords = []
+    n_pts = max(len(points) - 1, 1)
+    for q, (_, val) in enumerate(points):
+        px = round(left_x + (right_x - left_x) * (q / n_pts), 1)
+        py = round(bot_y - ((float(val) - pad_low) / span_total) * (bot_y - top_y), 1)
+        coords.append((px, py))
+
+    line_pts_str = " ".join(f"{x},{y}" for x, y in coords)
+    area_pts_str = f"{coords[0][0]},{bot_y} " + line_pts_str + f" {coords[-1][0]},{bot_y}"
+    path_len = 0.0
+    for q in range(1, len(coords)):
+        dx, dy = coords[q][0] - coords[q - 1][0], coords[q][1] - coords[q - 1][1]
+        path_len += (dx * dx + dy * dy) ** 0.5
+    path_len = max(int(round(path_len + 40)), 200)
+    x_labels_html = "".join(f'<span>{_esc(p[0])}</span>' for p in points)
+
+    sx, sy = coords[0]
+    ex, ey = coords[-1]
+    grad_id = f"slg_{idx}"
+
+    css = """
+    .sw-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sw-bg-dark {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 72% 44% at 62% 48%, rgba(255,69,58,0.14) 0%, rgba(6,6,7,0) 70%),
+        #060607;
+    }
+    .sw-grid { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    .sld-stage {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 26px;
+    }
+    .sld-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #B5B0A6;
+    }
+    .sld-title {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 54px;
+      line-height: 1.04; letter-spacing: -0.03em; color: #FFFFFF;
+    }
+    .sld-kpi { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+    .sld-start { font-family: "Inter", sans-serif; font-weight: 700; font-size: 46px; color: #B5B0A6; }
+    .sld-end { font-family: "Inter", sans-serif; font-weight: 900; font-size: 84px; line-height: 0.94; letter-spacing: -0.03em; color: #FFFFFF; }
+    .sld-delta { font-family: "Space Mono", monospace; font-weight: 700; font-size: 40px; color: #FF453A; }
+    .sld-svg { width: 840px; height: 400px; display: block; overflow: visible; }
+    .sld-xaxis {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px; color: #B5B0A6;
+    }
+    .sld-note {
+      padding-left: 20px; border-left: 7px solid #FF453A;
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 38px;
+      line-height: 1.15; color: #FFFFFF;
+    }
+    """
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-dark" data-layout-ignore></div>
+        {_swiss_grid_svg(idx, dark=True)}
+        <div class="sld-stage">
+          {f'<div class="sld-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          {f'<div class="sld-title">{_esc(title)}</div>' if title else ''}
+          <div class="sld-kpi">
+            <div class="sld-start">{_esc(start_label)}</div>
+            <div id="sld-end" class="sld-end">{_esc(end_label)}</div>
+            {f'<div id="sld-delta" class="sld-delta">{_esc(delta_badge)}</div>' if delta_badge else ''}
+          </div>
+          <svg class="sld-svg" viewBox="0 0 {svg_w} {svg_h}" data-layout-ignore>
+            <defs>
+              <linearGradient id="{grad_id}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF453A" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#FF453A" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="84" x2="840" y2="84" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="8 8" />
+            <line x1="0" y1="204" x2="840" y2="204" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="8 8" />
+            <line x1="0" y1="{bot_y}" x2="840" y2="{bot_y}" stroke="rgba(255,255,255,0.32)" stroke-width="3" />
+            <polygon id="sld-area" points="{area_pts_str}" fill="url(#{grad_id})" />
+            <polyline id="sld-glow" points="{line_pts_str}" fill="none" stroke="rgba(255,69,58,0.35)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline id="sld-line" points="{line_pts_str}" fill="none" stroke="#FF453A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="{sx}" cy="{sy}" r="11" fill="#FFFFFF" />
+            <circle id="sld-dot-e" cx="{ex}" cy="{ey}" r="15" fill="#FF453A" stroke="#FFFFFF" stroke-width="5" />
+          </svg>
+          <div class="sld-xaxis">{x_labels_html}</div>
+          {f'<div id="sld-note" class="sld-note">{_esc(note)}</div>' if note else ''}
+        </div>
+      </div>
+    </div>
+    """
+
+    draw_dur = max(round(end_at - draw_at, 2), 0.55)
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#sw-cam", { scale: 1.0 });',
+        f'gsap.set("#sld-line", {{ strokeDasharray: {path_len}, strokeDashoffset: {path_len} }});',
+        f'gsap.set("#sld-glow", {{ strokeDasharray: {path_len}, strokeDashoffset: {path_len} }});',
+        'gsap.set("#sld-area", { opacity: 0 });',
+        'gsap.set("#sld-dot-e", { opacity: 0, scale: 0.4, transformOrigin: "center center" });',
+        'gsap.set("#sld-end", { opacity: 0, y: 10 });',
+    ]
+    tl += [
+        f'tl.fromTo("#sw-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        f'tl.fromTo("#sld-line", {{ strokeDashoffset: {path_len} }}, {{ strokeDashoffset: 0, duration: {draw_dur:.2f}, ease: "power2.inOut" }}, {draw_at:.2f});',
+        f'tl.fromTo("#sld-glow", {{ strokeDashoffset: {path_len} }}, {{ strokeDashoffset: 0, duration: {draw_dur:.2f}, ease: "power2.inOut" }}, {draw_at:.2f});',
+        f'tl.to("#sld-area", {{ opacity: 1, duration: 0.35, ease: "power1.out" }}, {draw_at + draw_dur * 0.45:.2f});',
+        f'tl.fromTo("#sld-dot-e", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1.0, duration: 0.24, ease: "back.out(1.8)" }}, {end_at:.2f});',
+        f'tl.fromTo("#sld-end", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }}, {draw_at:.2f});',
+    ]
+    p_s = _parse_id_number(start_label)
+    p_e = _parse_id_number(end_label)
+    if p_e:
+        s_val = p_s[1] if p_s else 0.0
+        s_cu, t_cu = _countup_tween_js("sld-end", s_val, p_e[1], p_e[0], p_e[4], p_e[2], p_e[3], draw_at, draw_dur, ease="power2.inOut")
+        setup.append(s_cu)
+        tl.append(t_cu)
+    sfx.append((draw_at, "whoosh", 0.20, "dark line draw"))
+    if delta_badge:
+        setup.append('gsap.set("#sld-delta", { opacity: 0, scale: 1.15 });')
+        tl.append(f'tl.fromTo("#sld-delta", {{ opacity: 0, scale: 1.15 }}, {{ opacity: 1, scale: 1.0, duration: 0.22, ease: "power2.out" }}, {end_at + 0.04:.2f});')
+        sfx.append((end_at, "thud", 0.22, "dark line peak"))
+    if note and note_at is not None:
+        setup.append('gsap.set("#sld-note", { opacity: 0, x: -16 });')
+        tl.append(f'tl.fromTo("#sld-note", {{ opacity: 0, x: -16 }}, {{ opacity: 1, x: 0, duration: 0.24, ease: "power2.out" }}, {note_at:.2f});')
+
+    return _base_cinema_css("#060607") + css, body, setup, tl, sfx
+
+
+def kind_swiss_slash_drain(s: dict, d: float, W: Callable, idx: int):
+    """Borderless luminous Swiss kinetic drain: huge raise crossed by bold red slash -> hairline deductions -> slam."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    hero_amount = str(s.get("hero_amount", "+Rp333.115") or "").strip()
+    hero_sub = str(s.get("hero_sub", "") or "").strip()
+    drains = s.get("drains", [])
+    verdict = str(s.get("verdict", "CUMA NUMPANG LEWAT.") or "").strip()
+    strike_at = min(max(W(s.get("strike_at"), d * 0.30), 0.35), max(d - 2.30, 0.45))
+    verdict_at = min(max(W(s.get("verdict_at"), d * 0.65), strike_at + 0.50), max(d - 1.55, 0.85)) if verdict else None
+    transition = s.get("transition", "cut")
+
+    css = """
+    .sw-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sw-bg-light {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 86% 62% at 50% 42%, #FFFDF8 0%, #FAF7F2 56%, #EFE9DF 100%);
+    }
+    .sw-grid { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    .ssd-stage {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 30px;
+    }
+    .ssd-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #524D47;
+    }
+    .ssd-hero-wrap { position: relative; display: inline-block; align-self: flex-start; }
+    .ssd-hero {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 132px;
+      line-height: 0.94; letter-spacing: -0.04em; color: #0F6B4E;
+    }
+    .ssd-slash {
+      position: absolute; left: -12px; right: -12px; top: 52%; height: 14px;
+      background: #CC1A21;
+    }
+    .ssd-sub {
+      font-family: "Inter", sans-serif; font-weight: 700; font-size: 36px; color: #524D47;
+    }
+    .ssd-rows { display: flex; flex-direction: column; margin-top: 8px; }
+    .ssd-row {
+      padding: 20px 0; border-bottom: 2px solid rgba(20,20,20,0.16);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .ssd-rlbl { font-family: "Inter", sans-serif; font-weight: 800; font-size: 36px; color: #141414; }
+    .ssd-rval { font-family: "Space Mono", monospace; font-weight: 700; font-size: 36px; color: #CC1A21; white-space: nowrap; }
+    .ssd-verdict {
+      margin-top: 10px;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 68px;
+      line-height: 1.02; letter-spacing: -0.03em; color: #CC1A21;
+    }
+    """
+
+    row_html = []
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#sw-cam", { scale: 1.0 });',
+        'gsap.set("#ssd-hero", { opacity: 0, y: 18 });',
+        'gsap.set("#ssd-slash", { scaleX: 0, rotation: -3.2, transformOrigin: "left center" });',
+    ]
+    tl += [
+        f'tl.fromTo("#sw-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#ssd-hero", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 0.08);',
+        f'tl.fromTo("#ssd-slash", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.30, ease: "power2.out" }}, {strike_at:.2f});',
+        f'tl.to("#ssd-hero", {{ opacity: 0.42, duration: 0.24, ease: "power1.out" }}, {strike_at + 0.06:.2f});',
+    ]
+    sfx.append((0.10, "click", 0.18, "slash drain enter"))
+    sfx.append((strike_at, "brush", 0.24, "slash drain strike"))
+    p_ha = _parse_id_number(hero_amount)
+    if p_ha:
+        s_cu, t_cu = _countup_tween_js("ssd-hero", 0.0, p_ha[1], p_ha[0], p_ha[4], p_ha[2], p_ha[3], 0.08, 0.42)
+        setup.append(s_cu)
+        tl.append(t_cu)
+
+    for q, (lbl, val, cue) in enumerate(drains):
+        row_html.append(
+            f'<div id="ssd-r-{q}" class="ssd-row">'
+            f'<div class="ssd-rlbl">— {_esc(lbl)}</div>'
+            f'<div class="ssd-rval">{_esc(val)}</div>'
+            f'</div>'
+        )
+        at = min(max(W(cue, strike_at + 0.18 + q * 0.45), strike_at + 0.10), max(d - 1.55, 0.35))
+        setup.append(f'gsap.set("#ssd-r-{q}", {{ opacity: 0, x: -20 }});')
+        tl.append(f'tl.fromTo("#ssd-r-{q}", {{ opacity: 0, x: -20 }}, {{ opacity: 1, x: 0, duration: 0.26, ease: "expo.out" }}, {at:.2f});')
+        sfx.append((at, "click", 0.18, f"slash drain row {q}"))
+
+    if verdict and verdict_at is not None:
+        setup.append('gsap.set("#ssd-verdict", { opacity: 0, y: 18, scale: 0.96 });')
+        tl.append(f'tl.fromTo("#ssd-verdict", {{ opacity: 0, y: 18, scale: 0.96 }}, {{ opacity: 1, y: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.4)" }}, {verdict_at:.2f});')
+        sfx.append((verdict_at, "thud", 0.26, "slash drain slam"))
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-light" data-layout-ignore></div>
+        {_swiss_grid_svg(idx, dark=False)}
+        <div class="ssd-stage">
+          {f'<div class="ssd-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div class="ssd-hero-wrap">
+            <div id="ssd-hero" class="ssd-hero">{_esc(hero_amount)}</div>
+            <div id="ssd-slash" class="ssd-slash" data-layout-ignore></div>
+          </div>
+          {f'<div class="ssd-sub">{_esc(hero_sub)}</div>' if hero_sub else ''}
+          <div class="ssd-rows">{"".join(row_html)}</div>
+          {f'<div id="ssd-verdict" class="ssd-verdict">{_esc(verdict)}</div>' if verdict else ''}
+        </div>
+      </div>
+    </div>
+    """
+    return _base_cinema_css("#FAF7F2") + css, body, setup, tl, sfx
+
+
+def kind_swiss_drop_dark(s: dict, d: float, W: Callable, idx: int):
+    """Deep obsidian borderless column drop -> massive centered stat callout (zero box borders)."""
+    kicker = str(s.get("kicker", "") or "").strip()
+    left_col = s.get("left_col", ("2019", "57,33 Jt", 92))
+    right_col = s.get("right_col", ("2024", "47,85 Jt", 74))
+    delta_num = str(s.get("delta_num", "-9,48 JUTA") or "").strip()
+    delta_sub = str(s.get("delta_sub", "kelas menengah RI turun kelas.") or "").strip()
+    drop_at = min(max(W(s.get("drop_at"), d * 0.28), 0.30), max(d - 2.10, 0.40))
+    callout_at = min(max(W(s.get("callout_at"), drop_at + 0.45), drop_at + 0.25), max(d - 1.55, 0.70))
+    transition = s.get("transition", "cut")
+
+    l_yr, l_val, l_pct = str(left_col[0]), str(left_col[1]), int(left_col[2])
+    r_yr, r_val, r_pct = str(right_col[0]), str(right_col[1]), int(right_col[2])
+    l_h = max(int(round(300 * l_pct / 100.0)), 80)
+    r_h = max(int(round(300 * r_pct / 100.0)), 80)
+
+    css = f"""
+    .sw-cam {{ position: absolute; inset: 0; width: 1080px; height: 1920px; }}
+    .sw-bg-dark {{
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 74% 46% at 50% 48%, rgba(255,69,58,0.14) 0%, rgba(6,6,7,0) 70%),
+        #060607;
+    }}
+    .sw-grid {{ position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }}
+    .sdd-stage {{
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 28px; align-items: center; text-align: center;
+    }}
+    .sdd-kicker {{
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #B5B0A6;
+    }}
+    .sdd-cols {{
+      width: 760px; height: 430px;
+      display: flex; justify-content: space-around; align-items: flex-end; gap: 20px;
+      border-bottom: 2px solid rgba(255,255,255,0.22); padding-bottom: 18px;
+    }}
+    .sdd-col {{ display: flex; flex-direction: column; align-items: center; gap: 10px; width: 220px; }}
+    .sdd-cval {{ font-family: "Inter", sans-serif; font-weight: 900; font-size: 48px; color: #FFFFFF; }}
+    .sdd-cval.red {{ color: #FF453A; }}
+    .sdd-bl {{ width: 168px; height: {l_h}px; background: #F4EFE4; }}
+    .sdd-br {{ width: 168px; height: {r_h}px; background: #FF453A; }}
+    .sdd-yr {{ font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px; color: #B5B0A6; }}
+    .sdd-arr {{ padding-bottom: 90px; }}
+    .sdd-dnum {{
+      margin-top: 8px;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 138px;
+      line-height: 0.92; letter-spacing: -0.04em; color: #FF453A;
+    }}
+    .sdd-dsub {{
+      font-family: "Inter", sans-serif; font-weight: 800; font-size: 46px;
+      line-height: 1.10; color: #FFFFFF;
+    }}
+    """
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-dark" data-layout-ignore></div>
+        {_swiss_grid_svg(idx, dark=True)}
+        <div class="sdd-stage">
+          {f'<div class="sdd-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div class="sdd-cols">
+            <div class="sdd-col">
+              <div id="sdd-vl" class="sdd-cval">{_esc(l_val)}</div>
+              <div id="sdd-bl" class="sdd-bl" data-layout-ignore></div>
+              <div class="sdd-yr">{_esc(l_yr)}</div>
+            </div>
+            <div id="sdd-arr" class="sdd-arr" data-layout-ignore>
+              <svg width="88" height="120" viewBox="0 0 88 120" data-layout-ignore>
+                <line x1="20" y1="16" x2="68" y2="92" stroke="#FF453A" stroke-width="11" stroke-linecap="round" />
+                <polyline points="40,96 70,96 70,66" fill="none" stroke="#FF453A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="sdd-col">
+              <div id="sdd-vr" class="sdd-cval red">{_esc(r_val)}</div>
+              <div id="sdd-br" class="sdd-br" data-layout-ignore></div>
+              <div class="sdd-yr">{_esc(r_yr)}</div>
+            </div>
+          </div>
+          <div id="sdd-dnum" class="sdd-dnum">{_esc(delta_num)}</div>
+          <div id="sdd-dsub" class="sdd-dsub">{_esc(delta_sub)}</div>
+        </div>
+      </div>
+    </div>
+    """
+
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#sw-cam", { scale: 1.0 });',
+        'gsap.set("#sdd-bl", { scaleY: 0, transformOrigin: "bottom center" });',
+        'gsap.set("#sdd-vl", { opacity: 0, y: 10 });',
+        'gsap.set("#sdd-arr", { opacity: 0, y: -12 });',
+        'gsap.set("#sdd-br", { scaleY: 0, transformOrigin: "bottom center" });',
+        'gsap.set("#sdd-vr", { opacity: 0, y: 10 });',
+        'gsap.set("#sdd-dnum", { opacity: 0, scale: 0.92, y: 18 });',
+        'gsap.set("#sdd-dsub", { opacity: 0, y: 14 });',
+    ]
+    tl += [
+        f'tl.fromTo("#sw-cam", {{ scale: 1.0 }}, {{ scale: 1.045, duration: {max(d, 0.5):.2f}, ease: "none" }}, 0.0);',
+        'tl.fromTo("#sdd-bl", { scaleY: 0 }, { scaleY: 1, duration: 0.36, ease: "expo.out" }, 0.12);',
+        'tl.fromTo("#sdd-vl", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.18);',
+        f'tl.fromTo("#sdd-arr", {{ opacity: 0, y: -12 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {max(drop_at - 0.10, 0.22):.2f});',
+        f'tl.fromTo("#sdd-br", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.36, ease: "expo.out" }}, {drop_at:.2f});',
+        f'tl.fromTo("#sdd-vr", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }}, {drop_at + 0.06:.2f});',
+        f'tl.fromTo("#sdd-dnum", {{ opacity: 0, scale: 0.92, y: 18 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.28, ease: "back.out(1.4)" }}, {callout_at:.2f});',
+        f'tl.fromTo("#sdd-dsub", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }}, {callout_at + 0.12:.2f});',
+    ]
+    sfx.append((drop_at, "whoosh", 0.20, "swiss drop second column"))
+    sfx.append((callout_at, "thud", 0.28, "swiss drop giant stat"))
+    p_dn = _parse_id_number(delta_num)
+    if p_dn:
+        s_cu, t_cu = _countup_tween_js("sdd-dnum", 0.0, p_dn[1], p_dn[0], p_dn[4], p_dn[2], p_dn[3], callout_at, 0.48)
+        setup.append(s_cu)
+        tl.append(t_cu)
+    return _base_cinema_css("#060607") + css, body, setup, tl, sfx
+
+
+def kind_swiss_finale_clean(s: dict, d: float, W: Callable, idx: int):
+    """Borderless luminous Swiss summary finale: open hairline rows + bold EP 02 teaser + FACT. mark."""
+    kicker = str(s.get("kicker", "SIMPAN RINGKASANNYA") or "").strip()
+    rows = s.get("rows", [])
+    teaser_tag = str(s.get("teaser_tag", "EPISODE 02") or "").strip()
+    teaser_text = str(s.get("teaser_text", "") or "").strip()
+    teaser_at = min(max(W(s.get("teaser_at"), min(d * 0.32, 1.05)), 0.32), max(d - 1.60, 0.40)) if teaser_text else None
+    transition = s.get("transition", "cut")
+
+    css = """
+    .sw-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sw-bg-light {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 86% 62% at 50% 42%, #FFFDF8 0%, #FAF7F2 56%, #EFE9DF 100%);
+    }
+    .sw-grid { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    .sfc-stage {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 28px;
+    }
+    .sfc-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #0F6B4E;
+    }
+    .sfc-rows { display: flex; flex-direction: column; }
+    .sfc-row {
+      padding: 24px 0; border-bottom: 2px solid rgba(20,20,20,0.16);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+    }
+    .sfc-lbl { font-family: "Inter", sans-serif; font-weight: 800; font-size: 36px; color: #141414; }
+    .sfc-val-g { font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; color: #0F6B4E; white-space: nowrap; }
+    .sfc-val-r { font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; color: #CC1A21; white-space: nowrap; }
+    .sfc-val-k { font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; color: #141414; white-space: nowrap; }
+    .sfc-rule { width: 840px; height: 4px; background: #141414; margin-top: 8px; }
+    .sfc-teaser { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+    .sfc-ttag {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      letter-spacing: 0.05em; color: #CC1A21; text-transform: uppercase;
+    }
+    .sfc-ttxt {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 56px;
+      line-height: 1.04; letter-spacing: -0.03em; color: #141414;
+    }
+    .sfc-mark {
+      margin-top: 16px;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 36px;
+      letter-spacing: 0.14em; color: #141414;
+    }
+    .sfc-dot { color: #CC1A21; }
+    """
+
+    row_divs = []
+    setup, tl, sfx = _transition_js(transition)
+    setup += [
+        'gsap.set("#sw-cam", { scale: 1.0 });',
+        'gsap.set("#sfc-mark", { opacity: 0 });',
+    ]
+    tl += [
+        f'tl.fromTo("#sw-cam", {{ scale: 1.0 }}, {{ scale: 1.035, duration: {max(d - 0.10, 0.4):.2f}, ease: "none" }}, 0.0);',
+    ]
+
+    for q, (lbl, val, tone) in enumerate(rows):
+        vcls = "sfc-val-g" if tone == "green" else ("sfc-val-r" if tone == "red" else "sfc-val-k")
+        row_divs.append(
+            f'<div id="sfc-r-{q}" class="sfc-row">'
+            f'<div class="sfc-lbl">{_esc(lbl)}</div>'
+            f'<div class="{vcls}">{_esc(val)}</div>'
+            f'</div>'
+        )
+        rt = round(0.08 + q * 0.12, 2)
+        setup.append(f'gsap.set("#sfc-r-{q}", {{ opacity: 0, x: -16 }});')
+        tl.append(f'tl.fromTo("#sfc-r-{q}", {{ opacity: 0, x: -16 }}, {{ opacity: 1, x: 0, duration: 0.20, ease: "power2.out" }}, {rt:.2f});')
+
+    if teaser_text and teaser_at is not None:
+        setup += [
+            'gsap.set("#sfc-rule", { scaleX: 0, transformOrigin: "left center" });',
+            'gsap.set("#sfc-teaser", { opacity: 0, y: 18 });',
+        ]
+        tl += [
+            f'tl.fromTo("#sfc-rule", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.26, ease: "power2.out" }}, {max(teaser_at - 0.08, 0.20):.2f});',
+            f'tl.fromTo("#sfc-teaser", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }}, {teaser_at:.2f});',
+            f'tl.fromTo("#sfc-mark", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.22, ease: "power1.out" }}, {min(teaser_at + 0.14, max(d - 0.30, 0.20)):.2f});',
+        ]
+        sfx.append((teaser_at, "thud", 0.24, "swiss finale teaser"))
+    else:
+        tl.append('tl.fromTo("#sfc-mark", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power1.out" }, 0.50);')
+
+    body = f"""
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-light" data-layout-ignore></div>
+        {_swiss_grid_svg(idx, dark=False)}
+        <div class="sfc-stage">
+          {f'<div class="sfc-kicker">{_esc(kicker)}</div>' if kicker else ''}
+          <div class="sfc-rows">{"".join(row_divs)}</div>
+          {f'<div id="sfc-rule" class="sfc-rule" data-layout-ignore></div><div id="sfc-teaser" class="sfc-teaser"><div class="sfc-ttag">{_esc(teaser_tag)}</div><div class="sfc-ttxt">{_esc(teaser_text)}</div></div>' if teaser_text else ''}
+          <div id="sfc-mark" class="sfc-mark">FACT<span class="sfc-dot">.</span></div>
+        </div>
+      </div>
+    </div>
+    """
+    return _base_cinema_css("#FAF7F2") + css, body, setup, tl, sfx
+
+
 CINEMA_REGISTRY: Dict[str, Callable] = {
     "cinema_hook": kind_cinema_hook,
     "bright_cover": kind_bright_cover,
     "split_cover": kind_split_cover,
+    "swiss_hook": kind_swiss_hook,
+    "swiss_polarity_numbers": kind_swiss_polarity_numbers,
+    "swiss_dot_field": kind_swiss_dot_field,
+    "swiss_bars": kind_swiss_bars,
+    "swiss_line_dark": kind_swiss_line_dark,
+    "swiss_slash_drain": kind_swiss_slash_drain,
+    "swiss_drop_dark": kind_swiss_drop_dark,
+    "swiss_finale_clean": kind_swiss_finale_clean,
+    "editorial_ledger_split": kind_editorial_ledger_split,
+    "commodity_grid": kind_commodity_grid,
+    "data_bars_bright": kind_data_bars_bright,
+    "line_chart_card": kind_line_chart_card,
+    "salary_drain_card": kind_salary_drain_card,
+    "stat_drop_card": kind_stat_drop_card,
+    "cheatsheet_finale": kind_cheatsheet_finale,
     "paper_intertitle": kind_paper_intertitle,
     "spotlight_intro": kind_spotlight_intro,
     "phone_desk": kind_phone_desk,

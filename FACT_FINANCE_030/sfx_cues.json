@@ -1,0 +1,119 @@
+{
+  "duration": 42.24,
+  "cues": [
+    {
+      "time": 0.22,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S01: swiss hook hero hit"
+    },
+    {
+      "time": 1.08,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S01: swiss hook beat"
+    },
+    {
+      "time": 2.556,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S02: polarity top number"
+    },
+    {
+      "time": 6.944,
+      "kind": "click",
+      "amp": 0.2,
+      "note": "S02: polarity bottom number"
+    },
+    {
+      "time": 9.364,
+      "kind": "thud",
+      "amp": 0.26,
+      "note": "S02: polarity punchline slam"
+    },
+    {
+      "time": 12.654,
+      "kind": "whoosh",
+      "amp": 0.22,
+      "note": "S03: dot field filter"
+    },
+    {
+      "time": 13.514,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S03: dot field takeaway"
+    },
+    {
+      "time": 16.303,
+      "kind": "click",
+      "amp": 0.2,
+      "note": "S04: swiss bar 0"
+    },
+    {
+      "time": 16.845,
+      "kind": "whoosh",
+      "amp": 0.2,
+      "note": "S04: swiss bar 1"
+    },
+    {
+      "time": 18.083,
+      "kind": "stamp",
+      "amp": 0.22,
+      "note": "S04: swiss bar callout"
+    },
+    {
+      "time": 20.599,
+      "kind": "whoosh",
+      "amp": 0.2,
+      "note": "S05: dark line draw"
+    },
+    {
+      "time": 22.099,
+      "kind": "thud",
+      "amp": 0.22,
+      "note": "S05: dark line peak"
+    },
+    {
+      "time": 26.477,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S06: slash drain enter"
+    },
+    {
+      "time": 27.395,
+      "kind": "brush",
+      "amp": 0.24,
+      "note": "S06: slash drain strike"
+    },
+    {
+      "time": 29.02,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S06: slash drain row 0"
+    },
+    {
+      "time": 30.27,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S06: slash drain row 1"
+    },
+    {
+      "time": 33.824,
+      "kind": "whoosh",
+      "amp": 0.2,
+      "note": "S07: swiss drop second column"
+    },
+    {
+      "time": 35.21,
+      "kind": "thud",
+      "amp": 0.28,
+      "note": "S07: swiss drop giant stat"
+    },
+    {
+      "time": 39.409,
+      "kind": "thud",
+      "amp": 0.24,
+      "note": "S08: swiss finale teaser"
+    }
+  ]
+}

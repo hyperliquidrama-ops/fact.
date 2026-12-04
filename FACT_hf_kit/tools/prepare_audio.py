@@ -83,12 +83,13 @@ def build_trim_segments(total_dur: float, silences: list, threshold: float, keep
     return segments or [(0.0, round(total_dur, 4))]
 
 
-def trim_and_normalize_vo(vo_path: Path, out_wav: Path, segments: list, xfade: float = 0.02):
+def trim_and_normalize_vo(vo_path: Path, out_wav: Path, segments: list, xfade: float = 0.02, tempo: float = 1.0):
     # Post-loudnorm reverse silenceremove ensures any tiny trailing dead silence > 0.04s is shaved cleanly for seamless loop
     tail_shave = "areverse,silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.04,areverse"
+    tempo_filter = f"atempo={tempo:.4f}," if abs(tempo - 1.0) > 1e-3 else ""
     if len(segments) == 1:
         s0, s1 = segments[0]
-        fc = f"[0:a]atrim={s0}:{s1},asetpts=PTS-STARTPTS,loudnorm=I=-16:TP=-1.5:LRA=11,{tail_shave}[out]"
+        fc = f"[0:a]atrim={s0}:{s1},asetpts=PTS-STARTPTS,{tempo_filter}loudnorm=I=-16:TP=-1.5:LRA=11,{tail_shave}[out]"
     else:
         parts = []
         for i, (s0, s1) in enumerate(segments):
@@ -98,7 +99,7 @@ def trim_and_normalize_vo(vo_path: Path, out_wav: Path, segments: list, xfade: f
             nxt = f"m{i}" if i < len(segments) - 1 else "merged"
             parts.append(f"[{prev}][a{i}]acrossfade=d={xfade}:c1=tri:c2=tri[{nxt}]")
             prev = nxt
-        parts.append(f"[merged]loudnorm=I=-16:TP=-1.5:LRA=11,{tail_shave}[out]")
+        parts.append(f"[merged]{tempo_filter}loudnorm=I=-16:TP=-1.5:LRA=11,{tail_shave}[out]")
         fc = ";".join(parts)
 
     subprocess.run(
@@ -263,6 +264,7 @@ def main():
     ap.add_argument("--pause-threshold", type=float, default=0.38, help="Trim silences longer than this (sec)")
     ap.add_argument("--target-pause", type=float, default=0.24, help="Keep this much pause when trimming (sec)")
     ap.add_argument("--tail-hold", type=float, default=0.0, help="Hold seconds after VO ends (default 0.0 for seamless loop)")
+    ap.add_argument("--tempo", type=float, default=1.0, help="Optional speech tempo multiplier via ffmpeg atempo (default 1.0)")
     args = ap.parse_args()
 
     vo_path = Path(args.vo)
@@ -274,15 +276,15 @@ def main():
     segments = build_trim_segments(raw_dur, silences, args.pause_threshold, args.target_pause)
 
     vo_out = out_dir / "vo_trimmed.wav"
-    trim_and_normalize_vo(vo_path, vo_out, segments)
+    trim_and_normalize_vo(vo_path, vo_out, segments, tempo=args.tempo)
     trimmed_dur = ffprobe_duration(vo_out)
     rec_video_dur = round(trimmed_dur + args.tail_hold, 2)
 
     mapped = []
     acc = 0.0
     for i, (s0, s1) in enumerate(segments):
-        seg_len = s1 - s0
-        start_new = max(0.0, acc - (0.02 if i > 0 else 0.0))
+        seg_len = (s1 - s0) / max(args.tempo, 0.5)
+        start_new = max(0.0, acc - (0.02 / max(args.tempo, 0.5) if i > 0 else 0.0))
         end_new = start_new + seg_len
         mapped.append({
             "segment": i,
@@ -296,6 +298,7 @@ def main():
     audio_map = {
         "rawDuration": round(raw_dur, 3),
         "trimmedDuration": round(trimmed_dur, 3),
+        "tempo": round(args.tempo, 3),
         "tailHold": round(args.tail_hold, 3),
         "seamlessLoop": args.tail_hold <= 0.15,
         "recommendedVideoDuration": rec_video_dur,
