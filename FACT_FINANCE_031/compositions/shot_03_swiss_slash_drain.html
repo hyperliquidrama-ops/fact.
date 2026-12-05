@@ -1,0 +1,92 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #FAF7F2; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .sw-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sw-bg-light {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 86% 62% at 50% 42%, #FFFDF8 0%, #FAF7F2 56%, #EFE9DF 100%);
+    }
+    .sw-grid { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    .ssd-stage {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 30px;
+    }
+    .ssd-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 30px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #524D47;
+    }
+    .ssd-hero-wrap { position: relative; display: inline-block; align-self: flex-start; }
+    .ssd-hero {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 132px;
+      line-height: 0.94; letter-spacing: -0.04em; color: #0F6B4E;
+    }
+    .ssd-slash {
+      position: absolute; left: -12px; right: -12px; top: 52%; height: 14px;
+      background: #CC1A21;
+    }
+    .ssd-sub {
+      font-family: "Inter", sans-serif; font-weight: 700; font-size: 36px; color: #524D47;
+    }
+    .ssd-rows { display: flex; flex-direction: column; margin-top: 8px; }
+    .ssd-row {
+      padding: 20px 0; border-bottom: 2px solid rgba(20,20,20,0.16);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .ssd-rlbl { font-family: "Inter", sans-serif; font-weight: 800; font-size: 36px; color: #141414; }
+    .ssd-rval { font-family: "Space Mono", monospace; font-weight: 700; font-size: 36px; color: #CC1A21; white-space: nowrap; }
+    .ssd-verdict {
+      margin-top: 10px;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 68px;
+      line-height: 1.02; letter-spacing: -0.03em; color: #CC1A21;
+    }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-03-swiss-slash-drain" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-light" data-layout-ignore></div>
+        <svg class="sw-grid" viewBox="0 0 1080 1920" data-layout-ignore><defs><radialGradient id="swg_2" cx="50%" cy="46%" r="54%"><stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="72%" stop-color="#fff" stop-opacity="0.55"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="swm_2"><rect width="1080" height="1920" fill="url(#swg_2)"/></mask></defs><g mask="url(#swm_2)"><line x1="108" y1="0" x2="108" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="180" y1="0" x2="180" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="252" y1="0" x2="252" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="324" y1="0" x2="324" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="396" y1="0" x2="396" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="468" y1="0" x2="468" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="540" y1="0" x2="540" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="612" y1="0" x2="612" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="684" y1="0" x2="684" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="756" y1="0" x2="756" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="828" y1="0" x2="828" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="900" y1="0" x2="900" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="972" y1="0" x2="972" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="1044" y1="0" x2="1044" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="144" x2="1080" y2="144" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="216" x2="1080" y2="216" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="288" x2="1080" y2="288" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="360" x2="1080" y2="360" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="432" x2="1080" y2="432" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="504" x2="1080" y2="504" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="576" x2="1080" y2="576" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="648" x2="1080" y2="648" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="720" x2="1080" y2="720" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="792" x2="1080" y2="792" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="864" x2="1080" y2="864" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="936" x2="1080" y2="936" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1008" x2="1080" y2="1008" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1080" x2="1080" y2="1080" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1152" x2="1080" y2="1152" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1224" x2="1080" y2="1224" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1296" x2="1080" y2="1296" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1368" x2="1080" y2="1368" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1440" x2="1080" y2="1440" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1512" x2="1080" y2="1512" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1584" x2="1080" y2="1584" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1656" x2="1080" y2="1656" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1728" x2="1080" y2="1728" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1800" x2="1080" y2="1800" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1872" x2="1080" y2="1872" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><circle cx="180" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /></g></svg>
+        <div class="ssd-stage">
+          <div class="ssd-kicker">MASUK REKENING · TAPI BOCOR</div>
+          <div class="ssd-hero-wrap">
+            <div id="ssd-hero" class="ssd-hero">Rp7.560.000</div>
+            <div id="ssd-slash" class="ssd-slash" data-layout-ignore></div>
+          </div>
+          <div class="ssd-sub">uang masuk rekening — awalnya aman, kan?</div>
+          <div class="ssd-rows"><div id="ssd-r-0" class="ssd-row"><div class="ssd-rlbl">— Ongkos Berangkat Kerja</div><div class="ssd-rval">Jalan tiap hari</div></div><div id="ssd-r-1" class="ssd-row"><div class="ssd-rlbl">— Makan &amp; Kebutuhan</div><div class="ssd-rval">Jalan tiap hari</div></div></div>
+          <div id="ssd-verdict" class="ssd-verdict">BOCOR SAAT BERANGKAT KERJA.</div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#sw-cam", { scale: 1.0 }); gsap.set("#ssd-hero", { opacity: 0, y: 18 }); gsap.set("#ssd-slash", { scaleX: 0, rotation: -3.2, transformOrigin: "left center" }); const _el_ssd_hero = document.getElementById("ssd-hero"); const _cu_ssd_hero = { v: 0.0 }; if (_el_ssd_hero) _el_ssd_hero.textContent = "Rp0"; gsap.set("#ssd-r-0", { opacity: 0, x: -20 }); gsap.set("#ssd-r-1", { opacity: 0, x: -20 }); gsap.set("#ssd-verdict", { opacity: 0, y: 18, scale: 0.96 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#sw-cam", { scale: 1.0 }, { scale: 1.045, duration: 7.03, ease: "none" }, 0.0);
+    tl.fromTo("#ssd-hero", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 0.08);
+    tl.fromTo("#ssd-slash", { scaleX: 0 }, { scaleX: 1, duration: 0.30, ease: "power2.out" }, 3.36);
+    tl.to("#ssd-hero", { opacity: 0.42, duration: 0.24, ease: "power1.out" }, 3.42);
+    tl.to(_cu_ssd_hero, { v: 7560000.0, duration: 0.42, ease: "power2.out", onUpdate: () => { if (!_el_ssd_hero) return; const parts = [String(Math.round(_cu_ssd_hero.v))]; parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.'); _el_ssd_hero.textContent = "Rp" + parts[0] + ""; } }, 0.08);
+    tl.fromTo("#ssd-r-0", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.26, ease: "expo.out" }, 3.46);
+    tl.fromTo("#ssd-r-1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.26, ease: "expo.out" }, 5.48);
+    tl.fromTo("#ssd-verdict", { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.4)" }, 5.48);
+    window.__timelines["shot-03-swiss-slash-drain"] = tl;
+    tl.seek(0);
+  </script>
+</template>

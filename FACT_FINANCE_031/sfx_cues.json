@@ -1,0 +1,101 @@
+{
+  "duration": 38.23,
+  "cues": [
+    {
+      "time": 0.22,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S01: swiss hook hero hit"
+    },
+    {
+      "time": 1.13,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S01: swiss hook beat"
+    },
+    {
+      "time": 5.199,
+      "kind": "thud",
+      "amp": 0.2,
+      "note": "S02: polarity top number"
+    },
+    {
+      "time": 7.767,
+      "kind": "click",
+      "amp": 0.2,
+      "note": "S02: polarity bottom number"
+    },
+    {
+      "time": 10.363,
+      "kind": "thud",
+      "amp": 0.26,
+      "note": "S02: polarity punchline slam"
+    },
+    {
+      "time": 12.281,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S03: slash drain enter"
+    },
+    {
+      "time": 15.539,
+      "kind": "brush",
+      "amp": 0.24,
+      "note": "S03: slash drain strike"
+    },
+    {
+      "time": 17.657,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S03: slash drain row 1"
+    },
+    {
+      "time": 19.527,
+      "kind": "click",
+      "amp": 0.2,
+      "note": "S04: swiss bar 0"
+    },
+    {
+      "time": 23.041,
+      "kind": "whoosh",
+      "amp": 0.2,
+      "note": "S04: swiss bar 1"
+    },
+    {
+      "time": 23.644,
+      "kind": "stamp",
+      "amp": 0.22,
+      "note": "S04: swiss bar callout"
+    },
+    {
+      "time": 26.116,
+      "kind": "whoosh",
+      "amp": 0.22,
+      "note": "S05: dot field filter"
+    },
+    {
+      "time": 26.994,
+      "kind": "click",
+      "amp": 0.18,
+      "note": "S05: dot field takeaway"
+    },
+    {
+      "time": 30.57,
+      "kind": "whoosh",
+      "amp": 0.2,
+      "note": "S06: swiss drop second column"
+    },
+    {
+      "time": 30.955,
+      "kind": "thud",
+      "amp": 0.28,
+      "note": "S06: swiss drop giant stat"
+    },
+    {
+      "time": 36.66,
+      "kind": "thud",
+      "amp": 0.24,
+      "note": "S07: swiss finale teaser"
+    }
+  ]
+}

@@ -35,9 +35,19 @@
 
 ## Prinsip yang Tetap Dipertahankan (Jangan Diubah)
 - **Engine Render:** Tetap **HyperFrames (`FACT_hf_kit`)** tanpa mengaktifkan 6-subframe motion blur penuh agar waktu render episode 42 detik tetap cepat (~3–4 menit).
-- **Audio & Voiceover:** Tetap **ElevenLabs `eleven_v4` (Liam `TX3LPaxmHKxFdv7VOQHJ`, `language_code="id"`, `apply_text_normalization="on"`, `tempo 1.28`)** dan `--remap-words`.
+- **Audio & Voiceover:** Tetap **ElevenLabs `eleven_v4` (Liam `TX3LPaxmHKxFdv7VOQHJ`, `language_code="id"`, `apply_text_normalization="on"`, `tempo 1.14`, `target-pause 0.18`)** (dikalibrasi dari evaluasi EP 01 agar ritme natural di `34–38s`) dan `--remap-words`.
 - **Guardrails:** Zero-AI visual untuk berita, 4-Beat Anti-Spoiler, `check_script_v82.py`, `verify_hf_episode.py`, dan `publish_kit.md` / `captions.txt`.
 
 ## Referensi Hasil Uji Lokal
 - Repo referensi: `https://github.com/BubbleBrainBB/BB-Video` (`skills/bb-video/promo/runtime/swiss.js`, `styles/swiss/STYLE.md`, `styles/dossier/STYLE.md`)
 - Hasil uji lokal `9:16`: `bb_swiss_test_9x16.mp4` (23 detik @ 30fps, 3,82 MB, `l1–l4` sinkron dengan VO Liam `FACT_FINANCE_030`).
+
+---
+
+## Log Evaluasi Seri 1 (Pra-v10)
+
+| Episode | Jadwal Tayang | Tempo / Durasi | YT Shorts | TikTok | IG Reels | Catatan |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `FACT_FINANCE_030` (EP 01) | Jumat, 4 Des 2026 `19.00 WIB` | `tempo 1.28` / `~33s` | `1.3K` views · `42,5%` stayed · `39%` APV | `207` views · `23,9s` avg · `57%` retention | `132` views · `9s` avg · `51,7%` skip rate | VO terasa agak ngebut; hook terlalu teknis/makro buat IG. |
+| `FACT_FINANCE_031` (EP 02) | Sabtu, 5 Des 2026 `19.00 WIB` | `tempo 1.14` / `38,23s` | Pending | Pending | Pending | Tes tempo natural + topik relasional gaji Rp8 jt. |
+| `FACT_FINANCE_032` (EP 03) | Minggu, 6 Des 2026 `19.00 WIB` | Pending | Pending | Pending | Pending | Selesai tayang/produksi → trigger upgrade v10 hari Senin. |

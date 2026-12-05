@@ -1,0 +1,73 @@
+[
+  {
+    "k": "01",
+    "kind": "swiss_hook",
+    "t": 0.0,
+    "e": 5.029,
+    "d": 5.029,
+    "at": "Gaji",
+    "spoken": "Gaji Rp8 juta di slip, tapi uang yang beneran lu nikmati ternyata nggak sampai Rp5 juta?",
+    "plain_text": false,
+    "s01_beat_at": 1.1
+  },
+  {
+    "k": "02",
+    "kind": "swiss_polarity_numbers",
+    "t": 5.029,
+    "e": 12.151,
+    "d": 7.122,
+    "at": "Buat karyawan",
+    "spoken": "Buat karyawan lajang, potongan resmi kelihatan kecil: BPJS plus pajak PPh 21 cuma Rp440 ribu,",
+    "plain_text": false
+  },
+  {
+    "k": "03",
+    "kind": "swiss_slash_drain",
+    "t": 12.151,
+    "e": 19.177,
+    "d": 7.026,
+    "at": "masuk rekening",
+    "spoken": "masuk rekening masih Rp7,56 juta. Aman, kan? Masalahnya, bocor terbesar baru mulai begitu lu berangkat kerja.",
+    "plain_text": false
+  },
+  {
+    "k": "04",
+    "kind": "swiss_bars",
+    "t": 19.177,
+    "e": 25.164,
+    "d": 5.987,
+    "at": "Rata-rata ongkos",
+    "spoken": "Rata-rata ongkos transport pekerja Depok sampai Bekasi versi BPS tembus Rp1,8 juta sebulan,",
+    "plain_text": false
+  },
+  {
+    "k": "05",
+    "kind": "swiss_dot_field",
+    "t": 25.164,
+    "e": 28.565,
+    "d": 3.401,
+    "at": "ditambah",
+    "spoken": "ditambah rata-rata makan Jakarta Rp1,15 juta.",
+    "plain_text": false
+  },
+  {
+    "k": "06",
+    "kind": "swiss_drop_dark",
+    "t": 28.565,
+    "e": 34.254,
+    "d": 5.689,
+    "at": "Ikut rata-rata",
+    "spoken": "Ikut rata-rata itu, sisa dompet lu tinggal Rp4,6 juta. Itu bahkan belum termasuk kos dan cicilan.",
+    "plain_text": false
+  },
+  {
+    "k": "07",
+    "kind": "swiss_finale_clean",
+    "t": 34.254,
+    "e": 38.23,
+    "d": 3.976,
+    "at": "Di kota",
+    "spoken": "Di kota lu, gaji Rp8 juta masih bisa nabung, atau pas-pasan?",
+    "plain_text": false
+  }
+]

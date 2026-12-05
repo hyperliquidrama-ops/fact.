@@ -1,0 +1,88 @@
+<template>
+  <style>
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #FAF7F2; font-family: "EB Garamond", serif;
+    }
+    .tr-wrap {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;
+    }
+    .full-img {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      object-fit: cover; display: block;
+    }
+    
+    .sw-cam { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    .sw-bg-light {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 86% 62% at 50% 42%, #FFFDF8 0%, #FAF7F2 56%, #EFE9DF 100%);
+    }
+    .sw-grid { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+    .sfc-stage {
+      position: absolute; top: 260px; left: 96px; width: 840px; height: 1120px;
+      display: flex; flex-direction: column; justify-content: center; gap: 28px;
+    }
+    .sfc-kicker {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #0F6B4E;
+    }
+    .sfc-rows { display: flex; flex-direction: column; }
+    .sfc-row {
+      padding: 24px 0; border-bottom: 2px solid rgba(20,20,20,0.16);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+    }
+    .sfc-lbl { font-family: "Inter", sans-serif; font-weight: 800; font-size: 36px; color: #141414; }
+    .sfc-val-g { font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; color: #0F6B4E; white-space: nowrap; }
+    .sfc-val-r { font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; color: #CC1A21; white-space: nowrap; }
+    .sfc-val-k { font-family: "Inter", sans-serif; font-weight: 900; font-size: 40px; color: #141414; white-space: nowrap; }
+    .sfc-rule { width: 840px; height: 4px; background: #141414; margin-top: 8px; }
+    .sfc-teaser { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+    .sfc-ttag {
+      font-family: "Space Mono", monospace; font-weight: 700; font-size: 32px;
+      letter-spacing: 0.05em; color: #CC1A21; text-transform: uppercase;
+    }
+    .sfc-ttxt {
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 56px;
+      line-height: 1.04; letter-spacing: -0.03em; color: #141414;
+    }
+    .sfc-mark {
+      margin-top: 16px;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 36px;
+      letter-spacing: 0.14em; color: #141414;
+    }
+    .sfc-dot { color: #CC1A21; }
+    
+  </style>
+
+  <div id="root" data-composition-id="shot-07-swiss-finale-clean" data-width="1080" data-height="1920">
+
+    <div id="tr-wrap" class="tr-wrap">
+      <div id="sw-cam" class="sw-cam">
+        <div class="sw-bg-light" data-layout-ignore></div>
+        <svg class="sw-grid" viewBox="0 0 1080 1920" data-layout-ignore><defs><radialGradient id="swg_6" cx="50%" cy="46%" r="54%"><stop offset="0%" stop-color="#fff" stop-opacity="1"/><stop offset="72%" stop-color="#fff" stop-opacity="0.55"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="swm_6"><rect width="1080" height="1920" fill="url(#swg_6)"/></mask></defs><g mask="url(#swm_6)"><line x1="108" y1="0" x2="108" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="180" y1="0" x2="180" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="252" y1="0" x2="252" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="324" y1="0" x2="324" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="396" y1="0" x2="396" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="468" y1="0" x2="468" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="540" y1="0" x2="540" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="612" y1="0" x2="612" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="684" y1="0" x2="684" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="756" y1="0" x2="756" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="828" y1="0" x2="828" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="900" y1="0" x2="900" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="972" y1="0" x2="972" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="1044" y1="0" x2="1044" y2="1920" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="144" x2="1080" y2="144" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="216" x2="1080" y2="216" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="288" x2="1080" y2="288" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="360" x2="1080" y2="360" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="432" x2="1080" y2="432" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="504" x2="1080" y2="504" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="576" x2="1080" y2="576" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="648" x2="1080" y2="648" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="720" x2="1080" y2="720" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="792" x2="1080" y2="792" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="864" x2="1080" y2="864" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="936" x2="1080" y2="936" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1008" x2="1080" y2="1008" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1080" x2="1080" y2="1080" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1152" x2="1080" y2="1152" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1224" x2="1080" y2="1224" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1296" x2="1080" y2="1296" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1368" x2="1080" y2="1368" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1440" x2="1080" y2="1440" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1512" x2="1080" y2="1512" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1584" x2="1080" y2="1584" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1656" x2="1080" y2="1656" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1728" x2="1080" y2="1728" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1800" x2="1080" y2="1800" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><line x1="0" y1="1872" x2="1080" y2="1872" stroke="rgba(20,20,20,0.055)" stroke-width="1.5" /><circle cx="180" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="180" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="324" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="468" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="612" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="756" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="288" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="432" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="576" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="720" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="864" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1008" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1152" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1296" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1440" r="2.6" fill="rgba(20,20,20,0.12)" /><circle cx="900" cy="1584" r="2.6" fill="rgba(20,20,20,0.12)" /></g></svg>
+        <div class="sfc-stage">
+          <div class="sfc-kicker">SIMPAN RINCIAN GAJI Rp8 JUTA</div>
+          <div class="sfc-rows"><div id="sfc-r-0" class="sfc-row"><div class="sfc-lbl">Potongan Slip (BPJS + PPh 21)</div><div class="sfc-val-k">-Rp440 rb</div></div><div id="sfc-r-1" class="sfc-row"><div class="sfc-lbl">Transport + Makan (BPS)</div><div class="sfc-val-r">-Rp2,95 Jt</div></div><div id="sfc-r-2" class="sfc-row"><div class="sfc-lbl">Sisa Sebelum Kos &amp; Cicilan</div><div class="sfc-val-g">Rp4,61 Jt</div></div></div>
+          <div id="sfc-rule" class="sfc-rule" data-layout-ignore></div><div id="sfc-teaser" class="sfc-teaser"><div class="sfc-ttag">EPISODE 03</div><div class="sfc-ttxt">Jebakan Cicilan 0% &amp; PayLater.</div></div>
+          <div id="sfc-mark" class="sfc-mark">FACT<span class="sfc-dot">.</span></div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <script>
+    gsap.set("#sw-cam", { scale: 1.0 }); gsap.set("#sfc-mark", { opacity: 0 }); gsap.set("#sfc-r-0", { opacity: 0, x: -16 }); gsap.set("#sfc-r-1", { opacity: 0, x: -16 }); gsap.set("#sfc-r-2", { opacity: 0, x: -16 }); gsap.set("#sfc-rule", { scaleX: 0, transformOrigin: "left center" }); gsap.set("#sfc-teaser", { opacity: 0, y: 18 });
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#sw-cam", { scale: 1.0 }, { scale: 1.035, duration: 3.88, ease: "none" }, 0.0);
+    tl.fromTo("#sfc-r-0", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.20, ease: "power2.out" }, 0.08);
+    tl.fromTo("#sfc-r-1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.20, ease: "power2.out" }, 0.20);
+    tl.fromTo("#sfc-r-2", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.20, ease: "power2.out" }, 0.32);
+    tl.fromTo("#sfc-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.26, ease: "power2.out" }, 2.30);
+    tl.fromTo("#sfc-teaser", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 2.38);
+    tl.fromTo("#sfc-mark", { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power1.out" }, 2.52);
+    window.__timelines["shot-07-swiss-finale-clean"] = tl;
+    tl.seek(0);
+  </script>
+</template>

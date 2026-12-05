@@ -1,0 +1,46 @@
+FACT_FINANCE_031 — ELEVENLABS v4 / GOOGLE AI STUDIO TTS (SIAP COPY-PASTE)
+Format: Serial 34-38s Pocket-View | Speaker: ElevenLabs eleven_v4 Liam (TX3LPaxmHKxFdv7VOQHJ, id, stability=0.50) + tempo 1.14
+Target tempo bersih: 150-165 WPM (93 kata selesai dalam ~34-38 detik, batas keras <= 48s, hook langsung di t=0.00s)
+
+================================================================
+OPSI A — FULL 1 BLOK (PALING CEPAT, 1x COPY-PASTE / INPUT SCRIPT)
+================================================================
+
+[STYLE INSTRUCTION]
+Gaya investigatif cepat, tajam, namun tetap berwibawa dan enak didengar (tidak terburu-buru). Langsung tembak hook "Gaji Rp8 juta di slip, tapi uang yang beneran lu nikmati ternyata nggak sampai Rp5 juta?" di detik 0.00 tanpa jeda pembuka. Beri penekanan ringan di "Rp440 ribu" dan "Rp7,56 juta" dengan nada retoris di "Aman, kan?", masuk tegas di "Masalahnya,", jaga kejelasan angka "Rp1,8 juta" dan "Rp1,15 juta", lalu menohok di "tinggal Rp4,6 juta." Tutup dengan pertanyaan memancing komentar di "masih bisa nabung, atau pas-pasan?" tanpa nada menggantung.
+
+[TEXT]
+Gaji Rp8 juta di slip, tapi uang yang beneran lu nikmati ternyata nggak sampai Rp5 juta? Buat karyawan lajang, potongan resmi kelihatan kecil: BPJS plus pajak PPh 21 cuma Rp440 ribu, masuk rekening masih Rp7,56 juta. Aman, kan? Masalahnya, bocor terbesar baru mulai begitu lu berangkat kerja. Rata-rata ongkos transport pekerja Depok sampai Bekasi versi BPS tembus Rp1,8 juta sebulan, ditambah rata-rata makan Jakarta Rp1,15 juta. Ikut rata-rata itu, sisa dompet lu tinggal Rp4,6 juta. Itu bahkan belum termasuk kos dan cicilan. Di kota lu, gaji Rp8 juta masih bisa nabung, atau pas-pasan?
+
+
+================================================================
+OPSI B — PER BLOK (ARSIP 4 BARIS)
+================================================================
+
+--- BLOK 1 (0-3s Hook Instant) ---
+[TEXT]
+Gaji Rp8 juta di slip, tapi uang yang beneran lu nikmati ternyata nggak sampai Rp5 juta?
+
+[STYLE]
+Cepat, tajam, langsung di detik 0.00 tanpa jeda pembuka; naikkan intonasi di "nggak sampai Rp5 juta?".
+
+--- BLOK 2 (3-11s Kontras Slip) ---
+[TEXT]
+Buat karyawan lajang, potongan resmi kelihatan kecil: BPJS plus pajak PPh 21 cuma Rp440 ribu, masuk rekening masih Rp7,56 juta. Aman, kan?
+
+[STYLE]
+Tempo tegas-terkontrol; artikulasi angka jelas, nada retoris menantang di "Aman, kan?".
+
+--- BLOK 3 (11-24s Biaya Kerja BPS) ---
+[TEXT]
+Masalahnya, bocor terbesar baru mulai begitu lu berangkat kerja. Rata-rata ongkos transport pekerja Depok sampai Bekasi versi BPS tembus Rp1,8 juta sebulan, ditambah rata-rata makan Jakarta Rp1,15 juta.
+
+[STYLE]
+Tegas di "Masalahnya,", artikulasi angka jelas dengan jeda napas mikro.
+
+--- BLOK 4 (24-36s Simulasi + Comment CTA) ---
+[TEXT]
+Ikut rata-rata itu, sisa dompet lu tinggal Rp4,6 juta. Itu bahkan belum termasuk kos dan cicilan. Di kota lu, gaji Rp8 juta masih bisa nabung, atau pas-pasan?
+
+[STYLE]
+Menohok di "tinggal Rp4,6 juta.", lalu tutup tegas memancing komentar di "pas-pasan?".
